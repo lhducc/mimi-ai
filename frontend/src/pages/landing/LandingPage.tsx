@@ -422,8 +422,9 @@ export function LandingPage() {
                   <Icon name="plus" size={19} />
                 </summary>
                 <p>
-                  Được, giao diện đã có bố cục cho điện thoại và máy tính. Khả năng cài đặt PWA, gọi
-                  thoại và chuyển sang MoMo sẽ được phát triển sau.
+                  Được. Trên iPhone, mở MiMi bằng Safari, chọn Chia sẻ → Thêm vào Màn hình chính,
+                  bật “Mở dưới dạng ứng dụng web” nếu có rồi chọn Thêm. Icon MiMi sẽ mở thẳng vào
+                  ứng dụng. Gọi thoại và chuyển sang MoMo vẫn đang được phát triển.
                 </p>
               </details>
             </div>

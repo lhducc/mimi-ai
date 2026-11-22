@@ -27,6 +27,8 @@ Vercel CLI liên kết bằng `.vercel/` và có thể tạo `.env.local` chứa
 
 Landing nằm tại `/`, app tại `/#home`. Router hiện dùng hash nên không cần rewrite SPA riêng. Backend vẫn trống. Bản deploy chỉ có hành vi demo đang được ghi rõ trong UI.
 
+PWA production tạo manifest/service worker khi build, launch URL `/?source=pwa#home`. Vercel headers trong `vercel.json` ngăn giữ worker/manifest cũ qua HTTP cache. Xem [hướng dẫn cài và kiểm tra PWA](pwa.md); icon đã cài từ bản website trước cần được thêm lại trên iPhone.
+
 ## Domain
 
 Sau khi deployment Ready, thêm `mimi-ai.online` vào Project → Settings → Domains. Có thể thêm `www.mimi-ai.online` và redirect về domain gốc nếu muốn sử dụng cả hai.

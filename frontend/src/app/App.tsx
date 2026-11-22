@@ -46,7 +46,10 @@ const emptyProfile: Profile = {
 }
 function readPage(): Page {
   const value = location.hash.slice(1)
-  return pages.includes(value as Page) ? (value as Page) : value ? 'home' : 'landing'
+  const standalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true
+  return pages.includes(value as Page) ? (value as Page) : value || standalone ? 'home' : 'landing'
 }
 export function App() {
   const [page, setPage] = useState<Page>(readPage)

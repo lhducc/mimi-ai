@@ -1,6 +1,5 @@
 import brand from '@/shared/assets/brand/mimi-brand-sheet.png'
 import mascot from '@/shared/assets/mascot/mimi-welcome.png'
-import appIcon from '@/shared/assets/brand/mimi-app-icon-source.png'
 import listening from '@/shared/assets/mascot/mimi-listening.png'
 import thinking from '@/shared/assets/mascot/mimi-thinking.png'
 import companion from '@/shared/assets/mascot/mimi-companion.png'
@@ -73,7 +72,7 @@ export function Mascot({
 export function Avatar({ className = '' }: { className?: string }) {
   return (
     <span className={`mimi-avatar ${className}`}>
-      <img src={appIcon} alt="MiMi" />
+      <img src="/icons/pwa-192x192.png" alt="MiMi" />
     </span>
   )
 }

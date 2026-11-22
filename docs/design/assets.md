@@ -27,6 +27,8 @@ Nguồn: sáu ảnh người dùng cung cấp trong chat dự án. Các file đ�
 
 ## Đợt mở rộng nhận diện
 
+Icon PWA xuất từ artwork gốc `brand/mimi-app-icon-source.png` (1254×1254) bằng `@vite-pwa/assets-generator@2.0.0`, không tạo lại logo/nhân vật. Bộ file tại `frontend/public/icons/`: PNG 64/192/512, maskable 512, Apple touch icon 180 và favicon 48. Preset padding/nền tím ở `frontend/pwa-assets.config.mjs`; cách tái xuất ở [hướng dẫn PWA](../pwa.md). Avatar nhỏ dùng icon 192; file nguồn giữ nguyên.
+
 8 PNG nền trong suốt mới được tạo bằng **built-in imagegen**, giữ nhân vật MiMi, ánh sáng tím hồng, chất liệu 3D mềm và chi tiết cyan từ ảnh gốc. Các file đều lưu trong workspace dưới `frontend/src/shared/assets/`, được dùng trực tiếp qua `Mascot`, `BrandIllustration` và `ProductArt` trong `shared/ui/Brand.tsx`.
 
 Prompt cuối đầy đủ cho từng asset, cùng ảnh tham chiếu và đường dẫn đích được lưu tại [brand-expansion-prompts.json](brand-expansion-prompts.json). Không thay thế hoặc chỉnh sửa file gốc. Hình món là minh họa demo của MiMi, không phải ảnh sản phẩm chính thức của Jollibee/Highlands.

@@ -23,6 +23,7 @@ Chạy các lệnh từ thư mục gốc. Frontend mặc định tại http://lo
 | `npm run preview` | Xem bản build sau khi build |
 | `npm run check` | Chạy typecheck, lint và build |
 | `npm run test` | Kiểm tra luồng demo và responsive bằng Chrome headless |
+| `npm run test:pwa` | Build và kiểm tra manifest, chế độ standalone và mở lại offline |
 | `npm run format` | Định dạng code bằng Prettier |
 
 ## Cấu trúc
@@ -84,7 +85,7 @@ Khi làm giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-standard.md)
 - Thanh toán: xem lại đơn, sửa thông tin, trạng thái chờ/thành công/thất bại/hết hạn. Mobile minh họa việc chuyển app, desktop dành chỗ cho QR. Không có QR thanh toán thật, không tạo đơn Cinestar, không trừ tiền.
 - Tiện ích hiển thị vé/đơn demo; lịch sử mở lại hội thoại trong phiên. Vé demo không có giá trị vào rạp.
 - Hồ sơ, lựa chọn đặt vé, giỏ món và đơn demo lưu bằng localStorage trên máy; chỉ nhập dữ liệu thử nghiệm. Đăng xuất xóa dữ liệu demo. Hội thoại chỉ giữ trong bộ nhớ và mất khi tải lại.
-- Chưa đăng ký service worker, manifest hay cache offline; đây chưa phải PWA cài đặt được.
+- Có manifest, service worker và metadata iPhone để cài vào màn hình chính; bản cài mở thẳng app. App shell có thể mở lại offline sau lần tải đầu, hình được cache khi xem. Worker mới chờ cửa sổ cũ đóng để tránh reload giữa thao tác. Xem [cài PWA trên iPhone và chính sách cache](docs/pwa.md).
 - Điều hướng dùng URL hash, hỗ trợ nút back/forward và tải lại; app state dùng React Context. Backend vẫn trống.
 - `VITE_*` là thông tin công khai được đưa vào bundle. API key và payment secret chỉ đặt ở backend khi triển khai.
 

@@ -43,7 +43,7 @@ Tuân theo [định hướng custom brand identity của MiMi](design/brand-dire
 
 ## PWA và thanh toán sau này
 
-`src/pwa` dành cho vòng đời cài đặt/cập nhật, không chứa phiên bản UI thứ hai. Manifest và icon sẽ đặt trong `public` khi triển khai. Chưa bật cache để tránh giữ UI cũ trong giai đoạn thiết kế.
+`src/pwa` sở hữu đăng ký service worker, không chứa phiên bản UI thứ hai. Manifest và worker được `vite-plugin-pwa` tạo khi build, icon tĩnh ở `public/icons`. Dev không bật worker. Production cache app shell và ảnh đã xem; cập nhật chờ cửa sổ cũ đóng. Xem [vòng đời PWA](pwa.md).
 
 Định hướng checkout: điện thoại chuyển sang MoMo khi được hỗ trợ; desktop hiển thị QR. Backend xác minh kết quả thanh toán. Giai đoạn UI chỉ dùng trạng thái mô phỏng được ghi rõ, chưa thực hiện giao dịch thật.
 

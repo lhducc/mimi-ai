@@ -89,6 +89,12 @@ Checker còn 29 WARN. Không có waiver. Các cảnh báo giữ lại vì layout
 
 ## Giới hạn và dữ liệu
 
+### Bổ sung PWA
+
+Đã thêm manifest standalone, Apple web app metadata, dùng nguyên icon MiMi gốc tại URL public và mở app từ màn hình chính qua `/?source=pwa#home`. Không đổi bố cục đã duyệt. Production có worker cache shell/font/icon và ảnh đã xem; cập nhật chờ cửa sổ cũ đóng. Dev không bật cache. Cập nhật FAQ và tài liệu hiện hành, các ghi chú “chưa PWA” trong báo cáo lịch sử trước đây không còn mô tả bản mới. Xem [hướng dẫn PWA](../pwa.md).
+
+Kiểm tra: TypeScript, lint, production build đạt; 11 bài UI và 2 bài PWA production đạt. Đã mô phỏng iPhone standalone 390×844 và xem ảnh offline `artifacts/ui/pwa-offline-iphone-size.png`. Chưa cài trên iPhone vật lý của người dùng. Không chạy taste gate cho cập nhật hạ tầng PWA này.
+
 ### Landing page
 
 Đã thêm trang giới thiệu MiMi riêng khỏi app shell tại `/` hoặc `/#landing`, có ví dụ tìm ghế tương tác, lối vào các màn demo và FAQ. Nội dung và kiểm tra chi tiết trong [landing-review.md](landing-review.md), kế hoạch ở [landing-plan.md](landing-plan.md). Kết quả taste gate của app ở trên không được dùng để chứng nhận landing. Build/lint/typecheck và 11 bài kiểm thử đạt; taste gate riêng của landing chưa hoàn tất do checker không duyệt được các chiều rộng.
