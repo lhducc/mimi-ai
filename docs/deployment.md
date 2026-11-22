@@ -1,6 +1,14 @@
 # Deploy frontend MiMi lên Vercel
 
-Repository: `https://github.com/lhducc/mimi-ai`. Production branch: `main`. Domain dự kiến: `mimi-ai.online`.
+Repository: `https://github.com/lhducc/mimi-ai`. Production branch: `main`. Domain production: [mimi-ai.online](https://mimi-ai.online). Alias Vercel: [mimi-ai-dusky.vercel.app](https://mimi-ai-dusky.vercel.app).
+
+## Trạng thái đã xác nhận
+
+- Project Vercel `mimi-ai`, scope `duclhse182106-fpteduvns-projects`, đã liên kết GitHub `lhducc/mimi-ai` và production branch `main`.
+- Deployment production đầu tiên đạt `READY`; alias công khai trả HTTP 200 không cần đăng nhập. Đã dùng Chrome headless kiểm tra landing, CTA mở app và mobile 390px, không có lỗi JavaScript.
+- Domain `mimi-ai.online` đã thêm vào project. Sau khi người dùng xác nhận Cloudflare Domain Connect, Vercel báo `configured-correctly`, `verified: true`. HTTPS domain trả HTTP 200 với nội dung MiMi.
+- DNS tiếp tục quản lý trên Cloudflare (`art.ns.cloudflare.com`, `rihana.ns.cloudflare.com`). Tại thời điểm xác minh, apex trả A `216.198.79.1` và `64.29.17.1`. Khi cần chỉnh lại, lấy giá trị mới nhất từ Vercel; không mặc định bản ghi sẽ không đổi.
+- Chỉ gắn apex, chưa thêm `www`. Chứng thư HTTPS do nền tảng quản lý. Không có backend, voice/API đối tác hoặc giao dịch thật được thêm trong bước deploy.
 
 ## Cấu hình
 
@@ -13,7 +21,9 @@ Import repository vào Vercel, giữ **Root Directory là thư mục gốc repo*
 | Build Command | `npm run build` |
 | Output Directory | `frontend/dist` |
 
-Chọn Node.js 22.x trong Project Settings để phù hợp môi trường phát triển. Root package quản lý npm workspace và lockfile; lệnh build chuyển sang `@mimi/frontend`. Không cần environment variables cho bản UI hiện tại. Không đặt OpenAI key hoặc payment secret vào biến `VITE_*`.
+Project Vercel hiện dùng Node.js 26.x; build production đã đạt. Môi trường local dùng Node.js 22.15, engines hiện cho phép từ 22.12.0. Root package quản lý npm workspace và lockfile; lệnh build chuyển sang `@mimi/frontend`. Không cần environment variables cho bản UI hiện tại. Không đặt OpenAI key hoặc payment secret vào biến `VITE_*`.
+
+Vercel CLI liên kết bằng `.vercel/` và có thể tạo `.env.local` chứa OIDC token. Cả hai đã được loại khỏi Git; không commit hoặc sao chép nội dung token vào tài liệu.
 
 Landing nằm tại `/`, app tại `/#home`. Router hiện dùng hash nên không cần rewrite SPA riêng. Backend vẫn trống. Bản deploy chỉ có hành vi demo đang được ghi rõ trong UI.
 
