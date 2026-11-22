@@ -5,6 +5,7 @@ test-results/
 playwright-report/
 .taste-skill/
 artifacts/
+.vercel/
 *.tsbuildinfo
 *.log
 .env
@@ -15,3 +16,6 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+.vercel
+.env*

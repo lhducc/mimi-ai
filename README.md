@@ -68,6 +68,8 @@ mimi-agent/
 
 Xem [quy ước kiến trúc](docs/architecture.md) trước khi thêm tính năng.
 
+Deploy frontend lên Vercel: xem [hướng dẫn deployment](docs/deployment.md). Giữ Root Directory ở gốc repo; `vercel.json` đã cấu hình build npm workspace và output `frontend/dist`.
+
 Khi làm giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-standard.md) và [nhận diện thương hiệu](docs/design/brand-direction.md). Hướng dẫn cho agent nằm ở [AGENTS.md](AGENTS.md). Màn chọn ghế đã được duyệt là ví dụ về bố cục theo tác vụ; viewport-fit áp dụng có chọn lọc, nội dung dài vẫn được cuộn.
 
 ## Phạm vi hiện tại
