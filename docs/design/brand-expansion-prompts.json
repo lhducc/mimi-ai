@@ -1,0 +1,9 @@
+{
+  "tool": "built-in imagegen",
+  "transparentBackground": true,
+  "identityReferences": [
+    "frontend/src/shared/assets/mascot/mimi-welcome.png",
+    "frontend/src/shared/assets/mascot/mimi-expressions-sheet.png"
+  ],
+  "assets": []
+}

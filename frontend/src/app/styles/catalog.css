@@ -1,0 +1,136 @@
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+.section-heading h2 {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+  margin: 5px 0 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.home-movies {
+  margin-top: 29px;
+}
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.movie-card {
+  padding: 6px;
+  text-align: left;
+  color: #351345;
+  border-radius: 19px;
+  overflow: hidden;
+  min-width: 0;
+}
+.movie-card.selected {
+  border-color: #cf72de;
+  box-shadow: 0 0 0 2px #c66ce424;
+}
+.poster-wrap {
+  aspect-ratio: 2/2.75;
+  overflow: hidden;
+  position: relative;
+  border-radius: 13px;
+  isolation: isolate;
+}
+.poster-wrap img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  inset: 0;
+  transition: transform 0.5s;
+}
+.poster-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 20px;
+  color: white;
+  font-size: 20px;
+}
+.age-badge {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  background: #211028b5;
+  color: white;
+  border: 1px solid #ffffff48;
+  border-radius: 5px;
+  padding: 2px 5px;
+  font-size: 9px;
+}
+.poster-action {
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  background: #ffffffd6;
+  color: #7e2aa2;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+}
+.movie-card-copy {
+  padding: 9px 5px 7px;
+}
+.movie-card h3 {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  min-height: 33px;
+  margin: 0 0 8px;
+}
+.movie-card p {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+  margin: 0 0 4px;
+  font-size: 9px;
+  color: #92749d;
+}
+.movie-card .rating {
+  color: #875821;
+  font-weight: 600;
+}
+.movie-card small {
+  font-size: 8px;
+  color: #92749d;
+}
+.little-prompt {
+  display: flex;
+  gap: 13px;
+  padding: 15px 18px;
+  margin-top: 24px;
+  align-items: center;
+  color: #a24db7;
+}
+.little-prompt strong {
+  font-size: 11px;
+  color: #633078;
+}
+.little-prompt p {
+  margin: 4px 0 0;
+  font-size: 10px;
+  color: #9476a0;
+}
+.little-prompt .icon-button {
+  margin-left: auto;
+  width: 33px;
+}
+.data-note {
+  font-size: 10px;
+  color: #92749c;
+  line-height: 1.8;
+  margin: 18px 0;
+}

@@ -1,0 +1,78 @@
+.page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 14px 0 0;
+}
+.page-heading h1 {
+  font-size: 29px;
+  line-height: 1.4;
+  letter-spacing: -1px;
+  margin: 12px 0 10px;
+}
+.page-heading p {
+  font-size: 12px;
+  color: #8b6a9a;
+  line-height: 1.9;
+  margin: 0;
+}
+.assistant-message {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.mimi-avatar {
+  width: 43px;
+  height: 43px;
+  display: inline-block;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: #efd5ff;
+  box-shadow: 0 3px 10px #913cac21;
+}
+.mimi-avatar img {
+  width: 125%;
+  height: 125%;
+  max-width: none;
+  position: absolute;
+  top: -12%;
+  left: -12%;
+}
+.assistant-message p {
+  padding: 15px 18px;
+  background: #ffffffa1;
+  border: 1px solid white;
+  border-radius: 3px 20px 20px 20px;
+  margin: 0;
+  color: #57336a;
+  font-size: 12px;
+  line-height: 1.9;
+}
+.filter-row {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  min-height: 43px;
+  border: 1px solid white;
+  border-radius: 25px;
+  background: #ffffffa1;
+  color: #69437f;
+  font-size: 11px;
+  box-shadow: 0 3px 7px #ac6bbe0b;
+}
+.chip.active {
+  background: linear-gradient(110deg, #ec67ca, #b14bda);
+  color: #fff;
+  border-color: #fff8;
+  box-shadow: 0 3px 12px #cc73dc30;
+}

@@ -1,0 +1,80 @@
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  padding: 27px;
+}
+.profile-form h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.profile-form label,
+.cart-summary label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.profile-form label > span {
+  display: contents;
+  color: #b14dba;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 47px;
+  border: 1px solid #e7d1ef;
+  border-radius: 13px;
+  background: #fffc;
+  color: #4e2b62;
+  padding: 11px 14px;
+  font-size: 12px;
+}
+input::placeholder {
+  color: #a48caf;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+legend {
+  font-size: 11px;
+  padding: 0;
+  margin-bottom: 13px;
+}
+legend small {
+  display: inline;
+  color: #a38aac;
+  margin-left: 6px;
+  font-size: 9px;
+}
+.privacy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 10px;
+  color: #967ca3;
+  line-height: 1.8;
+  margin: 0;
+}
+.privacy-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.form-error {
+  color: #a52662;
+  font-size: 12px;
+  margin: 0;
+}
+.logout-button {
+  align-self: center;
+  font-size: 11px;
+}

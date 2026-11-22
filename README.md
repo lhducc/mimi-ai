@@ -1,0 +1,99 @@
+# MiMi
+
+Ứng dụng AI voice first cho bài dự thi MoMo TechContest.
+Giai đoạn hiện tại tập trung UI/UX; backend được để trống.
+
+## Chạy dự án
+
+Yêu cầu Node.js 22.12+ và npm 10+.
+
+```sh
+npm install
+npm run dev
+```
+
+Chạy các lệnh từ thư mục gốc. Frontend mặc định tại http://localhost:5173.
+
+| Lệnh | Công dụng |
+| --- | --- |
+| `npm run dev` | Chạy frontend với hot reload |
+| `npm run typecheck` | Kiểm tra TypeScript |
+| `npm run lint` | Kiểm tra quy tắc code |
+| `npm run build` | Kiểm tra kiểu và xuất bản build vào `frontend/dist` |
+| `npm run preview` | Xem bản build sau khi build |
+| `npm run check` | Chạy typecheck, lint và build |
+| `npm run test` | Kiểm tra luồng demo và responsive bằng Chrome headless |
+| `npm run format` | Định dạng code bằng Prettier |
+
+## Cấu trúc
+
+```text
+mimi-agent/
+├── frontend/                   # React + TypeScript + Vite, chung cho web/PWA
+│   ├── public/                 # File tĩnh giữ nguyên tên/đường dẫn
+│   ├── src/
+│   │   ├── app/                # State demo, điều hướng, layout và hệ styles theo khu vực
+│   │   ├── pages/              # Các màn hình, ghép tính năng thành trang
+│   │   │   ├── home/
+│   │   │   ├── account/
+│   │   │   ├── cinema/
+│   │   │   ├── voice/
+│   │   │   ├── checkout/
+│   │   │   ├── food/
+│   │   │   └── library/
+│   │   ├── features/           # Chia theo chức năng sản phẩm
+│   │   │   ├── voice/
+│   │   │   ├── conversation/
+│   │   │   ├── cinema/
+│   │   │   └── checkout/
+│   │   ├── shared/             # Thành phần dùng chung, không phụ thuộc nghiệp vụ
+│   │   │   ├── ui/
+│   │   │   ├── hooks/
+│   │   │   ├── lib/
+│   │   │   ├── styles/         # Design tokens và CSS toàn cục
+│   │   │   └── assets/
+│   │   │       ├── brand/
+│   │   │       ├── mascot/
+│   │   │       └── fonts/
+│   │   ├── mocks/             # Dữ liệu và kịch bản demo cho giai đoạn UI
+│   │   ├── pwa/               # Chỗ đặt phần đăng ký/cập nhật PWA khi triển khai
+│   │   └── main.tsx
+│   └── .env.example
+├── backend/                    # Trống, chỉ có .gitkeep
+├── docs/
+│   ├── architecture.md
+│   └── design/references/      # Ảnh mẫu thiết kế, không bundle vào ứng dụng
+└── package.json                # npm workspace và lệnh chung
+```
+
+Xem [quy ước kiến trúc](docs/architecture.md) trước khi thêm tính năng.
+
+Khi làm giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-standard.md) và [nhận diện thương hiệu](docs/design/brand-direction.md). Hướng dẫn cho agent nằm ở [AGENTS.md](AGENTS.md). Màn chọn ghế đã được duyệt là ví dụ về bố cục theo tác vụ; viewport-fit áp dụng có chọn lọc, nội dung dài vẫn được cuộn.
+
+## Phạm vi hiện tại
+
+- UI responsive theo nhận diện riêng MiMi: logo/mascot gốc, hình 3D, lavender/hồng, kính mờ, desktop sidebar và mobile bottom navigation.
+- App shell giữ điều hướng/header trong khung ở zoom 100%; nội dung cuộn theo nhu cầu từng màn. Voice và màn chờ thanh toán ưu tiên vừa khung khi đủ không gian; biểu mẫu và danh sách không bị ép vừa một màn. Desktop home sắp banner và phim cạnh nhau; transcript cuộn riêng. Không dùng CSS zoom hay scale toàn giao diện.
+- Trang chủ mở được để xem trước. Chọn ghế hoặc lưu đơn cần đăng nhập demo, không có mật khẩu hay OAuth thật.
+- Onboarding và hồ sơ: tên, email, số điện thoại, khu vực, thể loại yêu thích. Thông tin hồ sơ điền sẵn vào đơn; sửa đơn không đổi hồ sơ.
+- Cinema: lọc thể loại, chọn phim/rạp/suất, chọn ghế trực tiếp hoặc tìm cụm ghế liền nhau gần giữa rạp cho 1–10 người.
+- Voice: có trạng thái mic, waveform, tiến trình và hội thoại mô phỏng bằng nhập văn bản/câu gợi ý. Không bật microphone, không gọi OpenAI, không thực hiện nhận dạng giọng nói.
+- Food: menu minh họa Jollibee/Highlands, lọc thương hiệu, số lượng, ghi chú, tính tổng và lưu đơn trải nghiệm. Menu, hình sản phẩm và giá không phải danh mục chính thức của đối tác.
+- Thanh toán: xem lại đơn, sửa thông tin, trạng thái chờ/thành công/thất bại/hết hạn. Mobile minh họa việc chuyển app, desktop dành chỗ cho QR. Không có QR thanh toán thật, không tạo đơn Cinestar, không trừ tiền.
+- Tiện ích hiển thị vé/đơn demo; lịch sử mở lại hội thoại trong phiên. Vé demo không có giá trị vào rạp.
+- Hồ sơ, lựa chọn đặt vé, giỏ món và đơn demo lưu bằng localStorage trên máy; chỉ nhập dữ liệu thử nghiệm. Đăng xuất xóa dữ liệu demo. Hội thoại chỉ giữ trong bộ nhớ và mất khi tải lại.
+- Chưa đăng ký service worker, manifest hay cache offline; đây chưa phải PWA cài đặt được.
+- Điều hướng dùng URL hash, hỗ trợ nút back/forward và tải lại; app state dùng React Context. Backend vẫn trống.
+- `VITE_*` là thông tin công khai được đưa vào bundle. API key và payment secret chỉ đặt ở backend khi triển khai.
+
+## Thử luồng chính
+
+Mở trang chủ → Vé xem phim → chọn phim/rạp/suất → Chọn ghế → Đăng nhập demo → điền onboarding → tăng lên 5 người → MiMi chọn giúp → Tiếp tục thanh toán → điền thông tin nhận vé → thử trạng thái thanh toán → Xem vé trải nghiệm.
+
+Các màn có thể mở trực tiếp bằng `/#home`, `/#cinema`, `/#food`, `/#voice`, `/#tickets`, `/#history`, `/#profile`, `/#login`. Màn chọn ghế/thanh toán yêu cầu phiên demo.
+
+Landing page giới thiệu MiMi tại `/` hoặc `/#landing`; nút “Khám phá bản demo” mở `/#home`. Trang có ví dụ tìm ghế tương tác (dùng dữ liệu/thuật toán demo của app), các lối vào menu và hồ sơ, cùng FAQ giải thích phạm vi hiện tại. Trong app desktop, nút “Giới thiệu MiMi” ở footer quay lại landing. Landing cuộn độc lập, không dùng app shell. Kế hoạch nội dung ở [landing-plan.md](docs/design/landing-plan.md).
+
+`npm run test` dùng Google Chrome đã cài qua Playwright; nếu môi trường chưa có Chrome, cài Chrome trước. Kết quả screenshot nằm trong `artifacts/ui/` tại thư mục gốc.
+
+Ảnh tham chiếu và nguồn asset: [danh mục asset](docs/design/assets.md). Kết quả đánh giá UI: [báo cáo thiết kế](docs/design/ui-review.md).

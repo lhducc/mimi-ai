@@ -1,0 +1,714 @@
+/* The document is an app frame. Long content scrolls only in named content regions. */
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.app-shell {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.workspace {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 76px minmax(0, 1fr) 36px;
+}
+.topbar {
+  height: auto;
+  position: relative;
+  z-index: 30;
+}
+.workspace-columns {
+  min-height: 0;
+  height: 100%;
+  align-items: stretch;
+}
+.main-content {
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cfaddd transparent;
+  padding: 4px 7px 12px 3px;
+  scroll-padding-block: 12px 95px;
+}
+.main-content:focus-visible {
+  outline-offset: -3px;
+}
+.desktop-footer {
+  min-height: 0;
+  padding: 11px 0 9px;
+  align-items: center;
+}
+.sidebar {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.sidebar-bottom {
+  padding-top: 18px;
+}
+.companion {
+  position: relative;
+  top: auto;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #eac2fa transparent;
+  padding-block: 20px;
+}
+.companion-orb {
+  width: clamp(145px, 20dvh, 210px);
+  height: clamp(145px, 20dvh, 210px);
+  margin: 24px auto 18px;
+}
+.companion-orb .mascot {
+  width: calc(100% + 25px);
+}
+.companion h2 {
+  font-size: clamp(24px, 3.2dvh, 30px);
+}
+.companion-divider {
+  margin: 20px 0 15px;
+}
+.companion-footer {
+  margin-top: 18px;
+}
+.page-stack {
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+.checkout-summary {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: linear-gradient(135deg, #fff9fffa, #f7e8fffa);
+  box-shadow:
+    0 -8px 25px #9956b518,
+    inset 0 1px 0 white;
+}
+.profile-form > .primary-button,
+.cart-summary > .primary-button {
+  position: sticky;
+  bottom: 8px;
+  z-index: 4;
+  box-shadow:
+    0 0 0 6px #fcf3fff0,
+    0 5px 18px #a644b333;
+}
+.auth-screen {
+  height: 100dvh;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Home is a dashboard: film suggestions share the lower row with the cinema banner. */
+@media (min-width: 761px) and (min-height: 650px) {
+  .page-home .main-content {
+    overflow-y: auto;
+  }
+  .home-page {
+    height: 100%;
+    min-height: 560px;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    grid-template-rows: clamp(165px, 22dvh, 210px) 52px 86px minmax(185px, 1fr) 54px 16px;
+    gap: 12px 16px;
+  }
+  .home-hero,
+  .ask-bar,
+  .service-section,
+  .little-prompt,
+  .home-page > .data-note {
+    grid-column: 1 / -1;
+  }
+  .home-hero {
+    min-height: 0;
+    height: 100%;
+    grid-template-columns: 1.15fr 1fr;
+  }
+  .hero-copy {
+    padding: 0;
+  }
+  .hero-copy h1 {
+    font-size: 30px;
+    margin: 5px 0;
+    line-height: 1.25;
+  }
+  .hero-question {
+    font-size: 24px;
+    line-height: 1.35;
+    margin-bottom: 7px;
+  }
+  .hero-copy p {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+  .hero-mascot {
+    height: 100%;
+  }
+  .hero-mascot > .mascot {
+    width: clamp(190px, 25dvh, 235px);
+    height: clamp(190px, 25dvh, 235px);
+    top: 50%;
+    left: 50%;
+    transform: translate(-52%, -50%);
+  }
+  .hero-aura {
+    height: 160px;
+    width: 160px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .hero-float {
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+  }
+  .float-ticket {
+    top: 38px;
+    left: 5px;
+  }
+  .float-heart {
+    bottom: 22px;
+    right: 6px;
+  }
+  .star-one {
+    font-size: 27px;
+    top: 5px;
+  }
+  .star-two {
+    bottom: 10px;
+  }
+  .ask-bar {
+    min-height: 0;
+    height: 52px;
+    padding: 5px 7px;
+  }
+  .ask-mic,
+  .ask-spark {
+    width: 40px;
+    height: 40px;
+  }
+  .service-section {
+    margin: 0;
+    min-height: 0;
+  }
+  .service-grid {
+    height: 100%;
+  }
+  .service-card {
+    padding: 5px 4px 8px;
+    gap: 0;
+    justify-content: center;
+  }
+  .service-card .product-art {
+    width: 48px;
+    height: 48px;
+  }
+  .cinema-banner {
+    grid-column: 1;
+    grid-row: 4;
+    min-height: 0;
+    padding: 20px;
+    align-items: flex-start;
+  }
+  .cinema-banner h2 {
+    font-size: 17px;
+    max-width: 210px;
+    margin-top: 8px;
+  }
+  .cinema-banner > .product-art {
+    width: clamp(100px, 14dvh, 145px);
+    height: clamp(100px, 14dvh, 145px);
+    right: 0;
+    bottom: 0;
+  }
+  .cinema-banner .primary-button {
+    position: relative;
+    z-index: 2;
+    font-size: 10px;
+    padding-inline: 12px;
+  }
+  .banner-star {
+    right: 108px;
+    bottom: 18px;
+    font-size: 22px;
+  }
+  .home-movies {
+    grid-column: 2;
+    grid-row: 4;
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .home-movies .section-heading {
+    margin-bottom: 9px;
+    min-height: 37px;
+    flex-shrink: 0;
+  }
+  .home-movies .section-heading .small-label {
+    display: none;
+  }
+  .home-movies h2 {
+    font-size: 17px;
+    margin: 0;
+  }
+  .home-movies .text-button {
+    font-size: 10px;
+    min-height: 30px;
+  }
+  .home-movies .movie-grid {
+    min-height: 0;
+    flex: 1;
+    gap: 8px;
+  }
+  .home-movies .movie-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 15px;
+    padding: 4px;
+  }
+  .home-movies .poster-wrap {
+    flex: 1;
+    min-height: 60px;
+    aspect-ratio: auto;
+    border-radius: 10px;
+  }
+  .home-movies .poster-wrap img {
+    object-fit: contain;
+  }
+  .home-movies .movie-card-copy {
+    padding: 7px 3px 4px;
+    flex-shrink: 0;
+  }
+  .home-movies .movie-card h3 {
+    font-size: 10px;
+    min-height: 30px;
+    margin-bottom: 4px;
+  }
+  .home-movies .movie-card p {
+    font-size: 8px;
+    flex-wrap: wrap;
+  }
+  .home-movies .movie-card small {
+    display: none;
+  }
+  .home-movies .poster-action {
+    width: 24px;
+    height: 24px;
+    bottom: 5px;
+    right: 5px;
+  }
+  .home-movies .age-badge {
+    font-size: 7px;
+    top: 5px;
+    left: 5px;
+  }
+  .little-prompt {
+    margin: 0;
+    min-height: 0;
+    padding: 7px 15px;
+  }
+  .little-prompt strong {
+    font-size: 10px;
+  }
+  .little-prompt p {
+    font-size: 9px;
+    margin-top: 2px;
+  }
+  .home-page > .data-note {
+    margin: 0;
+    font-size: 8px;
+    line-height: 1.6;
+  }
+}
+
+/* Both sides of a call keep their own bounds; only the transcript scrolls. */
+.page-voice .main-content {
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.voice-page {
+  height: 100%;
+  min-height: 0;
+}
+.voice-stage {
+  min-height: 0;
+}
+.voice-orb {
+  width: clamp(150px, 24dvh, 230px);
+  height: clamp(150px, 24dvh, 230px);
+  margin-block: 22px 5px;
+}
+.voice-orb > .mascot {
+  width: calc(100% + 12px);
+}
+.voice-stage h1 {
+  font-size: clamp(22px, 3.2dvh, 28px);
+}
+.listening-badge {
+  margin-top: 16px;
+}
+.conversation {
+  height: 100%;
+  min-height: 0;
+}
+.conversation-header,
+.chat-input {
+  flex-shrink: 0;
+}
+.chat-scroll {
+  min-height: 0;
+  overscroll-behavior-y: contain;
+}
+
+@media (max-height: 800px) and (min-width: 761px) {
+  .home-page {
+    grid-template-rows: 140px 48px 78px minmax(160px, 1fr) 48px 14px;
+    gap: 10px 14px;
+  }
+  .page-home .hero-copy > p {
+    display: none;
+  }
+  .page-home .hero-copy h1 {
+    font-size: 28px;
+  }
+  .page-home .hero-question {
+    font-size: 21px;
+  }
+  .page-home .hero-mascot > .mascot {
+    width: 170px;
+    height: 170px;
+  }
+  .page-home .hero-aura {
+    width: 130px;
+    height: 130px;
+  }
+  .page-home .ask-bar {
+    height: 48px;
+  }
+  .page-home .service-card .product-art {
+    width: 43px;
+    height: 43px;
+  }
+  .workspace {
+    grid-template-rows: 64px minmax(0, 1fr) 30px;
+  }
+  .companion {
+    padding-block: 16px;
+  }
+  .companion-orb {
+    margin-block: 18px 10px;
+  }
+  .companion h2 {
+    margin-block: 10px;
+    font-size: 25px;
+  }
+  .companion > p {
+    margin-bottom: 16px;
+    font-size: 10px;
+  }
+  .companion-call {
+    min-height: 49px;
+  }
+  .companion-divider {
+    margin-block: 15px 10px;
+  }
+  .suggestion-bubble {
+    margin-top: 8px;
+    padding-block: 10px;
+  }
+  .companion-footer {
+    margin-top: 15px;
+  }
+  .sidebar-caption {
+    margin-bottom: 22px;
+  }
+  .sidebar-help {
+    padding-block: 12px;
+  }
+  .voice-stage {
+    padding-block: 15px;
+  }
+  .voice-stage h1 {
+    margin-block: 8px;
+  }
+  .voice-stage > p {
+    margin-block: 5px;
+  }
+  .voice-controls {
+    padding-block: 10px;
+  }
+  .round-control,
+  .end-call {
+    width: 48px;
+    height: 48px;
+  }
+}
+@media (max-width: 1050px) and (min-width: 761px) {
+  .voice-page {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1fr);
+  }
+  .voice-stage {
+    min-height: 0;
+    padding-inline: 12px;
+  }
+  .voice-stage h1 {
+    font-size: 21px;
+  }
+  .conversation-header {
+    padding: 12px;
+    gap: 7px;
+  }
+  .conversation-header h2 {
+    font-size: 11px;
+  }
+  .conversation-header .mimi-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .chat-scroll {
+    padding-inline: 12px;
+  }
+  .chat-prompts,
+  .chat-results {
+    padding-left: 0;
+    margin-left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .workspace,
+  .voice-layout .workspace {
+    height: 100%;
+    padding: 0 18px;
+    grid-template-rows: calc(76px + env(safe-area-inset-top, 0px)) minmax(0, 1fr) calc(
+        100px + env(safe-area-inset-bottom, 0px)
+      );
+  }
+  .workspace-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .main-content {
+    padding: 3px 4px 16px;
+    scrollbar-width: none;
+  }
+  .topbar {
+    height: auto;
+  }
+  .bottom-nav {
+    height: 77px;
+  }
+  .home-page {
+    height: auto;
+    display: block;
+  }
+  .home-hero {
+    min-height: 200px;
+  }
+  .hero-mascot {
+    height: 200px;
+  }
+  .hero-mascot > .mascot {
+    top: -4px;
+    width: 205px;
+    height: 205px;
+  }
+  .hero-copy {
+    padding-block: 8px 20px;
+  }
+  .service-section {
+    margin-block: 20px;
+  }
+  .cinema-banner {
+    min-height: 165px;
+  }
+  .checkout-summary {
+    bottom: 0;
+    padding: 15px;
+    gap: 12px;
+    border-radius: 20px;
+  }
+  .checkout-summary .primary-button {
+    min-height: 45px;
+  }
+  .toast {
+    bottom: calc(105px + env(safe-area-inset-bottom, 0px));
+  }
+  .auth-screen {
+    height: 100dvh;
+    padding-bottom: 28px;
+  }
+  .voice-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 240px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .voice-stage {
+    display: grid;
+    grid-template-columns: 125px minmax(0, 1fr);
+    grid-template-rows: 32px 35px minmax(0, 1fr) 24px;
+    column-gap: 8px;
+    padding: 10px 14px;
+    border-radius: 24px;
+  }
+  .voice-stage-top {
+    grid-column: 1 / -1;
+  }
+  .voice-stage-top .icon-button {
+    width: 32px;
+    height: 32px;
+  }
+  .voice-stage .listening-badge {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin: 0;
+    font-size: 9px;
+    height: 31px;
+  }
+  .voice-stage .voice-orb {
+    grid-row: 3;
+    grid-column: 1;
+    width: 112px;
+    height: 112px;
+    margin: 3px 0 0;
+    align-self: center;
+  }
+  .voice-stage h1 {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    text-align: left;
+    font-size: 18px;
+    margin: 9px 0 0;
+  }
+  .voice-stage > p {
+    display: none;
+  }
+  .voice-controls {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+    justify-content: flex-start;
+    padding: 0 0 1px;
+    gap: 17px;
+    margin: 0;
+  }
+  .round-control,
+  .end-call {
+    width: 41px;
+    height: 41px;
+  }
+  .round-control svg,
+  .end-call svg {
+    width: 21px;
+  }
+  .voice-stage > small {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 8px;
+    align-self: end;
+  }
+  .conversation {
+    height: 100%;
+    border-radius: 22px;
+  }
+  .conversation-header {
+    padding: 9px 12px;
+  }
+  .conversation-header .mimi-avatar {
+    width: 34px;
+    height: 34px;
+  }
+  .conversation-header h2 {
+    font-size: 12px;
+  }
+  .conversation-header span {
+    font-size: 9px;
+  }
+  .chat-scroll {
+    padding: 13px 12px;
+  }
+  .chat-day {
+    margin-bottom: 15px;
+  }
+  .chat-input {
+    padding: 9px;
+  }
+  .chat-input input {
+    min-height: 42px;
+    padding-inline: 13px;
+  }
+  .chat-prompts {
+    padding-left: 0;
+  }
+}
+@media (max-width: 370px) {
+  .workspace,
+  .voice-layout .workspace {
+    padding-inline: 12px;
+  }
+  .hero-mascot > .mascot {
+    width: 182px;
+    height: 182px;
+    top: 8px;
+  }
+  .voice-page {
+    grid-template-rows: 225px minmax(0, 1fr);
+  }
+  .voice-stage {
+    grid-template-columns: 105px minmax(0, 1fr);
+    padding-inline: 10px;
+  }
+  .voice-stage h1 {
+    font-size: 16px;
+  }
+  .voice-stage .voice-orb {
+    width: 96px;
+    height: 96px;
+  }
+}
+@media (max-height: 680px) and (max-width: 760px) {
+  .voice-page {
+    grid-template-rows: 160px minmax(0, 1fr);
+  }
+  .voice-stage {
+    grid-template-rows: 29px minmax(0, 1fr) 17px;
+  }
+  .voice-stage .listening-badge {
+    display: none;
+  }
+  .voice-stage .voice-orb,
+  .voice-stage h1,
+  .voice-controls {
+    grid-row: 2;
+  }
+  .voice-stage .voice-orb {
+    width: 85px;
+    height: 85px;
+  }
+  .voice-stage h1 {
+    font-size: 15px;
+    margin-top: 0;
+  }
+  .round-control,
+  .end-call {
+    width: 33px;
+    height: 33px;
+  }
+}

@@ -1,0 +1,17 @@
+:root {
+  --color-brand-primary: #8b2ac2;
+  --color-brand-accent: #ed2bb4;
+  --color-background: #fcf3ff;
+  --color-surface: #ffffff;
+  --color-text: #2b104b;
+  --color-text-muted: #715b85;
+  --font-family-body: 'Be Vietnam Pro', system-ui, sans-serif;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-control: 1rem;
+  --radius-card: 1.5rem;
+}

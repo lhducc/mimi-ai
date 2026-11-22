@@ -1,0 +1,64 @@
+.ticket-card {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  padding: 24px 20px;
+  align-items: center;
+  border-bottom: 2px dashed #d9b4e6;
+}
+.ticket-status {
+  font-size: 8px;
+  color: #8c4ba0;
+  border: 1px solid #dfbde9;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: #f6e5fd;
+}
+.ticket-card h2 {
+  font-size: 17px;
+  margin: 12px 0 8px;
+}
+.ticket-card p {
+  color: #93719f;
+  font-size: 10px;
+  line-height: 1.9;
+}
+.ticket-card small {
+  font-size: 8px;
+  color: #aa8db5;
+}
+.ticket-card .data-note {
+  margin-bottom: 0;
+}
+.history-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  text-align: left;
+  padding: 23px;
+}
+.history-card h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+.history-card p {
+  font-size: 11px;
+  color: #9879a5;
+}
+.history-card small {
+  font-size: 9px;
+  color: #a68cb0;
+}
+.history-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  background: #edd6fa;
+  border-radius: 20px;
+  color: #b159cd;
+  flex-shrink: 0;
+}
+.history-card > svg {
+  margin-left: auto;
+}

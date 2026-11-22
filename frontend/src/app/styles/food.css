@@ -1,0 +1,99 @@
+.food-hero {
+  background: linear-gradient(115deg, #f3d4ef, #e5c7f9);
+  border-radius: 25px;
+  border: 1px solid white;
+  display: flex;
+  align-items: center;
+  padding: 26px;
+  position: relative;
+  min-height: 195px;
+  overflow: hidden;
+}
+.food-hero h2 {
+  font-size: 24px;
+  letter-spacing: -0.8px;
+  line-height: 1.5;
+  margin: 10px 0 15px;
+}
+.food-hero > div {
+  position: relative;
+  z-index: 1;
+}
+.food-hero > div > span:last-child {
+  font-size: 9px;
+  color: #8f649f;
+}
+.food-hero > .product-art {
+  width: 175px;
+  height: 175px;
+  position: absolute;
+  right: -2px;
+  bottom: -5px;
+  transform: rotate(8deg);
+}
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+.food-card {
+  padding: 16px;
+  min-width: 0;
+}
+.food-art {
+  height: 155px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse, #f6daf0, #f4e3f52e);
+  margin-bottom: 14px;
+}
+.food-coffee {
+  background: radial-gradient(ellipse, #e7cef9, #f4e3f52e);
+}
+.food-art > .product-art {
+  width: 150px;
+  height: 150px;
+}
+.food-card .small-label {
+  font-size: 8px;
+}
+.food-card h2 {
+  font-size: 14px;
+  letter-spacing: -0.3px;
+  margin: 7px 0;
+}
+.food-card > p {
+  font-size: 9px;
+  color: #a17da6;
+  min-height: 30px;
+}
+.food-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.food-card-bottom > strong {
+  color: #ba36a7;
+  font-size: 13px;
+}
+.food-card .stepper button {
+  width: 30px;
+}
+.food-card .stepper {
+  min-height: 36px;
+}
+.cart-summary {
+  padding: 25px;
+}
+.cart-summary h2 {
+  font-size: 18px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 22px;
+}
+.cart-summary label {
+  margin-top: 22px;
+}

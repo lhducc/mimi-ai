@@ -1,0 +1,51 @@
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 49px;
+  padding: 12px 22px;
+  border: 1px solid #ffffff63;
+  border-radius: 24px;
+  background: linear-gradient(110deg, #ed48bc, #c43ad3 58%, #8a2cc4);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow:
+    inset 0 2px 2px #ffffff45,
+    0 5px 13px #b133c02b;
+}
+.primary-button.small {
+  min-height: 37px;
+  font-size: 10px;
+  padding: 9px 15px;
+}
+.primary-button.full {
+  width: 100%;
+}
+.soft-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #fff;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 24px;
+  background: #ecd9fa;
+  color: #7932a1;
+  font-size: 12px;
+  font-weight: 500;
+}
+.text-button {
+  background: none;
+  border: 0;
+  padding: 9px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #8b35aa;
+  font-size: 11px;
+  min-height: 40px;
+}

@@ -1,0 +1,96 @@
+.auth-screen {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 70px max(7vw, 30px);
+  gap: 9vw;
+  position: relative;
+  max-width: 1400px;
+  margin: auto;
+}
+.auth-back {
+  position: absolute;
+  top: 26px;
+  left: 40px;
+}
+.auth-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+.auth-visual .brand-art {
+  width: 190px;
+  height: 85px;
+}
+.auth-visual .mascot {
+  width: 370px;
+  margin: 0 0 -15px;
+  filter: drop-shadow(0 20px 20px #bc69d14d);
+}
+.auth-visual h1 {
+  font-size: 39px;
+  line-height: 1.35;
+  letter-spacing: -1px;
+  margin: 0;
+  background: linear-gradient(110deg, #8725af, #ce2baf);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.auth-visual p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #8a619d;
+}
+.auth-star {
+  position: absolute;
+  top: 130px;
+  right: 8%;
+  color: #e881cf;
+  font-size: 40px;
+}
+.auth-form-panel {
+  padding: 45px 36px;
+  text-align: center;
+  background: #fff9;
+}
+.auth-form-panel > .mimi-avatar {
+  display: block;
+  margin: 0 auto 24px;
+  width: 65px;
+  height: 65px;
+}
+.auth-form-panel h2 {
+  font-size: 25px;
+  letter-spacing: -0.8px;
+  margin: 13px 0;
+}
+.auth-form-panel > p {
+  color: #94769f;
+  font-size: 12px;
+  line-height: 2;
+}
+.demo-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  background: #f1e4f9;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 28px 0 25px;
+  font-size: 11px;
+  line-height: 1.9;
+  color: #876097;
+}
+.demo-notice svg {
+  flex-shrink: 0;
+}
+.auth-note {
+  display: block;
+  margin-top: 18px;
+  font-size: 9px;
+  color: #a084ac;
+}

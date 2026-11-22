@@ -1,0 +1,17 @@
+{
+  "name": "mimi",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": ["frontend"],
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "npm run dev --workspace @mimi/frontend",
+    "build": "npm run build --workspace @mimi/frontend",
+    "preview": "npm run preview --workspace @mimi/frontend",
+    "typecheck": "npm run typecheck --workspace @mimi/frontend",
+    "lint": "npm run lint --workspace @mimi/frontend",
+    "check": "npm run typecheck && npm run lint && npm run build",
+    "test": "npm run test --workspace @mimi/frontend",
+    "format": "npm run format --workspace @mimi/frontend"
+  }
+}

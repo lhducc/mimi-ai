@@ -1,0 +1,243 @@
+/* Readability adjustments from the visual and responsive review. */
+.hero-question {
+  font-weight: 800;
+  font-size: clamp(22px, 2.1vw, 34px);
+  line-height: 1.5;
+  letter-spacing: -1px;
+  margin: 0 0 16px;
+}
+.hero-copy h1 {
+  margin-bottom: 8px;
+}
+.poster-fallback {
+  font-size: 15px;
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+.sidebar-caption,
+.account-button small,
+.sidebar-help,
+.desktop-location,
+.hero-copy p,
+.movie-card p,
+.movie-card small,
+.little-prompt p,
+.data-note,
+.muted,
+.theater-list small,
+.selected-movie p,
+.assistant-seat p,
+.seat-legend,
+.checkout-summary small,
+.page-heading p,
+.conversation-header span,
+.chat-day,
+.privacy-note,
+legend small,
+.auth-visual p,
+.auth-form-panel > p,
+.auth-note,
+.empty-state p,
+.food-card > p,
+.receipt-row > span,
+.ticket-card p,
+.ticket-card small,
+.history-card p,
+.history-card small,
+.desktop-footer {
+  color: #795688;
+}
+.eyebrow,
+.small-label,
+.cinema-banner .small-label {
+  color: #88519d;
+}
+.ask-bar {
+  color: #79508c;
+}
+.primary-button {
+  background: linear-gradient(110deg, #ca279c, #af28bc 58%, #8022b5);
+}
+.primary-button.small {
+  font-size: 11px;
+}
+.movie-card h3 {
+  font-size: 12px;
+}
+.movie-card p,
+.movie-card small {
+  font-size: 10px;
+}
+.product-art {
+  pointer-events: none;
+}
+.hero-star,
+.orb-star,
+.banner-star,
+.voice-orb > span,
+.auth-star {
+  pointer-events: none;
+}
+.voice-stage > small,
+.voice-stage > p {
+  font-size: 11px;
+}
+.companion > p {
+  font-size: 11px;
+}
+.companion-footer {
+  font-size: 9px;
+}
+.seat-note {
+  color: #795688;
+  font-size: 9px;
+}
+.seat-map {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.seat {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  input,
+  select,
+  textarea,
+  .profile-form input {
+    font-size: 16px;
+  }
+  .hero-mascot > .mascot {
+    width: 218px;
+    height: 218px;
+    left: 45%;
+    top: 3px;
+  }
+  .home-hero {
+    min-height: 225px;
+  }
+  .hero-mascot {
+    height: 225px;
+  }
+  .hero-question {
+    font-size: 17px;
+    line-height: 1.65;
+    letter-spacing: -0.4px;
+    margin-bottom: 0;
+  }
+  .hero-copy h1 {
+    font-size: 25px;
+    letter-spacing: -0.7px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    margin-right: 0;
+  }
+  .hero-copy > p {
+    display: none;
+  }
+  .hero-aura {
+    width: 145px;
+    height: 145px;
+    top: 52px;
+    left: 45%;
+  }
+  .hero-copy h1 {
+    position: relative;
+  }
+  .hero-copy p {
+    font-size: 11px;
+  }
+  .bottom-nav > button {
+    color: #755284;
+  }
+  .bottom-nav > button.active {
+    color: #ba258d;
+  }
+  .service-card {
+    font-size: 10px;
+  }
+  .cinema-banner h2 {
+    max-width: 220px;
+  }
+  .cinema-banner .primary-button {
+    font-size: 10px;
+  }
+  .movie-card h3 {
+    font-size: 11px;
+  }
+  .movie-card p,
+  .movie-card small {
+    font-size: 9px;
+  }
+  .poster-fallback {
+    font-size: 11px;
+  }
+  .little-prompt strong {
+    font-size: 11px;
+  }
+  .little-prompt p {
+    font-size: 10px;
+  }
+  .page-heading p,
+  .assistant-message p {
+    font-size: 12px;
+  }
+  .food-card > p,
+  .ticket-card p {
+    font-size: 10px;
+  }
+  .food-card .small-label {
+    font-size: 9px;
+  }
+  .selected-movie p {
+    font-size: 10px;
+  }
+  .chat-message p {
+    font-size: 12px;
+  }
+  .seat {
+    min-height: 27px;
+  }
+  .seat-row {
+    gap: 4px;
+    grid-template-columns: 10px repeat(10, minmax(0, 1fr)) 10px;
+  }
+  .seat-panel {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 370px) {
+  .hero-mascot > .mascot {
+    width: 185px;
+    height: 185px;
+    left: 43%;
+    top: 25px;
+  }
+  .hero-copy h1 {
+    font-size: 22px;
+  }
+  .hero-question {
+    font-size: 15px;
+  }
+  .hero-aura {
+    width: 120px;
+    height: 120px;
+    top: 65px;
+  }
+  .hero-copy p {
+    font-size: 10px;
+  }
+  .service-card {
+    font-size: 9px;
+  }
+  .cinema-banner .primary-button {
+    font-size: 9px;
+    padding-inline: 10px;
+  }
+  .cinema-banner h2 {
+    font-size: 15px;
+  }
+  .seat-row {
+    min-width: 280px;
+    gap: 3px;
+  }
+}
