@@ -14,8 +14,17 @@ Nếu thiết bị vẫn dùng icon/metadata cũ, đóng các cửa sổ MiMi v�
 - `vite-plugin-pwa` tạo `/manifest.webmanifest` và `/sw.js` khi production build. Dev server không đăng ký service worker để tránh cache che bản sửa UI.
 - Manifest: `id: /`, `scope: /`, `display: standalone`, `start_url: /?source=pwa#home`, tên MiMi, ngôn ngữ vi, theme/background lavender.
 - Browser thường mở `/` vẫn thấy landing. Bản standalone mở root không có hash sẽ ưu tiên trang chủ app, có hỗ trợ `navigator.standalone` trên iOS. Các hash route được chọn rõ vẫn giữ nguyên.
-- Apple metadata: web-app-capable, tên MiMi, status bar `default`, viewport-fit cover và apple-touch-icon. Dùng artwork gốc 1254×1254, không tạo lại logo/nhân vật. Công cụ `@vite-pwa/assets-generator@2.0.0` xuất PNG 192/512 cho manifest, maskable 512 có padding riêng, Apple touch icon 180 nền tím và favicon 48; các file nằm ở `frontend/public/icons/`. Avatar dùng cùng icon 192 để tránh tải PNG nguồn 1.7MB cho hình nhỏ.
-- Preset giữ trong `frontend/pwa-assets.config.mjs`. Để tái xuất, copy `src/shared/assets/brand/mimi-app-icon-source.png` sang `public/icons/mimi-app-icon.png`, chạy `npx --yes --package=@vite-pwa/assets-generator@2.0.0 pwa-assets-generator --config pwa-assets.config.mjs` từ frontend, rồi bỏ bản sao nguồn trong public. Artwork gốc luôn giữ nguyên. Đã xem Apple icon sau khi xuất, không có viền trắng lớn của preset mặc định. Chưa có bộ splash screen riêng theo từng thiết bị.
+- Apple metadata: web-app-capable, tên MiMi, status bar default, viewport-fit cover và apple-touch-icon. Bộ icon v2 được xuất xác định từ artwork gốc 1254×1254, không tạo lại logo/nhân vật: bỏ khoảng trống bên ngoài tile và padding tím bổ sung để tránh icon lồng trong một ô khác. PNG 64/192/512, maskable 512 và Apple icon 180 dùng cùng tile đầy khung; hệ điều hành áp mặt nạ riêng. Đã xem mô phỏng bo góc/tròn, chưa cài lên điện thoại vật lý.
+- Favicon có crop riêng ưu tiên mặt/tai nghe ở kích thước nhỏ: ICO đa cỡ 16/32/48/64 và PNG 16/32. Head dùng URL favicon-v2 và query v=2 cho icon cài đặt để tránh giữ hình cũ trong cache; Workbox precache toàn bộ public/icons và nhận tham số phiên bản này khi tìm cache.
+- Tái xuất từ root bằng `python frontend/scripts/export_icons.py` (cần Pillow). Script chứa vùng crop và kích thước, chạy ở bất kỳ cwd nào cũng được; file nguồn giữ nguyên. Thay thế preset cũ pwa-assets.config.mjs vì preset đó thêm padding/nền tím. Không cần dùng imagegen cho bước xuất kích thước từ artwork đã duyệt.
+
+## Nút cài trên landing
+
+Thẻ “MiMi ngay trên màn hình chính” nằm dưới mascot của hero (mobile là một hàng riêng), căn trái với icon cạnh nội dung. Lắng nghe beforeinstallprompt từ lúc khởi tạo app, kể cả khi người dùng đang ở route khác. Khi có sự kiện, hiện Cài MiMi và gọi prompt đúng từ thao tác người dùng; event chỉ dùng một lần. Không hiển thị thành công chỉ vì userChoice accepted: chờ appinstalled. Khi người dùng từ chối, cho phép xem hướng dẫn; lỗi prompt cũng mở hướng dẫn. Nếu đang chạy standalone hoặc vừa nhận appinstalled, hiện Mở MiMi thay hành động cài.
+
+Khi không có lời mời cài, nút Cách cài MiMi mở dialog native có các lựa chọn iPhone/iPad, Android và Máy tính. iPhone dùng hướng dẫn Chia sẻ → Thêm vào Màn hình chính; website không thể tự mở hộp cài native như Chromium. Dialog hỗ trợ Escape, giữ focus bên trong và trả focus về nút mở, nội dung dài cuộn được. Không giả lập là cài xong. Safari và các trình duyệt không hỗ trợ sự kiện vẫn dùng hướng dẫn được.
+
+Dev local không bật service worker; nút hướng dẫn vẫn xem được. Kiểm tra cài đặt/worker bằng production preview, không suy từ synthetic event rằng đã cài native thật. Nguồn: [MDN về lời mời cài](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/How_to/Trigger_install_prompt), [web.dev về cài trên iOS](https://web.dev/learn/pwa/installation/).
 
 ## Cache và cập nhật
 
@@ -27,7 +36,7 @@ Nếu thiết bị vẫn dùng icon/metadata cũ, đóng các cửa sổ MiMi v�
 
 ## Kiểm tra
 
-`npm run check` kiểm tra TypeScript, lint và build. `npm run test` giữ bộ 11 test UI. `npm run test:pwa` build rồi chạy 2 test trên Vite preview cổng 4173:
+`npm run check` kiểm tra TypeScript, lint và build. `npm run test` chạy bộ UI, gồm các tình huống cài PWA trên landing. `npm run test:pwa` build rồi chạy 2 test trên Vite preview cổng 4173:
 
 - Manifest và metadata Apple, kích thước PNG thật khớp từng entry, Apple icon 180×180, start URL mở đúng app. Chrome DevTools không báo lỗi installability sau khi bỏ qua `in-incognito` do context kiểm thử của Playwright. Bản icon nguồn 1254 từng bị từ chối; đã sửa bằng bộ icon chuẩn và kiểm tra lại.
 - Mô phỏng `navigator.standalone` và viewport 390×844; worker active/control; reload online để cache hình rồi mở lại offline, font/UI/hình trong viewport và điều hướng vẫn truy cập được.

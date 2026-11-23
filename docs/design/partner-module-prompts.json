@@ -1,0 +1,14 @@
+{
+  "tool": "built-in imagegen",
+  "reference": "docs/design/references/partner-ecosystem-reference.png",
+  "assets": [
+    {
+      "file": "frontend/src/shared/assets/partners/jollibee-module.png",
+      "prompt": "Use case: stylized-concept. Make ONE transparent PNG partner-module icon for the MiMi app, based on the Jollibee Vietnam logo shown in the supplied ecosystem screenshot (red tile, smiling white bee chef face, chef hat, Jollibee white wordmark). Isolate ONLY that Jollibee logo as a premium softly rounded 3D red app badge, straight-on almost frontal, soft glossy enamel, thin pearl/lavender rim and very subtle pink-purple bounce light to harmonize with MiMi. Keep recognizable Jollibee bee chef and brand red/white; faithful lettering 'Jollibee', do not recolor into purple or add MiMi/MoMo logos. Square canvas with one centred badge occupying 82%, true transparent outside. No stand, other icons, scenery, UI, or extra text. It should read clearly at 48px. This is concept-demo partner artwork, not a screenshot."
+    },
+    {
+      "file": "frontend/src/shared/assets/partners/highlands-module.png",
+      "prompt": "Use case: stylized-concept. Make ONE transparent PNG partner-module icon for the MiMi app, based on the Highlands Coffee logo shown in the supplied ecosystem screenshot (deep red tile, white oval coffee/mountain emblem, exact words HIGHLANDS COFFEE). Isolate ONLY that Highlands Coffee logo as a premium softly rounded 3D deep-red app badge, straight-on almost frontal, soft glossy enamel, thin pearl/lavender rim and very subtle pink-purple bounce light to harmonize with MiMi. Keep recognizable white oval emblem and brand deep red; faithful exact lettering HIGHLANDS above and COFFEE below around the emblem, do not recolor to purple or add MiMi/MoMo logos. Square canvas with one centred badge occupying 82%, true transparent outside. No stand, other icons, scenery, UI, or extra text. It should read clearly at 48px. Same shape/material/camera as a soft 3D Jollibee red module tile. This is concept-demo partner artwork, not a screenshot."
+    }
+  ]
+}

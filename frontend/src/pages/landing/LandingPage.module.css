@@ -1524,3 +1524,17 @@
     transition: none !important;
   }
 }
+
+.installPlacement {
+  grid-column: 2;
+  width: 100%;
+  max-width: 540px;
+  justify-self: center;
+  margin-top: 24px;
+}
+@media (max-width: 640px) {
+  .installPlacement {
+    grid-column: 1;
+    margin-top: 0;
+  }
+}

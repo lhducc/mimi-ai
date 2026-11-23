@@ -9,7 +9,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['icons/apple-touch-icon-180x180.png', 'icons/favicon.ico'],
+      includeAssets: ['icons/*.png', 'icons/*.ico'],
       manifest: {
         id: '/',
         name: 'MiMi — Bạn cứ nói, MiMi lo!',
@@ -22,10 +22,20 @@ export default defineConfig({
         background_color: '#f6ebfc',
         theme_color: '#f6ebfc',
         icons: [
-          { src: '/icons/pwa-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/icons/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
           {
-            src: '/icons/maskable-icon-512x512.png',
+            src: '/icons/pwa-192x192.png?v=2',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: '/icons/pwa-512x512.png?v=2',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: '/icons/maskable-icon-512x512.png?v=2',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
@@ -33,6 +43,7 @@ export default defineConfig({
         ],
       },
       workbox: {
+        ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
         globPatterns: ['**/*.{js,css,html,woff,woff2}'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         cleanupOutdatedCaches: true,

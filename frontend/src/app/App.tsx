@@ -5,11 +5,13 @@ import { CinemaPage } from '@/pages/cinema/CinemaPage'
 import { SeatsPage } from '@/pages/cinema/SeatsPage'
 import { CheckoutPage } from '@/pages/checkout/CheckoutPage'
 import { FoodPage } from '@/pages/food/FoodPage'
+import { JollibeePage } from '@/pages/food/JollibeePage'
 import { VoicePage } from '@/pages/voice/VoicePage'
 import { LoginPage, ProfileForm } from '@/pages/account/AccountPages'
 import { TicketsPage, HistoryPage } from '@/pages/library/LibraryPages'
 import { AppContext } from './AppContext'
 import type { Page, Message } from './AppContext'
+import type { VoiceStep } from '@/features/voice/useVoiceTask'
 import { AppShell } from './AppShell'
 import { useStoredState } from '@/shared/hooks/useStoredState'
 import type { Booking, DemoOrder, Profile } from '@/features/cinema/types'
@@ -29,6 +31,8 @@ const pages: Page[] = [
   'seats',
   'checkout',
   'food',
+  'highlands',
+  'jollibee',
   'voice',
   'tickets',
   'history',
@@ -57,6 +61,10 @@ export function App() {
   const [profile, setProfile] = useStoredState<Profile>('mimi.demo.profile', emptyProfile)
   const [orders, setOrders] = useStoredState<DemoOrder[]>('mimi.demo.orders', [])
   const [messages, setMessages] = useState<Message[]>([])
+  const [voiceTask, setVoiceTask] = useState<{ step: VoiceStep; count: number }>({
+    step: 'welcome',
+    count: 2,
+  })
   const [booking, setBooking] = useStoredState<Booking>('mimi.demo.booking', {
     movieId: 'dune',
     theater: 'Cinestar Quốc Thanh',
@@ -112,6 +120,7 @@ export function App() {
     setProfile(emptyProfile)
     setOrders([])
     setMessages([])
+    setVoiceTask({ step: 'welcome', count: 2 })
     setBooking({ movieId: 'dune', theater: 'Cinestar Quốc Thanh', time: '20:30', seats: [] })
     go('home')
   }
@@ -132,7 +141,11 @@ export function App() {
       content = <CheckoutPage />
       break
     case 'food':
+    case 'highlands':
       content = <FoodPage />
+      break
+    case 'jollibee':
+      content = <JollibeePage />
       break
     case 'voice':
       content = <VoicePage />
@@ -171,6 +184,8 @@ export function App() {
         addOrder: (order) => setOrders([order, ...orders]),
         messages,
         setMessages,
+        voiceTask,
+        setVoiceTask,
         notify: setToast,
         requireLogin,
       }}

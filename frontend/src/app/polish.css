@@ -30,8 +30,6 @@
 .seat-legend,
 .checkout-summary small,
 .page-heading p,
-.conversation-header span,
-.chat-day,
 .privacy-note,
 legend small,
 .auth-visual p,
@@ -74,13 +72,8 @@ legend small,
 .hero-star,
 .orb-star,
 .banner-star,
-.voice-orb > span,
 .auth-star {
   pointer-events: none;
-}
-.voice-stage > small,
-.voice-stage > p {
-  font-size: 11px;
 }
 .companion > p {
   font-size: 11px;
@@ -190,9 +183,6 @@ legend small,
   }
   .selected-movie p {
     font-size: 10px;
-  }
-  .chat-message p {
-    font-size: 12px;
   }
   .seat {
     min-height: 27px;

@@ -56,13 +56,18 @@ export function HomePage() {
         <div className="service-grid">
           {(
             [
-              { kind: 'burger', title: 'Đặt món ăn', page: 'food' },
+              { kind: 'jollibee', title: 'Jollibee', page: 'jollibee' },
               { kind: 'popcorn', title: 'Vé xem phim', page: 'cinema' },
-              { kind: 'coffee', title: 'Cà phê & trà', page: 'food' },
+              { kind: 'highlands', title: 'Highlands', page: 'highlands' },
               { kind: 'wallet', title: 'Tiện ích của tôi', page: 'tickets' },
             ] as const
           ).map((item) => (
-            <button key={item.kind} className="service-card glass" onClick={() => go(item.page)}>
+            <button
+              key={item.kind}
+              aria-label={item.title}
+              className="service-card glass"
+              onClick={() => go(item.page)}
+            >
               <ProductArt kind={item.kind} />
               <span>{item.title}</span>
             </button>

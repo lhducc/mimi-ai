@@ -3,17 +3,40 @@ import mascot from '@/shared/assets/mascot/mimi-welcome.png'
 import listening from '@/shared/assets/mascot/mimi-listening.png'
 import thinking from '@/shared/assets/mascot/mimi-thinking.png'
 import companion from '@/shared/assets/mascot/mimi-companion.png'
+import callIdle from '@/shared/assets/mascot/voice/mimi-call-idle-v3.png'
+import callListening from '@/shared/assets/mascot/voice/mimi-call-listening-v3.png'
+import callThinking from '@/shared/assets/mascot/voice/mimi-call-thinking-v3.png'
+import callSuggesting from '@/shared/assets/mascot/voice/mimi-call-suggesting-v3.png'
+import callWaiting from '@/shared/assets/mascot/voice/mimi-call-waiting-v3.png'
 import cinema from '@/shared/assets/illustrations/cinema-evening.png'
 import conversation from '@/shared/assets/illustrations/conversation-cloud.png'
 import coffeeBreak from '@/shared/assets/illustrations/coffee-break.png'
 import latte from '@/shared/assets/food/bac-xiu.png'
-import burgerDuo from '@/shared/assets/food/burger-duo.png'
+import jollibee from '@/shared/assets/partners/jollibee-module.png'
+import highlands from '@/shared/assets/partners/highlands-module.png'
 
 const mascotPoses = {
   welcome: { src: mascot, alt: 'MiMi chào bạn với nụ cười và đôi tay rộng mở' },
   listening: { src: listening, alt: 'MiMi nghiêng đầu, đưa tay lên tai nghe và lắng nghe bạn' },
   thinking: { src: thinking, alt: 'MiMi đặt tay lên cằm và suy nghĩ' },
   companion: { src: companion, alt: 'MiMi vui vẻ chỉ về các lựa chọn dành cho bạn' },
+  callIdle: { src: callIdle, alt: 'MiMi nửa người, nghiêng đầu cười tươi và giơ tay chào bạn' },
+  callListening: {
+    src: callListening,
+    alt: 'MiMi nghiêng đầu, cười thân thiện và đưa tay lên tai nghe',
+  },
+  callThinking: {
+    src: callThinking,
+    alt: 'MiMi tò mò nhìn lên, nghiêng người và chạm tay dưới cằm',
+  },
+  callSuggesting: {
+    src: callSuggesting,
+    alt: 'MiMi cười hào hứng, mở bàn tay về bên phải để gợi ý',
+  },
+  callWaiting: {
+    src: callWaiting,
+    alt: 'MiMi cười mong đợi, một tay ở ngực và tay còn lại mở tự nhiên',
+  },
 }
 const illustrations = {
   cinema: { src: cinema, alt: 'Ghế rạp phim tím hồng cùng cặp vé và dải phim óng ánh' },
@@ -21,8 +44,9 @@ const illustrations = {
   coffeeBreak: { src: coffeeBreak, alt: 'Tách cà phê lavender bên bánh quy và hạt cà phê' },
 }
 const menuArtwork = {
+  jollibee: { src: jollibee, alt: 'Biểu tượng Jollibee đỏ trắng, chất liệu 3D mềm' },
+  highlands: { src: highlands, alt: 'Biểu tượng Highlands Coffee đỏ trắng, chất liệu 3D mềm' },
   latte: { src: latte, alt: 'Ly bạc xỉu với lớp sữa trắng và cà phê nâu' },
-  burgerDuo: { src: burgerDuo, alt: 'Hai burger bò phô mai trong giấy gói lavender' },
 }
 
 export function BrandIllustration({
@@ -89,10 +113,10 @@ export function ProductArt({
   kind,
   className = '',
 }: {
-  kind: 'popcorn' | 'burger' | 'coffee' | 'wallet' | keyof typeof menuArtwork
+  kind: 'popcorn' | 'coffee' | 'wallet' | keyof typeof menuArtwork
   className?: string
 }) {
-  if (kind === 'latte' || kind === 'burgerDuo') {
+  if (kind === 'latte' || kind === 'jollibee' || kind === 'highlands') {
     const artwork = menuArtwork[kind]
     return (
       <img
@@ -112,7 +136,6 @@ export function ProductArt({
       aria-label={
         {
           popcorn: 'Bắp nước và vé phim',
-          burger: 'Burger',
           coffee: 'Cà phê sữa đá',
           wallet: 'Ví và đồng xu',
         }[kind]

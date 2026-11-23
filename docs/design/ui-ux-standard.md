@@ -8,7 +8,8 @@ Trước khi sửa một màn, xác định người dùng cần biết gì, c�
 
 - Màn dùng hằng ngày: header gọn, tiêu đề rõ và hành động liên quan ngay cạnh. Dùng `PageHeader` khi phù hợp.
 - Onboarding: có thể chào đón, kể chuyện và dùng mascot nhiều hơn.
-- Voice: mascot và trạng thái lắng nghe là trọng tâm, transcript có vùng cuộn riêng.
+- Voice/Calling: mascot thể hiện trạng thái; không gian tác vụ thay đổi theo ngữ cảnh là nơi chọn và kiểm tra kết quả. Transcript thu gọn, mở khi cần; nói, nhập và chạm dùng chung lựa chọn. Luồng thao tác truyền thống vẫn được giữ.
+- Trong workspace Voice, ưu tiên đặt tác vụ hiện tại ở trung tâm và dùng chiều ngang để giảm cuộn khi đủ chỗ. Tiến trình, lời dẫn và transcript không đẩy nội dung chính xuống dưới. Khi chuyển bước, vùng tác vụ trở về đầu; màn nhỏ và nội dung dài vẫn cuộn được, không thu nhỏ toàn giao diện để vừa khung.
 - Chọn ghế/thanh toán: ưu tiên dữ liệu, lựa chọn và xác nhận. Có thể bỏ cột giới thiệu MiMi để dành chỗ cho tác vụ.
 - Hướng dẫn ngắn nằm cạnh nội dung nó giải thích. Không lặp bong bóng chat dài đầu mỗi trang.
 
@@ -18,7 +19,7 @@ Người dùng đã làm rõ: không yêu cầu 100% màn hình đều phải v�
 
 | Loại màn | Cách áp dụng |
 | --- | --- |
-| Voice | Giữ điều khiển cuộc gọi và ô nhập trong khung, cuộn transcript. |
+| Voice | Giữ điều khiển cuộc gọi và ô nhập trong khung, cuộn không gian tác vụ và transcript khi mở. |
 | Chờ xác nhận thanh toán | Khi đủ không gian, vừa khung để thấy trạng thái, QR/đường chuyển app và hành động cùng lúc. Màn thấp vẫn được cuộn. |
 | Chọn ghế | Giới hạn kích thước sơ đồ để nhìn được toàn cảnh; desktop có thể chia thông tin bên trái, sơ đồ bên phải. Mobile giữ ghế đủ rõ, cho cuộn ngang có hướng dẫn khi cần. |
 | Xem lại đơn, hồ sơ, onboarding, menu, danh sách | Cho cuộn theo nội dung; ưu tiên đọc và nhập liệu. Không ép vừa một màn. |
@@ -56,6 +57,9 @@ Tham khảo triển khai: `frontend/src/pages/cinema/SeatsPage.tsx` và `fronten
 - Thư viện vé: card mang hình dáng ticket, có đường xé, khuyết bán nguyệt và cuống giá/mã đơn. Desktop cuống bên phải; mobile có thể chuyển xuống dưới. Đơn đồ ăn vẫn theo ngữ nghĩa đơn hàng.
 - Header tài khoản dùng tên/avatar; hội thoại có tìm kiếm và hành động gọi; vé/đơn có bộ lọc. Không thêm khẩu hiệu in hoa và mô tả lặp ý vào mọi màn.
 - Motion nhẹ, phục vụ trạng thái, tôn trọng reduced motion. Không để hiệu ứng cản việc đọc hoặc thao tác.
+- Mascot trong Voice/Calling dùng bộ pose cuộc gọi cùng tỷ lệ khung, giữ nét tinh nghịch và năng lượng của MiMi: mặc định vui vẻ, nghe chăm chú, nghĩ tò mò, gợi ý hào hứng và chờ xác nhận thân thiện. Biểu cảm phải khớp trạng thái hiển thị; không giữ pose chỉ tay/thuyết trình xuyên suốt phiên. Khi bật mic, ưu tiên trạng thái nghe, trừ khi đang xử lý.
+- Cột phiên gọi ưu tiên phản hồi nghe và nội dung đang thu nhận thay khẩu hiệu cố định. Sóng âm và chữ phải có vùng riêng không bị mascot che; phản hồi từng phần cần phân biệt với câu đã xác nhận. Bản demo phải ghi rõ dữ liệu mô phỏng, không biểu thị đã nhận giọng nói thật.
+- Lựa chọn Calling mới nhất: dùng mascot nửa người, mặt lớn và đầu nghiêng thân thiện. Mobile khôi phục card tím theo [ảnh đã chọn](references/voice-mobile-card-approved.png): mascot trong vòng sáng bên trái, badge trạng thái trên, nội dung và nút gọi bên phải. Khi chưa có nội dung thu nhận, có thể dùng lời mời bắt đầu như ảnh; khi bật mic/nhập chữ vẫn hiển thị trạng thái tương ứng. Workspace tác vụ động bên dưới giữ nguyên. Không ép dùng cùng bố cục cột mascot desktop cho mobile.
 
 ## 6. Quy trình kiểm tra trước khi hoàn tất
 
@@ -67,3 +71,7 @@ Tham khảo triển khai: `frontend/src/pages/cinema/SeatsPage.tsx` và `fronten
 6. Ghi phạm vi kiểm tra, giới hạn và ảnh kết quả vào [báo cáo thiết kế](ui-review.md). Không tự coi kiểm thử bố cục là chứng nhận accessibility/performance đầy đủ.
 
 Các lựa chọn bố cục ở đây là quy ước dự án đã duyệt, không phải quy định cứng cho mọi màn mới. Khi có xung đột, ưu tiên yêu cầu mới nhất của người dùng và khả năng hoàn thành tác vụ.
+
+## 7. Mốc duyệt toàn bộ giao diện — 2026-11-23
+
+Người dùng đã chốt toàn bộ giao diện hiện tại, gồm Calling mascot nửa người v3/card tím mobile, workspace tác vụ động, module Jollibee đang phát triển/Highlands demo và thẻ cài PWA dưới mascot với CTA rộng toàn hàng. Giữ bố cục, nhận diện và tương tác này khi bảo trì hoặc dọn code; thay đổi hướng thiết kế theo feedback mới của người dùng. Việc duyệt giao diện không thay đổi phạm vi demo hoặc cho phép deploy.

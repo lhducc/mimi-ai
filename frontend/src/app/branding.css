@@ -33,9 +33,6 @@
 .food-latte {
   background: radial-gradient(ellipse, #eee1fc, #f4e3f52e);
 }
-.food-burgerDuo {
-  background: radial-gradient(ellipse, #f8dbea, #f4e3f52e);
-}
 .empty-state > .brand-illustration {
   width: 180px;
   height: 180px;
@@ -44,13 +41,6 @@
   width: calc(100% + 10px);
   left: -5px;
   top: -2px;
-}
-.voice-orb > .mascot-listening,
-.voice-orb > .mascot-thinking {
-  width: 100%;
-  height: 100%;
-  left: 0;
-  top: 0;
 }
 @media (max-width: 760px) {
   .cinema-banner > .brand-illustration {

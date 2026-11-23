@@ -35,6 +35,7 @@ mimi-agent/
 │   ├── src/
 │   │   ├── app/                # State demo, điều hướng, layout và hệ styles theo khu vực
 │   │   ├── pages/              # Các màn hình, ghép tính năng thành trang
+│   │   │   ├── landing/
 │   │   │   ├── home/
 │   │   │   ├── account/
 │   │   │   ├── cinema/
@@ -44,20 +45,17 @@ mimi-agent/
 │   │   │   └── library/
 │   │   ├── features/           # Chia theo chức năng sản phẩm
 │   │   │   ├── voice/
-│   │   │   ├── conversation/
-│   │   │   ├── cinema/
-│   │   │   └── checkout/
+│   │   │   └── cinema/
 │   │   ├── shared/             # Thành phần dùng chung, không phụ thuộc nghiệp vụ
 │   │   │   ├── ui/
 │   │   │   ├── hooks/
-│   │   │   ├── lib/
 │   │   │   ├── styles/         # Design tokens và CSS toàn cục
 │   │   │   └── assets/
 │   │   │       ├── brand/
 │   │   │       ├── mascot/
-│   │   │       └── fonts/
+│   │   │       └── partners/
 │   │   ├── mocks/             # Dữ liệu và kịch bản demo cho giai đoạn UI
-│   │   ├── pwa/               # Chỗ đặt phần đăng ký/cập nhật PWA khi triển khai
+│   │   ├── pwa/               # Đăng ký/cập nhật PWA và hướng dẫn cài đặt
 │   │   └── main.tsx
 │   └── .env.example
 ├── backend/                    # Trống, chỉ có .gitkeep
@@ -81,7 +79,7 @@ Khi làm giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-standard.md)
 - Onboarding và hồ sơ: tên, email, số điện thoại, khu vực, thể loại yêu thích. Thông tin hồ sơ điền sẵn vào đơn; sửa đơn không đổi hồ sơ.
 - Cinema: lọc thể loại, chọn phim/rạp/suất, chọn ghế trực tiếp hoặc tìm cụm ghế liền nhau gần giữa rạp cho 1–10 người.
 - Voice: có trạng thái mic, waveform, tiến trình và hội thoại mô phỏng bằng nhập văn bản/câu gợi ý. Không bật microphone, không gọi OpenAI, không thực hiện nhận dạng giọng nói.
-- Food: menu minh họa Jollibee/Highlands, lọc thương hiệu, số lượng, ghi chú, tính tổng và lưu đơn trải nghiệm. Menu, hình sản phẩm và giá không phải danh mục chính thức của đối tác.
+- Highlands: menu đồ uống demo, số lượng, ghi chú, tính tổng và lưu đơn trải nghiệm. Menu, hình sản phẩm và giá không phải danh mục chính thức của đối tác. Jollibee là module đang phát triển, minh họa khả năng mở rộng; chưa có menu hoặc đặt món.
 - Thanh toán: xem lại đơn, sửa thông tin, trạng thái chờ/thành công/thất bại/hết hạn. Mobile minh họa việc chuyển app, desktop dành chỗ cho QR. Không có QR thanh toán thật, không tạo đơn Cinestar, không trừ tiền.
 - Tiện ích hiển thị vé/đơn demo; lịch sử mở lại hội thoại trong phiên. Vé demo không có giá trị vào rạp.
 - Hồ sơ, lựa chọn đặt vé, giỏ món và đơn demo lưu bằng localStorage trên máy; chỉ nhập dữ liệu thử nghiệm. Đăng xuất xóa dữ liệu demo. Hội thoại chỉ giữ trong bộ nhớ và mất khi tải lại.
@@ -93,7 +91,7 @@ Khi làm giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-standard.md)
 
 Mở trang chủ → Vé xem phim → chọn phim/rạp/suất → Chọn ghế → Đăng nhập demo → điền onboarding → tăng lên 5 người → MiMi chọn giúp → Tiếp tục thanh toán → điền thông tin nhận vé → thử trạng thái thanh toán → Xem vé trải nghiệm.
 
-Các màn có thể mở trực tiếp bằng `/#home`, `/#cinema`, `/#food`, `/#voice`, `/#tickets`, `/#history`, `/#profile`, `/#login`. Màn chọn ghế/thanh toán yêu cầu phiên demo.
+Các màn có thể mở trực tiếp bằng `/#home`, `/#cinema`, `/#highlands`, `/#jollibee`, `/#voice`, `/#tickets`, `/#history`, `/#profile`, `/#login`. Màn chọn ghế/thanh toán yêu cầu phiên demo. Đường dẫn `/#food` cũ mở Highlands.
 
 Landing page giới thiệu MiMi tại `/` hoặc `/#landing`; nút “Khám phá bản demo” mở `/#home`. Trang có ví dụ tìm ghế tương tác (dùng dữ liệu/thuật toán demo của app), các lối vào menu và hồ sơ, cùng FAQ giải thích phạm vi hiện tại. Trong app desktop, nút “Giới thiệu MiMi” ở footer quay lại landing. Landing cuộn độc lập, không dùng app shell. Kế hoạch nội dung ở [landing-plan.md](docs/design/landing-plan.md).
 

@@ -40,22 +40,6 @@ export const showtimes = ['18:00', '19:15', '20:30', '21:15']
 export const seatPrice = 65000
 export const products = [
   {
-    id: 'burger',
-    brand: 'Jollibee',
-    title: 'Burger bò phô mai',
-    subtitle: 'Bánh mềm, bò và phô mai',
-    price: 45000,
-    art: 'burger' as const,
-  },
-  {
-    id: 'combo',
-    brand: 'Jollibee',
-    title: 'Combo burger vui vẻ',
-    subtitle: '2 burger bò phô mai',
-    price: 85000,
-    art: 'burgerDuo' as const,
-  },
-  {
     id: 'coffee',
     brand: 'Highlands',
     title: 'Phin sữa đá',

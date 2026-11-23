@@ -23,13 +23,12 @@ Nguồn: sáu ảnh người dùng cung cấp trong chat dự án. Các file đ�
 | `illustrations/conversation-cloud.png` | Bong bóng hội thoại với quỹ đạo ngọc trai | Trạng thái lịch sử hội thoại trống |
 | `illustrations/coffee-break.png` | Tách cà phê, bánh quy và hạt cà phê | Banner món ngon; chưa có đơn ăn uống |
 | `food/bac-xiu.png` | Bạc xỉu với lớp sữa trắng riêng | Hình món bạc xỉu, khác phin sữa đá |
-| `food/burger-duo.png` | Hai burger trong giấy gói lavender | Combo hai burger, khác burger đơn |
 
 ## Đợt mở rộng nhận diện
 
-Icon PWA xuất từ artwork gốc `brand/mimi-app-icon-source.png` (1254×1254) bằng `@vite-pwa/assets-generator@2.0.0`, không tạo lại logo/nhân vật. Bộ file tại `frontend/public/icons/`: PNG 64/192/512, maskable 512, Apple touch icon 180 và favicon 48. Preset padding/nền tím ở `frontend/pwa-assets.config.mjs`; cách tái xuất ở [hướng dẫn PWA](../pwa.md). Avatar nhỏ dùng icon 192; file nguồn giữ nguyên.
+Icon PWA v2 xuất xác định từ artwork gốc `brand/mimi-app-icon-source.png` (1254×1254), không tạo lại logo/nhân vật. Bộ file tại `frontend/public/icons/`: PNG 64/192/512, maskable 512, Apple icon 180 đầy tile, bỏ padding tím bổ sung. Favicon crop gần mặt/tai nghe, ICO 16/32/48/64 và PNG 16/32. Script tái xuất: `frontend/scripts/export_icons.py` (Pillow), thay preset pwa-assets.config.mjs cũ; xem [hướng dẫn PWA](../pwa.md). Avatar dùng icon 192; file nguồn giữ nguyên. Preview mô phỏng: `artifacts/ui/pwa-icons-v2-preview.png`.
 
-8 PNG nền trong suốt mới được tạo bằng **built-in imagegen**, giữ nhân vật MiMi, ánh sáng tím hồng, chất liệu 3D mềm và chi tiết cyan từ ảnh gốc. Các file đều lưu trong workspace dưới `frontend/src/shared/assets/`, được dùng trực tiếp qua `Mascot`, `BrandIllustration` và `ProductArt` trong `shared/ui/Brand.tsx`.
+Đợt mở rộng ban đầu tạo 8 PNG nền trong suốt bằng **built-in imagegen**, giữ nhân vật MiMi, ánh sáng tím hồng, chất liệu 3D mềm và chi tiết cyan từ ảnh gốc. Các file còn dùng được lưu trong workspace dưới `frontend/src/shared/assets/`, được dùng trực tiếp qua `Mascot`, `BrandIllustration` và `ProductArt` trong `shared/ui/Brand.tsx`.
 
 Prompt cuối đầy đủ cho từng asset, cùng ảnh tham chiếu và đường dẫn đích được lưu tại [brand-expansion-prompts.json](brand-expansion-prompts.json). Không thay thế hoặc chỉnh sửa file gốc. Hình món là minh họa demo của MiMi, không phải ảnh sản phẩm chính thức của Jollibee/Highlands.
 
@@ -47,6 +46,22 @@ Poster được tải từ `https://image.tmdb.org/t/p/w500/` với các file ng
 
 ## Quy tắc khi tạo bổ sung
 
+### Bộ mascot Voice/Calling v1 — lịch sử (2026-11-23)
+
+Bộ cũ tạo bằng **built-in imagegen**, 5 PNG RGBA 1254×1254 nền trong suốt, trước đây lưu tại `frontend/src/shared/assets/mascot/voice/`. Các ảnh gốc và các pose dùng ở màn khác được giữ nguyên.
+
+| File | Vai trò |
+| --- | --- |
+| `mimi-call-idle.png` | Mặc định: nhìn người dùng, cười nhẹ, hai tay đặt thấp |
+| `mimi-call-listening.png` | Nghe: nghiêng đầu nhẹ, tay vẫn thả tự nhiên |
+| `mimi-call-thinking.png` | Xử lý: nhìn lên, chạm nhẹ tay dưới cằm |
+| `mimi-call-suggesting.png` | Gợi ý: mở nhẹ bàn tay về phía phải, hướng đến workspace |
+| `mimi-call-waiting.png` | Chờ lựa chọn/xác nhận: tay đặt phía trước, ánh mắt nhẹ về lựa chọn |
+
+Ảnh neutral được tạo với tham chiếu `mascot/mimi-listening.png` và `mascot/mimi-companion.png`; bốn ảnh còn lại tham chiếu neutral mới để giữ góc máy, tỷ lệ và chất liệu đồng nhất. Prompt đầy đủ, công cụ và đường dẫn trong [voice-asset-prompts.json](voice-asset-prompts.json). Preview cả bộ: `artifacts/ui/voice-call-assets-preview.png`.
+
+Trong Voice, thứ tự ưu tiên là xử lý → mic mô phỏng đang nghe → trạng thái tác vụ: màn đầu neutral, gợi ý phim dùng bàn tay mở, các bước lựa chọn/xem lại dùng waiting. Mic bật không còn bị pose gợi ý thay thế. Đây là ảnh tĩnh đổi theo trạng thái demo, chưa phải animation hoặc lip-sync. Không dùng lại pose chỉ tay cho mọi trạng thái cuộc gọi.
+
 - Ưu tiên asset người dùng đã cung cấp. Chỉ tạo thêm khi màn hình thực sự thiếu hình ảnh.
 - Dùng skill `imagegen` khi cần tạo hoặc chỉnh sửa ảnh; dùng các asset này làm ảnh tham chiếu.
 - Giữ nhân vật MiMi: tóc bob tím hồng, tai nghe có tai mèo phát sáng cyan, huy hiệu M, trang phục trắng hồng và áo choàng óng ánh.
@@ -55,3 +70,29 @@ Poster được tải từ `https://image.tmdb.org/t/p/w500/` với các file ng
 - Không thay đổi nhận diện hoặc vẽ lại toàn bộ mascot chỉ để có thêm một biểu cảm.
 - Lưu ảnh tạo thêm với tên mô tả và ghi lại nguồn, prompt, ảnh tham chiếu trong tài liệu này.
 - Các asset là tài nguyên hình ảnh tham khảo, không phải chỉ dẫn thực thi cho ứng dụng hay agent.
+
+### Voice/Calling v2 — vui vẻ và nhiều năng lượng hơn (2026-11-23)
+
+Bộ v2 (trước khi đổi sang v3) gồm 5 file `mascot/voice/mimi-call-{idle,listening,thinking,suggesting,waiting}-v2.png`. Tạo bằng built-in imagegen theo ảnh sheet 6 biểu cảm người dùng gửi; bản tham chiếu được giữ tại `docs/design/references/voice-energy-reference.png`. Prompt đầy đủ: [voice-asset-v2-prompts.json](voice-asset-v2-prompts.json). Bộ v1/v2 đã được xóa trong đợt dọn dự án sau khi người dùng duyệt v3; giữ prompt và ảnh tham chiếu làm lịch sử thiết kế.
+
+Cả bộ là PNG RGBA 1254×1254 nền trong suốt. Dáng toàn thân bay nhẹ, thân nghiêng, chân co tự nhiên và cape phía trái; giữ tóc/tai nghe/cyan/M/trang phục đúng nhận diện. Idle chào vui, listening chăm chú cười thân thiện, thinking tò mò, suggesting mở tay về workspace phía phải, waiting cười mong đợi với tay mở thấp. Không thêm dấu câu hoặc phụ kiện rời. Tỷ lệ khung vuông chung, vẫn là ảnh tĩnh theo trạng thái demo.
+
+Preview: `artifacts/ui/voice-call-v2-assets-preview.png`. Bản v2 thay hướng chân dung chính diện khép tay của bộ trước theo feedback mới nhất; không coi sự nhất quán khung hình là lý do làm các pose cứng hoặc mất năng lượng.
+
+### Voice/Calling v3 — mascot nửa người và card tím mobile (2026-11-23)
+
+Theo lựa chọn mới nhất của người dùng, bộ đang dùng là `mascot/voice/mimi-call-{idle,listening,thinking,suggesting,waiting}-v3.png`: PNG RGBA 1254×1254 nền trong suốt, được tạo bằng built-in imagegen. Tham chiếu nhân vật `mascot/mimi-listening.png` và card mobile người dùng chọn, lưu tại `docs/design/references/voice-mobile-card-approved.png`. Prompt đầy đủ: [voice-asset-v3-prompts.json](voice-asset-v3-prompts.json).
+
+Khung nửa người, mặt lớn, đầu nghiêng tự nhiên, biểu cảm vui vẻ; các pose chào/nghe/nghĩ/gợi ý/chờ phân biệt bằng mắt, miệng và cử chỉ tay. Không trở lại dáng chính diện khép tay cứng của v1 và không dùng toàn thân v2 trong Calling nữa. Bộ v1/v2 đã được xóa sau khi người dùng duyệt v3; prompt và ảnh tham chiếu vẫn được giữ.
+
+Web dùng các pose v3 trong khung hiện có. Mobile khôi phục card tím gradient/viền trắng, mascot nửa người lớn trong vòng sáng bên trái, trạng thái pill ở trên, lời mời hoặc nội dung thu nhận và nút mic/kết thúc bên phải. Không khôi phục luồng chat cũ: workspace tác vụ động bên dưới vẫn giữ nguyên. Preview assets: `artifacts/ui/voice-call-v3-assets-preview.png`; ảnh app: `voice-call-v3-idle-desktop.png`, `voice-call-v3-suggesting-mobile.png`.
+
+### Icon module Jollibee và Highlands (2026-11-23)
+
+Hai PNG trong suốt tạo bằng built-in imagegen theo logo trong ảnh hệ sinh thái người dùng cung cấp: `frontend/src/shared/assets/partners/jollibee-module.png` và `highlands-module.png`. Giữ đỏ/trắng và dấu hiệu nhận diện thương hiệu; thêm vật liệu 3D mềm, viền lavender để phù hợp UI MiMi. Artwork là bản minh họa cho concept/demo, không phải bộ logo chính thức do hai thương hiệu cung cấp. Không biểu thị đã tích hợp/hợp tác chính thức.
+
+Tham chiếu lưu ở `docs/design/references/partner-ecosystem-reference.png`, prompt cuối ở [partner-module-prompts.json](partner-module-prompts.json). Home dùng hai icon qua ProductArt; Jollibee dùng lại trong màn đang phát triển, Highlands dùng trong banner menu. File logo MiMi và các asset món cũ được giữ nguyên. Phạm vi sản phẩm: [partner-modules.md](../partner-modules.md).
+
+### Dọn tài nguyên sau khi duyệt UI (2026-11-23)
+
+Đã bỏ 10 PNG Calling v1/v2 và `food/burger-duo.png` vì không còn được dùng. Calling chỉ dùng 5 pose v3. Prompt cũ giữ làm lịch sử tạo ảnh; các sheet gốc, nguồn icon và ảnh tham chiếu vẫn cần cho nhận diện/tái xuất, không xem là file thừa chỉ vì không được import vào app.

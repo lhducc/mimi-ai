@@ -73,7 +73,7 @@ export function TicketsPage() {
             className="primary-button"
             onClick={() =>
               signedIn
-                ? go(filter === 'Đồ ăn & thức uống' ? 'food' : 'cinema')
+                ? go(filter === 'Đồ ăn & thức uống' ? 'highlands' : 'cinema')
                 : requireLogin('tickets')
             }
           >

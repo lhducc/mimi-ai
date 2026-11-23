@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from '@/app/App'
 import { registerServiceWorker } from '@/pwa/registerServiceWorker'
+import { initializeInstallation } from '@/pwa/installation'
 import '@fontsource/be-vietnam-pro/400.css'
 import '@fontsource/be-vietnam-pro/500.css'
 import '@fontsource/be-vietnam-pro/600.css'
@@ -11,6 +12,7 @@ import '@/shared/styles/tokens.css'
 import '@/shared/styles/global.css'
 
 const root = document.getElementById('root')
+initializeInstallation()
 
 if (!root) throw new Error('Không tìm thấy phần tử root của MiMi.')
 

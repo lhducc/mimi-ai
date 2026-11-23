@@ -1,13 +1,12 @@
-import { useState } from 'react'
 import { useApp } from '@/app/AppContext'
-import { BrandIllustration, ProductArt } from '@/shared/ui/Brand'
+import { ProductArt } from '@/shared/ui/Brand'
+import styles from './PartnerModule.module.css'
 import { Icon } from '@/shared/ui/Icon'
 import { money, products } from '@/mocks/catalog'
 import { useStoredState } from '@/shared/hooks/useStoredState'
 
 export function FoodPage() {
   const { requireLogin, signedIn, addOrder, go, notify } = useApp()
-  const [brand, setBrand] = useState('Tất cả')
   const [cart, setCart] = useStoredState<Record<string, number>>('mimi.demo.cart', {})
   const [note, setNote] = useStoredState('mimi.demo.foodNote', '')
   const total = products.reduce((sum, item) => sum + item.price * (cart[item.id] || 0), 0)
@@ -16,12 +15,12 @@ export function FoodPage() {
   }
   function save() {
     if (!signedIn) {
-      requireLogin('food')
+      requireLogin('highlands')
       return
     }
     addOrder({
       id: `DEMO-${crypto.randomUUID().slice(0, 8)}`,
-      title: 'Đơn món ngon của bạn',
+      title: 'Đơn Highlands của bạn',
       detail:
         products
           .filter((item) => cart[item.id])
@@ -39,72 +38,57 @@ export function FoodPage() {
   return (
     <div className="page-stack">
       <div className="page-heading">
-        <span className="eyebrow">NGON MIỆNG CÙNG MIMI</span>
-        <h1>Một chút ngon, một ngày vui</h1>
-        <p>Chọn món yêu thích, còn lại để MiMi giúp bạn chuẩn bị.</p>
+        <h1>Highlands Coffee</h1>
+        <p>Chọn đồ uống yêu thích, MiMi giúp bạn chuẩn bị đơn demo.</p>
       </div>
-      <div className="food-hero">
+      <div className={`food-hero ${styles.hero}`}>
         <div>
           <span className="small-label">GIỜ NGHỈ NHỎ CỦA BẠN</span>
           <h2>
-            Cà phê hay burger?
+            Một ly cà phê ngon,
             <br />
-            Hay là cả hai nhỉ.
+            một khoảng nghỉ vui.
           </h2>
-          <span>Menu và giá minh họa cho bản trải nghiệm</span>
+          <span>Menu và giá minh họa · Chưa kết nối Highlands</span>
         </div>
-        <BrandIllustration kind="coffeeBreak" />
-      </div>
-      <div className="filter-row">
-        {['Tất cả', 'Jollibee', 'Highlands'].map((item) => (
-          <button
-            key={item}
-            className={`chip ${brand === item ? 'active' : ''}`}
-            aria-pressed={brand === item}
-            onClick={() => setBrand(item)}
-          >
-            {item}
-          </button>
-        ))}
+        <ProductArt kind="highlands" className={styles.heroLogo} />
       </div>
       <div className="food-grid">
-        {products
-          .filter((item) => brand === 'Tất cả' || brand === item.brand)
-          .map((item) => (
-            <article className="food-card glass" key={item.id}>
-              <div className={`food-art food-${item.art}`}>
-                <ProductArt kind={item.art} />
+        {products.map((item) => (
+          <article className="food-card glass" key={item.id}>
+            <div className={`food-art food-${item.art}`}>
+              <ProductArt kind={item.art} />
+            </div>
+            <span className="small-label">{item.brand}</span>
+            <h2>{item.title}</h2>
+            <p>{item.subtitle}</p>
+            <div className="food-card-bottom">
+              <strong>{money(item.price)}</strong>
+              <div className="stepper">
+                <button
+                  disabled={!cart[item.id]}
+                  onClick={() => change(item.id, -1)}
+                  aria-label={`Bớt ${item.title}`}
+                >
+                  <Icon name="minus" size={15} />
+                </button>
+                <span>{cart[item.id] || 0}</span>
+                <button
+                  disabled={(cart[item.id] || 0) >= 10}
+                  onClick={() => change(item.id, 1)}
+                  aria-label={`Thêm ${item.title}`}
+                >
+                  <Icon name="plus" size={15} />
+                </button>
               </div>
-              <span className="small-label">{item.brand}</span>
-              <h2>{item.title}</h2>
-              <p>{item.subtitle}</p>
-              <div className="food-card-bottom">
-                <strong>{money(item.price)}</strong>
-                <div className="stepper">
-                  <button
-                    disabled={!cart[item.id]}
-                    onClick={() => change(item.id, -1)}
-                    aria-label={`Bớt ${item.title}`}
-                  >
-                    <Icon name="minus" size={15} />
-                  </button>
-                  <span>{cart[item.id] || 0}</span>
-                  <button
-                    disabled={(cart[item.id] || 0) >= 10}
-                    onClick={() => change(item.id, 1)}
-                    aria-label={`Thêm ${item.title}`}
-                  >
-                    <Icon name="plus" size={15} />
-                  </button>
-                </div>
-              </div>
-            </article>
-          ))}
+            </div>
+          </article>
+        ))}
       </div>
       {total > 0 && (
         <section className="glass cart-summary">
           <h2>
-            <Icon name="bag" /> Giỏ món ngon
+            <Icon name="bag" /> Giỏ Highlands
           </h2>
           {products
             .filter((item) => cart[item.id])
