@@ -42,7 +42,7 @@ export function VoiceCompanion() {
       <button className="suggestion-bubble" onClick={() => go('voice')}>
         “Tối nay có phim gì hay?” <Icon name="arrowRight" size={17} />
       </button>
-      <button className="suggestion-bubble" onClick={() => go('food')}>
+      <button className="suggestion-bubble" onClick={() => go('highlands')}>
         “Một ly cà phê cho ngày mới” <Icon name="coffee" size={17} />
       </button>
       <div className="companion-footer">
@@ -54,7 +54,9 @@ export function VoiceCompanion() {
 export function AppShell({ children }: { children: ReactNode }) {
   const { page, go, signedIn, profile, requireLogin } = useApp()
   const [notifications, setNotifications] = useState(false)
-  const active = ['cinema', 'seats', 'checkout', 'food'].includes(page) ? 'home' : page
+  const active = ['cinema', 'seats', 'checkout', 'food', 'highlands', 'jollibee'].includes(page)
+    ? 'home'
+    : page
   return (
     <div
       className={`app-shell page-${page} ${page === 'voice' ? 'voice-layout' : ''} ${['seats', 'checkout'].includes(page) ? 'booking-layout' : ''}`}

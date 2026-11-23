@@ -1,0 +1,88 @@
+.developing {
+  min-height: 340px;
+  padding: 34px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.developing .logo {
+  width: 142px;
+  height: 142px;
+  margin-bottom: 15px;
+}
+.badge {
+  color: #8a559c;
+  font-size: 12px;
+  border: 1px solid #dfc9ea;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #f5ebfb;
+}
+.developing h2 {
+  font-size: 24px;
+  line-height: 1.4;
+  color: #58316e;
+  margin: 20px 0 10px;
+}
+.developing p {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #8a7298;
+  max-width: 420px;
+  margin: 0;
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.heroLogo {
+  position: absolute;
+  right: 20px;
+  bottom: 12px;
+  width: 140px;
+  height: 140px;
+}
+.hero.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+}
+.hero > img.heroLogo {
+  position: static;
+  width: 112px;
+  height: 112px;
+  transform: none;
+}
+@media (max-width: 480px) {
+  .hero {
+    gap: 10px;
+  }
+  .hero > img.heroLogo {
+    width: 68px;
+    height: 68px;
+    align-self: center;
+  }
+  .hero.hero h2 {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .developing {
+    padding: 24px 17px;
+  }
+  .developing h2 {
+    font-size: 21px;
+  }
+  .actions {
+    flex-direction: column;
+    align-self: stretch;
+  }
+  .heroLogo {
+    width: 110px;
+    height: 110px;
+    right: 8px;
+  }
+}

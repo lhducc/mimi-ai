@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Brand, Mascot, Avatar, BrandIllustration, Wave } from '@/shared/ui/Brand'
 import { Icon } from '@/shared/ui/Icon'
+import { InstallCard } from '@/pwa/InstallCard'
 import { findAdjacentSeats, reservedSeats, seatRows } from '@/features/cinema/seatSelection'
 import styles from './LandingPage.module.css'
 
@@ -233,6 +234,9 @@ export function LandingPage() {
               </div>
               <span className={styles.heroSignature}>Trợ lý nhỏ, giúp thật nhiều.</span>
             </div>
+            <div className={styles.installPlacement}>
+              <InstallCard />
+            </div>
             <button className={styles.scrollHint} onClick={() => jump('landing-story')}>
               <span>Cùng gặp MiMi</span>
               <Icon name="arrowRight" size={17} />
@@ -303,15 +307,18 @@ export function LandingPage() {
                   <BrandIllustration kind="coffeeBreak" />
                   <div className={styles.orderSnippet}>
                     <Icon name="coffee" size={20} />
-                    <span>Ít ngọt, thêm một chiếc bánh.</span>
+                    <span>Một ly bạc xỉu, ít ngọt.</span>
                     <Icon name="check" size={18} />
                   </div>
                 </div>
                 <div className={styles.serviceCopy}>
-                  <h3>Món ngon, đúng ý bạn.</h3>
-                  <p>Chọn món, sửa số lượng, thêm ghi chú. Cùng thử menu ăn uống trong bản demo.</p>
-                  <a href="#food" className={styles.inlineLink}>
-                    Khám phá menu <Icon name="arrowRight" size={18} />
+                  <h3>Highlands, một khoảng nghỉ ngon.</h3>
+                  <p>
+                    Chọn đồ uống, sửa số lượng, thêm ghi chú. Cùng thử menu Highlands trong bản
+                    demo.
+                  </p>
+                  <a href="#highlands" className={styles.inlineLink}>
+                    Thử menu Highlands <Icon name="arrowRight" size={18} />
                   </a>
                 </div>
               </article>

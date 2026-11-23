@@ -341,39 +341,6 @@ body,
   overflow: hidden;
   padding-bottom: 0;
 }
-.voice-page {
-  height: 100%;
-  min-height: 0;
-}
-.voice-stage {
-  min-height: 0;
-}
-.voice-orb {
-  width: clamp(150px, 24dvh, 230px);
-  height: clamp(150px, 24dvh, 230px);
-  margin-block: 22px 5px;
-}
-.voice-orb > .mascot {
-  width: calc(100% + 12px);
-}
-.voice-stage h1 {
-  font-size: clamp(22px, 3.2dvh, 28px);
-}
-.listening-badge {
-  margin-top: 16px;
-}
-.conversation {
-  height: 100%;
-  min-height: 0;
-}
-.conversation-header,
-.chat-input {
-  flex-shrink: 0;
-}
-.chat-scroll {
-  min-height: 0;
-  overscroll-behavior-y: contain;
-}
 
 @media (max-height: 800px) and (min-width: 761px) {
   .home-page {
@@ -440,55 +407,6 @@ body,
   .sidebar-help {
     padding-block: 12px;
   }
-  .voice-stage {
-    padding-block: 15px;
-  }
-  .voice-stage h1 {
-    margin-block: 8px;
-  }
-  .voice-stage > p {
-    margin-block: 5px;
-  }
-  .voice-controls {
-    padding-block: 10px;
-  }
-  .round-control,
-  .end-call {
-    width: 48px;
-    height: 48px;
-  }
-}
-@media (max-width: 1050px) and (min-width: 761px) {
-  .voice-page {
-    display: grid;
-    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1fr);
-  }
-  .voice-stage {
-    min-height: 0;
-    padding-inline: 12px;
-  }
-  .voice-stage h1 {
-    font-size: 21px;
-  }
-  .conversation-header {
-    padding: 12px;
-    gap: 7px;
-  }
-  .conversation-header h2 {
-    font-size: 11px;
-  }
-  .conversation-header .mimi-avatar {
-    width: 32px;
-    height: 32px;
-  }
-  .chat-scroll {
-    padding-inline: 12px;
-  }
-  .chat-prompts,
-  .chat-results {
-    padding-left: 0;
-    margin-left: 0;
-  }
 }
 @media (max-width: 760px) {
   .workspace,
@@ -553,110 +471,6 @@ body,
     height: 100dvh;
     padding-bottom: 28px;
   }
-  .voice-page {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 240px minmax(0, 1fr);
-    gap: 12px;
-  }
-  .voice-stage {
-    display: grid;
-    grid-template-columns: 125px minmax(0, 1fr);
-    grid-template-rows: 32px 35px minmax(0, 1fr) 24px;
-    column-gap: 8px;
-    padding: 10px 14px;
-    border-radius: 24px;
-  }
-  .voice-stage-top {
-    grid-column: 1 / -1;
-  }
-  .voice-stage-top .icon-button {
-    width: 32px;
-    height: 32px;
-  }
-  .voice-stage .listening-badge {
-    grid-column: 1 / -1;
-    justify-self: center;
-    margin: 0;
-    font-size: 9px;
-    height: 31px;
-  }
-  .voice-stage .voice-orb {
-    grid-row: 3;
-    grid-column: 1;
-    width: 112px;
-    height: 112px;
-    margin: 3px 0 0;
-    align-self: center;
-  }
-  .voice-stage h1 {
-    grid-column: 2;
-    grid-row: 3;
-    align-self: start;
-    text-align: left;
-    font-size: 18px;
-    margin: 9px 0 0;
-  }
-  .voice-stage > p {
-    display: none;
-  }
-  .voice-controls {
-    grid-column: 2;
-    grid-row: 3;
-    align-self: end;
-    justify-content: flex-start;
-    padding: 0 0 1px;
-    gap: 17px;
-    margin: 0;
-  }
-  .round-control,
-  .end-call {
-    width: 41px;
-    height: 41px;
-  }
-  .round-control svg,
-  .end-call svg {
-    width: 21px;
-  }
-  .voice-stage > small {
-    grid-column: 1 / -1;
-    text-align: center;
-    font-size: 8px;
-    align-self: end;
-  }
-  .conversation {
-    height: 100%;
-    border-radius: 22px;
-  }
-  .conversation-header {
-    padding: 9px 12px;
-  }
-  .conversation-header .mimi-avatar {
-    width: 34px;
-    height: 34px;
-  }
-  .conversation-header h2 {
-    font-size: 12px;
-  }
-  .conversation-header span {
-    font-size: 9px;
-  }
-  .chat-scroll {
-    padding: 13px 12px;
-  }
-  .chat-day {
-    margin-bottom: 15px;
-  }
-  .chat-input {
-    padding: 9px;
-  }
-  .chat-input input {
-    min-height: 42px;
-    padding-inline: 13px;
-  }
-  .chat-prompts {
-    padding-left: 0;
-  }
 }
 @media (max-width: 370px) {
   .workspace,
@@ -667,48 +481,5 @@ body,
     width: 182px;
     height: 182px;
     top: 8px;
-  }
-  .voice-page {
-    grid-template-rows: 225px minmax(0, 1fr);
-  }
-  .voice-stage {
-    grid-template-columns: 105px minmax(0, 1fr);
-    padding-inline: 10px;
-  }
-  .voice-stage h1 {
-    font-size: 16px;
-  }
-  .voice-stage .voice-orb {
-    width: 96px;
-    height: 96px;
-  }
-}
-@media (max-height: 680px) and (max-width: 760px) {
-  .voice-page {
-    grid-template-rows: 160px minmax(0, 1fr);
-  }
-  .voice-stage {
-    grid-template-rows: 29px minmax(0, 1fr) 17px;
-  }
-  .voice-stage .listening-badge {
-    display: none;
-  }
-  .voice-stage .voice-orb,
-  .voice-stage h1,
-  .voice-controls {
-    grid-row: 2;
-  }
-  .voice-stage .voice-orb {
-    width: 85px;
-    height: 85px;
-  }
-  .voice-stage h1 {
-    font-size: 15px;
-    margin-top: 0;
-  }
-  .round-control,
-  .end-call {
-    width: 33px;
-    height: 33px;
   }
 }

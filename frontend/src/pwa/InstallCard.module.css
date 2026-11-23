@@ -1,0 +1,184 @@
+.card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  max-width: 540px;
+  padding: 14px;
+  margin: 0;
+  border: 1px solid #dfc7eb;
+  border-radius: 20px;
+  background: #fff9;
+  color: #583168;
+}
+.appIcon {
+  flex-shrink: 0;
+  border-radius: 11px;
+}
+.copy {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.card > .button {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 42px;
+  border-radius: 13px;
+  margin-top: 2px;
+}
+.copy strong {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.copy span {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #8a6c99;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #c9a4de;
+  background: #f6e9fc;
+  border-radius: 20px;
+  min-height: 38px;
+  padding: 9px 13px;
+  color: #773f91;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:disabled {
+  opacity: 0.6;
+}
+.button:focus-visible,
+.platforms button:focus-visible,
+.dialogHeader button:focus-visible {
+  outline: 3px solid #a867d0;
+  outline-offset: 3px;
+}
+.message {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.dialog {
+  text-align: left;
+  box-sizing: border-box;
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  padding: 25px;
+  border: 1px solid #fff;
+  border-radius: 26px;
+  background: #fcf7ff;
+  color: #583168;
+  box-shadow: 0 20px 80px #48266540;
+}
+.dialog::backdrop {
+  background: #32124966;
+  backdrop-filter: blur(5px);
+}
+.dialogHeader {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 38px;
+  gap: 12px;
+  align-items: center;
+}
+.dialogHeader img {
+  border-radius: 13px;
+}
+.dialogHeader button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #eedff7;
+  color: #774390;
+  width: 38px;
+  height: 38px;
+}
+.dialog h2 {
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 22px 0 8px;
+}
+.dialogHeading > span {
+  font-size: 18px;
+  color: #583168;
+  font-weight: 600;
+}
+.dialog p {
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #8a7097;
+}
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 20px 0;
+}
+.platforms button {
+  padding: 9px 11px;
+  border: 1px solid #dfc8eb;
+  border-radius: 15px;
+  background: white;
+  font: inherit;
+  font-size: 12px;
+  color: #826092;
+}
+.platforms button[aria-pressed='true'] {
+  background: #8650aa;
+  border-color: #8650aa;
+  color: white;
+}
+.dialog ol {
+  text-align: left;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.dialog li {
+  padding-left: 3px;
+  margin: 12px 0;
+}
+.dialog .note {
+  font-size: 11px;
+}
+@media (max-width: 480px) {
+  .card {
+    gap: 10px;
+    padding: 12px;
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+  .dialog {
+    padding: 20px;
+  }
+  .dialog h2 {
+    font-size: 18px;
+  }
+  .dialogHeader {
+    grid-template-columns: 44px minmax(0, 1fr) 32px;
+    gap: 10px;
+  }
+  .dialogHeader img {
+    width: 44px;
+    height: 44px;
+  }
+  .dialogHeader button {
+    width: 32px;
+    height: 32px;
+  }
+  .dialog > .button {
+    width: 100%;
+  }
+}

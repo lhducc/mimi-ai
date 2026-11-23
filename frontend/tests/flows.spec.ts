@@ -53,13 +53,13 @@ test('demo conversation returns usable movie choices and food cart computes quan
   page,
 }) => {
   await page.goto('/#voice')
-  await page.getByRole('button', { name: 'Tìm 5 ghế liền nhau cho nhóm mình' }).click()
-  await expect(page.getByRole('button', { name: 'Chọn rạp và suất chiếu' })).toBeVisible()
+  await page.getByRole('button', { name: 'Một buổi hẹn cho cả nhóm' }).click()
+  await expect(page.getByRole('heading', { name: 'Một bộ phim hợp với bạn' })).toBeVisible()
   await page.screenshot({ path: '../artifacts/ui/voice-desktop.png' })
-  await page.getByRole('button', { name: 'Chọn rạp và suất chiếu' }).click()
+  await page.getByRole('button', { name: 'Tự đặt vé' }).click()
   await expect(page.getByRole('heading', { name: 'Một chiếc hẹn với điện ảnh' })).toBeVisible()
   await page.goto('/#food')
-  await page.getByRole('button', { name: 'Highlands', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Highlands Coffee', exact: true })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Burger bò phô mai' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Thêm Phin sữa đá', exact: true }).click()
   await page.getByRole('button', { name: 'Thêm Phin sữa đá', exact: true }).click()

@@ -1,0 +1,33 @@
+{
+  "tool": "built-in imagegen",
+  "base": {
+    "file": "frontend/src/shared/assets/mascot/voice/mimi-call-idle.png",
+    "references": [
+      "frontend/src/shared/assets/mascot/mimi-listening.png",
+      "frontend/src/shared/assets/mascot/mimi-companion.png"
+    ],
+    "prompt": "Use case: identity-preserve. Asset type: transparent PNG mascot for MiMi Voice/Calling. Reference images are identity references, not pose targets. Create ONE new calm neutral call-presence portrait of exactly the same MiMi character. Preserve recognizable pink-purple bob haircut, huge violet eyes, pink cheeks, white headphones with cyan glowing cat ears and pink earcups bearing white M, white/pink outfit with M chest emblem, subtle iridescent cape. Soft glossy 3D toy material and gentle lavender studio light as in reference. Waist-up front-facing, eye-level camera, head upright, direct warm eye contact, tiny closed-mouth smile, shoulders relaxed, BOTH HANDS resting low naturally in front of torso, no hand raised, no pointing, no waving. Quiet attentive person at the other end of a call, not advertising or presenting. Square canvas; ears top at 10%, waist bottom at 90%, head centred x50 y39%, entire shoulders/hands visible within generous margins, transparent alpha background, no platform, no orbit, no particles, no UI, no extra text. Keep this framing consistent for a later five-state asset family."
+  },
+  "variants": [
+    {
+      "file": "frontend/src/shared/assets/mascot/voice/mimi-call-listening.png",
+      "reference": "E:/mimi-agent/frontend/src/shared/assets/mascot/voice/mimi-call-idle.png",
+      "prompt": "Use case: identity-preserve. Edit the reference MiMi neutral call portrait into ONE new state of the same Voice/Calling asset family. Keep EXACT same character, front camera, head/body size, ear positions, waist-up framing, transparent square canvas and margins, pink-purple bob hair, violet eyes, white headphones/cyan cat ears/pink M earcups, M chest outfit, iridescent cape, glossy soft 3D material and lavender studio light. No new accessories, no background, no orbit, no UI or lettering except the existing M emblems. Keep a quiet companion-call mood, never broad advertising smile or exaggerated gestures. State change: LISTENING: head tilted only about 7 degrees, eyes attentive towards viewer, eyebrows softly lifted with interest, lips gently closed, hands stay resting low together as in the reference. Do not touch headphones, do not point. The small tilt is the only silhouette change; retain reference scale and composition. True transparent background."
+    },
+    {
+      "file": "frontend/src/shared/assets/mascot/voice/mimi-call-thinking.png",
+      "reference": "E:/mimi-agent/frontend/src/shared/assets/mascot/voice/mimi-call-idle.png",
+      "prompt": "Use case: identity-preserve. Edit the reference MiMi neutral call portrait into ONE new state of the same Voice/Calling asset family. Keep EXACT same character, front camera, head/body size, ear positions, waist-up framing, transparent square canvas and margins, pink-purple bob hair, violet eyes, white headphones/cyan cat ears/pink M earcups, M chest outfit, iridescent cape, glossy soft 3D material and lavender studio light. No new accessories, no background, no orbit, no UI or lettering except the existing M emblems. Keep a quiet companion-call mood, never broad advertising smile or exaggerated gestures. State change: THINKING: keep head nearly upright, gaze looks slightly upward to viewer-right, eyebrows subtly curious, mouth small and softly pursed, one hand gently touches under chin while other rests low. Not confused or worried. Keep ear tips/head scale at exact same position as reference, torso unchanged. True transparent background."
+    },
+    {
+      "file": "frontend/src/shared/assets/mascot/voice/mimi-call-suggesting.png",
+      "reference": "E:/mimi-agent/frontend/src/shared/assets/mascot/voice/mimi-call-idle.png",
+      "prompt": "Use case: identity-preserve. Edit the reference MiMi neutral call portrait into ONE new state of the same Voice/Calling asset family. Keep EXACT same character, front camera, head/body size, ear positions, waist-up framing, transparent square canvas and margins, pink-purple bob hair, violet eyes, white headphones/cyan cat ears/pink M earcups, M chest outfit, iridescent cape, glossy soft 3D material and lavender studio light. No new accessories, no background, no orbit, no UI or lettering except the existing M emblems. Keep a quiet companion-call mood, never broad advertising smile or exaggerated gestures. State change: SUGGESTING: head stays upright in same front framing, eyes glance slightly towards viewer-RIGHT where the task UI sits, small friendly speaking smile with lips slightly parted, the hand on viewer-RIGHT makes a small relaxed open-palm invitation at lower chest height towards viewer-RIGHT, elbow close to body; other hand rests low. No pointing finger, no outstretched arm, no wide open mouth. Whole hand visible within canvas. This is a gentle suggestion to a companion, not a presenter. True transparent background."
+    },
+    {
+      "file": "frontend/src/shared/assets/mascot/voice/mimi-call-waiting.png",
+      "reference": "E:/mimi-agent/frontend/src/shared/assets/mascot/voice/mimi-call-idle.png",
+      "prompt": "Use case: identity-preserve. Edit the reference MiMi neutral call portrait into ONE new state of the same Voice/Calling asset family. Keep EXACT same character, front camera, head/body size, ear positions, waist-up framing, transparent square canvas and margins, pink-purple bob hair, violet eyes, white headphones/cyan cat ears/pink M earcups, M chest outfit, iridescent cape, glossy soft 3D material and lavender studio light. No new accessories, no background, no orbit, no UI or lettering except the existing M emblems. Keep a quiet companion-call mood, never broad advertising smile or exaggerated gestures. State change: AWAITING USER CONFIRMATION: same upright head, hands gently resting together low in front of body as in neutral reference, closed-mouth reassuring small smile, softly relaxed eyebrows, eyes glance a little down toward viewer-RIGHT to acknowledge the selection on screen. Patient, calm and unhurried; do not close eyes, do not look sad, do not point or raise hand, do not clap. Keep exact reference ear/head/torso registration and size. True transparent background."
+    }
+  ]
+}

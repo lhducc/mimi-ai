@@ -118,3 +118,101 @@ Chưa có backend, đăng nhập thật, AI voice, API MoMo/Cinestar/nhà hàng,
 Poster phim là artwork tham chiếu từ TMDB image CDN, không phải sản phẩm do đội tạo. Danh mục nguồn và prompt đầy đủ trong [assets.md](assets.md). Ảnh UI tham chiếu do người dùng cung cấp đã lưu tại `references/`. Không có tên thương hiệu mới được tạo hoặc số liệu khách hàng/testimonial giả.
 
 Ảnh kết quả: `artifacts/ui/home-desktop-viewport.png`, `home-mobile-viewport.png`, `voice-desktop.png`, `seats-desktop.png`, `seats-mobile.png`.
+
+### 2026-11-23 — Voice/Calling: workspace tác vụ theo ngữ cảnh (chờ duyệt local)
+
+Giữ hướng UI MiMi và các luồng truyền thống. Thay trang Voice dạng mascot cạnh chat bằng workspace điện ảnh: chọn phim → rạp/suất → ghế → xem lại. Transcript thu gọn, mở khi cần. Mascot nghe/suy nghĩ/hướng dẫn phản ánh trạng thái; desktop chia cột theo tác vụ, mobile dùng dải trạng thái gọn. Nội dung tác vụ cuộn riêng, ô nhập và nút gọi nằm ngoài vùng cuộn, CTA sau thông tin cần kiểm tra. Đã sửa grid track làm ô nhập bị cắt ở desktop thấp.
+
+Booking là nguồn dữ liệu dùng chung với luồng truyền thống. Bước tác vụ và số người giữ trong app session. Reload giữ booking local và có nút tiếp tục lựa chọn ghế; không hứa lưu toàn bộ hội thoại qua reload. Đổi phim/rạp/suất bỏ ghế cũ. Ngắt xử lý hủy phản hồi đang chờ. Yêu cầu ngoài tập câu demo trả hướng dẫn, không giả vờ hoàn thành. Chi tiết phạm vi và hành vi: [voice-interaction.md](voice-interaction.md).
+
+Kiểm tra: npm run check đạt (typecheck, lint, production build); 14 bài Playwright frontend đạt, gồm 3 bài mới cho đồng bộ touch/câu lệnh demo, đổi suất/xóa ghế cũ, chuyển luồng và xác nhận, ngắt xử lý, yêu cầu ngoài phạm vi, responsive. Kiểm tra bổ sung reload/tiếp tục lựa chọn trong bài Voice. Máy chủ QA dùng cổng 5198; config override tạm trong artifacts/local vì cổng dev 5173 không phản hồi ở môi trường chạy này. Không thay cấu hình kiểm thử chính.
+
+Ảnh sau khi tải font/asset và reduced motion: artifacts/ui/voice-new-welcome-{1440,1366,390,320}.png, voice-new-seats-{1440,1366,390,320}.png, voice-new-review-{1440,1366,390,320}.png. Kích thước tương ứng 1440×900, 1366×768, 390×844, 320×640. Đã xem ảnh welcome desktop/mobile, ghế desktop/320 và review mobile; kiểm tra ô nhập/nút kết thúc cuộc gọi và CTA truy cập được, vùng ghế cuộn ngang riêng. Bài hồi quy hiện có còn kiểm tra các route ở 1024/768. Không chạy lại toàn bộ taste gate hoặc chứng nhận accessibility/performance đầy đủ; quy tắc landing page không áp vào workspace ứng dụng.
+
+Assets: tái sử dụng mascot listening/thinking/companion và poster demo có sẵn; chưa có thiếu hụt artwork cụ thể nên chưa tạo ảnh mới. Không thay artwork gốc. Không áp dụng ponytail. Chưa deploy; bố cục này đang chờ người dùng kiểm duyệt. Voice/Calling, AI, dữ liệu ghế và thanh toán vẫn là demo; chưa sử dụng micro, phát giọng nói hoặc giữ chỗ thật.
+
+### 2026-11-23 — Căn giữa tác vụ trong Voice, giảm cuộn desktop
+
+Người dùng duyệt hướng Voice workspace và yêu cầu phần tác vụ ở ô bên phải hiện tại trung tâm, giảm nhu cầu cuộn. Nội dung tác vụ dùng auto margin trong flex column: căn giữa khi đủ chỗ, trở về bố cục cuộn bình thường khi dài. Thu gọn khoảng cách và lời dẫn; tiến trình và transcript nằm ngoài khối tác vụ. Khi đủ rộng (workspace từ 650px), phim chia ba cột, bước ghế dùng thông tin/phần chọn số người/tổng tiền/CTA cạnh sơ đồ. Không thu nhỏ ghế hay toàn bộ UI. Trên mobile giữ bố cục dọc và cuộn đầy đủ. Khi đổi bước, scrollTop được đặt lại; chọn/bỏ ghế không tự kéo trang. Không sticky CTA.
+
+Kiểm tra: 3 bài Playwright Voice đạt ở 1440×900, 1366×768, 390×844, 320×640; bổ sung xác nhận hàng ghế A1/F10 và CTA đều trong viewport trước khi cuộn ở hai kích thước desktop, vùng nội dung không có overflow dọc khi chọn ghế. Đã xem ảnh ghế desktop 1440/1366, welcome mobile390 và review mobile320. Các ảnh artifacts/ui/voice-new-*.png được chụp lại với reduced motion sau khi tải font/asset. npm run check gồm typecheck/lint/build đạt. Không chạy lại toàn bộ taste gate; chưa xác nhận mọi nội dung dài hoặc mức zoom đều vừa một khung. Transcript mở và nội dung dài vẫn được cuộn. Chỉ làm local, chưa deploy.
+
+### 2026-11-23 — Bộ mascot riêng cho Voice/Calling
+
+Theo feedback người dùng, pose chỉ tay/cười lớn không phù hợp để hiện diện suốt phiên gọi. Tạo bộ 5 PNG nền trong suốt bằng built-in imagegen: idle, listening, thinking, suggesting, waiting. Giữ nhận diện MiMi từ hai ảnh tham chiếu sẵn có; dùng neutral mới làm tham chiếu thống nhất cho bốn trạng thái còn lại. File tại frontend/src/shared/assets/mascot/voice/, prompt và nguồn trong voice-asset-prompts.json; ảnh gốc không thay thế.
+
+Đã lắp bộ mới vào riêng VoicePage qua Mascot; không đổi mascot các màn khác. Ưu tiên pending thinking, mic bật listening, welcome idle, movies suggesting, các bước chọn suất/ghế/xem lại waiting. Thay nhãn chờ cho phù hợp. Pose suggesting mở tay về bên phải, không chỉ ngược phía workspace. Ảnh tĩnh theo trạng thái demo, chưa có animation/lip-sync hay voice thật.
+
+Kiểm tra: xác nhận cả 5 file RGBA 1254×1254 có alpha 0–255; xem preview trên nền lavender và render local desktop/mobile sau khi tải ảnh/font với reduced motion. Ảnh artifacts/ui/voice-call-assets-preview.png, voice-call-idle-desktop.png, voice-call-listening-desktop.png, voice-call-suggesting-desktop.png, voice-call-suggesting-mobile.png. Đã xem cả bộ và ảnh desktop/mobile; mép alpha hiển thị sạch trên nền app. npm run check đạt và 3 bài kiểm tra Voice hiện có đạt (luồng, ngắt xử lý, responsive 1440×900/1366×768/390×844/320×640). Chưa chạy lại toàn bộ taste gate hoặc đo performance riêng; mỗi PNG khoảng 1.2–1.3 MB. Bộ artwork mới chờ duyệt; chưa deploy.
+
+### 2026-11-23 — Phản hồi thu nhận lời nói thay khẩu hiệu trong phiên gọi
+
+Bỏ khẩu hiệu và lời dẫn cố định ở cột mascot. Thay bằng VoiceCapture: sóng âm theo trạng thái, nội dung nhập được phản ánh ngay, câu nói mẫu xuất hiện dần từng từ khi người dùng chủ động thử. Có nút Dùng câu này để đưa câu đã mô phỏng sang tác vụ; không tự gửi khi chữ chưa hoàn tất. Tắt mic hủy tiến trình mẫu và xóa chữ mô phỏng; timer được dọn khi rời component. Ghi rõ mô phỏng và chưa dùng micro/nhận giọng nói thật. Reduced motion giữ trạng thái tĩnh, không tắt nội dung thu nhận.
+
+Sửa nguyên nhân ảnh mascot che vùng ghi nhận: khung ảnh vuông có kích thước rõ, ảnh absolute nằm trong khung, không tràn theo chiều cao nội tại; vùng thu nhận ở flow riêng sau ảnh. Mobile đặt ảnh cạnh vùng thu nhận, điều khiển gọi bên dưới. Desktop thấp/nội dung dài được cuộn an toàn trong cột mascot. Không thêm artwork hoặc backend.
+
+Kiểm tra: npm run check đạt. Bổ sung kiểm tra chữ mẫu, tắt mic, phản ánh nội dung nhập và hình mascot không giao nhau với vùng thu nhận ở 1440×900/1366×768/390×844/320×640. Đã xem ảnh artifacts/ui/voice-capture-1366.png và voice-capture-390.png/320.png sau khi font/asset tải, reduced motion. Phát hiện thêm dao động hover của CTA khi chuột ở mép nút trên màn nhỏ; tắt hover translate trong reduced motion của phiên Voice. Taste gate đầy đủ chưa chạy lại; Voice realtime vẫn chưa tích hợp. Chưa deploy.
+
+Kết quả cuối cho cập nhật thu nhận: 4 bài Playwright Voice đạt, gồm bài mới cho chữ xuất hiện từng phần, hủy khi tắt mic, nội dung nhập và không chồng vùng ảnh/thu nhận. Các ảnh voice-capture-*.png được chụp lại với sóng âm mobile. Chỉ kiểm tra tập câu mẫu, không kiểm thử STT hoặc audio thật.
+
+### 2026-11-23 — Bật mic không làm tăng chiều cao cột phiên gọi
+
+Theo feedback mới nhất, bỏ cụm Thử lời nói mẫu/Dùng câu này và dòng giải thích đi kèm. Xóa luôn timer/câu nhận dạng giả và callback không còn dùng. VoiceCapture giữ sóng âm, nhãn mô phỏng và nội dung nhập; chưa nhận lời nói thật. Bật/tắt mic chỉ thay trạng thái, không thêm hàng UI. Dành sẵn hàng sóng âm/nhãn/chữ (desktop 36/18/64px, mobile 24/14/40px); nội dung dài cuộn riêng trong vùng chữ có thể focus bằng bàn phím. Rút gọn thông báo demo còn một chỗ. Điều chỉnh padding/kích thước artwork trong khung riêng và khoảng cách điều khiển để không tràn ở kích thước kiểm tra, không dùng scale/zoom toàn giao diện.
+
+Kiểm tra: npm run check đạt; 4 bài Playwright Voice đạt. Bài kiểm tra cập nhật so chiều cao cột trước/sau bật mic, kiểm tra scrollHeight không vượt clientHeight với chuỗi nhập dài, ô nhập/nút kết thúc luôn hiện tại 1440×900, 1366×768, 1024×768, 390×844, 320×640. Đã xem ảnh artifacts/ui/voice-mic-fit-1366.png, voice-mic-fit-320.png và voice-mic-fit-long-1024.png sau khi tải ảnh/font, reduced motion. Không chạy toàn bộ taste gate; chưa deploy. Ghi chú mô phỏng chữ từng phần ở mục trước là lịch sử và không còn mô tả UI mới.
+
+### 2026-11-23 — Tạo lại bộ mascot Calling v2 theo năng lượng MiMi gốc
+
+Người dùng thấy bộ v1 quá hiền và thiếu năng lượng so với sheet biểu cảm gốc. Tạo đủ năm PNG v2 bằng built-in imagegen, dùng trực tiếp sheet người dùng gửi làm tham chiếu. Giữ bộ cũ, lưu file mới tên -v2.png trong shared/assets/mascot/voice; cập nhật import và alt trong Brand.tsx. Khung và logic trạng thái của Voice không đổi. Giao diện vẫn dùng ảnh trong khung riêng, không phóng tràn ra sóng âm hoặc điều khiển.
+
+Bộ mới dùng toàn thân bay nhẹ/chéo tự nhiên, mắt sáng, miệng cười rõ, dáng nghe tò mò và gợi ý hào hứng. Waiting vẫn có năng lượng nhưng không giục xác nhận. Source và prompts: voice-asset-v2-prompts.json; reference lưu trong references/voice-energy-reference.png.
+
+Kiểm tra: xác nhận cả 5 ảnh RGBA 1254×1254, alpha 0–255; xem preview cả bộ trên nền lavender, render idle/listening/suggesting desktop và suggesting mobile, sau khi tải ảnh/font với reduced motion. Ảnh artifacts/ui/voice-call-v2-assets-preview.png và voice-call-v2-*-desktop/mobile.png. npm run check đạt; 4 bài Playwright Voice đạt, gồm kiểm tra mic không tràn ở 1440×900, 1366×768, 1024×768, 390×844 và 320×640. Không chạy lại toàn bộ taste gate; chưa deploy. Artwork v2 đang chờ người dùng duyệt.
+
+### 2026-11-23 — Icon mobile/favicons v2 và lối cài PWA trên landing
+
+Xuất lại từ artwork app icon gốc, giữ nhân vật và ảnh nguồn: crop bỏ khoảng trống ngoài tile, bỏ padding tím bổ sung của preset cũ. PNG any/maskable/Apple dùng artwork đầy khung; favicon có crop gần mặt/tai nghe với ICO đa cỡ 16/32/48/64 và PNG 16/32. Script tái xuất frontend/scripts/export_icons.py (Pillow), thay preset pwa-assets.config.mjs. Chỉ xuất tài nguyên kỹ thuật, không tạo lại artwork bằng AI. Head dùng favicon URL mới và version query cho icon cài; Workbox precache icons và chuẩn hóa query v để mở offline.
+
+Landing thêm thẻ MiMi ngay trên màn hình chính dưới CTA hero. Cài MiMi chỉ xuất hiện khi có beforeinstallprompt; thao tác người dùng mở prompt thật. Khi chưa có prompt, hiện Cách cài MiMi với dialog hướng dẫn iPhone/iPad, Android, desktop. Native dialog xử lý focus/Escape, cuộn màn nhỏ. Đã cài/standalone đổi thành Mở MiMi; từ chối hoặc prompt lỗi không báo cài thành công. Không thể tự bật hộp cài native trên iOS; dùng Share/Add to Home Screen. Nguồn kỹ thuật trong docs/pwa.md.
+
+Kiểm tra: npm run check đạt. Ba bài mới cho prompt accepted/dismissed (sự kiện giả trong kiểm thử), appinstalled, lỗi prompt, standalone và hướng dẫn từng nền tảng/focus/320px đạt; 2 bài landing hiện có đạt. Hai bài production PWA đạt trên preview local4198, gồm manifest/kích thước icon/installability Chrome và worker/offline mở app. Đã xem ảnh icon ở 16/32px và mặt nạ tròn/bo góc (artifacts/ui/pwa-icons-v2-preview.png), landing desktop1366/mobile390 và guide320. Ảnh guide/card tại artifacts/ui/pwa-install-*.png; reduced motion và chờ font/ảnh visible tải xong. Không cài thử trên iPhone/Android vật lý, không tuyên bố native install hoàn tất từ synthetic event. Toàn bộ taste gate chưa chạy lại. Chưa deploy; icon đang cài từ bản online cũ chưa nhận thay đổi local này.
+
+Kết quả hồi quy cuối: toàn bộ 18 bài frontend đạt (bao gồm 3 bài install mới); 2 bài PWA production cũng đạt. Link duyệt UI local: http://127.0.0.1:5198/#landing ; production preview kiểm tra PWA tại http://127.0.0.1:4198/ . Chưa phát hành online.
+
+### 2026-11-23 — Calling v3 nửa người, khôi phục card mobile được chọn
+
+Tạo đủ 5 PNG v3 bằng built-in imagegen theo ảnh nửa người và card tím người dùng gửi; thay import Calling sang -v3.png, giữ nguyên file v1/v2. Pose ba phần tư, mặt lớn, đầu nghiêng và cử chỉ tay gọn, giữ nét vui vẻ. Prompt và source: voice-asset-v3-prompts.json; reference: references/voice-mobile-card-approved.png.
+
+Desktop giữ bố cục workspace và trạng thái thu nhận đã duyệt, chỉ thay artwork. Mobile tách thành card gọi tím gradient bo góc/viền trắng: dòng Phiên trải nghiệm và icon tai nghe, badge sóng âm phía trên, mascot 112px (94px ở 320px) trong vòng sáng bên trái, lời mời hoặc nội dung thu nhận bên phải, hai nút mic/kết thúc bên dưới chữ, ghi chú demo ở chân card. Workspace tác vụ động vẫn bên dưới, có lối Tự đặt vé. Nút mic có thể hủy xử lý pending trước khi đổi trạng thái; nút ngắt riêng vẫn có trên desktop. Câu dài cuộn trong vùng chữ, không đẩy nút gọi. Không phục hồi các lời mẫu hoặc backend.
+
+Kiểm tra: 5 ảnh RGBA 1254×1254 có alpha 0–255; xem preview cả bộ trên nền lavender và app desktop/mobile. Đã chụp lại desktop sau decode/paint ảnh hoàn tất để tránh khung trắng do decoding async, không dùng ảnh giữa trạng thái tải làm kết luận QA. Ảnh artifacts/ui/voice-call-v3-assets-preview.png, voice-call-v3-idle-desktop.png, voice-call-v3-suggesting-mobile.png, voice-mic-fit-{1366,390,320}.png. Font/asset tải xong, reduced motion. npm run check đạt. 6 bài Voice/viewport đạt: luồng, ngắt xử lý, trạng thái mic/chuỗi nhập dài, card không tràn, mascot mobile >=90px nằm bên trái nút gọi, CTA/ô nhập và điều hướng truy cập được tại 1440×900,1366×768,1024×768,390×844,320×640; bộ viewport còn có 768×1024. Không chạy lại toàn bộ taste gate. Chưa deploy; bộ nửa người mới chờ duyệt.
+
+### 2026-11-23 — Sửa vị trí và căn lề thẻ/hướng dẫn cài PWA
+
+Theo feedback người dùng, chuyển thẻ cài ra khỏi heroCopy thành hàng riêng bên dưới mascot (desktop cột phải, mobile dưới toàn bộ hình và bong bóng thoại). Dùng grid icon 48px + nội dung + CTA; mobile CTA nằm hàng sau theo mép nội dung, bỏ margin-left dùng để bù vị trí trước đây. Căn trái rõ ràng, không kế thừa text-align:center của hero mobile.
+
+Hộp hướng dẫn đặt icon, tên MiMi và tiêu đề thành cùng hàng với nút đóng. Tiêu đề/mô tả/các bước/ghi chú căn trái; ở màn nhỏ nút dùng web rộng theo hộp. Giữ nguyên logic cài, native dialog/focus/Escape và các hướng dẫn nền tảng.
+
+Kiểm tra: npm run check đạt; 5 bài landing và install đạt, gồm hướng dẫn/CTA/focus ở 1440×900,1366×768,390×844,320×640; test landing còn kiểm tra1024/768. Đã xem ảnh artifacts/ui/pwa-install-landing-390.png, pwa-install-landing-1366.png và pwa-install-guide-320.png sau font/ảnh tải, reduced motion. Nội dung dài vẫn cuộn đầy đủ. Không chạy lại toàn bộ taste gate. Chưa deploy.
+
+### 2026-11-23 — Tách module thương hiệu Jollibee / Highlands
+
+Theo phạm vi người dùng chốt, thay Đặt món ăn → Jollibee và Cà phê & trà → Highlands trên home, giữ Vé xem phim. Hai icon PNG 3D mềm tạo bằng built-in imagegen theo logo trong ảnh MoMo người dùng cung cấp, giữ đỏ/trắng và nét thương hiệu, thêm viền lavender. Source/prompt: partner-module-prompts.json, ảnh tham chiếu references/partner-ecosystem-reference.png, file shared/assets/partners/{jollibee,highlands}-module.png.
+
+Jollibee là route riêng với trạng thái Đang phát triển, chưa có menu/đặt món; có lối đi tiếp Highlands hoặc vé phim. Highlands là menu đồ uống demo; bỏ filter Tất cả/Jollibee và món burger/combo khỏi catalog đặt demo. #food cũ vẫn mở Highlands. Cập nhật companion, landing và lối vào từ thư viện. Giỏ cũ có burger/combo không tính vào tổng/đơn Highlands; lịch sử demo cũ không bị xóa. Voice gặp yêu cầu Jollibee trả đúng trạng thái đang phát triển. Không thêm backend hoặc API thật.
+
+Mục đích Jollibee thể hiện định hướng mở rộng sản phẩm; phạm vi dự kiến xin API vẫn vé phim và Highlands, được ghi tại docs/partner-modules.md. Không đưa nội dung xin API/thể lệ vào flow người dùng, không giả vờ đã có kết nối hay hợp tác thật. Không gửi email trong tác vụ này.
+
+Kiểm tra: npm run check đạt; toàn bộ 20 bài frontend hồi quy đạt. Sau chỉnh banner Highlands không đè logo/chữ, chạy lại 2 bài module cũng đạt. Test kiểm tra route home→Jollibee developing→Highlands, không có hành động thêm burger, tổng giỏ cũ chỉ tính Highlands, #food alias, không tràn ngang và CTA truy cập được tại1440×900,1366×768,390×844,320×640. Đã xem ảnh artifacts/ui/partner-home-390.png, partner-jollibee-{1440,320}.png, partner-highlands-{1440,320}.png; font/asset tải xong, reduced motion. Hai file logo RGBA1254×1254. Chưa chạy lại toàn bộ taste gate; chưa deploy. Highlands và vé phim vẫn là UI demo, không có giao dịch thật.
+
+### 2026-11-23 — Cân lại nút cài và header dialog
+
+Theo feedback mới nhất, thẻ PWA dùng grid hai cột cho icon/nội dung và CTA rộng toàn hàng phía dưới, cùng lề trong; bỏ nút dạng pill thụt theo cột chữ. Dialog có hàng nhận diện riêng: icon, tên MiMi và nút đóng; tiêu đề chuyển xuống dòng riêng căn trái, không ép icon đứng giữa khối tên/tiêu đề nhiều dòng. Giữ vị trí thẻ dưới mascot và toàn bộ logic cài.
+
+Kiểm tra npm run check đạt; 5 bài landing/install đạt. Đã xem render card390 và guide320 trong artifacts/ui/pwa-install-{landing,guide}-*.png, chờ font/ảnh và reduced motion; dialog cuộn được, Escape/focus/CTA truy cập được. Không thêm test sao chép markup. Không chạy lại full taste gate; chưa deploy.
+
+### 2026-11-23 — Dọn dự án sau khi người dùng chốt toàn bộ UI
+
+Giữ giao diện và nghiệp vụ demo đã duyệt. Xóa 23 file không còn dùng (khoảng 12,7 MB): 10 PNG Calling v1/v2, burger-duo và 12 .gitkeep frontend; bỏ các thư mục rỗng tương ứng. Giữ backend/.gitkeep. Bỏ nhánh ProductArt burger/burgerDuo, hai icon không có nơi dùng và 127 selector CSS của luồng voice/chat cũ; gỡ 39 khai báo đã bị cùng selector/context phía sau ghi đè. Dependency hiện tại đều có nơi dùng nên không gỡ. Cập nhật README và danh mục asset cho đúng cấu trúc hiện tại. Không xóa artwork nguồn, sheet gốc hoặc prompt lịch sử cần cho tái xuất/tham chiếu.
+
+Kiểm tra: npm run check đạt; 20 bài frontend và 2 bài PWA production đạt. Đối chiếu trước/sau 12 màn ở 1440×900 và 390×844 (home, voice, cinema, seats, checkout, Highlands, Jollibee, profile, tickets, history, landing, login), chờ font/ảnh và reduced motion. Snapshot geometry/computed style đã chọn không ghi nhận thay đổi ở cả 24 trường hợp; đã xem render mobile và các vùng pixel khác nhau trên desktop, không thấy thay đổi bố cục/nội dung. Có khác biệt raster/paint cục bộ nên không tuyên bố ảnh pixel-identical. Screenshot: artifacts/ui/cleanup-{before,after}-*.png; kết quả đối chiếu: artifacts/local/cleanup-visual-comparison.json. Không chạy/chứng nhận toàn bộ taste gate; chưa deploy.
