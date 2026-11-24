@@ -23,7 +23,6 @@
   outline: 3px solid #ab69ce;
   outline-offset: 3px;
 }
-.intro,
 .hint {
   color: #796484;
   font-size: 13px;
@@ -558,9 +557,6 @@
   }
   .review h3 {
     font-size: 22px;
-  }
-  .intro {
-    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

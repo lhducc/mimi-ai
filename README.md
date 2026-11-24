@@ -74,6 +74,8 @@ Khi làm giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-standard.md)
 
 ## Phạm vi hiện tại
 
+- Plan 2: danh mục 14 dịch vụ theo ảnh tham chiếu; ưu tiên sandbox vé phim → vé xe → Highlands → Jollibee. Hiện chỉ cập nhật frontend, chưa dựng các sandbox. Mười dịch vụ ngoài kế hoạch ghi Đang phát triển; vé xe/Jollibee ghi Sắp có. Xem [phạm vi module](docs/partner-modules.md). Icon dịch vụ bổ sung được tạo bằng built-in imagegen theo brief người dùng và artwork MiMi hiện có; dùng minh họa concept cuộc thi, không phải asset chính thức hay xác nhận hợp tác. Nguồn/tham chiếu/prompt: [danh mục asset](docs/design/assets.md), [prompt đầy đủ](docs/design/service-module-prompts.json). Chưa có xác nhận quyền sử dụng nhãn hiệu từ chủ sở hữu; cần rà quyền trước khi phát hành ngoài phạm vi concept.
+
 - UI responsive theo nhận diện riêng MiMi: logo/mascot gốc, hình 3D, lavender/hồng, kính mờ, desktop sidebar và mobile bottom navigation.
 - App shell giữ điều hướng/header trong khung ở zoom 100%; nội dung cuộn theo nhu cầu từng màn. Voice và màn chờ thanh toán ưu tiên vừa khung khi đủ không gian; biểu mẫu và danh sách không bị ép vừa một màn. Desktop home sắp banner và phim cạnh nhau; transcript cuộn riêng. Không dùng CSS zoom hay scale toàn giao diện.
 - Trang chủ mở được để xem trước. Chọn ghế hoặc lưu đơn cần đăng nhập demo bằng số điện thoại và mã mô phỏng 123456; không SMS, mật khẩu hay OAuth thật.

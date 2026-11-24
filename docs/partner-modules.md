@@ -1,6 +1,16 @@
 
 # Phạm vi các module đối tác trong bản demo
 
+## Plan 2 — cập nhật 24/11/2026
+
+Người dùng chốt thứ tự ưu tiên dựng sandbox: **vé xem phim → vé xe khách → Highlands Coffee → Jollibee**. BTC không cung cấp API/SDK/sandbox; đội tự chuẩn bị dữ liệu mô phỏng và khai báo nguồn, phạm vi, quyền sử dụng trong README. Đây là kế hoạch triển khai, chưa phải bốn sandbox đã hoạt động. Tác vụ hiện tại chỉ cập nhật FE; chưa xây backend hoặc thư viện Dynamic UI mới.
+
+Home hiển thị 14 dịch vụ theo thứ tự ảnh người dùng: Du lịch - Đi lại, Vé máy bay, Vé tàu hỏa, Vé xe khách, Mua vé Metro, Đặt phòng khách sạn, Mua vé xem phim, Vietlott SMS, Mua hộ vé số, Mã thẻ Google Play, App Store Card, Jollibee Vietnam, Highlands Coffee, Starbucks. Thứ tự hiển thị độc lập với thứ tự ưu tiên sandbox.
+
+Mười dịch vụ ngoài phạm vi bốn sandbox có artwork dịu màu và nhãn Đang phát triển, không có hành động đặt dịch vụ. Bốn dịch vụ ưu tiên giữ artwork đủ màu. Vé xe chưa có luồng FE: nhãn Sắp có, bấm hiển thị toast MiMi đúng trạng thái; Jollibee cũng Sắp có và giữ trang đang phát triển hiện tại. Vé phim và Highlands mở các luồng FE mô phỏng đã có. Không thêm chức năng đặt vé xe, menu Jollibee hay tích hợp đối tác thật.
+
+Các quyết định dưới đây là lịch sử trước Plan 2; phạm vi mới ở trên được ưu tiên.
+
 Quyết định sản phẩm ngày 2026-11-23:
 
 | Module | Trạng thái hiện tại | Phạm vi dự kiến |

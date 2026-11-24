@@ -1,5 +1,5 @@
 import { Form } from '@/shared/ui/Form'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useApp } from '@/app/AppContext'
 import { Mascot } from '@/shared/ui/Brand'
 import { Icon } from '@/shared/ui/Icon'
@@ -21,9 +21,37 @@ export function VoicePage() {
   const transcript = useRef<HTMLDialogElement>(null)
   const workspaceScroll = useRef<HTMLDivElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
-  useEffect(() => {
+  const session = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
     if (composerOpen) requestInput.current?.focus({ preventScroll: true })
   }, [composerOpen])
+  useEffect(() => {
+    const viewport = window.visualViewport
+    const shell = session.current?.closest<HTMLElement>('.app-shell')
+    if (!viewport || !shell) return
+    const update = () => {
+      const typing = requestInput.current === document.activeElement
+      const keyboard =
+        typing && window.innerHeight - viewport.height > 120 && window.innerWidth <= 760
+      shell.dataset.keyboardOpen = String(keyboard)
+      shell.style.setProperty('--voice-viewport-height', `${viewport.height}px`)
+      shell.style.setProperty('--voice-viewport-top', `${viewport.offsetTop}px`)
+    }
+    viewport.addEventListener('resize', update)
+    viewport.addEventListener('scroll', update)
+    document.addEventListener('focusin', update)
+    document.addEventListener('focusout', update)
+    update()
+    return () => {
+      viewport.removeEventListener('resize', update)
+      viewport.removeEventListener('scroll', update)
+      document.removeEventListener('focusin', update)
+      document.removeEventListener('focusout', update)
+      delete shell.dataset.keyboardOpen
+      shell.style.removeProperty('--voice-viewport-height')
+      shell.style.removeProperty('--voice-viewport-top')
+    }
+  }, [])
   const previousStep = useRef(task.step)
   useEffect(() => {
     if (previousStep.current === task.step) return
@@ -61,7 +89,7 @@ export function VoicePage() {
       : []),
   ]
   return (
-    <div className={styles.session} data-active={active} data-step={task.step}>
+    <div ref={session} className={styles.session} data-active={active} data-step={task.step}>
       <div className={styles.scroll} ref={workspaceScroll}>
         <header className={styles.header}>
           <span>
@@ -203,11 +231,16 @@ export function VoicePage() {
           </button>
           <button
             className={styles.historyButton}
+            aria-label={`Xem nội dung trao đổi (${messages.length})`}
             onClick={() => transcript.current?.showModal()}
             aria-haspopup="dialog"
           >
             <Icon name="chat" size={17} />
-            <span>Xem nội dung trao đổi ({messages.length})</span>
+            <span className={`${styles.historyLabel} ${styles.historyFull}`}>
+              Xem nội dung trao đổi
+            </span>
+            <span className={`${styles.historyLabel} ${styles.historyShort}`}>Xem trao đổi</span>
+            <span className={styles.historyCount}>({messages.length})</span>
           </button>
         </div>
         <div

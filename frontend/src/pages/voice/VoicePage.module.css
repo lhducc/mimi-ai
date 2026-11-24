@@ -124,6 +124,9 @@
   gap: 10px;
 }
 .callControls button {
+  padding: 0;
+  flex-shrink: 0;
+  appearance: none;
   display: grid;
   place-items: center;
   width: 44px;
@@ -132,6 +135,13 @@
   border-radius: 50%;
   background: #ffffff12;
   color: #fff;
+}
+.callControls button svg {
+  width: 21px;
+  height: 21px;
+  min-width: 21px;
+  max-width: none;
+  flex-shrink: 0;
 }
 .callControls button[aria-pressed='true'] {
   background: #ffffff38;
@@ -590,7 +600,40 @@
 }
 .supportDock .historyButton {
   flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
   margin-left: auto;
+}
+.supportDock .historyButton .historyLabel {
+  min-width: 0;
+  max-width: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.supportDock .historyButton .historyCount {
+  flex-shrink: 0;
+  max-width: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.inputButton {
+  flex-shrink: 0;
+}
+.supportDock .historyButton .historyShort {
+  display: none;
+}
+@media (max-width: 760px) {
+  .supportDock .historyButton .historyFull {
+    display: none;
+  }
+  .supportDock .historyButton .historyShort {
+    display: inline;
+  }
+}
+:global(.page-voice[data-keyboard-open='true']) .supportDock {
+  max-height: none;
+  overflow: visible;
 }
 .inputButton[aria-expanded='true'] {
   background: #efe0f8;
@@ -606,9 +649,7 @@
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition:
-    grid-template-rows 0.2s ease,
-    opacity 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 .composerReveal[data-open='true'] {
   grid-template-rows: 1fr;

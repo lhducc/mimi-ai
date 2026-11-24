@@ -63,7 +63,6 @@
   }
   .primary-button:hover,
   .soft-button:hover,
-  .service-card:hover,
   .movie-card:hover {
     transform: translateY(-2px);
   }

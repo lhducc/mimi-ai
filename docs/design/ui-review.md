@@ -412,3 +412,55 @@ Xóa294 PNG kiểm thử có thể tạo lại trong artifacts/ui, giải phóng
 Chuyển11 file test có chụp ảnh sang helper captureUi; test thường không ghi ảnh, chỉ bật khi MIMI_CAPTURE_UI=1. Giữ script xuất showcase chạy chủ động vì đây là ảnh được landing sử dụng. README và AGENTS.md ghi rõ bật chụp khi rà render và dọn QA sau khi xem, giữ riêng tài liệu tham chiếu/ảnh bàn giao.
 
 Một bài viewport desktop/mobile đã chạy đạt với chụp ảnh tắt; kiểm tra sau test vẫn0 PNG trong artifacts/ui. npm run check đạt. Không thay UI hoặc logic ứng dụng, không chạy lại full suite hoặc tạo ảnh xác minh mới để tránh lưu lại ảnh vừa dọn.
+
+### 2026-11-24 — Danh mục dịch vụ Home theo Plan 2
+
+Theo brief mới, mở rộng Home thành14 dịch vụ theo ảnh người dùng (lưới4 cột, không xếp lại theo ưu tiên). Thứ tự ưu tiên sandbox được ghi trong partner-modules: vé phim → vé xe → Highlands → Jollibee. Bốn dịch vụ ưu tiên đủ màu; mười dịch vụ khác giảm opacity/saturation riêng artwork, tên và nhãn Đang phát triển vẫn rõ, không tạo nút giả. Vé xe/Jollibee Sắp có; vé xe dùng toast MiMi báo chưa hỗ trợ đặt vé, Jollibee giữ route đang phát triển. Vé phim/Highlands giữ luồng FE có sẵn. Chưa dựng sandbox, backend, menu Jollibee hoặc Dynamic UI mới.
+
+Tạo11 icon bằng built-in imagegen theo chất liệu Highlands và dấu hiệu dịch vụ trong ảnh; giữ icon Jollibee/Highlands/vé phim cũ. PNG nguồn và WebP runtime256px giữ tại shared/assets/services;11 WebP tổng153KB, alpha được giữ. Ảnh tham chiếu và prompt được lưu ở docs/design; README khai báo nguồn/phạm vi/tình trạng quyền. ServiceDirectory là component page-local/CSS Module; bỏ CSS danh mục cũ không còn dùng. Desktop Home cho hàng danh mục tăng theo nội dung và cuộn trong main-content, không scale/ép vừa viewport; giữ app shell và phần phim/banner phía dưới truy cập được.
+
+Kiểm tra:6/6 bài service-directory, partner-modules và viewport đạt trên bản cuối. Bao gồm14 mục/10 trạng thái/bốn lối vào ưu tiên, toast vé xe không tạo đơn hoặc chuyển route, cinema/Jollibee/Highlands, dữ liệu giỏ legacy, font/ảnh tải xong, cuộn tới phim/nút và app chrome ở1440×900/1366×768/1024×768/768×1024/390×844/320×640. Bài viewport cũ yêu cầu Home không cuộn đã cập nhật theo danh mục mới; kiểm tra thẻ phim có thể cuộn vào đầy đủ. Đã xem services-asset-review.png, services-1440.png, services-390.png, services-390-top.png và services-320-bottom.png với reduced motion. Đã chụp lại2 showcase Home; không thay4 showcase màn khác. Preview5173 bị chiếm/không phản hồi, kiểm thử dùng config tạm với Vite localhost5180 và Chrome ngoài sandbox, sau đó xóa config tạm. Không chạy full suite/taste gate, benchmark hoặc điện thoại vật lý; không push/deploy.
+
+Kết thúc đợt: npm run check (typecheck, ESLint, production build) đạt sau khi thay import icon sang WebP và cập nhật showcase. git diff --check không có lỗi whitespace. Preview cuối giữ tại localhost5180 để xem lại FE.
+
+### 24/11/2026 — Bỏ heading danh mục và mời khám phá bằng artwork
+
+Theo feedback mới, Home bỏ tiêu đề hiển thị Du lịch & Giải trí; section vẫn có nhãn truy cập Dịch vụ MiMi. Không để lại hàng/khoảng cách của heading. Màn Jollibee đang phát triển thay hai CTA dài bằng hai lựa chọn có artwork Highlands/vé phim cùng tên ngắn; dùng asset hiện có, giữ nút thật với focus/điều hướng. Lời mời: Chờ MiMi thêm chút nha, mình uống cà phê hay xem phim trước nhé? Giữ trạng thái chưa hỗ trợ đặt món. Hai thẻ nằm cạnh nhau cả mobile, trang vẫn cuộn tự nhiên.
+
+Kiểm tra4/4 bài service-directory và partner-modules đạt; kiểm tra hai đường dẫn Highlands/cinema, legacy cart, overflow và cuộn tới đủ hai thẻ ở1440×900/1366×768/390×844/320×640; danh mục còn kiểm tra1024/768. Sau khi thấy ảnh Highlands chưa paint trong screenshot đầu, bổ sung chờ decode ảnh, chạy lại2/2 bài partner đạt. Đã xem ảnh cuối partner-jollibee-actions-1440.png, partner-jollibee-actions-320.png và partner-home-390.png với reduced motion; ảnh/lời mời/nhãn rõ, cả hai lựa chọn không bị bottom nav che khi cuộn tới. Cập nhật showcase Home desktop/mobile và Jollibee. npm run check đạt; không chạy full suite/taste gate/thiết bị vật lý, không thêm backend hoặc tạo ảnh mới bằng imagegen.
+
+### 24/11/2026 — Khung focus vùng cuộn sau khi đóng popup trên PWA
+
+Ảnh iPhone người dùng cho thấy viền tím bao đúng main-content. CSS focus-visible chung áp outline3px lên mọi phần tử, còn main-content có tabindex=-1 và có thể nhận focus từ trình duyệt/khôi phục dialog. Giới hạn outline của riêng vùng cuộn: focus thông thường/được khôi phục không vẽ khung; chỉ hiện khi người dùng chọn skip link Đến nội dung chính (data-skip-focus, xóa khi blur). Không thay focus ring của nút/input/link, không blur sau dialog và không bỏ cơ chế trả focus/trap focus.
+
+Kiểm thử tái hiện activeElement là vùng cuộn trước khi kích hoạt popup (tình huống Safari touch có thể giữ focus ở main thay vì nút); đóng popup bằng nút, xác minh focus trả về main nhưng outline none. Kiểm tra skip link bằng Enter vẫn có khung, Tab tiếp tới control vẫn có outline và xóa cờ skip.2/2 bài dialog-focus và login policy return-focus đạt ở1440×900/390×844, Chrome headless/reduced motion. Đã xem dialog-focus-restored-390.png sau font/ảnh decode: không còn khung tím, nội dung và bottom nav rõ. Đây là tái hiện bằng browser test; chưa xác minh trên iPhone/PWA Safari thật. Không chạy full taste gate hoặc full suite.
+
+Kết thúc đợt sửa focus: npm run check (TypeScript, ESLint, production build) đạt. Config preview tạm đã xóa; không push/deploy.
+
+### 24/11/2026 — Năm tinh chỉnh PWA theo ảnh iPhone
+
+Onboarding địa chỉ: hai nút cùng hàng trên mobile như desktop, grid co theo chiều rộng, nút>=54px, icon mũi tên nhỏ lại trong nút chính. Profile: hai hành động chính sách/xóa cùng hàng, mỗi mục>=44px, không wrap thành hai hàng điều khiển. Calling reset padding/appearance của nút icon, SVG cố định21×21 và không co; giữ artwork/brand. Bộ đếm hội thoại tách thành phần không wrap với số tabular; mobile dùng nhãn ngắn Xem trao đổi, aria-label giữ đầy đủ. Không giảm cỡ chữ toàn giao diện.
+
+Composer: focus bằng layout effect sau commit; mở vùng nhập tức thì, chỉ fade opacity thay vì animate chiều cao trong lúc OS mở bàn phím. Theo dõi visualViewport resize/scroll và focus textarea; chỉ trên mobile khi viewport mất>120px thì khung Calling theo height/offsetTop khả dụng, topbar52px, ẩn nav đáy để không chiếm chỗ phía trên bàn phím. Ô nhập/nút gửi giữ trong flow, task scroll được; listener/attribute/style dọn khi rời trang, viewport/phím trở lại thì nav khôi phục. Không thay permission, không thêm backend/voice thật.
+
+Kiểm tra19/19 bài account + voice-interaction + pwa-polish ban đầu đạt; sau chỉnh nhãn ngắn và tăng độ sâu kịch bản bàn phím,2/2 bài pwa-polish cuối đạt. Chạy lại1 bài form/dialog sau bổ sung kiểm tra hai CTA đều cuộn vào viewport đạt. Phạm vi account/render1440/1366/390/320; Calling đầy đủ các bước chọn rạp/phim/suất/ghế, Enter/IME/draft/focus, dialog, viewport desktop/mobile. Test bổ sung stress bộ đếm999, đo icon>=20px, hai hàng nút, mô phỏng visualViewport420px tại bước chọn ghế ở390/320: textarea và nút gửi nằm trên420px, nav ẩn/khôi phục, Escape giữ focus. Bộ test được sửa để reset phiên giữa hai kích thước, không coi lỗi setup test là lỗi runtime.
+
+Đã xem pwa-privacy-row-390/320.png, pwa-voice-count-390/320.png, pwa-keyboard-viewport-390/320.png, account-onboarding-address-390.png và account-onboarding-actions-320.png sau font/ảnh tải/reduced motion. Chụp lại showcase Voice từ UI thật. npm run check đạt trên code cuối; config preview tạm xóa. Chưa kiểm tra bàn phím native/animation trên iPhone PWA thật, chưa chạy production PWA lifecycle hoặc full taste gate, không push/deploy.
+
+Chốt thêm nút Quay lại mobile: nowrap, icon16px/padding gọn để chữ không tách dòng ở320px. Chạy lại bài account forms/dialog và npm run check sau thay đổi cuối.
+
+### 24/11/2026 — Đổi phía artwork onboarding mobile/PWA
+
+Theo ảnh và yêu cầu mới, card onboarding ở cả hai bước dùng mascot bên trái, lời chào/mô tả bên phải khi viewport<=800px. CSS grid hai cột co giãn thay mascot absolute bên phải; chữ dài tăng chiều cao tự nhiên, không chồng hình. Desktop giữ bố cục hiện tại, không tạo/chỉnh artwork.
+
+Một bài account forms/dialog responsive đạt ở1440/1366/390/320; đã xem account-onboarding-basic-390.png và account-onboarding-address-320.png sau font/ảnh tải, reduced motion. Hai bước cùng hướng ảnh trái/chữ phải, form và CTA vẫn cuộn tới được. npm run check đạt; không kiểm tra trên iPhone vật lý hoặc chạy full taste gate. Config preview tạm đã xóa.
+
+### 24/11/2026 — Rà code thừa sau khi người dùng chốt để chuẩn bị deploy
+
+Rà đồ thị import TS/TSX từ main.tsx và đối chiếu selector CSS Modules với các consumer. Xóa VoiceCapture.tsx và VoiceCapture.module.css vì không còn được import; trạng thái/thu nhận hiện do VoicePage đảm nhiệm. Xóa59 rule CSS không thể khớp markup hiện tại: speech/signature, preview note, dịch vụ/profile giả lập và expansion cũ của landing; nhãn onboarding cũ; intro cinema; hero Highlands cũ. Bỏ selector home data-note đã không còn markup và export thừa của VoiceCompanion (component vẫn dùng nội bộ AppShell). Giữ selector global/tạo động và type contract; không tự gộp cascade responsive đang hoạt động.
+
+Đối chiếu lại không còn module TS/TSX rời đồ thị import trong src (trừ declaration). Giữ PNG nguồn tạo ảnh, sheet/mascot/logo và ảnh tham chiếu đã duyệt: đây là nguồn tái xuất và nhận diện, không xem là asset thừa chỉ vì runtime dùng WebP. Không đổi nghiệp vụ/demo hoặc bố cục đã duyệt. Script rà tạm và config preview tạm đã xóa.
+
+Theo yêu cầu chốt final, xác minh artifacts/ui là thư mục thường nằm trong E:/mimi-agent, rồi xóa106 PNG QA có thể tạo lại (45.558.161 byte, khoảng43,45MiB); giữ public/showcase, docs/design/references và runtime assets. Test cuối không bật capture, sau chạy còn0 PNG trong artifacts/ui.
+
+Kiểm tra cuối: npm run check đạt; toàn bộ44 bài frontend đạt (account/forms, landing/install, partner/service directory, focus, mobile/PWA layout, cinema/seat selection, Calling/Enter/IME/viewport);2 bài PWA production đạt (manifest/iPhone metadata/icon, standalone launch và controlled reload offline). Không có screenshot QA mới. git diff --check không có lỗi whitespace. Không chạy full taste gate hoặc bàn phím Safari trên iPhone vật lý; không push/merge/deploy trong tác vụ dọn code này.

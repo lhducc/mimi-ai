@@ -8,11 +8,14 @@ test('Jollibee is a developing module and Highlands cannot order legacy Jollibee
     localStorage.setItem('mimi.demo.cart', JSON.stringify({ burger: 2, combo: 1, coffee: 1 })),
   )
   await page.goto('/#home')
-  await page.getByRole('button', { name: 'Jollibee', exact: true }).click()
+  await page.getByRole('button', { name: 'Jollibee Vietnam', exact: true }).click()
   await expect(page).toHaveURL(/#jollibee$/)
   await expect(page.getByText('Đang phát triển', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: /Thêm / })).toHaveCount(0)
-  await page.getByRole('button', { name: 'Thử Highlands' }).click()
+  await page.getByRole('button', { name: 'Vé xem phim', exact: true }).click()
+  await expect(page).toHaveURL(/#cinema$/)
+  await page.goto('/#jollibee')
+  await page.getByRole('button', { name: 'Highlands Coffee', exact: true }).click()
   await expect(page).toHaveURL(/#highlands$/)
   await expect(page.getByRole('heading', { name: 'Highlands Coffee', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: /Thêm Burger|Thêm Combo/ })).toHaveCount(0)
@@ -43,15 +46,27 @@ test('brand module routes render and remain usable on desktop/mobile', async ({ 
           })
           .every((img) => img.complete && img.naturalWidth > 0),
       )
+      await page.locator('img').evaluateAll(async (images) => {
+        for (const image of images) image.loading = 'eager'
+        await Promise.all(images.map((image) => image.decode()))
+      })
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       )
       await captureUi(page, { path: `../artifacts/ui/partner-${route}-${width}.png` })
       if (route === 'jollibee') {
-        await page.getByRole('button', { name: 'Thử Highlands' }).scrollIntoViewIfNeeded()
-        await expect(page.getByRole('button', { name: 'Thử Highlands' })).toBeInViewport({
+        await page
+          .getByRole('button', { name: 'Highlands Coffee', exact: true })
+          .scrollIntoViewIfNeeded()
+        await expect(
+          page.getByRole('button', { name: 'Highlands Coffee', exact: true }),
+        ).toBeInViewport({
           ratio: 1,
         })
+        await expect(page.getByRole('button', { name: 'Vé xem phim', exact: true })).toBeInViewport(
+          { ratio: 1 },
+        )
+        await captureUi(page, { path: `../artifacts/ui/partner-jollibee-actions-${width}.png` })
       }
     }
   }

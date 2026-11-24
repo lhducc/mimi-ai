@@ -1,8 +1,9 @@
 import { useApp } from '@/app/AppContext'
-import { Mascot, ProductArt, BrandIllustration } from '@/shared/ui/Brand'
+import { Mascot, BrandIllustration } from '@/shared/ui/Brand'
 import { Icon } from '@/shared/ui/Icon'
 import { movies } from '@/mocks/catalog'
 import { MovieCard } from '@/features/cinema/MovieCard'
+import { ServiceDirectory } from './ServiceDirectory'
 export function HomePage() {
   const { go, profile, setBooking, booking, requireLogin } = useApp()
   return (
@@ -47,28 +48,7 @@ export function HomePage() {
           <Icon name="sparkles" />
         </span>
       </button>
-      <section className="service-section" aria-label="Dịch vụ MiMi">
-        <div className="service-grid">
-          {(
-            [
-              { kind: 'jollibee', title: 'Jollibee', page: 'jollibee' },
-              { kind: 'popcorn', title: 'Vé xem phim', page: 'cinema' },
-              { kind: 'highlands', title: 'Highlands', page: 'highlands' },
-              { kind: 'wallet', title: 'Tiện ích của tôi', page: 'tickets' },
-            ] as const
-          ).map((item) => (
-            <button
-              key={item.kind}
-              aria-label={item.title}
-              className="service-card glass"
-              onClick={() => go(item.page)}
-            >
-              <ProductArt kind={item.kind} />
-              <span>{item.title}</span>
-            </button>
-          ))}
-        </div>
-      </section>
+      <ServiceDirectory />
       <section className="cinema-banner">
         <div>
           <span className="small-label">HẸN NHAU Ở RẠP</span>

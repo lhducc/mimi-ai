@@ -84,7 +84,7 @@ test('app chrome stays in the viewport while only content regions scroll', async
   }
 })
 
-test('desktop home fits its dashboard and mobile retains access to lower content', async ({
+test('expanded home directory scrolls while desktop and mobile retain access to lower content', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -99,10 +99,12 @@ test('desktop home fits its dashboard and mobile retains access to lower content
       await page
         .locator('#main-content')
         .evaluate((element) => element.scrollHeight - element.clientHeight),
-    ).toBeLessThanOrEqual(2)
+    ).toBeGreaterThan(2)
+    await page.getByRole('heading', { name: 'Hôm nay xem gì?' }).scrollIntoViewIfNeeded()
     await expect(page.getByRole('heading', { name: 'Hôm nay xem gì?' })).toBeInViewport({
       ratio: 1,
     })
+    await page.getByRole('button', { name: 'Chọn phim Dune: Phần Hai' }).scrollIntoViewIfNeeded()
     await expect(page.getByRole('button', { name: 'Chọn phim Dune: Phần Hai' })).toBeInViewport({
       ratio: 1,
     })

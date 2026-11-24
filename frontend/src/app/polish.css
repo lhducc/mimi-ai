@@ -141,9 +141,6 @@ legend small,
   .bottom-nav > button.active {
     color: #ba258d;
   }
-  .service-card {
-    font-size: 10px;
-  }
   .cinema-banner h2 {
     max-width: 220px;
   }
@@ -211,9 +208,6 @@ legend small,
   }
   .hero-copy p {
     font-size: 10px;
-  }
-  .service-card {
-    font-size: 9px;
   }
   .cinema-banner .primary-button {
     font-size: 9px;
