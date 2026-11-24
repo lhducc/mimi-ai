@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 // Capture the actual app, never a second implementation of its UI.
 const base = process.env.MIMI_CAPTURE_URL || 'http://127.0.0.1:5176'
+const only = process.env.MIMI_CAPTURE_ONLY?.split(',')
 const output = new URL('../public/showcase/', import.meta.url)
 const originals = new URL('../../artifacts/showcase/', import.meta.url)
 await mkdir(output, { recursive: true })
@@ -16,6 +17,9 @@ const page = await browser.newPage({
 })
 await page.emulateMedia({ reducedMotion: 'reduce' })
 async function ready() {
+  await page.evaluate(() => {
+    for (const image of document.images) image.loading = 'eager'
+  })
   await page.evaluate(() => document.fonts.ready)
   await page.waitForFunction(() =>
     [...document.images].every((img) => img.complete && img.naturalWidth > 0),
@@ -26,6 +30,7 @@ async function ready() {
   })
 }
 async function capture(name, route, width, height, prepare) {
+  if (only && !only.includes(name)) return
   await page.setViewportSize({ width, height })
   await page.goto(`${base}/#${route}`)
   if (prepare) await prepare()

@@ -12,7 +12,7 @@ const navigation: { page: Page; label: string; icon: IconName }[] = [
   { page: 'history', label: 'Lịch sử', icon: 'history' },
   { page: 'profile', label: 'Cá nhân', icon: 'user' },
 ]
-export function VoiceCompanion() {
+function VoiceCompanion() {
   const { go } = useApp()
   return (
     <aside className="companion">
@@ -66,7 +66,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         href="#main-content"
         onClick={(event) => {
           event.preventDefault()
-          document.getElementById('main-content')?.focus()
+          const content = document.getElementById('main-content')
+          content?.setAttribute('data-skip-focus', '')
+          content?.focus()
         }}
       >
         Đến nội dung chính
@@ -158,7 +160,13 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
         <div className="workspace-columns">
-          <main id="main-content" tabIndex={-1} className="main-content" key={page}>
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="main-content"
+            key={page}
+            onBlur={(event) => event.currentTarget.removeAttribute('data-skip-focus')}
+          >
             {children}
           </main>
           {!['voice', 'seats', 'checkout'].includes(page) && <VoiceCompanion />}

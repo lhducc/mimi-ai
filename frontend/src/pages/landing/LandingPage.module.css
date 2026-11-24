@@ -301,56 +301,6 @@
 .voicePill :global(.wave i) {
   width: 3px;
 }
-.speech {
-  position: absolute;
-  z-index: 4;
-  bottom: 9px;
-  left: 4%;
-  right: 4%;
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  padding: 21px 25px;
-  border-radius: 23px;
-  border: 1px solid #fff;
-  background: #fffafeea;
-  box-shadow: 0 10px 30px #9a52b51c;
-}
-.speech::before {
-  content: '';
-  position: absolute;
-  top: -8px;
-  right: 65px;
-  width: 16px;
-  height: 16px;
-  background: #fffafe;
-  border-top: 1px solid white;
-  border-left: 1px solid white;
-  transform: rotate(45deg);
-}
-.speechIcon {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #f0ddfb;
-  color: #ae31bf;
-  flex-shrink: 0;
-}
-.speech p {
-  margin: 0;
-  line-height: 1.75;
-  font-size: 15px;
-  font-weight: 500;
-}
-.heroSignature {
-  position: absolute;
-  bottom: -33px;
-  font-size: 11px;
-  letter-spacing: 0.3px;
-  color: #8d659e;
-}
 .scrollHint {
   position: absolute;
   bottom: 27px;
@@ -655,12 +605,6 @@
   gap: 6px;
   border-radius: 12px;
 }
-.previewNote {
-  text-align: center;
-  font-size: 9px;
-  color: #8b6a9a;
-  margin: 17px 0 0;
-}
 .srOnly {
   position: absolute;
   width: 1px;
@@ -690,46 +634,12 @@
   line-height: 1.9;
   color: var(--muted);
 }
-.serviceGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 26px;
-}
 .serviceCard {
   min-width: 0;
   border-radius: 26px;
   overflow: hidden;
   background: #fff7;
   border: 1px solid #fff;
-}
-.foodVisual,
-.profileVisual {
-  position: relative;
-  height: 265px;
-  display: grid;
-  place-items: center;
-}
-.foodVisual {
-  background: radial-gradient(ellipse at center, #f3d6ee, transparent 70%);
-}
-.foodVisual :global(.brand-illustration) {
-  width: 270px;
-  height: 270px;
-  margin-top: -12px;
-}
-.orderSnippet {
-  position: absolute;
-  bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 17px;
-  border: 1px solid #fff;
-  background: #fffafaed;
-  color: #88508e;
-  border-radius: 14px;
-  font-size: 11px;
-  box-shadow: 0 7px 16px #b273b313;
 }
 .serviceCopy {
   padding: 26px 30px 20px;
@@ -745,71 +655,6 @@
   font-size: 13px;
   color: var(--muted);
   line-height: 1.9;
-}
-.profileVisual {
-  padding: 22px 30px 0;
-}
-.profileSheet {
-  width: 100%;
-  max-width: 360px;
-  border: 1px solid #fff;
-  border-radius: 20px;
-  background: #fffafee8;
-  padding: 22px;
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
-  box-shadow: 0 9px 30px #9b70b616;
-}
-.profileAvatar {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  color: white;
-  font-weight: 600;
-  background: linear-gradient(135deg, #e891d2, #a84ed2);
-  font-size: 21px;
-}
-.profileSheet strong {
-  font-size: 12px;
-  display: block;
-}
-.profileSheet div > span {
-  color: #8a6c97;
-  font-size: 9px;
-}
-.profileField {
-  display: flex;
-  grid-column: 1 / -1;
-  padding: 11px 12px;
-  background: #f8edfd;
-  border: 1px solid #ead3f3;
-  border-radius: 9px;
-  gap: 10px;
-  align-items: center;
-  color: #9b64b2;
-}
-.profileField svg:last-child {
-  margin-left: auto;
-}
-.preference {
-  grid-column: 1 / -1;
-  font-size: 9px;
-  color: #9356a4;
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-}
-.profileVisual .profileMimi {
-  position: absolute;
-  width: 63px !important;
-  height: 63px !important;
-  bottom: 2px;
-  right: 8%;
-  box-shadow: 0 6px 20px #a45bb944;
 }
 .closing {
   color: #fff6ff;
@@ -976,14 +821,6 @@
     width: 420px;
     height: 420px;
   }
-  .speech {
-    padding: 18px;
-    left: 0;
-    right: 0;
-  }
-  .speech p {
-    font-size: 13px;
-  }
   .voicePill {
     top: 10px;
     font-size: 10px;
@@ -1062,20 +899,6 @@
   .voicePill :global(.wave) {
     display: none;
   }
-  .speech p {
-    font-size: 12px;
-  }
-  .speechIcon {
-    width: 34px;
-    height: 34px;
-  }
-  .speech {
-    padding: 14px;
-    gap: 9px;
-  }
-  .heroSignature {
-    font-size: 10px;
-  }
   .sectionHeading > p {
     position: static;
   }
@@ -1111,21 +934,11 @@
   .closing {
     padding-block: 80px;
   }
-  .foodVisual,
-  .profileVisual {
-    height: 250px;
-  }
   .serviceCopy {
     padding: 23px;
   }
   .serviceCopy h3 {
     font-size: 19px;
-  }
-  .profileVisual {
-    padding-inline: 15px;
-  }
-  .profileSheet {
-    padding: 16px;
   }
   .closingGrid {
     grid-template-columns: 1fr 1fr;
@@ -1269,20 +1082,6 @@
     left: 1%;
     font-size: 27px;
   }
-  .speech {
-    left: 6px;
-    right: 6px;
-    bottom: 8px;
-    padding: 13px 16px;
-    gap: 13px;
-    border-radius: 18px;
-  }
-  .speech p {
-    font-size: 12px;
-  }
-  .heroSignature {
-    display: none;
-  }
   .scrollHint {
     bottom: 10px;
     left: 50%;
@@ -1394,26 +1193,14 @@
     width: 100%;
     font-size: 12px;
   }
-  .previewNote {
-    font-size: 8px;
-    margin-top: 13px;
-  }
   .sectionHeading {
     margin-bottom: 26px;
   }
   .sectionHeading > p {
     font-size: 12px;
   }
-  .serviceGrid {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
   .serviceCard {
     border-radius: 22px;
-  }
-  .foodVisual,
-  .profileVisual {
-    height: 245px;
   }
   .serviceCopy {
     padding: 23px;
@@ -1497,13 +1284,6 @@
   .heroMascot {
     width: 285px;
     height: 285px;
-  }
-  .speech {
-    padding: 12px;
-    gap: 8px;
-  }
-  .speech p {
-    font-size: 11px;
   }
   .previewResult > svg:last-child {
     display: none;
@@ -1708,30 +1488,6 @@
 .ecosystemGrid .serviceCopy h3 {
   font-size: 24px;
 }
-.expansion {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  border-top: 1px solid #dcbfe7;
-  margin-top: 40px;
-  padding-top: 30px;
-}
-.expansion > span {
-  font-size: 48px;
-  color: #b655c1;
-}
-.expansion h3 {
-  margin: 0 0 8px;
-  font-size: 22px;
-  letter-spacing: -0.6px;
-}
-.expansion p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
-  max-width: 680px;
-}
 .orbit {
   animation: orbitBreathe 9s ease-in-out infinite;
 }
@@ -1828,16 +1584,6 @@
   .productScreenshot {
     border-width: 3px;
     border-radius: 12px;
-  }
-  .expansion {
-    align-items: flex-start;
-    gap: 16px;
-  }
-  .expansion > span {
-    font-size: 30px;
-  }
-  .expansion h3 {
-    font-size: 20px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2054,9 +1800,6 @@
   }
   .previewScreen {
     margin-block: 20px 14px;
-  }
-  .previewNote {
-    margin-top: 12px;
   }
   .closingMascot :global(.mascot) {
     width: 112px;

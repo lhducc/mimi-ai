@@ -1,4 +1,19 @@
 /* The document is an app frame. Long content scrolls only in named content regions. */
+.page-voice[data-keyboard-open='true'] {
+  position: fixed;
+  top: var(--voice-viewport-top, 0px);
+  left: 0;
+  right: 0;
+  height: var(--voice-viewport-height, 100dvh);
+}
+.page-voice[data-keyboard-open='true'] .workspace {
+  grid-template-rows: 52px minmax(0, 1fr) 0px;
+  padding-bottom: 0;
+}
+.page-voice[data-keyboard-open='true'] .bottom-nav,
+.page-voice[data-keyboard-open='true'] .desktop-footer {
+  display: none;
+}
 html,
 body,
 #root {
@@ -38,7 +53,12 @@ body,
   padding: 4px 7px 12px 3px;
   scroll-padding-block: 12px 95px;
 }
-.main-content:focus-visible {
+.main-content:focus {
+  /* Dialogs can restore focus to this scroll region on touch browsers. */
+  outline: none;
+}
+.main-content[data-skip-focus]:focus {
+  outline: 3px solid #8b2ac2;
   outline-offset: -3px;
 }
 .desktop-footer {
@@ -111,18 +131,16 @@ body,
     overflow-y: auto;
   }
   .home-page {
-    height: 100%;
-    min-height: 560px;
+    height: auto;
+    min-height: 100%;
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
-    grid-template-rows: clamp(165px, 22dvh, 210px) 52px 86px minmax(185px, 1fr) 52px;
+    grid-template-rows: clamp(165px, 22dvh, 210px) 52px auto minmax(185px, auto) auto;
     gap: 12px 16px;
   }
   .home-hero,
   .ask-bar,
-  .service-section,
-  .little-prompt,
-  .home-page > .data-note {
+  .little-prompt {
     grid-column: 1 / -1;
   }
   .home-hero {
@@ -192,22 +210,6 @@ body,
   .ask-spark {
     width: 40px;
     height: 40px;
-  }
-  .service-section {
-    margin: 0;
-    min-height: 0;
-  }
-  .service-grid {
-    height: 100%;
-  }
-  .service-card {
-    padding: 5px 4px 8px;
-    gap: 0;
-    justify-content: center;
-  }
-  .service-card .product-art {
-    width: 48px;
-    height: 48px;
   }
   .cinema-banner {
     grid-column: 1;
@@ -323,11 +325,6 @@ body,
     font-size: 9px;
     margin-top: 2px;
   }
-  .home-page > .data-note {
-    margin: 0;
-    font-size: 8px;
-    line-height: 1.6;
-  }
 }
 
 /* Both sides of a call keep their own bounds; only the transcript scrolls. */
@@ -338,7 +335,7 @@ body,
 
 @media (max-height: 800px) and (min-width: 761px) {
   .home-page {
-    grid-template-rows: 140px 48px 78px minmax(160px, 1fr) 52px;
+    grid-template-rows: 140px 48px auto minmax(160px, auto) auto;
     gap: 10px 14px;
   }
   .page-home .hero-copy > p {
@@ -360,10 +357,6 @@ body,
   }
   .page-home .ask-bar {
     height: 48px;
-  }
-  .page-home .service-card .product-art {
-    width: 43px;
-    height: 43px;
   }
   .workspace {
     grid-template-rows: 64px minmax(0, 1fr) 30px;
@@ -442,9 +435,6 @@ body,
   }
   .hero-copy {
     padding-block: 8px 20px;
-  }
-  .service-section {
-    margin-block: 20px;
   }
   .cinema-banner {
     min-height: 165px;

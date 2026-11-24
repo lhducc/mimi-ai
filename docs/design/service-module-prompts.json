@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-24",
+  "tool": "built-in imagegen",
+  "reference": "frontend/src/shared/assets/partners/highlands-module.png",
+  "briefReference": "docs/design/references/services-plan2-reference.png",
+  "transparent_background": true,
+  "assets": [
+    {
+      "file": "frontend/src/shared/assets/services/travel.png",
+      "prompt": "Use case: stylized-concept. Asset type: single service icon for MiMi Vietnamese consumer app. Primary request: a cyan blue upright travel suitcase with telescoping handle. Match the reference Highlands module icon's premium soft glossy 3D molded material, subtle lavender-pink rim and rounded edges; keep each subject's recognizable color and shape. One centered object, front readable at 64px, fills 78% of square with generous clear margins. Studio diffuse light. Genuine transparent background, no floor, no cast shadow outside object, no extra objects, no watermark, no UI or heading. For unbranded travel objects no badge behind object, no text. Reference is style only, do not reproduce Highlands logo.",
+      "runtime_file": "frontend/src/shared/assets/services/travel.webp"
+    },
+    {
+      "file": "frontend/src/shared/assets/services/flight.png",
+      "prompt": "Use case: stylized-concept. Asset type: single service icon for MiMi Vietnamese consumer app. Primary request: a turquoise airplane, diagonal three-quarter view. Match the reference Highlands module icon's premium soft glossy 3D molded material, subtle lavender-pink rim and rounded edges; keep each subject's recognizable color and shape. One centered object, front readable at 64px, fills 78% of square with generous clear margins. Studio diffuse light. Genuine transparent background, no floor, no cast shadow outside object, no extra objects, no watermark, no UI or heading. For unbranded travel objects no badge behind object, no text. Reference is style only, do not reproduce Highlands logo.",
+      "runtime_file": "frontend/src/shared/assets/services/flight.webp"
+    },
+    {
+      "file": "frontend/src/shared/assets/services/train.png",
+      "prompt": "Use case: stylized-concept. Asset type: single service icon for MiMi Vietnamese consumer app. Primary request: an orange front-facing railway train. Match the reference Highlands module icon's premium soft glossy 3D molded material, subtle lavender-pink rim and rounded edges; keep each subject's recognizable color and shape. One centered object, front readable at 64px, fills 78% of square with generous clear margins. Studio diffuse light. Genuine transparent background, no floor, no cast shadow outside object, no extra objects, no watermark, no UI or heading. For unbranded travel objects no badge behind object, no text. Reference is style only, do not reproduce Highlands logo.",
+      "runtime_file": "frontend/src/shared/assets/services/train.webp"
+    },
+    {
+      "file": "frontend/src/shared/assets/services/bus.png",
+      "prompt": "Use case: stylized-concept. Asset type: single service icon for MiMi Vietnamese consumer app. Primary request: a sky blue front-facing intercity coach bus. Match the reference Highlands module icon's premium soft glossy 3D molded material, subtle lavender-pink rim and rounded edges; keep each subject's recognizable color and shape. One centered object, front readable at 64px, fills 78% of square with generous clear margins. Studio diffuse light. Genuine transparent background, no floor, no cast shadow outside object, no extra objects, no watermark, no UI or heading. For unbranded travel objects no badge behind object, no text. Reference is style only, do not reproduce Highlands logo.",
+      "runtime_file": "frontend/src/shared/assets/services/bus.webp"
+    },
+    {
+      "file": "frontend/src/shared/assets/services/metro.png",
+      "prompt": "Use case: stylized-concept. Asset type: single service icon for MiMi Vietnamese consumer app. Primary request: a blue and white metro train in side three-quarter view with pantograph. Match the reference Highlands module icon's premium soft glossy 3D molded material, subtle lavender-pink rim and rounded edges; keep each subject's recognizable color and shape. One centered object, front readable at 64px, fills 78% of square with generous clear margins. Studio diffuse light. Genuine transparent background, no floor, no cast shadow outside object, no extra objects, no watermark, no UI or heading. For unbranded travel objects no badge behind object, no text. Reference is style only, do not reproduce Highlands logo.",
+      "runtime_file": "frontend/src/shared/assets/services/metro.webp"
+    },
+    {
+      "file": "frontend/src/shared/assets/services/hotel.png",
+      "prompt": "Use case: stylized-concept. Asset type: single service icon for MiMi Vietnamese consumer app. Primary request: a warm golden orange hotel building with small rows of windows. Match the reference Highlands module icon's premium soft glossy 3D molded material, subtle lavender-pink rim and rounded edges; keep each subject's recognizable color and shape. One centered object, front readable at 64px, fills 78% of square with generous clear margins. Studio diffuse light. Genuine transparent background, no floor, no cast shadow outside object, no extra objects, no watermark, no UI or heading. For unbranded travel objects no badge behind object, no text. Reference is style only, do not reproduce Highlands logo.",
+      "runtime_file": "frontend/src/shared/assets/services/hotel.webp"
+    },
+    {
+      "file": "frontend/src/shared/assets/services/vietlott.png",
+      "prompt": "Use case: stylized-concept. Asset type: single service icon for MiMi Vietnamese consumer app. Primary request: a white rounded-square glossy badge bearing red Vietlott SMS identity, exact short text 'Vietlott' and 'SMS'. Match the reference Highlands module icon's premium soft glossy 3D molded material, subtle lavender-pink rim and rounded edges; keep each subject's recognizable color and shape. One centered object, front readable at 64px, fills 78% of square with generous clear margins. Studio diffuse light. Genuine transparent background, no floor, no cast shadow outside object, no extra objects, no watermark, no UI or heading. For unbranded travel objects no badge behind object, no text. Reference is style only, do not reproduce Highlands logo.",
+      "runtime_file": "frontend/src/shared/assets/services/vietlott.webp"
+    },
+    {
+      "file": "frontend/src/shared/assets/services/lottery.png",
+      "prompt": "Use case: stylized-concept. Asset type: single service icon for MiMi Vietnamese consumer app. Primary request: a white rounded-square glossy badge with colorful Vietnamese lottery balls and small tickets, red blue gold accents, no text. Match the reference Highlands module icon's premium soft glossy 3D molded material, subtle lavender-pink rim and rounded edges; keep each subject's recognizable color and shape. One centered object, front readable at 64px, fills 78% of square with generous clear margins. Studio diffuse light. Genuine transparent background, no floor, no cast shadow outside object, no extra objects, no watermark, no UI or heading. For unbranded travel objects no badge behind object, no text. Reference is style only, do not reproduce Highlands logo.",
+      "runtime_file": "frontend/src/shared/assets/services/lottery.webp"
+    },
+    {
+      "file": "frontend/src/shared/assets/services/google-play.png",
+      "prompt": "Use case: stylized-concept. Asset type: single service icon for MiMi Vietnamese consumer app. Primary request: a white rounded-square glossy badge bearing the recognizable multicolored Google Play triangle. Match the reference Highlands module icon's premium soft glossy 3D molded material, subtle lavender-pink rim and rounded edges; keep each subject's recognizable color and shape. One centered object, front readable at 64px, fills 78% of square with generous clear margins. Studio diffuse light. Genuine transparent background, no floor, no cast shadow outside object, no extra objects, no watermark, no UI or heading. For unbranded travel objects no badge behind object, no text. Reference is style only, do not reproduce Highlands logo.",
+      "runtime_file": "frontend/src/shared/assets/services/google-play.webp"
+    },
+    {
+      "file": "frontend/src/shared/assets/services/app-store.png",
+      "prompt": "Use case: stylized-concept. Asset type: single service icon for MiMi Vietnamese consumer app. Primary request: a white rounded-square glossy badge with a blue circular field and white Apple silhouette, like an App Store gift card. Match the reference Highlands module icon's premium soft glossy 3D molded material, subtle lavender-pink rim and rounded edges; keep each subject's recognizable color and shape. One centered object, front readable at 64px, fills 78% of square with generous clear margins. Studio diffuse light. Genuine transparent background, no floor, no cast shadow outside object, no extra objects, no watermark, no UI or heading. For unbranded travel objects no badge behind object, no text. Reference is style only, do not reproduce Highlands logo.",
+      "runtime_file": "frontend/src/shared/assets/services/app-store.webp"
+    },
+    {
+      "file": "frontend/src/shared/assets/services/starbucks.png",
+      "prompt": "Use case: stylized-concept. Asset type: single service icon for MiMi Vietnamese consumer app. Primary request: a deep green rounded badge with recognizable white Starbucks twin-tailed siren emblem, no lettering. Match the reference Highlands module icon's premium soft glossy 3D molded material, subtle lavender-pink rim and rounded edges; keep each subject's recognizable color and shape. One centered object, front readable at 64px, fills 78% of square with generous clear margins. Studio diffuse light. Genuine transparent background, no floor, no cast shadow outside object, no extra objects, no watermark, no UI or heading. For unbranded travel objects no badge behind object, no text. Reference is style only, do not reproduce Highlands logo.",
+      "runtime_file": "frontend/src/shared/assets/services/starbucks.webp"
+    }
+  ],
+  "runtime_export": "Pillow: RGBA, thumbnail 256x256 LANCZOS, WebP quality=90 method=6; generated PNG originals retained."
+}

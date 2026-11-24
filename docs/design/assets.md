@@ -107,3 +107,17 @@ Tái xuất: chạy Vite rồi đặt `MIMI_CAPTURE_URL` và chạy `node fronte
 ### Làm mới showcase sau rà soát copy — 24/11/2026
 
 Chụp lại sáu ảnh home-desktop/home-mobile/cinema/highlands/jollibee/voice trong public/showcase từ giao diện thật sau khi bỏ lời dẫn thừa. Script capture-landing.mjs cập nhật Calling: Tìm ghế cho nhóm → rạp → phim → lịch chiếu. Không tạo/sửa artwork mascot hay đối tác; nguồn PNG tại artifacts/showcase. Giữ kích thước xuất cũ và WebP quality90.
+
+### Danh mục dịch vụ Plan 2 — 24/11/2026
+
+Bổ sung 11 PNG RGBA nền trong suốt bằng **built-in imagegen**, lưu tại `frontend/src/shared/assets/services/`: travel, flight, train, bus, metro, hotel, vietlott, lottery, google-play, app-store, starbucks. Không thay artwork gốc; vé phim dùng lại popcorn từ sheet MiMi, Jollibee/Highlands giữ icon đã duyệt. Tham chiếu chất liệu là `partners/highlands-module.png`; ảnh thứ tự/dấu hiệu dịch vụ do người dùng cung cấp được giữ tại `docs/design/references/services-plan2-reference.png`. Prompt cuối từng ảnh: [service-module-prompts.json](service-module-prompts.json).
+
+Icon có màu đối tượng/thương hiệu quen thuộc, chất liệu bóng 3D mềm và viền lavender nhẹ; là artwork concept/demo, không phải logo chính thức hoặc bằng chứng được đối tác cấp quyền/tích hợp. Nguồn là brief/ảnh người dùng và asset MiMi đã có; chưa có xác nhận quyền nhãn hiệu từ các chủ sở hữu. README khai báo phạm vi và tình trạng quyền để rà trước phát hành. Không đưa dữ liệu khách hàng hoặc thông tin thanh toán thật vào các asset.
+
+Home dùng icon đủ màu cho bốn dịch vụ ưu tiên sandbox; mười dịch vụ còn lại chỉ giảm độ nổi của hình, không làm mờ tên hoặc nhãn trạng thái. Chưa dựng backend/sandbox trong đợt này.
+
+Bản runtime của 11 icon là WebP RGBA 256×256 cùng thư mục (tổng 157.056 byte, khoảng153KB). Chỉ resize/encode bằng Pillow để tải nhanh ở kích thước hiển thị58–72px; giữ PNG gốc làm nguồn tái xuất, không đổi artwork bằng công cụ hậu kỳ. Metadata xuất trong file prompt. Hai ảnh showcase home-desktop/home-mobile được chụp lại từ UI thật; script hỗ trợ MIMI_CAPTURE_ONLY và tải ảnh lazy trước khi chụp.
+
+### Chốt bộ dịch vụ và PWA — 24/11/2026
+
+Đã dọn106 PNG QA sau khi người dùng chốt final. Giữ11 PNG nguồn của icon dịch vụ và WebP runtime, prompt và các ảnh tham chiếu đã duyệt. Đây là nguồn phục vụ tái xuất, không xóa như ảnh QA. Xem ui-review.md cho phạm vi rà code và kiểm tra phát hành.

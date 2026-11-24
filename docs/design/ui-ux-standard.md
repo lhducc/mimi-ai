@@ -1,5 +1,9 @@
 # Chuẩn UI/UX MiMi
 
+### Danh mục dịch vụ Plan 2 — 24/11/2026
+
+Home dùng lưới bốn cột theo đúng thứ tự ảnh MoMo người dùng cung cấp, tổng 14 dịch vụ. Giữ nhận diện MiMi và icon 3D mềm, không đổi thành giao diện MoMo. Thứ tự ưu tiên sandbox riêng: vé phim, vé xe, Highlands, Jollibee. Mười dịch vụ ngoài phạm vi này giảm độ nổi của artwork, giữ chữ rõ và nhãn Đang phát triển, không có hành động đặt dịch vụ. Bốn dịch vụ ưu tiên đủ màu; vé xe/Jollibee ghi Sắp có theo trạng thái FE thực tế. Danh mục dài cuộn tự nhiên, không ép vừa một viewport. Chưa triển khai sandbox/backend trong đợt cập nhật danh mục này.
+
 Chuẩn này ghi lại hướng triển khai được người dùng duyệt qua các lần sửa giao diện. Mục tiêu là giữ chất riêng MiMi, bố cục theo tác vụ, thông tin dễ đọc và thao tác thuận tay. Đây là chuẩn thiết kế ứng dụng, không phải công thức trang giới thiệu sản phẩm.
 
 ## 1. Thiết kế từ tác vụ
@@ -157,3 +161,15 @@ Hộp xin quyền GPS/microphone và cài ứng dụng thuộc trình duyệt/OS
 ### Vòng đời screenshot — người dùng làm rõ 24/11/2026
 
 Được chụp/lưu ảnh trong quá trình chỉnh sửa để so sánh và tham chiếu, không cần xóa ngay sau mỗi lần xem. Khi người dùng chốt final để deploy thì dọn screenshot QA có thể tạo lại; giữ asset runtime, ảnh tham chiếu đã duyệt và ảnh bàn giao cần thiết. Test thường vẫn không tự lưu hàng loạt; bật MIMI_CAPTURE_UI=1 khi rà UI. Bản hiện tại đã được người dùng xác nhận hướng giao diện và ảnh QA đã dọn; không tạo lại ảnh chỉ để lưu kho.
+
+### Lối mời từ màn đang phát triển — 24/11/2026
+
+Theo feedback mới, Home không hiển thị heading Du lịch & Giải trí; chỉ giữ nhãn section cho công nghệ hỗ trợ. Trên màn đang phát triển hiện có, gợi ý dịch vụ khác bằng artwork 3D đã duyệt và tên dịch vụ ngắn, thay CTA dài. Kèm một câu mời thân thiện của MiMi; giữ thông tin trạng thái thực tế và khả năng cuộn tới các lựa chọn trên màn nhỏ.
+
+### PWA/mobile — hàng hành động và bàn phím, 24/11/2026
+
+Feedback mới thay quy ước CTA onboarding mobile xếp dọc: Quay lại bên trái và Bắt đầu cùng MiMi bên phải trên cùng hàng, chiều cao tối thiểu54px; màn320px cho chữ nút chính xuống dòng bên trong nếu cần, không đẩy nút sang hàng khác. Chính sách dữ liệu và Xóa tài khoản / rút đồng ý cũng nằm cùng hàng ngang trên mobile, giữ vùng chạm>=44px.
+
+Calling: ba icon trong nút tròn có kích thước21px cố định, không chịu co/padding native của Safari. Nhãn lịch sử mobile là Xem trao đổi, desktop giữ Xem nội dung trao đổi; bộ đếm riêng không xuống dòng. Composer mở chiếm chỗ ngay trước khi focus, không animate chiều cao trong lúc bàn phím xuất hiện. Khi textarea đang focus và visualViewport bị bàn phím thu hẹp, khung Calling theo height/offsetTop vùng nhìn thấy, ẩn bottom nav tạm để giữ ô nhập và nút gửi phía trên bàn phím; đóng bàn phím/đổi trang khôi phục layout và gỡ listener/CSS vars. Vùng tác vụ vẫn cuộn riêng, không overlay lên sơ đồ/form. Không tắt zoom người dùng.
+
+Onboarding mobile/PWA (24/11/2026): card chào ở cả hai bước đặt MiMi bên trái và nội dung bên phải. Giữ bố cục desktop; dùng hai cột co giãn, tên dài được xuống dòng/tăng chiều cao mà không che artwork.

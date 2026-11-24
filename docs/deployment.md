@@ -46,3 +46,7 @@ Tài liệu: [Vite trên Vercel](https://vercel.com/docs/frameworks/frontend/vit
 Người dùng đã yêu cầu push → PR → merge main → deploy bản giao diện hiện tại. Trước phát hành: main local khớp origin/main, không có unmerged files; npm run check đạt,39 bài frontend và2 bài PWA production đạt. QA screenshot đã dọn và không tái tạo trong test thường. Kiểm tra file thay đổi không phát hiện mẫu credential; .env.local/.vercel/artifacts tiếp tục được ignore. Project Vercel xác nhận mimi-ai, repo lhducc/mimi-ai, production branch main, root repo và output frontend/dist đúng.
 
 Bản này gồm landing/home đã duyệt, Calling Dynamic UI, tài khoản/onboarding/GPS và phản hồi form MiMi. Backend vẫn chưa triển khai, các giới hạn demo/xác minh/voice/thanh toán giữ như mô tả chức năng. Khi merge xong cần xác nhận deployment Ready, SHA merge và domain production; không coi build local là bằng chứng đã phát hành.
+
+## Bản chuẩn bị deploy sau cập nhật Plan 2 — 24/11/2026
+
+Người dùng chốt danh mục14 dịch vụ, icon3D MiMi, các trạng thái phát triển và tinh chỉnh PWA/onboarding/Calling. Đã rà bỏ component VoiceCapture và CSS cũ không còn dùng, dọn106 ảnh QA trong artifacts/ui. Build/typecheck/lint đạt,44 bài frontend và2 bài PWA production đạt trên bản local. Bản này sẵn sàng cho bước push/PR/merge/deploy tiếp theo; tác vụ dọn code chưa tạo deployment mới hoặc xác minh domain production cho các thay đổi này. Chi tiết trong design/ui-review.md.

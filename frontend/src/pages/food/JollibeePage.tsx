@@ -17,13 +17,19 @@ export function JollibeePage() {
         <ProductArt kind="jollibee" className={styles.logo} />
         <span className={styles.badge}>Đang phát triển</span>
         <h2 id="jollibee-status">Chưa hỗ trợ đặt món</h2>
-        <p>Menu và chức năng đặt món chưa khả dụng.</p>
+        <p>Chờ MiMi thêm chút nha, mình uống cà phê hay xem phim trước nhé?</p>
         <div className={styles.actions}>
-          <button className="primary-button" onClick={() => go('highlands')}>
-            Thử Highlands <Icon name="coffee" size={18} />
+          <button className={styles.service} onClick={() => go('highlands')}>
+            <span aria-hidden="true">
+              <ProductArt kind="highlands" />
+            </span>
+            <span>Highlands Coffee</span>
           </button>
-          <button className="soft-button" onClick={() => go('cinema')}>
-            Chọn vé xem phim <Icon name="ticket" size={18} />
+          <button className={styles.service} onClick={() => go('cinema')}>
+            <span aria-hidden="true">
+              <ProductArt kind="popcorn" />
+            </span>
+            <span>Vé xem phim</span>
           </button>
         </div>
       </section>

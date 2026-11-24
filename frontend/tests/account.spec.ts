@@ -245,12 +245,21 @@ test('account forms and dialogs remain scrollable at desktop and small mobile si
       expect(Math.abs(panel!.height - companion!.height)).toBeLessThanOrEqual(1)
       expect(companion!.height).toBeGreaterThanOrEqual(600)
     } else {
-      expect(forward!.y + forward!.height).toBeLessThanOrEqual(back!.y)
+      expect(back!.x + back!.width).toBeLessThanOrEqual(forward!.x)
+      expect(Math.abs(back!.y - forward!.y)).toBeLessThanOrEqual(1)
     }
     await captureUi(page, {
       path: `../artifacts/ui/account-onboarding-address-${width}.png`,
       fullPage: true,
     })
+    await page.getByRole('button', { name: 'Bắt đầu cùng MiMi' }).scrollIntoViewIfNeeded()
+    await expect(page.getByRole('button', { name: 'Bắt đầu cùng MiMi' })).toBeInViewport({
+      ratio: 1,
+    })
+    await expect(page.getByRole('button', { name: 'Quay lại thông tin' })).toBeInViewport({
+      ratio: 1,
+    })
+    await captureUi(page, { path: `../artifacts/ui/account-onboarding-actions-${width}.png` })
   }
   await page.getByRole('main').evaluate((el) => el.scrollTo(0, 0))
   await page.mouse.move(160, 400)
