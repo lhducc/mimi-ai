@@ -38,8 +38,8 @@ export function VoiceCompanion() {
         <span>Gọi MiMi ngay</span>
       </button>
       <div className="companion-divider" />
-      <span className="small-label">THỬ NÓI VỚI MIMI</span>
-      <button className="suggestion-bubble" onClick={() => go('voice')}>
+      <span className="small-label">THỬ CÙNG MIMI</span>
+      <button className="suggestion-bubble" onClick={() => go('cinema')}>
         “Tối nay có phim gì hay?” <Icon name="arrowRight" size={17} />
       </button>
       <button className="suggestion-bubble" onClick={() => go('highlands')}>
@@ -92,7 +92,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
         <div className="sidebar-bottom">
           <div className="sidebar-help">
-            <Icon name="sparkles" />
+            <Icon name="sparkles" size={21} />
             <p>
               Một ngày dễ dàng hơn
               <br />
@@ -130,7 +130,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </button>
           <div className="topbar-actions">
             <span className="demo-label">
-              <span /> Bản trải nghiệm
+              <span /> MiMi AI
             </span>
             <div className="notifications">
               <button
@@ -144,11 +144,8 @@ export function AppShell({ children }: { children: ReactNode }) {
               </button>
               {notifications && (
                 <div className="notification-popover glass">
-                  <strong>MiMi chào bạn!</strong>
-                  <p>
-                    Cùng thử đặt vé phim hoặc chọn món yêu thích nhé. Đây là bản trải nghiệm với dữ
-                    liệu mô phỏng.
-                  </p>
+                  <strong>Thông báo</strong>
+                  <p>Chưa có thông báo.</p>
                   <button className="text-button" onClick={() => setNotifications(false)}>
                     Đã hiểu <Icon name="check" size={16} />
                   </button>

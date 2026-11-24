@@ -1,3 +1,4 @@
+import { captureUi } from './helpers/captureUi'
 import { test, expect } from '@playwright/test'
 
 test('Jollibee is a developing module and Highlands cannot order legacy Jollibee items', async ({
@@ -45,7 +46,7 @@ test('brand module routes render and remain usable on desktop/mobile', async ({ 
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       )
-      await page.screenshot({ path: `../artifacts/ui/partner-${route}-${width}.png` })
+      await captureUi(page, { path: `../artifacts/ui/partner-${route}-${width}.png` })
       if (route === 'jollibee') {
         await page.getByRole('button', { name: 'Thử Highlands' }).scrollIntoViewIfNeeded()
         await expect(page.getByRole('button', { name: 'Thử Highlands' })).toBeInViewport({

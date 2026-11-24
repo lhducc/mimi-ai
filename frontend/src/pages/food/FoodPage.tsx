@@ -1,6 +1,5 @@
 import { useApp } from '@/app/AppContext'
 import { ProductArt } from '@/shared/ui/Brand'
-import styles from './PartnerModule.module.css'
 import { Icon } from '@/shared/ui/Icon'
 import { money, products } from '@/mocks/catalog'
 import { useStoredState } from '@/shared/hooks/useStoredState'
@@ -19,7 +18,7 @@ export function FoodPage() {
       return
     }
     addOrder({
-      id: `DEMO-${crypto.randomUUID().slice(0, 8)}`,
+      id: `MIMI-${crypto.randomUUID().slice(0, 8)}`,
       title: 'Đơn Highlands của bạn',
       detail:
         products
@@ -32,26 +31,13 @@ export function FoodPage() {
     })
     setCart({})
     setNote('')
-    notify('Đã lưu đơn trải nghiệm. Chưa gửi đơn đến cửa hàng hoặc thanh toán.')
+    notify('Đã lưu lựa chọn. Chưa gửi đơn đến cửa hàng hoặc thanh toán.')
     go('tickets')
   }
   return (
     <div className="page-stack">
       <div className="page-heading">
         <h1>Highlands Coffee</h1>
-        <p>Chọn đồ uống yêu thích, MiMi giúp bạn chuẩn bị đơn demo.</p>
-      </div>
-      <div className={`food-hero ${styles.hero}`}>
-        <div>
-          <span className="small-label">GIỜ NGHỈ NHỎ CỦA BẠN</span>
-          <h2>
-            Một ly cà phê ngon,
-            <br />
-            một khoảng nghỉ vui.
-          </h2>
-          <span>Menu và giá minh họa · Chưa kết nối Highlands</span>
-        </div>
-        <ProductArt kind="highlands" className={styles.heroLogo} />
       </div>
       <div className="food-grid">
         {products.map((item) => (
@@ -113,11 +99,9 @@ export function FoodPage() {
             <span>Tổng tạm tính</span>
             <strong>{money(total)}</strong>
           </div>
-          <p className="data-note">
-            Chưa đặt hàng thật. Hình thức nhận món sẽ được chốt khi có API đối tác.
-          </p>
+          <p className="data-note">Chưa gửi đơn đến cửa hàng.</p>
           <button className="primary-button full" onClick={save}>
-            Lưu đơn trải nghiệm <Icon name="arrowRight" size={18} />
+            Lưu lựa chọn <Icon name="arrowRight" size={18} />
           </button>
         </section>
       )}

@@ -50,3 +50,23 @@ Tuân theo [định hướng custom brand identity của MiMi](design/brand-dire
 ## Kiểm tra trước khi chia sẻ
 
 Chạy `npm run check`. Khi đã dựng UI, kiểm tra thêm trên kích thước điện thoại và desktop, bàn phím, focus, tương phản, safe area và trạng thái mic. Build thành công chưa chứng minh UI đã khớp ảnh mẫu hay hoạt động trên thiết bị thật.
+
+## Tài khoản demo
+
+`features/account/types.ts` sở hữu Profile, Address và điều kiện hoàn tất onboarding; không phụ thuộc cinema. App điều phối phiên/tài khoản local; các màn account dùng CSS Modules và dialog native. GPS chỉ gọi theo thao tác; reverse-geocoding qua Photon trả địa chỉ gần đúng để người dùng kiểm tra/sửa. Backend MiMi chưa triển khai. Xem [account-flow.md](account-flow.md) cho schema, điều hướng và chính sách dữ liệu.
+
+## Dynamic UI cinema — 24/11/2026
+
+`pages/voice/VoicePage.tsx` ghép phiên MiMi, dialog nhập/lịch sử và vùng tác vụ. `features/voice/useVoiceTask.ts` sở hữu controller intent demo, ngữ cảnh rạp/phim/suất được chọn rõ ràng và transcript. `features/cinema/CinemaTaskSurface.tsx` là catalog UI có kiểu `CinemaSurface` (theaters/movies/times/seats/review); nhận dữ liệu và callback từ page, không import feature voice hoặc AppContext. Hai feature được nối tại page theo đúng hướng phụ thuộc.
+
+`mocks/cinemaSessions.ts` cấp cùng một fixture ghế cho lịch chiếu, thống kê so sánh và sơ đồ; không để con số ghế trống khác trạng thái ghế. Thay rạp/phim/suất sẽ bỏ các ghế không còn thuộc lựa chọn mới; sửa bước hoặc mở/đóng dialog giữ nguyên lựa chọn. Cờ chọn trong VoiceTaskState phân biệt dữ liệu Booking mặc định với thông tin người dùng thực sự đã chọn.
+
+Đây là nền tảng frontend có kiểu tĩnh, chưa phải bộ nhận schema từ LLM. Khi tích hợp agent cần thêm kiểm tra payload runtime tại biên dữ liệu, tool/API kiểm tra nghiệp vụ và phiên bản catalog; không coi JSON từ agent là dữ liệu đáng tin để tự xác nhận giao dịch.
+
+## Form và phản hồi chung
+
+Mọi form dùng Form và FieldError từ shared/ui/Form. Form tắt tooltip native bằng noValidate nhưng giữ required/type/pattern và tự kiểm tra ràng buộc, đồng thời gọi onSubmit nghiệp vụ chỉ khi dữ liệu trường hợp lệ. Backend tương lai vẫn phải kiểm tra lại dữ liệu, không coi kiểm tra frontend là bảo mật.
+
+Mỗi input/select/textarea cần name duy nhất trong form, nhãn truy cập rõ và FieldError theo name khi có ràng buộc. Trường được đánh aria-invalid và liên kết lỗi aria-describedby; lỗi focus đầu tiên, sửa đúng xóa phản hồi. Dùng data-pattern-message/data-required-message cho ràng buộc cần lời nhắn riêng. Không gọi reportValidity hoặc dùng browser validationMessage làm copy. Kiểm tra nghiệp vụ tiếp tục nằm tại feature/page.
+
+Các form đã áp dụng: login/OTP, onboarding, sửa hồ sơ, thêm/sửa địa chỉ, thông tin nhận vé và composer Calling. Dialog/toast đã có theo MiMi được tái sử dụng. Cấp quyền/cài ứng dụng vẫn do trình duyệt sở hữu. ESLint cấm raw form ngoài shared Form, alert/confirm/prompt toàn cục và window/globalThis, reportValidity và tooltip DOM title; title prop của component nội dung không bị ảnh hưởng.

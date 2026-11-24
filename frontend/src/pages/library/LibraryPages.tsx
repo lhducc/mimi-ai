@@ -43,12 +43,12 @@ export function TicketsPage() {
             >
               <ProductArt kind={order.kind === 'cinema' ? 'popcorn' : 'coffee'} />
               <div>
-                <span className="ticket-status">Đơn trải nghiệm</span>
+                <span className="ticket-status">Lựa chọn đã lưu</span>
                 <h2>{order.title}</h2>
                 <p>{order.detail}</p>
                 <p className="data-note">
                   {order.kind === 'cinema'
-                    ? 'Vé demo, không có giá trị vào rạp.'
+                    ? 'Chưa phát hành vé vào rạp.'
                     : 'Chưa gửi đơn tới cửa hàng.'}
                 </p>
               </div>
@@ -56,18 +56,26 @@ export function TicketsPage() {
                 <Icon name={order.kind === 'cinema' ? 'ticket' : 'bag'} size={24} />
                 <strong>{money(order.amount)}</strong>
                 <small>{order.id}</small>
-                <span>Bản trải nghiệm</span>
+                <span>Đã lưu</span>
               </div>
             </article>
           ))
       ) : (
         <div className="empty-state">
           <BrandIllustration kind={filter === 'Đồ ăn & thức uống' ? 'coffeeBreak' : 'cinema'} />
-          <h2>{signedIn ? 'Chiếc vé đầu tiên đang chờ bạn' : 'Những chiếc hẹn, MiMi giữ giúp'}</h2>
+          <h2>
+            {!signedIn
+              ? 'Những chiếc hẹn, MiMi giữ giúp'
+              : filter === 'Đồ ăn & thức uống'
+                ? 'Chưa có đơn đồ uống'
+                : 'Chiếc vé đầu tiên đang chờ bạn'}
+          </h2>
           <p>
-            {filter === 'Đồ ăn & thức uống'
-              ? 'Thử chọn một món ngon trong menu trải nghiệm nhé.'
-              : 'Cùng chọn một bộ phim và thử đặt vé nhé.'}
+            {!signedIn
+              ? 'Đăng nhập để xem lại những lựa chọn của bạn nhé.'
+              : filter === 'Đồ ăn & thức uống'
+                ? 'Chọn một món bạn thích, MiMi giữ giúp lựa chọn nhé.'
+                : 'Cùng MiMi chọn một bộ phim cho buổi hẹn sắp tới nhé.'}
           </p>
           <button
             className="primary-button"
@@ -77,7 +85,11 @@ export function TicketsPage() {
                 : requireLogin('tickets')
             }
           >
-            {signedIn ? 'Khám phá cùng MiMi' : 'Đăng nhập demo'}{' '}
+            {signedIn
+              ? filter === 'Đồ ăn & thức uống'
+                ? 'Chọn đồ uống'
+                : 'Chọn phim'
+              : 'Đăng nhập'}{' '}
             <Icon name="arrowRight" size={18} />
           </button>
         </div>
@@ -126,7 +138,7 @@ export function HistoryPage() {
             <div>
               <h2>Cuộc trò chuyện hôm nay</h2>
               <p>{messages.find((item) => item.role === 'user')?.text}</p>
-              <small>{messages.length} tin nhắn · Hội thoại mô phỏng</small>
+              <small>{messages.length} tin nhắn · Hội thoại với MiMi</small>
             </div>
             <Icon name="chevronRight" />
           </button>
@@ -144,7 +156,7 @@ export function HistoryPage() {
         <div className="empty-state">
           <BrandIllustration kind="conversation" />
           <h2>Mình chưa có câu chuyện nào</h2>
-          <p>Thử hỏi MiMi về bộ phim hay món ăn bạn thích nhé.</p>
+          <p>Hôm nay bạn muốn xem phim hay uống gì? Kể MiMi nghe nhé.</p>
           <button className="primary-button" onClick={() => go('voice')}>
             Bắt đầu hội thoại <Icon name="mic" size={18} />
           </button>

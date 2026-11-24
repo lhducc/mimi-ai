@@ -1,3 +1,4 @@
+import { captureUi } from './helpers/captureUi'
 import { test, expect } from '@playwright/test'
 
 test('install prompt can be dismissed and only appinstalled marks installation complete', async ({
@@ -52,7 +53,7 @@ test('fallback guide stays accessible and usable on small screens', async ({ pag
         })
         .every((i) => i.complete && i.naturalWidth),
     )
-    await page.screenshot({ path: `../artifacts/ui/pwa-install-landing-${width}.png` })
+    await captureUi(page, { path: `../artifacts/ui/pwa-install-landing-${width}.png` })
     await trigger.click()
     const dialog = page.getByRole('dialog')
     await dialog.getByRole('button', { name: 'iPhone / iPad', exact: true }).click()
@@ -63,7 +64,7 @@ test('fallback guide stays accessible and usable on small screens', async ({ pag
     await web.scrollIntoViewIfNeeded()
     await expect(web).toBeInViewport({ ratio: 1 })
     expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
-    await page.screenshot({ path: `../artifacts/ui/pwa-install-guide-${width}.png` })
+    await captureUi(page, { path: `../artifacts/ui/pwa-install-guide-${width}.png` })
     await page.keyboard.press('Escape')
     await expect(dialog).not.toBeVisible()
     await expect(trigger).toBeFocused()

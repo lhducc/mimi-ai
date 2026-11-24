@@ -20,11 +20,6 @@ export function HomePage() {
             <br />
             giúp gì cho bạn?
           </div>
-          <p>
-            Đặt vé, chọn món, lên kế hoạch.
-            <br />
-            Bạn cứ nói, phần còn lại để MiMi.
-          </p>
         </div>
         <div className="hero-mascot">
           <div className="hero-aura" />
@@ -47,7 +42,7 @@ export function HomePage() {
         <span className="ask-mic">
           <Icon name="mic" />
         </span>
-        <span>Hỏi MiMi bất cứ điều gì...</span>
+        <span>Hỏi MiMi điều bạn đang cần…</span>
         <span className="ask-spark">
           <Icon name="sparkles" />
         </span>
@@ -92,7 +87,6 @@ export function HomePage() {
       <section className="home-movies">
         <div className="section-heading">
           <div>
-            <span className="small-label">MỘT CHÚT CẢM HỨNG</span>
             <h2>Hôm nay xem gì?</h2>
           </div>
           <button className="text-button" onClick={() => go('cinema')}>
@@ -115,20 +109,23 @@ export function HomePage() {
       <section className="little-prompt glass">
         <Icon name="heart" />
         <div>
-          <strong>MiMi muốn hiểu bạn hơn một chút</strong>
-          <p>Thêm sở thích để mỗi gợi ý đều hợp ý bạn.</p>
+          <strong>
+            {profile.name ? 'Góc nhỏ của bạn, MiMi giữ giúp' : 'Làm quen với MiMi nhé'}
+          </strong>
+          <p>
+            {profile.name
+              ? 'Xem lại thông tin và những địa chỉ thân quen.'
+              : 'Tạo tài khoản để lưu thông tin và những lựa chọn của bạn.'}
+          </p>
         </div>
         <button
           className="icon-button"
-          aria-label="Cập nhật sở thích"
+          aria-label="Mở tài khoản của bạn"
           onClick={() => requireLogin('profile')}
         >
           <Icon name="arrowRight" />
         </button>
       </section>
-      <p className="data-note">
-        Phim, suất chiếu và giá trong bản trải nghiệm là dữ liệu mô phỏng.
-      </p>
     </div>
   )
 }

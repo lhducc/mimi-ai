@@ -75,3 +75,85 @@ Các lựa chọn bố cục ở đây là quy ước dự án đã duyệt, kh�
 ## 7. Mốc duyệt toàn bộ giao diện — 2026-11-23
 
 Người dùng đã chốt toàn bộ giao diện hiện tại, gồm Calling mascot nửa người v3/card tím mobile, workspace tác vụ động, module Jollibee đang phát triển/Highlands demo và thẻ cài PWA dưới mascot với CTA rộng toàn hàng. Giữ bố cục, nhận diện và tương tác này khi bảo trì hoặc dọn code; thay đổi hướng thiết kế theo feedback mới của người dùng. Việc duyệt giao diện không thay đổi phạm vi demo hoặc cho phép deploy.
+
+## 8. Onboarding tài khoản
+
+Hướng đã được người dùng duyệt ngày 23/11/2026: onboarding có khối mascot tím/lời chào và card tên kèm thông tin thực tế, tách khỏi login/app shell. Giữ form và hành động trong viewport khi đủ không gian, ưu tiên bố cục thay vì thu nhỏ toàn bộ UI; màn thấp/nội dung dài vẫn truy cập bằng cuộn. Tên, SĐT và email cần có, biểu thị bằng dấu *. Bỏ mô tả lặp và các câu trang trí trong card; địa chỉ hiển thị ô nhập trước nút GPS. Phản hồi tìm vị trí/sai số/gỡ vị trí phải rõ. Không có lối bỏ qua onboarding; có thể quay lại landing.
+
+Cập nhật landing ngày 23/11/2026 theo yêu cầu mới: chuyển thẻ cài MiMi vào cột nội dung hero thay CTA Khám phá bản demo; mobile thẻ nằm trước mascot. Không giữ bản trùng dưới mascot. Header vẫn có Đăng nhập/Thiết lập/Mở MiMi theo phiên.
+
+
+## 9. Landing Product Showcase — 23/11/2026
+
+Theo feedback mới, giữ hướng UI hiện tại, chuyển nội dung sang giới thiệu sản phẩm: đa thiết bị Web/PWA, MiMi AI, Dynamic UI, hệ nghiệp vụ vé phim/Jollibee/Highlands và mở rộng. Đặt vé chỉ là ví dụ. Dùng screenshot từ code thật. Nội dung giao diện bỏ nhãn demo/mô phỏng; các tính năng chưa có vẫn ghi đang phát triển, không coi thay copy là đã tích hợp backend. Giữ thẻ cài trong cột hero. Animation keyframes/reveal nhẹ, có reduced motion và không chặn truy cập nội dung. Xem landing-plan.md.
+
+## 10. Dynamic UI First / Voice First — 24/11/2026
+
+Hướng mới được người dùng đồng ý triển khai: cả web và mobile tổ chức quanh tác vụ hiện tại. Giữ artwork, lavender–hồng–tím và card MiMi thu gọn; bỏ container bao toàn bộ vùng Dynamic UI và cột mascot chiếm chỗ xuyên suốt trên web. Các thành phần nghiệp vụ vẫn được dùng card khi cần. Không xây luồng chính thành danh sách tin nhắn/card nối dài.
+
+- Luồng cinema: chọn rạp trước; nếu người dùng đã nhắc phim thì giữ thông tin và mở thẳng lịch phim đó sau khi chọn rạp. Chưa biết phim thì hiện danh mục ở bước tiếp theo. Chỉ mở so sánh ghế/suất khi được hỏi hoặc chạm gợi ý tương ứng.
+- Card MiMi hiển thị trạng thái và phản hồi hiện tại. Nhập yêu cầu và Xem nội dung trao đổi là hai lớp dialog theo nhu cầu, không đặt ô soạn tin thường trực dưới vùng phản hồi. Nhập chữ là cách sử dụng đầy đủ, dùng chung lựa chọn với chạm.
+- Hiển thị ngữ cảnh hiện tại ngay cạnh tác vụ; lịch sử là phần xem lại, không phải nguồn để người dùng tìm trạng thái lựa chọn.
+- Giữ vùng tác vụ có thể cuộn; điều khiển mở nhập/lịch sử có hàng riêng, không phủ nội dung. Mobile cuộn ngang bên trong sơ đồ nếu cần. Dialog có nhãn, Escape, focus và đường quay lại tác vụ.
+- Nền tảng hiện tại là catalog component cinema có kiểu dữ liệu và controller local. Chưa nối LLM, speech hoặc giao thức A2UI. Không chạy code do agent sinh. Backend tiếp tục chưa triển khai; giá, lịch và ghế là fixture mô phỏng được ghi rõ.
+
+Bổ sung feedback cùng ngày: bỏ khẩu hiệu, tiêu đề chào và đoạn mô tả cách dùng trên màn bắt đầu Calling; đưa người dùng vào thẳng lựa chọn tác vụ. Chỉ giữ heading hỗ trợ screen reader. Bỏ nhãn dẫn trang trí ở đầu các bước. Nội dung sản phẩm ngắn, phục vụ quyết định; không lặp mô tả demo trên màn chào. Những giới hạn thực tế (voice chưa thu âm, dữ liệu rạp chưa kết nối) được thể hiện tại chức năng liên quan.
+
+### Card tím và điều hướng theo ngữ cảnh — 24/11/2026
+
+Feedback mới: câu hỏi/lời phản hồi hiện tại nằm trong card tím, không lặp một tiêu đề lớn dưới card. Waveform thể hiện trạng thái; phụ đề phân biệt lượt Bạn khi yêu cầu vừa gửi đang xử lý và lượt MiMi khi có phản hồi. Đây là luồng nhập/chạm mô phỏng, chưa nhận giọng nói thật hoặc phát giọng MiMi; không coi waveform là bằng chứng đã tích hợp microphone.
+
+Xóa lời dẫn như “Chọn nơi bắt đầu buổi hẹn. Phim bạn đã nhắc vẫn được ghi nhớ”, các câu giải thích giữ lựa chọn và khẩu hiệu không giúp ra quyết định. Giữ dữ liệu, câu hỏi cần trả lời, thông báo lỗi và trạng thái thực tế.
+
+Đang thử hướng bỏ stepper Rạp/Phim/Suất/Ghế khỏi màn chính theo trao đổi trade-off với người dùng; thay bằng các lựa chọn đã có (phim, rạp, giờ, ghế), mỗi mục bấm được để sửa. Không hiển thị các bước tương lai bị khóa. Đây là phương án triển khai để xem thử, chưa ghi nhận người dùng đã duyệt riêng quyết định bỏ stepper.
+
+### Nhập yêu cầu mở tại chỗ — 24/11/2026
+
+Theo yêu cầu mới, đổi thứ tự hai hành động bên dưới: Nhập yêu cầu bên trái, Xem nội dung trao đổi bên phải. Nhập yêu cầu là disclosure xổ tại thanh dưới, không mở dialog/backdrop hoặc khóa tương tác tác vụ. Vùng nhập chiếm chỗ trong bố cục, tác vụ được cuộn, không dùng overlay che sơ đồ/form. Tự focus ô khi mở; bấm lại/Escape thu gọn, giữ draft; gửi yêu cầu thu gọn và dùng chung ngữ cảnh. Lịch sử vẫn là dialog riêng. Quy ước này thay cách mở nhập bằng dialog nêu ở mục10 trước đó.
+
+Ô nhập Calling: Enter gửi, Shift+Enter xuống dòng; không gửi khi Enter thuộc composition của bộ gõ hoặc nội dung chỉ có khoảng trắng. Gửi bằng bàn phím dùng cùng submit với nút gửi.
+
+### Cinema vừa khung theo tác vụ — 24/11/2026
+
+Chọn phim dùng poster có kích thước kiểm soát, cạnh thông tin và hành động; không để poster giãn theo chiều ngang đến mức đẩy tên phim/CTA khỏi viewport. Desktop thu gọn khoảng cách/card phản hồi và lịch chiếu để thấy đủ lựa chọn khi đủ không gian, không dùng scale/zoom hoặc thu nhỏ toàn bộ chữ/nút. Màn hẹp/thấp, nhập đang mở và dữ liệu dài vẫn cuộn được.
+
+Chú thích ghế dùng cùng màu/hình dạng với ghế thật (trống, đang chọn, đã đặt), không dùng ký hiệu kẻ sọc cho ghế tô xám. Ghi chú dưới sơ đồ căn giữa theo cụm ghế; hướng dẫn cuộn ngang chỉ xuất hiện khi scrollWidth thực sự lớn hơn clientWidth và cập nhật khi resize, không suy đoán theo nhãn mobile/desktop.
+
+### Copy giao diện tác vụ — 24/11/2026
+
+Theo yêu cầu rà soát toàn hệ thống: bỏ lời dẫn trang trí, câu chào giả lập, khẩu hiệu và đoạn giải thích lặp trong màn tác vụ. Tiêu đề gọi đúng chức năng (Chọn phim, Đăng nhập, Đăng ký tài khoản, Chưa có hội thoại…); ưu tiên dữ liệu và hành động trực tiếp. Không thêm mô tả mặc định chỉ để lấp chỗ trống. Những đoạn mô tả trước đây được duyệt không phải lý do giữ copy thừa sau feedback mới.
+
+Giữ thông tin giúp ra quyết định/thao tác: dữ liệu phim/món, lỗi và phục hồi, empty state cụ thể, phạm vi sửa thông tin đơn, consent/quyền riêng tư, trạng thái chưa tích hợp hoặc chưa giao dịch và hướng dẫn cài đặt. Landing vẫn giải thích sản phẩm bằng nội dung cụ thể, bỏ câu đệm và chào giả lập. Artwork/brand palette được giữ; xóa text phải đồng thời xử lý khoảng cách/hàng trống trong bố cục.
+### Phạm vi copy và nhịp trang — cập nhật theo feedback 24/11/2026
+
+Quy ước này thay cách hiểu quá rộng trong đợt dọn copy trước: homepage, landing, banner khám phá và companion cần giữ lời chào, cá tính và lời mời có cảm xúc của MiMi. Không đổi toàn bộ sang nhãn chức năng khô hoặc xóa nội dung khiến bố cục trống. Giữ tên người dùng thực tế khi có. Thẻ tài khoản nói đúng những trường đang hỗ trợ; không hứa lưu sở thích khi chưa có chức năng.
+
+Màn sử dụng dịch vụ và header từng page ưu tiên ngắn gọn: giữ tiêu đề/icon, bỏ các đoạn dẫn lặp và bong bóng nói lại cùng một ý. Ví dụ Chọn phim và Hội thoại là header gọn; không khôi phục cụm ba tầng tiêu đề–mô tả–lời chào ở danh mục phim. Các quyết định cụ thể đã chốt trước như Calling không có lời chào trang trí, onboarding bỏ đoạn thiết lập lặp và lỗi/quyền riêng tư rõ ràng vẫn áp dụng.
+
+Landing: desktop đủ không gian tổ chức mỗi chương trong phần viewport bên dưới header; màn đầu có đủ hero, thẻ cài và lối khám phá. Menu cuộn trong vùng landing, giữ header và focus đúng chương; không scroll-jacking. Điện thoại/màn thấp/nội dung được mở rộng được phép dài và cuộn tự nhiên, không thu nhỏ toàn bộ UI hoặc cắt thông tin. Copy dành cho người dùng phổ thông, tránh PWA/Voice First/Dynamic UI như thuật ngữ giới thiệu. Giữ giải thích tính năng thật và giới hạn giọng nói/thanh toán.
+
+### Tỷ lệ trình diễn và chuyển động landing — 24/11/2026
+
+Theo hướng người dùng vừa duyệt: kết hợp viewport của bản mới với chữ/hình có sức nặng của bản cũ. Hero tăng tiêu đề theo cả chiều ngang và chiều cao khả dụng; lấy lại không gian từ khoảng cách và CTA phụ thay vì thu nhỏ đồng loạt. Phần kết dùng heading lớn hơn, mascot cùng lời nhắn MiMi ở đây, khi bạn cần. Thiết bị máy tính lớn hơn, điện thoại chồng lên góc; tỷ lệ bị giới hạn theo viewport, không cắt ảnh hoặc kéo thành khối dài. Tiêu đề có cột rộng hơn để không xuống dòng thừa trên màn lớn.
+
+Motion: hero xuất hiện theo nhịp nhãn–hai dòng tiêu đề–mô tả–CTA; mascot nổi chậm, quỹ đạo và sao có vòng lặp nhẹ. Máy tính/điện thoại xuất hiện lệch nhịp khi chương được reveal, sau đó chuyển động rất nhẹ; không tác động kích thước bố cục/vùng cuộn. FAQ có phản hồi mở, nút có hover/press. Giữ reduced motion tắt toàn bộ animation và transition. Không thêm thư viện hoặc asset.
+
+### Login và onboarding — hoàn thiện 24/11/2026
+
+Login cần lời chào/thương hiệu đầy đặn, giữ artwork gốc. Không lặp nhãn kỹ thuật về nơi lưu tài khoản trên màn nhập SĐT; thông tin đúng thực tế đọc được qua Chính sách dữ liệu ngay tại login. Không dùng copy ám chỉ đã có xác minh SMS hoặc backend khi chưa tích hợp.
+
+Bước thông tin onboarding: email một hàng riêng, ba trường có nhãn rõ; giữ preview thật và lời chào ngắn theo feedback mới. Nút tiếp tục có tín hiệu hướng tới rõ. Bước địa chỉ desktop: Quay lại bên trái, CTA chính bên phải; mobile CTA chính full-width trên, Quay lại đủ vùng bấm phía dưới. Theo đính chính mới nhất: giữ card MiMi desktop lớn như trước, form địa chỉ phải cùng mép trên, mép dưới và chiều cao với card MiMi; không thu nhỏ cả hai để xử lý lệch mép. Nút Tiếp tục đến địa chỉ ngắn, căn phải, mũi tên thường. Chữ Bắt đầu cùng MiMi căn phải, cạnh mũi tên. Nội dung phát sinh được tăng chiều cao/cuộn đầy đủ, không khóa/cắt form.
+
+Bổ sung đồng bộ hai bước24/11/2026: lấy bước địa chỉ làm chuẩn cho vị trí progress/header/input ở cả hai bước, cùng giới hạn chiều cao/padding card desktop. Mascot hai bước cùng kích thước tối đa300px. Hàng nút dời về cuối form và căn đường tâm ngang với thẻ thông tin bên trái, dù thẻ cao hơn nút. Khoảng trống co giãn đặt trước hàng nút, không giãn giữa các ô nhập; nội dung phát sinh vẫn cuộn tự nhiên, không dùng overlay.
+
+### Phản hồi và kiểm tra biểu mẫu theo thương hiệu — 24/11/2026
+
+Mọi phản hồi ứng dụng phải dùng giao diện MiMi: lỗi dữ liệu nằm ngay tại trường, toast cho kết quả không chặn luồng, dialog MiMi cho xác nhận cần quyết định. Không dùng tooltip kiểm tra form mặc định, alert/confirm/prompt hay thuộc tính DOM title làm hướng dẫn. Mô tả lỗi chỉ rõ điều cần sửa, ngắn và thân thiện.
+
+Form dùng Form/FieldError trong shared/ui, giữ required/type/pattern và kiểm tra nghiệp vụ; thành phần chung dùng noValidate để tắt riêng bong bóng trình duyệt, tự kiểm tra các ràng buộc, chặn submit sai và focus lỗi đầu tiên. Trường có name và nhãn truy cập rõ; lỗi nối qua aria-describedby, aria-invalid và role alert, xóa khi sửa đúng. Lỗi tăng chiều cao phải cuộn và truy cập đủ, không đè CTA hoặc ép vừa viewport.
+
+Hộp xin quyền GPS/microphone và cài ứng dụng thuộc trình duyệt/OS không thể thay giao diện; chỉ mở từ thao tác chủ động, dùng phản hồi MiMi cho trước/sau kết quả. Dialog HTML được style theo MiMi vẫn dùng được. ESLint và AGENTS.md giữ quy tắc cho phần mới.
+
+### Vòng đời screenshot — người dùng làm rõ 24/11/2026
+
+Được chụp/lưu ảnh trong quá trình chỉnh sửa để so sánh và tham chiếu, không cần xóa ngay sau mỗi lần xem. Khi người dùng chốt final để deploy thì dọn screenshot QA có thể tạo lại; giữ asset runtime, ảnh tham chiếu đã duyệt và ảnh bàn giao cần thiết. Test thường vẫn không tự lưu hàng loạt; bật MIMI_CAPTURE_UI=1 khi rà UI. Bản hiện tại đã được người dùng xác nhận hướng giao diện và ảnh QA đã dọn; không tạo lại ảnh chỉ để lưu kho.

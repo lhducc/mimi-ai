@@ -26,7 +26,6 @@ export function InstallCard() {
       />
       <div className={styles.copy}>
         <strong>MiMi ngay trên màn hình chính</strong>
-        <span>Mở MiMi từ icon, như một ứng dụng.</span>
       </div>
       {install.installed ? (
         <a className={styles.button} href="#home">

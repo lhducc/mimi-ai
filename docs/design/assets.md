@@ -96,3 +96,14 @@ Tham chiếu lưu ở `docs/design/references/partner-ecosystem-reference.png`, 
 ### Dọn tài nguyên sau khi duyệt UI (2026-11-23)
 
 Đã bỏ 10 PNG Calling v1/v2 và `food/burger-duo.png` vì không còn được dùng. Calling chỉ dùng 5 pose v3. Prompt cũ giữ làm lịch sử tạo ảnh; các sheet gốc, nguồn icon và ảnh tham chiếu vẫn cần cho nhận diện/tái xuất, không xem là file thừa chỉ vì không được import vào app.
+
+
+### Product showcase từ giao diện thật — 23/11/2026
+
+Sáu WebP tại `frontend/public/showcase/`: `home-desktop` (1440×1000), `home-mobile` (390×844), `voice` (1440×1000), `cinema`, `jollibee`, `highlands` (1100×850). Tổng khoảng 650 KB. Nguồn là screenshot các route thật của code hiện tại; không dùng imagegen và không có prompt tạo ảnh. Dùng UI/artwork đã có, không thiết kế lại mascot hay chế màn Jollibee chưa tồn tại.
+
+Tái xuất: chạy Vite rồi đặt `MIMI_CAPTURE_URL` và chạy `node frontend/scripts/capture-landing.mjs`. Script dùng Playwright Chrome, reduced motion, chờ font/ảnh; Pillow xuất WebP quality90, PNG nguồn lưu trong `artifacts/showcase/` (gitignored). Ảnh cài sẵn là asset landing, không phải iframe hoặc phiên đăng nhập sống. Khi UI đổi cần chạy lại script.
+
+### Làm mới showcase sau rà soát copy — 24/11/2026
+
+Chụp lại sáu ảnh home-desktop/home-mobile/cinema/highlands/jollibee/voice trong public/showcase từ giao diện thật sau khi bỏ lời dẫn thừa. Script capture-landing.mjs cập nhật Calling: Tìm ghế cho nhóm → rạp → phim → lịch chiếu. Không tạo/sửa artwork mascot hay đối tác; nguồn PNG tại artifacts/showcase. Giữ kích thước xuất cũ và WebP quality90.

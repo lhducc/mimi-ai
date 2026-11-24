@@ -44,6 +44,7 @@ mimi-agent/
 │   │   │   ├── food/
 │   │   │   └── library/
 │   │   ├── features/           # Chia theo chức năng sản phẩm
+│   │   │   ├── account/
 │   │   │   ├── voice/
 │   │   │   └── cinema/
 │   │   ├── shared/             # Thành phần dùng chung, không phụ thuộc nghiệp vụ
@@ -75,26 +76,26 @@ Khi làm giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-standard.md)
 
 - UI responsive theo nhận diện riêng MiMi: logo/mascot gốc, hình 3D, lavender/hồng, kính mờ, desktop sidebar và mobile bottom navigation.
 - App shell giữ điều hướng/header trong khung ở zoom 100%; nội dung cuộn theo nhu cầu từng màn. Voice và màn chờ thanh toán ưu tiên vừa khung khi đủ không gian; biểu mẫu và danh sách không bị ép vừa một màn. Desktop home sắp banner và phim cạnh nhau; transcript cuộn riêng. Không dùng CSS zoom hay scale toàn giao diện.
-- Trang chủ mở được để xem trước. Chọn ghế hoặc lưu đơn cần đăng nhập demo, không có mật khẩu hay OAuth thật.
-- Onboarding và hồ sơ: tên, email, số điện thoại, khu vực, thể loại yêu thích. Thông tin hồ sơ điền sẵn vào đơn; sửa đơn không đổi hồ sơ.
+- Trang chủ mở được để xem trước. Chọn ghế hoặc lưu đơn cần đăng nhập demo bằng số điện thoại và mã mô phỏng 123456; không SMS, mật khẩu hay OAuth thật.
+- Tài khoản: đăng ký / đăng nhập demo bằng số điện thoại. Lần đầu phải hoàn tất onboarding thông tin cơ bản, một địa chỉ và tự tick chính sách dữ liệu trước khi vào app. Hồ sơ có chế độ xem/chỉnh sửa, quản lý nhiều địa chỉ và địa chỉ mặc định; bỏ sở thích. GPS chỉ lấy vị trí sau thao tác chủ động và khi được cấp quyền; tra địa chỉ gần đúng qua Photon, cho phép kiểm tra/sửa hoặc nhập tay khi có lỗi. Xem [luồng tài khoản](docs/account-flow.md). Thông tin hồ sơ điền sẵn vào đơn; sửa đơn không đổi hồ sơ.
 - Cinema: lọc thể loại, chọn phim/rạp/suất, chọn ghế trực tiếp hoặc tìm cụm ghế liền nhau gần giữa rạp cho 1–10 người.
 - Voice: có trạng thái mic, waveform, tiến trình và hội thoại mô phỏng bằng nhập văn bản/câu gợi ý. Không bật microphone, không gọi OpenAI, không thực hiện nhận dạng giọng nói.
 - Highlands: menu đồ uống demo, số lượng, ghi chú, tính tổng và lưu đơn trải nghiệm. Menu, hình sản phẩm và giá không phải danh mục chính thức của đối tác. Jollibee là module đang phát triển, minh họa khả năng mở rộng; chưa có menu hoặc đặt món.
 - Thanh toán: xem lại đơn, sửa thông tin, trạng thái chờ/thành công/thất bại/hết hạn. Mobile minh họa việc chuyển app, desktop dành chỗ cho QR. Không có QR thanh toán thật, không tạo đơn Cinestar, không trừ tiền.
 - Tiện ích hiển thị vé/đơn demo; lịch sử mở lại hội thoại trong phiên. Vé demo không có giá trị vào rạp.
-- Hồ sơ, lựa chọn đặt vé, giỏ món và đơn demo lưu bằng localStorage trên máy; chỉ nhập dữ liệu thử nghiệm. Đăng xuất xóa dữ liệu demo. Hội thoại chỉ giữ trong bộ nhớ và mất khi tải lại.
+- Hồ sơ, lựa chọn đặt vé, giỏ món và đơn demo lưu bằng localStorage trên máy; chỉ nhập dữ liệu thử nghiệm. Đăng xuất xóa dữ liệu tác vụ đang mở và kết thúc phiên; hồ sơ/đơn được giữ theo từng tài khoản demo để đăng nhập lại. Xóa tài khoản trong hồ sơ để xóa thông tin tài khoản đó và rút đồng ý. Hội thoại chỉ giữ trong bộ nhớ và mất khi tải lại.
 - Có manifest, service worker và metadata iPhone để cài vào màn hình chính; bản cài mở thẳng app. App shell có thể mở lại offline sau lần tải đầu, hình được cache khi xem. Worker mới chờ cửa sổ cũ đóng để tránh reload giữa thao tác. Xem [cài PWA trên iPhone và chính sách cache](docs/pwa.md).
 - Điều hướng dùng URL hash, hỗ trợ nút back/forward và tải lại; app state dùng React Context. Backend vẫn trống.
 - `VITE_*` là thông tin công khai được đưa vào bundle. API key và payment secret chỉ đặt ở backend khi triển khai.
 
 ## Thử luồng chính
 
-Mở trang chủ → Vé xem phim → chọn phim/rạp/suất → Chọn ghế → Đăng nhập demo → điền onboarding → tăng lên 5 người → MiMi chọn giúp → Tiếp tục thanh toán → điền thông tin nhận vé → thử trạng thái thanh toán → Xem vé trải nghiệm.
+Mở trang chủ → Vé xem phim → chọn phim/rạp/suất → Chọn ghế → Đăng ký bằng số điện thoại demo → nhập mã 123456 → kiểm tra thông tin, thêm địa chỉ và đồng ý chính sách → tăng lên 5 người → MiMi chọn giúp → Tiếp tục thanh toán → điền thông tin nhận vé → thử trạng thái thanh toán → Xem vé trải nghiệm.
 
 Các màn có thể mở trực tiếp bằng `/#home`, `/#cinema`, `/#highlands`, `/#jollibee`, `/#voice`, `/#tickets`, `/#history`, `/#profile`, `/#login`. Màn chọn ghế/thanh toán yêu cầu phiên demo. Đường dẫn `/#food` cũ mở Highlands.
 
-Landing page giới thiệu MiMi tại `/` hoặc `/#landing`; nút “Khám phá bản demo” mở `/#home`. Trang có ví dụ tìm ghế tương tác (dùng dữ liệu/thuật toán demo của app), các lối vào menu và hồ sơ, cùng FAQ giải thích phạm vi hiện tại. Trong app desktop, nút “Giới thiệu MiMi” ở footer quay lại landing. Landing cuộn độc lập, không dùng app shell. Kế hoạch nội dung ở [landing-plan.md](docs/design/landing-plan.md).
+Landing page giới thiệu MiMi tại `/` hoặc `/#landing`; nút “Bắt đầu cùng MiMi” mở `/#home`, header có Đăng nhập/Thiết lập/Mở MiMi theo phiên. Trang có ví dụ tìm ghế tương tác (dùng dữ liệu/thuật toán demo của app), các lối vào menu và hồ sơ, cùng FAQ giải thích phạm vi hiện tại. Trong app desktop, nút “Giới thiệu MiMi” ở footer quay lại landing. Landing cuộn độc lập, không dùng app shell. Kế hoạch nội dung ở [landing-plan.md](docs/design/landing-plan.md).
 
-`npm run test` dùng Google Chrome đã cài qua Playwright; nếu môi trường chưa có Chrome, cài Chrome trước. Kết quả screenshot nằm trong `artifacts/ui/` tại thư mục gốc.
+`npm run test` dùng Google Chrome đã cài qua Playwright; nếu môi trường chưa có Chrome, cài Chrome trước. Test thường không lưu screenshot. Khi cần rà giao diện, bật `MIMI_CAPTURE_UI=1`; ảnh được ghi vào `artifacts/ui/` ở thư mục gốc, có thể giữ trong quá trình chỉnh sửa để so sánh. Dọn ảnh QA khi người dùng chốt final để deploy; giữ riêng asset ứng dụng, ảnh tham chiếu đã duyệt và ảnh bàn giao cần thiết.
 
 Ảnh tham chiếu và nguồn asset: [danh mục asset](docs/design/assets.md). Kết quả đánh giá UI: [báo cáo thiết kế](docs/design/ui-review.md).

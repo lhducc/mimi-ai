@@ -216,3 +216,199 @@ Kiểm tra npm run check đạt; 5 bài landing/install đạt. Đã xem render 
 Giữ giao diện và nghiệp vụ demo đã duyệt. Xóa 23 file không còn dùng (khoảng 12,7 MB): 10 PNG Calling v1/v2, burger-duo và 12 .gitkeep frontend; bỏ các thư mục rỗng tương ứng. Giữ backend/.gitkeep. Bỏ nhánh ProductArt burger/burgerDuo, hai icon không có nơi dùng và 127 selector CSS của luồng voice/chat cũ; gỡ 39 khai báo đã bị cùng selector/context phía sau ghi đè. Dependency hiện tại đều có nơi dùng nên không gỡ. Cập nhật README và danh mục asset cho đúng cấu trúc hiện tại. Không xóa artwork nguồn, sheet gốc hoặc prompt lịch sử cần cho tái xuất/tham chiếu.
 
 Kiểm tra: npm run check đạt; 20 bài frontend và 2 bài PWA production đạt. Đối chiếu trước/sau 12 màn ở 1440×900 và 390×844 (home, voice, cinema, seats, checkout, Highlands, Jollibee, profile, tickets, history, landing, login), chờ font/ảnh và reduced motion. Snapshot geometry/computed style đã chọn không ghi nhận thay đổi ở cả 24 trường hợp; đã xem render mobile và các vùng pixel khác nhau trên desktop, không thấy thay đổi bố cục/nội dung. Có khác biệt raster/paint cục bộ nên không tuyên bố ảnh pixel-identical. Screenshot: artifacts/ui/cleanup-{before,after}-*.png; kết quả đối chiếu: artifacts/local/cleanup-visual-comparison.json. Không chạy/chứng nhận toàn bộ taste gate; chưa deploy.
+
+### 2026-11-23 — Tài khoản, onboarding bắt buộc và quản lý địa chỉ (local chờ duyệt)
+
+Thiết kế luồng đăng ký / đăng nhập bằng số điện thoại, OTP demo công khai 123456. Đăng ký điền tên/email một lần; onboarding riêng ngoài app shell gồm kiểm tra thông tin và địa chỉ đầu tiên + đồng ý chính sách. Phiên mới chưa hoàn tất bị chặn vào main UI kể cả đổi hash/reload; có lối tiếp tục với tư cách khách. Giữ tác vụ đặt vé và route quay lại qua reload. Hồ sơ mở chế độ xem, có Chỉnh sửa/Lưu/Hủy; bỏ sở thích. Địa chỉ có nhãn, chi tiết, khu vực, thêm/sửa/xóa/mặc định. Đăng xuất có khối hồng tương phản, hover/focus và xác nhận; tài khoản/đơn giữ riêng theo số điện thoại, xóa tài khoản/rút đồng ý là hành động riêng. Không có xác thực hoặc backend thật.
+
+GPS thật qua trình duyệt chỉ sau thao tác và cấp quyền, lấy một lần, không theo dõi nền/reverse-geocode. Có thông báo lỗi/từ chối/timeout/không hỗ trợ, nhập tay hoặc gỡ tọa độ. Dialog chính sách mô tả phạm vi dữ liệu demo, mục đích, nơi/thời gian giữ và quyền sửa/xóa/rút đồng ý; checkbox không chọn sẵn, đọc chính sách không tự tick. Giữ version/thời điểm đồng ý. Nguồn và giới hạn pháp lý tại docs/account-flow.md; chưa coi chính sách frontend là chứng nhận tuân thủ pháp luật của dịch vụ thật.
+
+Dùng logo/mascot chào hiện có đúng ngữ cảnh làm quen; không cần tạo artwork bổ sung trong lần này. CSS mới scoped trong Account.module.css. Gỡ 41 selector auth/profile cũ không còn nơi dùng và file styles/account.css; giữ style form dùng chung cho checkout. Sửa vùng auth cuộn riêng vì document app có overflow:hidden; test thao tác wheel để tránh trường/CTA chỉ truy cập được bằng auto-scroll của công cụ. Dialog native giữ focus bên trong và trả về nút mở sau Escape/đóng.
+
+Kiểm tra cuối: npm run check đạt; toàn bộ 25 bài frontend đạt và 2 bài production PWA local đạt. Kiểm tra tài khoản gồm chuẩn hóa +84, OTP sai, tài khoản không tồn tại/trùng, dữ liệu đăng ký điền sẵn, gate onboarding/reload, consent không tự tick, xem/sửa/hủy hồ sơ, CRUD địa chỉ/mặc định, ngăn xóa địa chỉ cuối, đăng xuất/đăng nhập lại, tách/xóa tài khoản, GPS thành công/từ chối/timeout/không hỗ trợ, focus dialog và cuộn form. Luồng booking test giữ suất/ghế qua đăng nhập/onboarding kể cả reload. Render xem ở 1440×900, 1366×768, 390×844, 320×640; chữ/input/CTA không tràn và nội dung dưới truy cập được. Chờ font và ảnh visible decode, reduced motion. Ảnh artifacts/ui/account-{login,register,otp,onboarding-basic,onboarding-address,profile,profile-top,address-editor,policy}-*.png. Không kiểm tra GPS trên điện thoại vật lý; không chạy/chứng nhận toàn bộ taste gate. Chưa push/deploy; luồng mới chờ người dùng duyệt local.
+
+### 2026-11-23 — Tinh chỉnh account theo feedback và bỏ card thừa (local chờ duyệt)
+
+Landing header có Đăng nhập cho khách, Thiết lập cho tài khoản chưa hoàn tất, Mở MiMi khi đã xong. Login/onboarding có Về trang giới thiệu; gate chỉ chặn nội dung app, không chặn landing/login. Đổi Phiên của bạn thành Quản lý tài khoản. Rút gọn label Email/Số điện thoại, bỏ chú thích định danh trong form. Đăng nhập và đăng ký cùng bắt đầu bằng số điện thoại; tên/email chỉ hỏi một lần ở onboarding, số điện thoại điền sẵn. Bỏ hoàn toàn card giới thiệu thêm trong login theo feedback mới nhất; không dùng nội dung để lấp chiều cao.
+
+Form hai tab cùng cấu trúc, vị trí/card/CTA ổn định. Auth vẫn cuộn được bằng wheel/focus khi màn thấp nhưng không hiện thanh cuộn hệ thống ở giữa khung. Onboarding có header riêng, lời chào theo tên, khối mascot tím, preview thông tin theo nội dung nhập và tiến trình hai bước; mobile chuyển thành lời chào gọn phía trên, grid track theo nội dung để không chồng lên form. Chưa coi hướng mới là đã được người dùng duyệt.
+
+GPS bổ sung Photon/komoot reverse-geocoding từ OpenStreetMap, chỉ một request theo thao tác và thông báo gửi tọa độ ngay trước nút. Tự điền địa chỉ/khu vực, cho sửa lại; giữ trường vừa nhập trong lúc chờ. Lỗi/timeout/không có kết quả giữ vị trí và cho nhập tay, không bịa địa chỉ hoặc fallback sang IP. Có attribution, hủy request khi đóng/gỡ vị trí, cập nhật chính sách về chia sẻ tọa độ/IP với dịch vụ tra địa chỉ. Không gửi tên/email/số điện thoại. Chính sách/giới hạn sử dụng nguồn ghi trong docs/account-flow.md.
+
+Kiểm tra: npm run check đạt; toàn bộ 28 bài frontend đạt; 2 bài PWA đạt. Sau chỉnh gọn tiêu đề mobile/nút landing, chạy lại 2 bài liên quan đều đạt. Test thêm landing↔login↔onboarding chưa hoàn tất, giữ vị trí card/CTA qua đổi tab, không cần cuộn auth ở desktop 1440×900/1366×768, mobile 390×844/320×640 vẫn cuộn và không tràn ngang. GPS mock xác nhận điền đủ hai trường, lỗi mạng không mất nội dung, phản hồi chậm không ghi đè người đang gõ. Đã xác minh HTTP200/CORS của Photon trong Chrome bằng tọa độ mẫu công khai (không vị trí thật của người dùng); kết quả có tên đường/khu vực. Đã xem render login desktop/mobile, onboarding desktop/mobile, dialog địa chỉ; font/ảnh decode xong, reduced motion. Ảnh artifacts/ui/account-refined-{login,register}-*.png và account-onboarding-*.png. GPS trên điện thoại vật lý và full taste gate chưa kiểm tra. Chưa push/deploy.
+
+### 2026-11-23 — Onboarding vừa viewport và rút gọn nội dung theo duyệt mới
+
+Giữ hướng onboarding mascot tím đã được người dùng duyệt. Desktop chia khoảng còn lại sau header cho mascot/form, dùng hai cột cho các ô phù hợp, gộp CTA/quay lại thành một hàng; không dùng scale/zoom hoặc sticky đè trường nhập. Mobile gọn lời chào, giữ ô nhập và nút đủ kích thước, vẫn cuộn khi chiều cao/nội dung không đủ. Bỏ đoạn dẫn của cả hai bước, bỏ stepper trùng với thanh tiến trình và bỏ nút Để sau/khách. Về trang giới thiệu vẫn hoạt động, không bỏ qua điều kiện hoàn tất tài khoản.
+
+Tên/SĐT/email đều cần có với dấu *, email có required và kiểm tra định dạng ở form/điều kiện hoàn tất; tên truy cập của các ô giữ ổn định. Card bên mascot hiển thị tên và email/SĐT hoặc địa chỉ đang nhập; bỏ Góc riêng đang thành hình/Thêm một nơi thân quen. Bước 2 ghi Địa chỉ. Địa chỉ xếp nhãn/chi tiết/khu vực trước nút GPS; bỏ mô tả xử lý dài ở form, giữ giải thích trong chính sách. Giữ status tìm địa chỉ, sai số, Gỡ vị trí, attribution và trạng thái lỗi. Thu gọn ô đồng ý kèm link mở chính sách; không tick sẵn.
+
+Kiểm tra viewport bổ sung xác nhận CTA và toàn bộ form địa chỉ không cần cuộn ở desktop 1440×900/1366×768 sau kết quả GPS (sai số mẫu 58m). 390×844 và 320×640 không tràn ngang, CTA/nội dung dài vẫn truy cập được; ô Email trống bị chặn và các trường có required. Đã xem ảnh account-fit-gps-1366.png và account-onboarding-basic-390.png sau font/ảnh tải xong, reduced motion. Các ảnh account-fit-gps-*.png ghi trạng thái GPS theo fixture, không phải vị trí thật. Toàn bộ taste gate và GPS điện thoại vật lý chưa kiểm tra; chưa push/deploy.
+
+Kết quả hồi quy cuối đợt này: npm run check đạt; toàn bộ 29 bài frontend và 2 bài PWA production local đạt. Không phát sinh backend hoặc deploy.
+
+
+### 2026-11-23 — iPhone/PWA tự phóng to khi focus ô nhập
+
+Ảnh người dùng cho thấy zoom khi chạm ô text Voice. CSS composer mobile đang đặt 12px (desktop 13px); thêm chuẩn nền tảng form 16px ở max-width800 hoặc pointer:coarse, áp dụng input/textarea/select trừ checkbox/radio/range/hidden. Rule !important có chủ đích để thắng các breakpoint và CSS Module thu nhỏ form. Giữ nguyên meta viewport, không thêm user-scalable=no hoặc maximum-scale=1; không scale ngược chữ hoặc ép zoom bằng JavaScript.
+
+Tham chiếu kỹ thuật: https://docs.flutter.dev/ui/accessibility/web-accessibility — tài liệu chính thức mô tả mức font tối thiểu16px để tránh iOS Safari tự zoom khi focus. Đây là cơ sở chẩn đoán từ CSS và ảnh, chưa xác nhận bằng iPhone vật lý.
+
+Kiểm tra npm run check đạt. 13 bài account/Voice hồi quy đạt; bài mobile-inputs mới đạt sau khi sửa fixture chọn đúng màn có ô nhập (Voice, Highlands có giỏ, checkout, hồ sơ chỉnh sửa, login). Xác nhận computed font>=16px ở320/390 và touch1024, không tràn ngang sau focus, meta viewport vẫn cho zoom người dùng. Hai bài PWA production local đạt. Đã xem ảnh artifacts/ui/mobile-input-focus-390.png sau font/ảnh visible decode và hai frame paint, reduced motion; hồi quy Voice có desktop1440/mobile. Chrome không tái hiện được đầy đủ bàn phím/zoom native iOS, cần kiểm tra thiết bị thật sau khi phát hành. Bản sửa mới ở local, chưa push/deploy.
+
+### 2026-11-23 — Chuyển thẻ cài MiMi vào vị trí CTA hero
+
+Theo yêu cầu khi đã có luồng đăng nhập, bỏ CTA Khám phá bản demo ở hero và chuyển InstallCard từ dưới mascot sang đúng vị trí đó trong cột nội dung. Giữ một thẻ, nút xem cách MiMi giúp bạn bên dưới và lối đăng nhập trên header; không đổi logic native install, hướng dẫn hoặc standalone. CTA ở phần cuối trang chưa thay trong phạm vi yêu cầu vị trí hero này.
+
+npm run check đạt; 5 bài landing/install đạt, gồm cài accepted/dismissed/error/standalone, dialog/focus và responsive. Đã xem render desktop1366/mobile390, ảnh artifacts/ui/landing-entry-{1366,390}.png sau font/ảnh tải và reduced motion; bộ test còn kiểm tra1440/1024/768/320. Không chạy lại full taste gate; chưa push/deploy.
+
+
+### 2026-11-23 — Landing Product Showcase, ảnh sản phẩm thật và motion
+
+Theo brief mới: giữ nhận diện/UI đã duyệt, đổi câu chuyện từ đặt vé sang sản phẩm MiMi. Thêm showcase đa thiết bị Web/PWA, MiMi AI, Dynamic UI và ba module vé phim/Jollibee/Highlands, thông điệp tiếp tục mở rộng. Sáu ảnh WebP chụp route thật bằng Chrome; bố trí desktop/phone và card dịch vụ, không tạo UI giả bằng imagegen. Tái xuất bằng frontend/scripts/capture-landing.mjs; PNG nguồn trong artifacts/showcase/. Hero giữ mascot và thẻ cài ở cột nội dung; CTA cuối đổi Bắt đầu cùng MiMi.
+
+Bỏ nhãn demo/mô phỏng/minh họa trên các màn hiện có và metadata landing theo yêu cầu mới. Giữ thông tin thực tế: Voice/Jollibee/thanh toán đang phát triển, tài khoản trên thiết bị, chưa phát hành vé/gửi đơn tới cửa hàng. Nút giả lập thành công đổi thành lưu lựa chọn; mã mới dùng MIMI-. Không đổi API/backend hay biến việc lưu lựa chọn thành giao dịch đã thanh toán. Giữ storage keys cũ để không mất dữ liệu; tên kỹ thuật/comment lịch sử không bị đổi hàng loạt.
+
+Motion: hero entrance, section reveal một lần qua IntersectionObserver, keyframes thiết bị nổi/quỹ đạo thở/sao xoay, hover card và ảnh. Reduced motion tắt animation/reveal; listener đổi media bảo đảm section không bị giữ ẩn. Không scroll-jacking. Bổ sung test điều hướng/focus với motion bật và chuyển reduced motion.
+
+Kiểm tra: npm run check đạt (TypeScript, lint, production build). Full UI chạy 31 bài: 30 đạt, một bài booking-layout chạm timeout30s khi chụp nhiều ảnh; chạy riêng lại với timeout60s đạt trong6.3s. Tất cả31 bài có kết quả đạt sau lần chạy lại; không coi lần full suite là sạch timeout. Kiểm tra landing/install, auth/onboarding, Highlands/Jollibee, hội thoại, input mobile, layout và seat algorithm. Playwright dùng config tạm trỏ server local5180 vì các cổng cũ không truy cập được; config tạm đã xóa.
+
+Đã xem ảnh thực tế desktop1440 và mobile390/320, sau tải font/asset với reduced motion; test responsive thêm1366/1024/768. Ảnh landing-entry-*, landing-landing-{platform,story,dynamic,everyday,questions}-*, landing-product-platform.png trong artifacts/ui/. Nội dung mobile được cuộn đầy đủ, không ép các section dài vừa viewport. Không chạy lại full taste gate, performance/accessibility audit hoặc PWA native install; không xác nhận trên điện thoại vật lý. Chưa push/deploy.
+
+### 2026-11-24 — Dynamic UI First / Voice First cho web và mobile
+
+Theo trao đổi được duyệt: giữ nhận diện và card tím MiMi, thay bố cục chat/cột mascot bằng card phản hồi nằm ngang gọn và vùng tác vụ trực tiếp trên nền. Trên mobile card có mascot, lời hiện tại và các điều khiển riêng; nội dung dài cuộn trong vùng chính. Thanh mở nhập/lịch sử có hàng riêng, không phủ sơ đồ hoặc form. Dialog native giữ draft khi đóng, Escape trả focus về nút mở; bổ sung focus textarea rõ ràng sau lỗi autofocus phát hiện trong kiểm thử.
+
+Luồng cinema mới chọn rạp trước, nhớ phim đã được nhắc và bỏ bước chọn phim lặp lại sau khi chọn rạp. Phim chưa biết dẫn tới danh mục sau rạp. Thêm catalog CinemaTaskSurface có kiểu theaters/movies/times/seats/review, nối với controller ở page. So sánh số ghế trống/ghế liền nhau chỉ mở khi hỏi/chạm gợi ý. Fixture dùng chung giữa thống kê và sơ đồ; có suất hết chỗ và phim chưa có lịch. Đổi rạp/phim/suất bỏ ghế cũ, sửa bước và mở dialog giữ lựa chọn. Thông tin trong Booking mặc định không còn được coi là người dùng đã chọn.
+
+Theo feedback tiếp theo cùng phiên: bỏ cụm khẩu hiệu, tiêu đề chào và đoạn hướng dẫn cách sử dụng trên màn bắt đầu, bỏ mô tả demo lặp ở dưới, bỏ eyebrow trang trí đầu tác vụ; chỉ giữ heading cho screen reader trên màn chào. Người dùng vào thẳng lựa chọn. Desktop bước ghế gộp tiêu đề/điều hướng một hàng, thông tin vé cạnh sơ đồ để thấy đủ ghế và CTA ở1366×768.
+
+Phạm vi vẫn là frontend: controller intent hữu hạn, chưa nối LLM hoặc giao thức/schema ngoài; không có speech recognition, API rạp, giữ chỗ hoặc giao dịch thật. Voice khi bật ghi chưa thu âm; lịch/ghế ghi giới hạn mô phỏng ở nơi liên quan. Danh mục hiện có ba phim mẫu, Trại Giam Hạnh Phúc được ghi nhớ nhưng không bịa lịch/poster khi chưa có dữ liệu. Không thêm dependency, không push/deploy.
+
+Kiểm tra: npm run check đạt (TypeScript, ESLint, production build). Bộ31 bài frontend đạt; sau feedback bỏ copy và chỉnh layout cuối, chạy lại11 bài liên quan (flows, mobile-inputs, viewport, voice-interaction) đều đạt. Ca mới gồm giữ phim/số người, so sánh chỉ khi yêu cầu, ghế khớp thống kê, đổi rạp bỏ ghế, gián đoạn pending, phim/lịch trống, giờ không hợp lệ, phục hồi lựa chọn, dialog/draft/focus/Escape. Có lỗi focus textarea ở lần chạy đầu đã sửa, không bỏ assertion.
+
+Đã xem screenshot sau font/ảnh tải và reduced motion: desktop1440×900/1366×768, mobile390×844/320×640. Ảnh artifacts/ui/dynamic-{welcome,times,comparison,seats,review,input}-{width}.png. Kiểm thử xác nhận sơ đồ cuộn ngang tới F10, CTA xem lại/tiếp tục truy cập được và không tràn ngang tài liệu. Đã xem riêng ảnh welcome390 sau bỏ copy, seats1366 đủ sáu hàng ghế và review320 sau cuộn tới CTA. Không chạy full taste gate, audit accessibility/performance, PWA lifecycle hoặc kiểm tra bàn phím/iOS trên thiết bị thật.
+
+Kết nối server/Chrome trong sandbox bị timeout trước khi vào trang; kiểm thử thành công với Chrome và server local5194 ngoài sandbox, dùng config tạm đã xóa. Không coi các lỗi kết nối ban đầu là lỗi ứng dụng.
+
+### 2026-11-24 — Lời hiện tại trong card tím, bỏ tiêu đề lặp và thử thay stepper
+
+Theo feedback mới: chuyển câu hỏi hiện tại vào chính card tím dưới waveform, bỏ heading lớn lặp bên dưới. Card dùng một phụ đề có người nói: Bạn khi vừa gửi yêu cầu đang xử lý, MiMi khi có câu trả lời. Không nối nhiều câu cũ vào card; xem lại qua lịch sử. Focus khi chuyển tác vụ tới câu trong card, subtitle dài có giới hạn vùng đọc và cuộn, không đẩy điều khiển ra ngoài.
+
+Xóa “Chọn nơi bắt đầu buổi hẹn. Phim bạn đã nhắc vẫn được ghi nhớ”, mô tả danh mục lặp rạp và các câu giải thích giữ lựa chọn trong dialog. Lời dẫn controller rút còn câu hỏi cần trả lời, giữ thông báo lỗi và giới hạn nghiệp vụ. Không phát sinh ASR/TTS hoặc backend.
+
+Thử bỏ stepper cố định khỏi màn chính vì người dùng đang cân nhắc trade-off. Thay bằng chip lựa chọn thực tế (phim/rạp/giờ/ghế), bấm để sửa, không liệt kê bước tương lai bị khóa. Thông tin số người vẫn hiện. Ghi trong chuẩn là phương án để xem thử, không coi người dùng đã duyệt riêng việc bỏ stepper.
+
+Kiểm tra npm run check đạt.11 bài liên quan (voice-interaction, flows, viewport, mobile-inputs) đạt, gồm sửa rạp qua chip vẫn bỏ ghế cũ/giữ số người, phân biệt lượt Bạn/MiMi trong pending, dialog và luồng đặt vé. Chrome/server local5196 ngoài sandbox, config tạm đã xóa. Xem ảnh dynamic-theaters-{1440,390}.png và dynamic-seats-1366.png sau font/ảnh tải, reduced motion: card/câu hỏi rõ, không còn mô tả/stepper, mobile thấy đủ ba lựa chọn rạp, desktop vẫn thấy đủ sáu hàng ghế và CTA. Test responsive thêm1366×768/320×640, xem lại/nhập dài truy cập được. Không chạy lại full taste gate, PWA lifecycle hoặc kiểm tra thiết bị thật; chưa push/deploy.
+
+### 2026-11-24 — Đổi chỗ hành động và nhập yêu cầu xổ tại chỗ
+
+Theo ảnh/yêu cầu mới: Nhập yêu cầu chuyển sang trái, Xem nội dung trao đổi sang phải trên cả web/mobile. Thay dialog nhập bằng disclosure ngay trong thanh dưới, animate grid mở/thu gọn200ms và tắt animation với reduced motion. Không có backdrop hoặc focus trap cho nhập, tác vụ vẫn tương tác được. Lịch sử tiếp tục dùng dialog.
+
+Disclosure có aria-expanded/aria-controls; phần thu gọn có inert và aria-hidden để không nhận focus. Mở tự focus textarea, Escape hoặc bấm lại thu gọn giữ draft, gửi thu gọn và trả focus phù hợp. Textarea16px, giới hạn500 ký tự, ô dài cuộn trong trường; nút gửi có tên truy cập và vô hiệu khi chỉ có khoảng trắng. Thanh dưới chiếm chỗ thật, giới hạn chiều cao và có cuộn khi cần, không phủ CTA/form/sơ đồ.
+
+npm run check đạt.5 bài voice/mobile-inputs đạt; bổ sung xác nhận vẫn chọn rạp được khi vùng nhập mở và giữ draft, CTA xem lại đơn cùng nút gửi đều truy cập được khi mở nhập; chạy lại4 bài voice đạt. Kiểm tra1440×900/1366×768/390×844/320×640, reduced motion, đợi font/ảnh tải. Đã xem ảnh dynamic-input-{1440,390,320}.png; bản320 sau cuộn thấy đầy đủ CTA, ô nhập và nút gửi. Test xác nhận thứ tự nút trái/phải và không có dialog khi mở nhập. Chrome/server local5196 ngoài sandbox, config tạm đã xóa. Không kiểm tra bàn phím native iOS, full taste gate hoặc PWA lifecycle; không push/deploy.
+
+### 2026-11-24 — Enter để gửi yêu cầu
+
+Bổ sung handler trên textarea: Enter gửi qua cùng form submit với nút; Shift+Enter xuống dòng. Bỏ qua Enter khi native isComposing hoặc keyCode229 của IME; key repeat không gửi lặp. Nội dung chỉ có khoảng trắng tiếp tục không gửi. Không đổi bố cục/disclosure hoặc backend.
+
+npm run check đạt.5 bài Voice đạt, gồm ca mới kiểm tra Enter chỉ tạo một lượt trao đổi, Shift+Enter giữ newline, composition/keyCode229 và nội dung trắng không gửi, trên1440 và390. Bộ render hồi quy chạy1440/1366/390/320 sau font/ảnh tải, reduced motion; giữ truy cập CTA/nút gửi. Chrome/server local5196 ngoài sandbox; config tạm đã xóa. Không xác minh bộ gõ/bàn phím native trên điện thoại thật; chưa push/deploy.
+
+### 2026-11-24 — Vừa khung phim/suất và căn trục sơ đồ ghế
+
+Theo ba ảnh phản hồi: poster chọn phim đang giãn theo bề rộng làm phần tên/hành động xuống dưới; chuyển desktop rộng sang thẻ poster cạnh thông tin. Cửa sổ761–1100px dùng poster120px phía trên thông tin để tránh cột chữ quá hẹp. Mobile giữ thẻ ngang. Card phản hồi desktop đang có tác vụ dùng mascot64px, giảm khoảng cách giữa card/ngữ cảnh/tác vụ; lịch chiếu giảm padding/gap và giữ nút rõ. Không scale/zoom toàn trang, không ép chiều cao nội dung mất dữ liệu.
+
+Sơ đồ ghế: giữ cấu trúc thông tin/CTA bên trái và ghế bên phải trên desktop; giảm khoảng cách hàng và khoảng trống quanh màn hình ở cửa sổ thấp, ghế desktop34px ởmax-height800, mobile vẫn40px. Desktop hẹp 761–1100 bỏ phần phim/rạp/suất bị lặp trong cột tổng kết vì chip ngữ cảnh đã có, dành chỗ cho số người/tổng tiền/CTA. Màn nhỏ vẫn cuộn đầy đủ, không dùng sticky phủ nội dung.
+
+Ghi chú dưới sơ đồ có bề rộng và trục giữa theo cụm ghế. Chỉ thêm “Cuộn ngang để xem đủ ghế” khi ResizeObserver đo scrollWidth > clientWidth+1, theo cả khung cuộn và sơ đồ, cập nhật khi resize. Chú thích Trống/Đang chọn/Đã đặt thay ký hiệu Unicode bằng swatch có màu/viền/hình dáng khớp nút ghế; màu dùng cùng CSS variables để tránh lệch giữa chú thích và dữ liệu.
+
+Kiểm tra npm run check đạt.6 bài voice-interaction đạt sau sửa; sau chỉnh riêng thẻ1024 chạy lại ca viewport đạt. Ca mới dùng tên phim dài và ngữ cảnh đã chọn đủ, kiểm tra3 thẻ phim và nút so sánh suất nằm trong viewport ở1440×900/1366×768/1280×720/1024×768. Desktop rộng kiểm tra đủ F10, CTA, ghi chú không cần cuộn; so màu swatch Đã đặt với ghế B4 và trục ghi chú/sơ đồ lệch<2px. Resize390→1440 xác nhận nhắc cuộn hiện rồi ẩn theo tràn thật. Ban đầu ca viewport phát hiện ghế/ghi chú bị cắt ở1280×720 và CTA1024; đã sửa bố cục thay vì bỏ kiểm tra tương ứng. Sửa fixture reset phiên giữa các kích thước vì navigation cùng hash không tạo phiên mới.
+
+Đã xem ảnh sau font/ảnh tải với reduced motion: dynamic-fit-movies-{1440,1280,1024}, dynamic-fit-times-{1440,1280}, dynamic-fit-seats-{1440,1280,1024} và dynamic-seats-390. Có ảnh bổ sung1366; bộ hồi quy còn render320×640 và kiểm tra nhập/CTA vẫn truy cập. Các ảnh dynamic-fit-* tại artifacts/ui/. Chrome/server local5196 ngoài sandbox, config tạm đã xóa. Không chạy full taste gate, accessibility/performance audit hoặc thiết bị thật; chưa push/deploy.
+
+### 2026-11-24 — Xóa mép chữ nhật quanh mascot onboarding
+
+Ảnh người dùng cho thấy đường ngang/mảng chữ nhật phía sau mascot. PNG callIdle-v3 có alpha trong suốt đúng; nguyên nhân là radial-gradient(circle) của setupMascot bị cắt bởi vùng flex rộng/thấp trên desktop. Đổi riêng halo sang radial-gradient(ellipse closest-side, ... transparent): gradient kết thúc trong suốt tại biên vùng chứa, giữ nguyên artwork và tỷ lệ mascot, không sửa asset hoặc bố cục.
+
+npm run check đạt. Bài account forms/dialogs responsive hiện có đạt, render1440×900/1366×768/390×844/320×640 với reduced motion và đợi font/ảnh. Đã xem account-onboarding-basic-1366.png và account-onboarding-basic-390.png: nền quanh mascot tan đều, không còn mép chữ nhật. Không thêm test chép CSS, không chạy full taste gate hoặc thiết bị thật. Chrome local5196 ngoài sandbox; config tạm đã xóa. Chưa push/deploy.
+
+### 2026-11-24 — Rà soát copy toàn giao diện
+
+Theo yêu cầu xóa mô tả vô nghĩa trên toàn hệ thống, rà các page/component đang render: trang chủ, shell/cột companion, cinema/chọn ghế, Calling, Highlands/Jollibee, checkout, vé/đơn/hội thoại, đăng nhập/onboarding/hồ sơ, landing và cài PWA. Không blanket-delete mọi paragraph: giữ dữ liệu món/phim, lỗi/phục hồi, hướng dẫn cần thiết, consent/quyền riêng tư và trạng thái chưa tích hợp/chưa giao dịch.
+
+Các thay đổi chính: cinema đổi “Một chiếc hẹn với điện ảnh” thành Chọn phim, bỏ lời dẫn và bong bóng chào giả lập; Highlands bỏ banner cà phê và mô tả chọn món lặp, Jollibee dùng trạng thái Chưa hỗ trợ đặt món; shell bỏ khẩu hiệu/đoạn chào và đổi gợi ý thành đường dẫn dịch vụ. Home bỏ eyebrow/đoạn mời, tiêu đề banner gọi đúng dịch vụ, bỏ thẻ sở thích không có trường sở thích tương ứng và ghi chú rỗng. Điều chỉnh grid còn4 hàng, giới hạn hàng phim/banner để không giãn thành khoảng trống lớn. Library empty state nói rõ Chưa có vé/đơn/hội thoại và CTA cụ thể. Login dùng Đăng nhập/Đăng ký tài khoản, chỉ hiện mô tả số điện thoại ở bước xác nhận; onboarding bỏ đoạn “Chỉ một lần...” và lời chú thích sửa sau, giữ tên/preview thật. Checkout bỏ mô tả lặp về thông tin đơn, giữ đúng phạm vi thay đổi và trạng thái thanh toán. Calling rút gợi ý thành tên tác vụ, bỏ caption lặp và câu đệm ở phản hồi có dữ liệu.
+
+Landing giữ giải thích sản phẩm/thương hiệu và hướng dẫn cài hữu ích; rút câu đệm, bỏ lời chào giả lập, mô tả cá tính chung chung và khối roadmap không có hành động. Thay copy nói như đang nghe thành trạng thái Voice đang phát triển. Sáu ảnh showcase được chụp lại từ app để không lưu mô tả cũ trong ảnh; sửa script capture theo luồng Calling chọn rạp trước hiện tại. Artwork gốc, nhận diện và logic dữ liệu giữ nguyên.
+
+Kiểm tra npm run check đạt. Full33 bài frontend đạt; sau điều chỉnh hàng home/copy link cuối chạy lại2 bài viewport đạt. Bao gồm có/không có dữ liệu, login/onboarding/GPS/consent, filters/ghế/checkout, Calling/Enter/IME, mobile input, landing/install. Cập nhật locator theo tên chức năng; không viết test chỉ để cấm chuỗi copy. Đã xem showcase home-desktop/cinema/highlands và ảnh onboarding390 sau font/ảnh tải, reduced motion; full tests render1440/1366/1024/768/390/320 tùy luồng. Bộ screenshot mới ở artifacts/showcase và public/showcase, không dùng imagegen.
+
+Không chạy full taste gate, PWA production lifecycle hoặc kiểm tra thiết bị thật; không push/deploy. Chrome và server local5197 ngoài sandbox, config test tạm đã xóa. Không coi cập nhật copy là đã nối API/AI/thanh toán thật.
+
+### 2026-11-24 — Điều hướng sau đăng xuất
+
+Đổi đích của signOut từ home sang landing theo yêu cầu. Giữ dialog xác nhận và cơ chế dọn phiên. Kiểm thử Chrome đạt: hủy đăng xuất giữ profile, xác nhận về landing có link Đăng nhập, reload vẫn landing/chưa đăng nhập, đăng nhập lại giữ đúng địa chỉ và dữ liệu tách biệt giữa tài khoản. npm run check đạt. Thay đổi điều hướng, không đổi layout; không chạy lại audit hình ảnh desktop/mobile hoặc full suite. Config kiểm thử tạm đã xóa.
+
+### 2026-11-24 — Khôi phục chất MiMi, chỉnh landing theo viewport
+
+Feedback mới làm rõ việc dọn copy chỉ nhắm vào lời dẫn lặp/header màn tác vụ. Khôi phục homepage: eyebrow trợ lý, câu hỏi chào thân thiện có tên thật, banner Hẹn nhau ở rạp với lời mời Chọn phim cùng MiMi, thẻ làm quen/tài khoản và cột companion có slogan/lời dẫn/gợi ý gần gũi. Sidebar có caption và lời chào khách như hướng cũ. Thẻ cuối trang nói đúng thông tin/địa chỉ đang hỗ trợ, không tái tạo chức năng sở thích chưa có. Grid dashboard thêm lại hàng thẻ và cân chiều cao để không trống. Empty state vé/hội thoại và heading sau lưu lựa chọn có lại lời văn MiMi; CTA và trạng thái chưa giao dịch vẫn rõ. Giữ các thay đổi tài khoản/đăng xuất, Calling, chọn ghế và header dịch vụ đã duyệt; không rollback nguyên file hay đưa lại cụm tiêu đề–mô tả–bong bóng lặp ở cinema.
+
+Landing giữ logo/mascot/font/palette: tổ chức sáu chương theo chiều cao dưới header sticky; hero đủ nội dung ngay khi vào desktop. Tính kích thước khối thiết bị theo chiều cao khả dụng; khối ghế gọn hơn nhờ giới hạn chiều rộng và bỏ hướng dẫn lặp. Menu cuộn đúng vùng landing, tính chiều cao header và chuyển focus, tránh scrollIntoView kéo cả document ra ngoài khung. Root landing fixed trong app frame. Mobile/tablet dọc vẫn cuộn tự nhiên khi nội dung dài; FAQ và thẻ cài được mở rộng, không đặt chiều cao khóa hoặc cắt nội dung. Không scroll-jacking.
+
+Copy giới thiệu dùng tiếng Việt quen thuộc thay PWA/Web & PWA/Voice First/Dynamic UI. Giải thích qua đổi giờ, chọn phim, ghế cạnh nhau, thêm màn hình chính; giữ giọng nói đang phát triển. Không đổi auth/backend/thanh toán. Sáu showcase được xuất lại từ app thật bằng script capture, reduced motion và đợi font/ảnh.
+
+Kiểm tra: full34 bài frontend đạt (tài khoản/GPS/dialog, booking, nhập/chạm/Enter/IME, install, empty state, responsive). Bổ sung bài đo tất cả chương desktop và điểm đến menu ở1920×1080/1440×900/1366×768/1024×768; bài landing responsive chụp thêm768×1024/390×844/320×640, kiểm tra motion/FAQ/menu/preview. Sau tinh chỉnh hình thiết bị cuối chạy lại bộ landing. npm run check đạt. Xem render thực tế hero/platform/dynamic/home1366, home1440 và home mobile390, asset/font tải xong; screenshot ở artifacts/ui và artifacts/showcase. Không chạy full taste gate, PWA production lifecycle hoặc thiết bị vật lý; chưa push/deploy.
+
+Bộ landing chạy lại sau tinh chỉnh cuối:4/4 đạt. Config và script chẩn đoán tạm đã xóa; server preview local5197 vẫn giữ để xem.
+
+### 2026-11-24 — Landing: giữ viewport, khôi phục sức trình diễn
+
+Theo hướng người dùng duyệt, tăng tiêu đề hero từ tỷ lệ theo chiều cao nhỏ lên clamp kết hợp chiều rộng/chiều cao, tối đa112px; giữ mobile theo cỡ riêng. Bù không gian bằng khoảng cách và CTA phụ trên laptop thấp. Tăng heading các chương/phần kết, trả lại mascot và lời nhắn cạnh CTA kết. Khối thiết bị dùng desktop86% và phone25% chồng góc, tăng diện tích ảnh, giới hạn theo chiều cao khả dụng; cột heading rộng hơn để không xuống dòng thứ ba ở1920. Không thay copy chính, homepage hay nghiệp vụ.
+
+Motion thuần CSS: dòng tiêu đề/lead/CTA vào lệch nhịp; mascot nổi chậm, vòng quỹ đạo thở. Thiết bị reveal một lần khi đến chương, sau đó nổi nhẹ; FAQ khi mở và nút hover có phản hồi. Chỉ transform/opacity, không đổi geometry hoặc điều khiển cuộn; reduced motion tắt animation/transition. Không thêm dependency/artwork.
+
+Kiểm tra:4/4 bài landing sau thay đổi cuối đạt;3 bài install liên quan đạt. Bao gồm đo chiều cao sáu chương và menu/focus ở1920×1080/1440×900/1366×768/1024×768, responsive768×1024/390×844/320×640, preview ghế, FAQ, chuyển reduced motion lúc đang chạy. Mở Chrome với motion thật, đo transform mascot thay đổi giữa hai thời điểm, document vẫn scrollY0, bật reduce dừng animation. Xem ảnh hero/platform/kết1366 và1920, mobile390; ảnh1920 được đợi decode PNG và hai animation frames trước khi chụp. Ảnh cuối artifacts/ui/landing-presentation-*-1920.png; ảnh motion1440 ở landing-presentation-motion-*.png. npm run check đạt. Không chạy lại full34 bài app, full taste gate, performance benchmark hay thiết bị vật lý; chưa push/deploy.
+
+### 2026-11-24 — Hoàn thiện login/onboarding và chiều cao form địa chỉ
+
+Login dùng lại artwork MiMi: lời chào Chào bạn, MiMi đây!, mô tả ngắn về điện ảnh/cà phê, vòng sáng và hai chi tiết dịch vụ. Không tạo asset mới vì bộ gốc đủ dùng. Bỏ nhãn Tài khoản lưu trên thiết bị và câu lặp dưới SĐT khỏi màn chính; thêm nút Chính sách dữ liệu mở dialog, đóng giữ dữ liệu nhập và trả focus. Thông tin lưu trữ/xác minh trong chính sách và thông báo bước mã xác nhận vẫn đúng thực tế; không thêm backend hoặc gửi SMS. Copy lỗi tài khoản rút gọn nhưng giữ hướng phục hồi. Đăng nhập/đăng ký dùng cùng chiều cao và vị trí hành động.
+
+Onboarding khôi phục lời chào gần gũi theo feedback mới, giữ preview tên/email/địa chỉ thật; thêm quỹ đạo nhẹ quanh mascot. Bước thông tin có email riêng một hàng, cân lại chiều cao hai card. Nút tiến tới có mũi tên trong vòng tròn và padding rõ. Bước địa chỉ: nút Quay lại có viền/vùng bấm>=48px, bên trái desktop; nút bắt đầu bên phải. Mobile xếp CTA chính trước, Quay lại full-width phía dưới. Không sticky đè form.
+
+Feedback tiếp của người dùng chỉ đúng ảnh address1440 còn quá cao: bỏ hàng grid kéo hết viewport ở riêng bước địa chỉ, cho hai card tăng theo nội dung và thẳng mép. Form trống giảm từ khoảng796px ở ảnh người dùng xuống512px, khoảng dưới CTA chỉ còn padding card. Khi có GPS/status/form lỗi vẫn tăng theo nội dung và có vùng cuộn nếu cần. Không áp dụng co chiều cao lên bước thông tin hoặc profile.
+
+Kiểm tra11 bài liên quan tài khoản/mobile đạt (10 bài ban đầu gồm9account+1mobile, sau đó thêm bài policy từ login). Sau chỉnh chiều cao địa chỉ, chạy lại2 bài responsive/GPS đạt; sau bổ sung assertion khoảng dưới CTA<=32px chạy lại bài responsive đạt. Kiểm tra email dưới SĐT, vị trí/target hai nút, lưu thông tin khi quay lại, validation/GPS/lỗi/consent và dialog/focus. Render1440×900/1366×768/390×844/320×640 với reduced motion, chờ font/ảnh; đã xem register1440/320, onboarding basic1366/390 và address1440/390, GPS1366. Ảnh artifacts/ui/account-*.png. npm run check đạt. Không chạy full suite app/taste gate/thiết bị vật lý; không push/deploy. Config test tạm được xóa sau kiểm tra.
+
+### 2026-11-24 — Đính chính căn mép onboarding theo ảnh người dùng
+
+Người dùng làm rõ cao hơn là mép form địa chỉ cao hơn card MiMi, không phải yêu cầu thu nhỏ hai card. Bỏ nhánh grid auto-height mới thêm; trả card MiMi desktop về chiều cao lớn trước đó (680px ở1440×900, thích ứng theo phần màn khả dụng). Form và card MiMi dùng cùng giới hạn chiều cao/căn giữa hàng nên ngang cả mép trên/dưới. Giữ nội dung và vùng cuộn an toàn khi có GPS/lỗi. Thay quy ước ôm nội dung của ghi chú trước bằng căn mép với card MiMi.
+
+Nút Tiếp tục đến địa chỉ có chiều rộng theo nội dung, căn phải, bỏ vòng tròn quanh mũi tên ở riêng bước1. Nút Bắt đầu cùng MiMi giữ bên phải nút Quay lại nhưng nội dung chữ/arrow gom về phải. Mobile tiếp tục dùng hai nút xếp dọc và đủ vùng bấm.
+
+Hai bài responsive account và GPS đạt sau thay đổi; bổ sung kiểm tra nút ngắn/cạnh phải theo ô email, hai card cùng y/height và card giữ kích thước lớn. Bỏ assertion khoảng dưới CTA<=32px vì xuất phát từ cách hiểu sai yêu cầu. Đã xem ảnh1366 bước1,1440 địa chỉ,390 địa chỉ với font/ảnh tải và reduced motion; npm run check đạt. Không chạy full suite/taste gate; chưa deploy. Ảnh account-onboarding-basic-1366.png và account-onboarding-address-1440.png cập nhật trong artifacts/ui.
+
+### 2026-11-24 — Đồng bộ hai bước onboarding và căn tâm hàng hành động
+
+Lấy bước địa chỉ làm chuẩn: bỏ căn giữa dọc riêng bước thông tin và giới hạn620px riêng của bước1. Hai bước dùng cùng card680px tối đa, padding26px, progress/header/form ở cùng vị trí. Giữ email một hàng riêng, nút tiếp tục ngắn bên phải, CTA bắt đầu căn chữ bên phải. Mascot cả hai bước dùng chung max-height300px thay vì bước2 chỉ245px; mobile giữ bố cục riêng.
+
+Form ngoài cùng là flex-column để khoảng trống co giãn nằm giữa nội dung và hàng hành động, không giãn khoảng cách các ô địa chỉ. Hàng hành động và thẻ thông tin bên trái có cùng vùng cao76px, cùng padding đáy để nút54px được căn tâm ngang với thẻ76px. Không sticky/absolute overlay; nội dung dài/GPS/lỗi vẫn cuộn và CTA nằm sau consent.
+
+Ba bài responsive account, GPS feedback và đồng bộ anchors đạt. Bài mới kiểm tra tiêu đề/ô đầu không đổi y khi chuyển bước, đường tâm nút và thẻ thông tin lệch<=1px ở1440×900/1366×768, quay lại giữ tên. Khi đo chuyển con trỏ ra ngoài để không tính hover nâng nút. Bài responsive chụp thêm390×844/320×640 và kiểm tra nút/consent/dialog truy cập được. Đã xem ảnh basic1366, address1440 và GPS1366 sau font/ảnh tải, reduced motion; npm run check đạt. Không chạy full suite/taste gate/thiết bị vật lý, không deploy. Config kiểm thử tạm được xóa.
+
+### 2026-11-24 — Thay thông báo mặc định bằng phản hồi MiMi
+
+Rà toàn bộ frontend:6 form native (login/OTP, onboarding, profile edit, address editor, checkout contact, Calling composer), required/type/pattern và các API alert/confirm/prompt/reportValidity/title. Không có JS alert/confirm/prompt ứng dụng đang chạy; các xác nhận sẵn có dùng AccountDialog đã style MiMi. Chỉ còn prompt.prompt của cài ứng dụng, là API trình duyệt cần giữ. Gỡ title hướng dẫn SĐT checkout, đưa định dạng vào lỗi inline.
+
+Thêm Form/FieldError chung và context/helper validation/CSS trong shared/ui. Giữ required/type/pattern cho ngữ nghĩa; noValidate chặn tooltip trình duyệt, đọc validity và kiểm tra khoảng trắng/email, trả lỗi tiếng Việt dưới trường, viền hồng, aria-invalid/aria-describedby/role alert. Submit sai không gọi nghiệp vụ, focus ô sai đầu; sửa đúng gỡ lỗi. Không dùng validationMessage của trình duyệt. Giữ kiểm tra nghiệp vụ/consent và Enter/Shift+Enter/IME Calling. Lỗi nghiệp vụ form-error có cùng kiểu phản hồi. Không thay GPS/install permission của OS và không thêm backend.
+
+Quy tắc tương lai thêm vào AGENTS.md, chuẩn UI/UX và kiến trúc; ESLint chặn raw form ngoài shared component, alert/confirm/prompt trực tiếp/window/globalThis, reportValidity và tooltip DOM title. Đã lint thử đoạn vi phạm trong bộ nhớ:4 vi phạm bị chặn đúng (alert, window.confirm, form, input title), không tạo fixture rác.
+
+Kiểm tra full39 bài frontend đạt. Thêm3 bài cho login/OTP (không phát native invalid), focus/error association/clear khi sửa, tên khoảng trắng/email sai, consent/mobile320, address dialog và checkout chặn rồi cho tiếp tục khi sửa đúng. Bao gồm các bài cũ GPS/lỗi/consent, form/dialog desktop/mobile, CTA/footer, Enter/IME, install và các luồng dịch vụ. Xem feedback-login-desktop.png (font/PNG decode/reduced motion) và feedback-consent-320.png: thông báo tại trường, CTA vẫn truy cập được; bộ account render1440/1366/390/320. npm run check đạt. Không chạy full taste gate, native OS permission trên điện thoại thật hoặc PWA production lifecycle; không push/deploy. Config test tạm xóa sau kiểm tra.
+
+### 2026-11-24 — Dọn ảnh QA và ngừng lưu mặc định
+
+Xóa294 PNG kiểm thử có thể tạo lại trong artifacts/ui, giải phóng125,14MiB. Thư mục được xác minh nằm trong workspace, không phải reparse point; chỉ xóa file PNG trực tiếp, không xóa script, asset runtime, public/showcase hoặc docs/design/references. artifacts/ui đã được gitignore từ trước.
+
+Chuyển11 file test có chụp ảnh sang helper captureUi; test thường không ghi ảnh, chỉ bật khi MIMI_CAPTURE_UI=1. Giữ script xuất showcase chạy chủ động vì đây là ảnh được landing sử dụng. README và AGENTS.md ghi rõ bật chụp khi rà render và dọn QA sau khi xem, giữ riêng tài liệu tham chiếu/ảnh bàn giao.
+
+Một bài viewport desktop/mobile đã chạy đạt với chụp ảnh tắt; kiểm tra sau test vẫn0 PNG trong artifacts/ui. npm run check đạt. Không thay UI hoặc logic ứng dụng, không chạy lại full suite hoặc tạo ảnh xác minh mới để tránh lưu lại ảnh vừa dọn.

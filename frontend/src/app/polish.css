@@ -32,9 +32,6 @@
 .page-heading p,
 .privacy-note,
 legend small,
-.auth-visual p,
-.auth-form-panel > p,
-.auth-note,
 .empty-state p,
 .food-card > p,
 .receipt-row > span,
@@ -71,8 +68,7 @@ legend small,
 }
 .hero-star,
 .orb-star,
-.banner-star,
-.auth-star {
+.banner-star {
   pointer-events: none;
 }
 .companion > p {

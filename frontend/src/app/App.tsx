@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import type { Profile } from '@/features/account/types'
+import { useEffect, useState } from 'react'
 import { HomePage } from '@/pages/home/HomePage'
 import { LandingPage } from '@/pages/landing/LandingPage'
 import { CinemaPage } from '@/pages/cinema/CinemaPage'
@@ -11,10 +12,11 @@ import { LoginPage, ProfileForm } from '@/pages/account/AccountPages'
 import { TicketsPage, HistoryPage } from '@/pages/library/LibraryPages'
 import { AppContext } from './AppContext'
 import type { Page, Message } from './AppContext'
-import type { VoiceStep } from '@/features/voice/useVoiceTask'
+import type { VoiceTaskState } from '@/features/voice/useVoiceTask'
 import { AppShell } from './AppShell'
 import { useStoredState } from '@/shared/hooks/useStoredState'
-import type { Booking, DemoOrder, Profile } from '@/features/cinema/types'
+import type { Booking, DemoOrder } from '@/features/cinema/types'
+import { emptyProfile, isOnboarded, validPhone } from '@/features/account/types'
 import { Icon } from '@/shared/ui/Icon'
 import './app.css'
 import './responsive.css'
@@ -40,14 +42,6 @@ const pages: Page[] = [
   'login',
   'onboarding',
 ]
-const emptyProfile: Profile = {
-  name: '',
-  email: '',
-  phone: '',
-  area: 'TP. Hồ Chí Minh',
-  genres: [],
-  ready: false,
-}
 function readPage(): Page {
   const value = location.hash.slice(1)
   const standalone =
@@ -59,9 +53,12 @@ export function App() {
   const [page, setPage] = useState<Page>(readPage)
   const [signedIn, setSignedIn] = useStoredState('mimi.demo.signedIn', false)
   const [profile, setProfile] = useStoredState<Profile>('mimi.demo.profile', emptyProfile)
+  const [accounts, setAccounts] = useStoredState<
+    Record<string, { profile: Profile; orders: DemoOrder[] }>
+  >('mimi.demo.accounts', {})
   const [orders, setOrders] = useStoredState<DemoOrder[]>('mimi.demo.orders', [])
   const [messages, setMessages] = useState<Message[]>([])
-  const [voiceTask, setVoiceTask] = useState<{ step: VoiceStep; count: number }>({
+  const [voiceTask, setVoiceTask] = useState<VoiceTaskState>({
     step: 'welcome',
     count: 2,
   })
@@ -72,7 +69,7 @@ export function App() {
     seats: [],
   })
   const [toast, setToast] = useState('')
-  const nextPage = useRef<Page>('home')
+  const [nextPage, setNextPage] = useStoredState<Page>('mimi.demo.returnTo', 'home')
   useEffect(() => {
     const update = () => {
       setPage(readPage())
@@ -95,19 +92,55 @@ export function App() {
     }
   }
   function requireLogin(next: Page) {
-    if (signedIn && profile.ready) go(next)
+    if (signedIn && isOnboarded(profile)) go(next)
     else {
-      nextPage.current = next
+      setNextPage(next)
       go(signedIn ? 'onboarding' : 'login')
     }
   }
-  function signIn() {
+  function hasAccount(phone: string) {
+    return Boolean(accounts[phone])
+  }
+  function signIn(phone: string, registration?: { name: string; email: string }) {
+    const existing = accounts[phone]
+    if (registration ? Boolean(existing) : !existing) return false
+    const next = existing?.profile ?? { ...emptyProfile, ...registration, phone }
+    if (!existing) setAccounts({ ...accounts, [phone]: { profile: next, orders: [] } })
+    setProfile(next)
+    setOrders(existing?.orders ?? [])
     setSignedIn(true)
-    go(profile.ready ? nextPage.current : 'onboarding')
+    setMessages([])
+    setVoiceTask({ step: 'welcome', count: 2 })
+    if (signedIn && profile.phone !== phone) {
+      try {
+        localStorage.removeItem('mimi.demo.cart')
+        localStorage.removeItem('mimi.demo.foodNote')
+      } catch {
+        /* Storage may be unavailable. */
+      }
+      setBooking({ movieId: 'dune', theater: 'Cinestar Quốc Thanh', time: '20:30', seats: [] })
+    }
+    go(isOnboarded(next) ? nextPage : 'onboarding')
+    return true
   }
   function saveProfile(next: Profile) {
     setProfile(next)
-    if (page === 'onboarding') go(nextPage.current)
+    setAccounts({ ...accounts, [next.phone]: { profile: next, orders } })
+    if (!isOnboarded(profile) && isOnboarded(next))
+      go(
+        pages.includes(nextPage) && !['login', 'onboarding'].includes(nextPage) ? nextPage : 'home',
+      )
+  }
+  function addOrder(order: DemoOrder) {
+    const nextOrders = [order, ...orders]
+    setOrders(nextOrders)
+    if (signedIn) setAccounts({ ...accounts, [profile.phone]: { profile, orders: nextOrders } })
+  }
+  function deleteAccount() {
+    const remaining = { ...accounts }
+    delete remaining[profile.phone]
+    setAccounts(remaining)
+    signOut()
   }
   function signOut() {
     try {
@@ -116,16 +149,23 @@ export function App() {
     } catch {
       /* Storage may be disabled by the browser. */
     }
+    setNextPage('home')
     setSignedIn(false)
     setProfile(emptyProfile)
     setOrders([])
     setMessages([])
     setVoiceTask({ step: 'welcome', count: 2 })
     setBooking({ movieId: 'dune', theater: 'Cinestar Quốc Thanh', time: '20:30', seats: [] })
-    go('home')
+    go('landing')
   }
   const protectedPage = ['seats', 'checkout', 'onboarding'].includes(page)
-  const current = protectedPage && !signedIn ? 'login' : page
+  let current: Page = page
+  if (page !== 'landing' && page !== 'login') {
+    if (signedIn && !validPhone(profile.phone)) current = 'login'
+    else if (signedIn && !isOnboarded(profile)) current = 'onboarding'
+    else if (protectedPage && !signedIn) current = 'login'
+    else if (page === 'onboarding') current = 'profile'
+  }
   let content
   switch (current) {
     case 'landing':
@@ -160,7 +200,7 @@ export function App() {
       content = <ProfileForm />
       break
     case 'onboarding':
-      content = <ProfileForm onboarding />
+      content = <ProfileForm key={profile.phone} onboarding />
       break
     case 'login':
       content = <LoginPage />
@@ -177,11 +217,13 @@ export function App() {
         saveProfile,
         signedIn,
         signIn,
+        hasAccount,
+        deleteAccount,
         signOut,
         booking,
         setBooking,
         orders,
-        addOrder: (order) => setOrders([order, ...orders]),
+        addOrder,
         messages,
         setMessages,
         voiceTask,
@@ -190,7 +232,11 @@ export function App() {
         requireLogin,
       }}
     >
-      {current === 'login' || current === 'landing' ? content : <AppShell>{content}</AppShell>}
+      {current === 'login' || current === 'landing' || current === 'onboarding' ? (
+        content
+      ) : (
+        <AppShell>{content}</AppShell>
+      )}
       {toast && (
         <div className="toast" role="status">
           <Icon name="sparkles" size={20} />

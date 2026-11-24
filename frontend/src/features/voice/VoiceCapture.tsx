@@ -22,16 +22,16 @@ export function VoiceCapture({
           ))}
         </div>
         <div className={styles.label} role="status">
-          {pending ? 'MiMi đang xử lý' : listening ? 'Đang nghe · mô phỏng' : 'Sẵn sàng lắng nghe'}
+          {pending ? 'MiMi đang xử lý' : listening ? 'Chế độ giọng nói · Đang phát triển' : 'Sẵn sàng trò chuyện'}
         </div>
       </div>
       <p className={styles.words} aria-label="Nội dung thu nhận" tabIndex={0}>
         {draft ||
           (listening ? (
-            'Bạn cứ nói, mình đang ở đây…'
+            'Giọng nói đang phát triển. Bạn có thể nhập điều mình cần.'
           ) : (
             <>
-              <span className={styles.desktopPrompt}>Bật mic demo hoặc nhập điều bạn muốn.</span>
+              <span className={styles.desktopPrompt}>Nhập điều bạn muốn, MiMi ở đây.</span>
               <span className={styles.mobilePrompt}>Bạn muốn MiMi giúp gì hôm nay?</span>
             </>
           ))}{' '}

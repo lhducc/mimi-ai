@@ -16,11 +16,8 @@ export function JollibeePage() {
       <section className={`glass ${styles.developing}`} aria-labelledby="jollibee-status">
         <ProductArt kind="jollibee" className={styles.logo} />
         <span className={styles.badge}>Đang phát triển</span>
-        <h2 id="jollibee-status">Hẹn bạn ở Jollibee nhé!</h2>
-        <p>
-          MiMi đang chuẩn bị trải nghiệm Jollibee. Hiện tại bạn chưa thể xem menu hoặc đặt món tại
-          đây.
-        </p>
+        <h2 id="jollibee-status">Chưa hỗ trợ đặt món</h2>
+        <p>Menu và chức năng đặt món chưa khả dụng.</p>
         <div className={styles.actions}>
           <button className="primary-button" onClick={() => go('highlands')}>
             Thử Highlands <Icon name="coffee" size={18} />
