@@ -17,11 +17,3 @@ export type DemoOrder = {
   kind: 'cinema' | 'food'
   createdAt: string
 }
-export type Profile = {
-  name: string
-  email: string
-  phone: string
-  area: string
-  genres: string[]
-  ready: boolean
-}

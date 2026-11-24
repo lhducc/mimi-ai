@@ -1,3 +1,4 @@
+import { Form, FieldError } from '@/shared/ui/Form'
 import { useState } from 'react'
 import { useApp } from '@/app/AppContext'
 import { Icon } from '@/shared/ui/Icon'
@@ -19,7 +20,6 @@ export function CheckoutPage() {
       <div className="empty-state">
         <Icon name="ticket" size={54} />
         <h1>Bạn chưa chọn ghế</h1>
-        <p>Mình quay lại chọn chỗ ngồi nhé.</p>
         <button className="primary-button" onClick={() => go('seats')}>
           Chọn ghế
         </button>
@@ -27,7 +27,7 @@ export function CheckoutPage() {
     )
   function success() {
     addOrder({
-      id: `DEMO-${crypto.randomUUID().slice(0, 8)}`,
+      id: `MIMI-${crypto.randomUUID().slice(0, 8)}`,
       title: movie.title,
       detail: `${booking.theater} · ${booking.time} · Ghế ${booking.seats.join(', ')}`,
       amount,
@@ -47,7 +47,7 @@ export function CheckoutPage() {
             ? 'Chiếc hẹn đã sẵn sàng!'
             : stage === 'review'
               ? 'Xem lại trước khi thanh toán'
-              : 'Thanh toán demo'}
+              : 'Thanh toán'}
         </h1>
       </div>
       {stage === 'review' ? (
@@ -56,7 +56,7 @@ export function CheckoutPage() {
             <div className="receipt-movie">
               <img src={movie.poster} alt="" />
               <div>
-                <span className="ticket-status">Vé phim · Demo</span>
+                <span className="ticket-status">Vé phim</span>
                 <h2>{movie.title}</h2>
                 <span className="receipt-format">2D · Phòng 02</span>
               </div>
@@ -81,7 +81,7 @@ export function CheckoutPage() {
               Đổi ghế hoặc suất chiếu <Icon name="chevronRight" size={16} />
             </button>
           </section>
-          <form
+          <Form
             className="glass profile-form"
             onSubmit={(e) => {
               e.preventDefault()
@@ -89,17 +89,17 @@ export function CheckoutPage() {
             }}
           >
             <h2>Thông tin nhận vé</h2>
-            <p className="checkout-contact-note">
-              Đã điền từ hồ sơ. Bạn có thể sửa cho riêng đơn này.
-            </p>
             <label>
               Họ tên
               <input
                 required
+                name="name"
+                aria-label="Họ tên"
                 value={contact.name}
                 maxLength={60}
                 onChange={(e) => setContact({ ...contact, name: e.target.value })}
               />
+              <FieldError name="name" />
             </label>
             <div className="form-grid">
               <label>
@@ -107,9 +107,12 @@ export function CheckoutPage() {
                 <input
                   required
                   type="email"
+                  name="email"
+                  aria-label="Email nhận vé"
                   value={contact.email}
                   onChange={(e) => setContact({ ...contact, email: e.target.value })}
                 />
+                <FieldError name="email" />
               </label>
               <label>
                 Số điện thoại
@@ -117,10 +120,13 @@ export function CheckoutPage() {
                   required
                   type="tel"
                   pattern="0[0-9]{9}"
-                  title="10 chữ số, bắt đầu bằng 0"
+                  data-pattern-message="Số điện thoại cần 10 chữ số, bắt đầu bằng 0."
+                  name="phone"
+                  aria-label="Số điện thoại"
                   value={contact.phone}
                   onChange={(e) => setContact({ ...contact, phone: e.target.value })}
                 />
+                <FieldError name="phone" />
               </label>
             </div>
             <p className="privacy-note">
@@ -131,14 +137,14 @@ export function CheckoutPage() {
               <span className="momo-mark">momo</span>
               <div>
                 <strong>Thanh toán qua MoMo</strong>
-                <small>Luồng mô phỏng · Không trừ tiền</small>
+                <small>Đang phát triển · Chưa kết nối thanh toán</small>
               </div>
               <Icon name="check" size={20} />
             </div>
             <button className="primary-button full" type="submit">
-              Xem bước thanh toán demo <Icon name="arrowRight" size={18} />
+              Tiếp tục <Icon name="arrowRight" size={18} />
             </button>
-          </form>
+          </Form>
         </div>
       ) : (
         <section className={`payment-state glass state-${stage}`}>
@@ -152,16 +158,16 @@ export function CheckoutPage() {
             {
               {
                 waiting: 'Chờ bạn xác nhận',
-                success: 'Đã hoàn tất trải nghiệm',
+                success: 'Đã lưu lựa chọn',
                 failed: 'Thanh toán chưa hoàn tất',
-                expired: 'Phiên trải nghiệm đã hết hạn',
+                expired: 'Phiên đã hết hạn',
               }[stage]
             }
           </h2>
           <p>
             {stage === 'success'
-              ? 'Vé demo đã nằm trong Tiện ích của bạn. Vé này không dùng để vào rạp.'
-              : 'Đây là màn hình mô phỏng. Chưa tạo đơn Cinestar hay kết nối cổng thanh toán MoMo.'}
+              ? 'Lựa chọn đã được lưu trong Tiện ích. Chưa phát hành vé vào rạp.'
+              : 'Thanh toán đang phát triển. Chưa tạo đơn tại rạp hay kết nối cổng thanh toán MoMo.'}
           </p>
           {stage === 'waiting' && (
             <>
@@ -171,16 +177,14 @@ export function CheckoutPage() {
                   <strong>Vị trí mã QR MoMo</strong>
                   <span>Chưa phát hành mã thanh toán</span>
                 </div>
-                <p>Trên máy tính: quét QR do đối tác cung cấp.</p>
               </div>
               <div className="mobile-payment">
                 <span className="momo-mark large">momo</span>
-                <p>Trên điện thoại: mở link thanh toán của đơn trong MoMo khi có tích hợp thật.</p>
               </div>
               <div className="demo-scenarios">
-                <span className="small-label">THỬ TRẠNG THÁI GIAO DIỆN</span>
+                <span className="small-label">LƯU LẠI ĐỂ TIẾP TỤC SAU</span>
                 <button className="primary-button full" onClick={success}>
-                  Mô phỏng thành công <Icon name="check" size={18} />
+                  Lưu lựa chọn <Icon name="check" size={18} />
                 </button>
                 <div>
                   <button className="soft-button" onClick={() => setStage('failed')}>
@@ -195,7 +199,7 @@ export function CheckoutPage() {
           )}
           {stage === 'success' ? (
             <button className="primary-button" onClick={() => go('tickets')}>
-              Xem vé trải nghiệm <Icon name="ticket" size={18} />
+              Xem lựa chọn đã lưu <Icon name="ticket" size={18} />
             </button>
           ) : (
             stage !== 'waiting' && (

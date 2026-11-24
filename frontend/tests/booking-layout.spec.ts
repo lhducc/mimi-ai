@@ -1,3 +1,4 @@
+import { captureUi } from './helpers/captureUi'
 import { test, expect } from '@playwright/test'
 
 test('booking layouts keep the map readable, forms unobstructed and waiting actions visible', async ({
@@ -14,7 +15,11 @@ test('booking layouts keep the map readable, forms unobstructed and waiting acti
         phone: '0901234567',
         email: 'an@example.com',
         area: 'TP. Hồ Chí Minh',
-        genres: [],
+        addresses: [
+          { id: 'home', label: 'Nhà', detail: 'Đường thử nghiệm', area: 'TP. Hồ Chí Minh' },
+        ],
+        defaultAddressId: 'home',
+        consent: { version: '2026-11-23', acceptedAt: '2026-11-23T00:00:00Z' },
         ready: true,
       }),
     )
@@ -47,13 +52,13 @@ test('booking layouts keep the map readable, forms unobstructed and waiting acti
         .locator('.checkout-summary')
         .evaluate((element) => getComputedStyle(element).position),
     ).toBe('static')
-    await page.screenshot({ path: `../artifacts/ui/booking-seats-${width}.png` })
+    await captureUi(page, { path: `../artifacts/ui/booking-seats-${width}.png` })
     await page.goto('/#checkout')
-    const action = page.getByRole('button', { name: 'Xem bước thanh toán demo' })
+    const action = page.getByRole('button', { name: 'Tiếp tục' })
     expect(await action.evaluate((element) => getComputedStyle(element).position)).toBe('static')
     await page.getByLabel('Số điện thoại').scrollIntoViewIfNeeded()
     await expect(page.getByLabel('Số điện thoại')).toBeInViewport({ ratio: 1 })
-    await page.screenshot({ path: `../artifacts/ui/booking-review-${width}.png` })
+    await captureUi(page, { path: `../artifacts/ui/booking-review-${width}.png` })
     await action.click()
     await expect(page.getByRole('heading', { name: 'Chờ bạn xác nhận' })).toBeVisible()
     if (height! >= 768) {
@@ -61,18 +66,18 @@ test('booking layouts keep the map readable, forms unobstructed and waiting acti
         ratio: 1,
       })
     }
-    await page.screenshot({ path: `../artifacts/ui/booking-waiting-${width}.png` })
+    await captureUi(page, { path: `../artifacts/ui/booking-waiting-${width}.png` })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     // Leave checkout so the next viewport starts with its own review state.
     await page.goto('/#home')
   }
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/#checkout')
-  await page.getByRole('button', { name: 'Xem bước thanh toán demo' }).click()
-  await page.getByRole('button', { name: 'Mô phỏng thành công' }).click()
-  await page.getByRole('button', { name: 'Xem vé trải nghiệm' }).click()
+  await page.getByRole('button', { name: 'Tiếp tục' }).click()
+  await page.getByRole('button', { name: 'Lưu lựa chọn' }).click()
+  await page.getByRole('button', { name: 'Xem lựa chọn đã lưu' }).click()
   await expect(page.locator('.cinema-ticket .ticket-stub')).toBeVisible()
-  await page.screenshot({ path: '../artifacts/ui/booking-ticket-desktop.png' })
+  await captureUi(page, { path: '../artifacts/ui/booking-ticket-desktop.png' })
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.screenshot({ path: '../artifacts/ui/booking-ticket-mobile.png' })
+  await captureUi(page, { path: '../artifacts/ui/booking-ticket-mobile.png' })
 })

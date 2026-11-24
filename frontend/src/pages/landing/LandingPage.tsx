@@ -1,5 +1,7 @@
-import { useState } from 'react'
-import { Brand, Mascot, Avatar, BrandIllustration, Wave } from '@/shared/ui/Brand'
+import { useApp } from '@/app/AppContext'
+import { isOnboarded } from '@/features/account/types'
+import { useEffect, useRef, useState } from 'react'
+import { Brand, Mascot, Wave } from '@/shared/ui/Brand'
 import { Icon } from '@/shared/ui/Icon'
 import { InstallCard } from '@/pwa/InstallCard'
 import { findAdjacentSeats, reservedSeats, seatRows } from '@/features/cinema/seatSelection'
@@ -25,7 +27,7 @@ function SeatPreview() {
           <i />
         </span>
         <span>MiMi / Chọn ghế</span>
-        <span className={styles.demoTag}>Mô phỏng</span>
+        <span className={styles.demoTag}>Thử chọn ghế</span>
       </div>
       <div className={styles.previewContent}>
         <div className={styles.previewTitle}>
@@ -33,7 +35,7 @@ function SeatPreview() {
             <Icon name="film" size={24} />
           </span>
           <div>
-            <strong>Một buổi tối ở rạp</strong>
+            <strong>Chọn ghế</strong>
             <span>Nhóm bạn · Ghế liền nhau · Gần trung tâm</span>
           </div>
         </div>
@@ -41,7 +43,7 @@ function SeatPreview() {
         <div
           className={styles.previewMap}
           role="img"
-          aria-label={`Sơ đồ minh họa, ${searchedCount} ghế được chọn: ${selected.join(', ')}`}
+          aria-label={`Sơ đồ chọn ghế, ${searchedCount} ghế được chọn: ${selected.join(', ')}`}
         >
           {seatRows.map((row) => (
             <div key={row} className={styles.previewRow}>
@@ -101,7 +103,6 @@ function SeatPreview() {
             MiMi tìm ghế
           </button>
         </div>
-        <p className={styles.previewNote}>Dữ liệu minh họa, chưa giữ chỗ tại rạp.</p>
         <span className={styles.srOnly} role="status">
           {announcement}
         </span>
@@ -111,18 +112,57 @@ function SeatPreview() {
 }
 
 export function LandingPage() {
+  const { signedIn, profile } = useApp()
   const [menuOpen, setMenuOpen] = useState(false)
+  const landingRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const root = landingRef.current
+    if (!root || !('IntersectionObserver' in window)) return
+    const media = matchMedia('(prefers-reduced-motion: reduce)')
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.setAttribute('data-revealed', '')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { root, threshold: 0, rootMargin: '0px 0px -30px 0px' },
+    )
+    const sections = root.querySelectorAll('main > section:not(:first-child), footer')
+    const syncMotion = () => {
+      root.classList.toggle(styles.revealReady!, !media.matches)
+      if (media.matches) sections.forEach((section) => section.setAttribute('data-revealed', ''))
+    }
+    sections.forEach((section) => observer.observe(section))
+    syncMotion()
+    media.addEventListener('change', syncMotion)
+    return () => {
+      observer.disconnect()
+      root.classList.remove(styles.revealReady!)
+      media.removeEventListener('change', syncMotion)
+    }
+  }, [])
   function jump(id: string) {
     setMenuOpen(false)
+    const root = landingRef.current
     const section = document.getElementById(id)
     const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-    if (id === 'landing-top')
-      document.getElementById('landing-page')?.scrollTo({ top: 0, behavior })
-    else section?.scrollIntoView({ behavior })
+    if (!root || !section) return
+    const headerHeight = root.querySelector('header')?.getBoundingClientRect().height ?? 0
+    const top =
+      id === 'landing-top'
+        ? 0
+        : root.scrollTop +
+          section.getBoundingClientRect().top -
+          root.getBoundingClientRect().top -
+          headerHeight
+    root.scrollTo({ top, behavior })
     section?.focus({ preventScroll: true })
   }
   return (
-    <div id="landing-page" className={styles.landing}>
+    <div id="landing-page" className={styles.landing} ref={landingRef}>
       <a
         className="skip-link"
         href="#main-content"
@@ -155,12 +195,17 @@ export function LandingPage() {
             className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}
             aria-label="Giới thiệu MiMi"
           >
-            <button onClick={() => jump('landing-story')}>MiMi giúp gì?</button>
-            <button onClick={() => jump('landing-everyday')}>Một ngày cùng MiMi</button>
+            <button onClick={() => jump('landing-platform')}>Đa thiết bị</button>
+            <button onClick={() => jump('landing-story')}>MiMi có gì?</button>
+            <button onClick={() => jump('landing-everyday')}>Dịch vụ</button>
             <button onClick={() => jump('landing-questions')}>Bạn muốn biết</button>
           </nav>
-          <a href="#home" className={styles.navCta}>
-            Mở MiMi <Icon name="arrowRight" size={17} />
+          <a
+            href={signedIn ? (isOnboarded(profile) ? '#home' : '#onboarding') : '#login'}
+            className={styles.navCta}
+          >
+            {signedIn ? (isOnboarded(profile) ? 'Mở MiMi' : 'Thiết lập') : 'Đăng nhập'}{' '}
+            <Icon name="arrowRight" size={17} />
           </a>
           <button
             id="landing-menu-toggle"
@@ -179,25 +224,24 @@ export function LandingPage() {
           <div className={`${styles.wrap} ${styles.heroGrid}`}>
             <div className={styles.heroCopy} data-enter="hero">
               <span className={styles.projectTag}>
-                <span />Ý tưởng dự thi MoMo TechContest
+                <span />
+                MiMi · Trợ lý nhỏ của bạn
               </span>
               <h1>
-                Bạn cứ nói,
+                <span className={styles.headlineLine}>Bạn cứ nói,</span>
                 <br />
-                <span>MiMi lo!</span>
+                <span className={`${styles.headlineLine} ${styles.headlineAccent}`}>MiMi lo!</span>
                 <span className={styles.headlineStar} aria-hidden="true">
                   ✦
                 </span>
               </h1>
               <p className={styles.heroDescription}>
-                Trợ lý AI voice first cho những việc mỗi ngày.
-                <br className={styles.desktopBreak} /> Từ tìm ghế xem phim đến chọn món ngon — bắt
-                đầu bằng điều bạn muốn.
+                Một buổi xem phim, một ly nước yêu thích.
+                <br className={styles.desktopBreak} /> Cùng MiMi chọn điều bạn muốn, ngay trong lúc
+                trò chuyện.
               </p>
               <div className={styles.heroActions}>
-                <a className={styles.primary} href="#home">
-                  Khám phá bản demo <Icon name="arrowRight" size={20} />
-                </a>
+                <InstallCard />
                 <button className={styles.secondary} onClick={() => jump('landing-story')}>
                   <Icon name="volume" size={19} />
                   Xem cách MiMi giúp bạn
@@ -205,7 +249,7 @@ export function LandingPage() {
               </div>
               <p className={styles.releaseNote}>
                 <span />
-                Bản UI trải nghiệm · Voice và giao dịch đang được phát triển
+                Dùng trên điện thoại, máy tính bảng và máy tính
               </p>
             </div>
             <div className={styles.heroVisual} data-enter="visual">
@@ -219,68 +263,141 @@ export function LandingPage() {
               </span>
               <div className={styles.voicePill}>
                 <Wave />
-                Một lời nhờ, MiMi lắng nghe
+                Trò chuyện bằng giọng nói · Sắp có
               </div>
               <Mascot className={styles.heroMascot} />
-              <div className={styles.speech}>
-                <span className={styles.speechIcon}>
-                  <Icon name="mic" size={20} />
-                </span>
-                <p>
-                  “MiMi ơi, tìm giúp mình 5 ghế
-                  <br />
-                  liền nhau tối nay nha!”
-                </p>
-              </div>
-              <span className={styles.heroSignature}>Trợ lý nhỏ, giúp thật nhiều.</span>
             </div>
-            <div className={styles.installPlacement}>
-              <InstallCard />
-            </div>
-            <button className={styles.scrollHint} onClick={() => jump('landing-story')}>
+            <button className={styles.scrollHint} onClick={() => jump('landing-platform')}>
               <span>Cùng gặp MiMi</span>
               <Icon name="arrowRight" size={17} />
             </button>
           </div>
         </section>
-        <section className={styles.story} id="landing-story" tabIndex={-1}>
-          <div className={`${styles.wrap} ${styles.storyGrid}`}>
-            <div className={styles.storyCopy}>
-              <span className={styles.sectionLabel}>MỘT CUỘC HẸN VỚI ĐIỆN ẢNH</span>
+        <section
+          className={`${styles.story} ${styles.platform}`}
+          id="landing-platform"
+          tabIndex={-1}
+        >
+          <div className={styles.wrap}>
+            <div className={styles.sectionHeading}>
+              <span className={styles.sectionLabel}>Ở ĐÂU CŨNG CÓ MIMI</span>
               <h2>
-                Cả nhóm đi xem.
+                Một MiMi.
                 <br />
-                <span>Ngồi cùng nhau nhé.</span>
+                <span>Trên màn hình bạn quen.</span>
               </h2>
               <p>
-                5 người, ghế liền nhau, gần giữa rạp. Thay vì tự dò từng hàng ghế, bạn chỉ cần cho
-                MiMi biết mình muốn gì.
+                Mở MiMi trên điện thoại hay máy tính. Thêm vào màn hình chính để lần sau gặp nhau
+                nhanh hơn.
+              </p>
+            </div>
+            <div className={styles.deviceStage}>
+              <div className={styles.desktopDevice}>
+                <div className={styles.deviceToolbar}>
+                  <span aria-hidden="true">● ● ●</span>
+                  <span>MiMi · Máy tính</span>
+                </div>
+                <img
+                  src="/showcase/home-desktop.webp"
+                  width="1440"
+                  height="1000"
+                  alt="Giao diện trang chủ MiMi trên máy tính với các dịch vụ xem phim, Jollibee và Highlands"
+                  loading="lazy"
+                />
+              </div>
+              <div className={styles.phoneDevice}>
+                <img
+                  src="/showcase/home-mobile.webp"
+                  width="390"
+                  height="844"
+                  alt="Trang chủ MiMi với bố cục dành riêng cho điện thoại"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <div className={styles.platformList}>
+              <span>Điện thoại</span>
+              <span>Máy tính bảng</span>
+              <span>Máy tính</span>
+              <span>Mở ngay, không cần tải</span>
+            </div>
+          </div>
+        </section>
+        <section className={styles.story} id="landing-story" tabIndex={-1}>
+          <div className={`${styles.wrap} ${styles.voiceGrid}`}>
+            <div className={styles.storyCopy}>
+              <span className={styles.sectionLabel}>TRÒ CHUYỆN CÙNG MIMI</span>
+              <h2>
+                Cứ trò chuyện.
+                <br />
+                <span>Chạm khi bạn muốn.</span>
+              </h2>
+              <p>Muốn xem phim tối nay hay tìm chỗ cho cả nhóm? Cứ nhắn MiMi điều bạn đang nghĩ.</p>
+              <ul className={styles.featureList}>
+                <li>
+                  <strong>Đổi ý vẫn tiếp tục được</strong>
+                  <span>Đổi giờ xem mà không cần chọn lại bộ phim từ đầu.</span>
+                </li>
+                <li>
+                  <strong>Nhắn một câu, chạm để chọn</strong>
+                  <span>Vừa trao đổi với MiMi, vừa tự chọn phim, suất chiếu và ghế.</span>
+                </li>
+              </ul>
+              <span className={styles.availability}>
+                Hiện có thể nhắn và chạm · Giọng nói đang phát triển
+              </span>
+              <a className={styles.inlineLink} href="#voice">
+                Gặp MiMi <Icon name="arrowRight" size={18} />
+              </a>
+            </div>
+            <div className={styles.productScreenshot}>
+              <img
+                src="/showcase/voice.webp"
+                width="1440"
+                height="1000"
+                alt="MiMi cùng bạn chọn phim và suất chiếu"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </section>
+        <section className={`${styles.story} ${styles.dynamic}`} id="landing-dynamic" tabIndex={-1}>
+          <div className={`${styles.wrap} ${styles.storyGrid}`}>
+            <div className={styles.storyCopy}>
+              <span className={styles.sectionLabel}>BẠN NÓI ĐẾN ĐÂU, MIMI HIỆN ĐẾN ĐÓ</span>
+              <h2>
+                Bạn cần gì,
+                <br />
+                <span>giao diện hiện điều đó.</span>
+              </h2>
+              <p>
+                Cần chọn phim thì thấy phim. Đến lúc chọn chỗ, sơ đồ ghế xuất hiện ngay trước mắt.
               </p>
               <ol className={styles.storySteps}>
                 <li>
                   <span>01</span>
                   <div>
-                    <h3>Bạn nói điều mình cần</h3>
-                    <p>Số người, khoảng giờ và vị trí yêu thích.</p>
+                    <h3>Tìm điều bạn muốn</h3>
+                    <p>Chọn phim, giờ xem và chỗ ngồi ngay trong cuộc trao đổi.</p>
                   </div>
                 </li>
                 <li>
                   <span>02</span>
                   <div>
-                    <h3>MiMi tìm lựa chọn phù hợp</h3>
-                    <p>Hiện kết quả ngay trên sơ đồ để bạn dễ xem.</p>
+                    <h3>Chạm để đổi ý, bất cứ lúc nào</h3>
+                    <p>Đổi rạp, đổi giờ hay chọn ghế khác mà không phải bắt đầu lại.</p>
                   </div>
                 </li>
                 <li>
                   <span>03</span>
                   <div>
-                    <h3>Bạn xem lại và quyết định</h3>
-                    <p>Đổi ghế bằng thao tác trực tiếp khi muốn.</p>
+                    <h3>Bạn luôn là người quyết định</h3>
+                    <p>Xem lại thông tin, sửa lựa chọn rồi mới xác nhận.</p>
                   </div>
                 </li>
               </ol>
-              <a className={styles.inlineLink} href="#cinema">
-                Thử luồng đặt vé <Icon name="arrowRight" size={18} />
+              <a className={styles.inlineLink} href="#voice">
+                Thử cùng MiMi <Icon name="arrowRight" size={18} />
               </a>
             </div>
             <SeatPreview />
@@ -289,74 +406,71 @@ export function LandingPage() {
         <section className={styles.everyday} id="landing-everyday" tabIndex={-1}>
           <div className={styles.wrap}>
             <div className={styles.sectionHeading}>
-              <span className={styles.sectionLabel}>NHỮNG VIỆC NHỎ, CÓ MIMI</span>
+              <span className={styles.sectionLabel}>NHỮNG NIỀM VUI QUEN THUỘC</span>
               <h2>
-                Một ngày của bạn,
+                Một MiMi.
                 <br />
-                <span>thêm một người đồng hành.</span>
+                <span>Nhiều nhu cầu mỗi ngày.</span>
               </h2>
-              <p>
-                Nói điều bạn muốn. Xem lựa chọn hiện ra.
-                <br />
-                Chạm để chỉnh, bất cứ khi nào cần.
-              </p>
+              <p>Từ một buổi hẹn ở rạp đến ly cà phê bạn thích. MiMi cùng bạn chọn.</p>
             </div>
-            <div className={styles.serviceGrid}>
-              <article className={`${styles.serviceCard} ${styles.foodCard}`}>
-                <div className={styles.foodVisual}>
-                  <BrandIllustration kind="coffeeBreak" />
-                  <div className={styles.orderSnippet}>
-                    <Icon name="coffee" size={20} />
-                    <span>Một ly bạc xỉu, ít ngọt.</span>
-                    <Icon name="check" size={18} />
+            <div className={styles.ecosystemGrid}>
+              {(
+                [
+                  {
+                    id: 'cinema',
+                    name: 'Vé xem phim',
+                    art: 'popcorn',
+                    image: 'cinema',
+                    status: 'Khám phá',
+                    description: 'Hẹn nhau ở rạp. MiMi giúp bạn chọn phim và tìm ghế cạnh nhau.',
+                    action: 'Chọn phim cùng MiMi',
+                  },
+                  {
+                    id: 'jollibee',
+                    name: 'Jollibee',
+                    art: 'jollibee',
+                    image: 'jollibee',
+                    status: 'Đang phát triển',
+                    description:
+                      'Một bữa ngon cùng MiMi. Tính năng đang được chuẩn bị, chưa nhận đặt món.',
+                    action: 'Khám phá Jollibee',
+                  },
+                  {
+                    id: 'highlands',
+                    name: 'Highlands',
+                    art: 'highlands',
+                    image: 'highlands',
+                    status: 'Khám phá',
+                    description:
+                      'Một ly quen hay thử vị mới? Chọn đồ uống, thêm ghi chú theo ý bạn.',
+                    action: 'Khám phá Highlands',
+                  },
+                ] as const
+              ).map((service) => (
+                <article className={styles.serviceCard} key={service.id}>
+                  <div className={styles.serviceScreenshot}>
+                    <img
+                      src={`/showcase/${service.image}.webp`}
+                      width="1100"
+                      height="850"
+                      alt={`Giao diện ${service.name} trong MiMi`}
+                      loading="lazy"
+                    />
                   </div>
-                </div>
-                <div className={styles.serviceCopy}>
-                  <h3>Highlands, một khoảng nghỉ ngon.</h3>
-                  <p>
-                    Chọn đồ uống, sửa số lượng, thêm ghi chú. Cùng thử menu Highlands trong bản
-                    demo.
-                  </p>
-                  <a href="#highlands" className={styles.inlineLink}>
-                    Thử menu Highlands <Icon name="arrowRight" size={18} />
-                  </a>
-                </div>
-              </article>
-              <article className={`${styles.serviceCard} ${styles.profileCard}`}>
-                <div className={styles.profileVisual}>
-                  <div className={styles.profileSheet}>
-                    <span className={styles.profileAvatar}>A</span>
-                    <div>
-                      <strong>Thông tin của bạn</strong>
-                      <span>Điền một lần, sửa khi cần.</span>
+                  <div className={styles.serviceCopy}>
+                    <div className={styles.serviceTitle}>
+                      <span className={styles.availability}>{service.status}</span>
                     </div>
-                    <div className={styles.profileField}>
-                      <Icon name="user" size={16} />
-                      <span>Tên bạn muốn MiMi gọi</span>
-                    </div>
-                    <div className={styles.profileField}>
-                      <Icon name="ticket" size={16} />
-                      <span>Email nhận vé</span>
-                      <Icon name="check" size={15} />
-                    </div>
-                    <span className={styles.preference}>
-                      Hoạt hình <Icon name="heart" size={13} />
-                    </span>
-                    <span className={styles.preference}>Ghế gần trung tâm</span>
+                    <h3>{service.name}</h3>
+                    <p>{service.description}</p>
+                    <a href={`#${service.id}`} className={styles.inlineLink}>
+                      {service.action}
+                      <Icon name="arrowRight" size={18} />
+                    </a>
                   </div>
-                  <Avatar className={styles.profileMimi} />
-                </div>
-                <div className={styles.serviceCopy}>
-                  <h3>Hiểu bạn từ những điều nhỏ.</h3>
-                  <p>
-                    Lưu thông tin và sở thích để điền sẵn khi đặt vé. Bạn vẫn xem và sửa lại cho
-                    từng đơn.
-                  </p>
-                  <a href="#profile" className={styles.inlineLink}>
-                    Làm quen với MiMi <Icon name="arrowRight" size={18} />
-                  </a>
-                </div>
-              </article>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -377,7 +491,7 @@ export function LandingPage() {
                 Đến bước thanh toán, quyền quyết định là của bạn.
               </p>
               <a href="#home" className={styles.primary}>
-                Khám phá bản demo <Icon name="arrowRight" size={20} />
+                Bắt đầu cùng MiMi <Icon name="arrowRight" size={20} />
               </a>
               <div className={styles.closingMascot}>
                 <Mascot pose="listening" />
@@ -392,46 +506,42 @@ export function LandingPage() {
               <h3>Bạn muốn biết thêm?</h3>
               <details open>
                 <summary>
-                  Hiện tại mình có thể thử những gì?
+                  MiMi có thể giúp mình những gì?
                   <Icon name="plus" size={19} />
                 </summary>
                 <p>
-                  Bạn có thể trải nghiệm giao diện chọn phim, tìm ghế liền nhau, chọn món, sửa thông
-                  tin nhận vé và thử các trạng thái thanh toán. Hội thoại hiện được mô phỏng bằng
-                  văn bản và câu gợi ý; chưa gọi AI hay bật microphone.
+                  Khám phá phim, chọn suất và ghế ngồi, chuẩn bị lựa chọn đồ uống Highlands.
+                  Jollibee đang phát triển; MiMi sẽ tiếp tục mở rộng sang những dịch vụ khác.
                 </p>
               </details>
               <details>
                 <summary>
-                  MiMi đã kết nối MoMo chưa?
+                  Dùng MiMi trên những thiết bị nào?
                   <Icon name="plus" size={19} />
                 </summary>
                 <p>
-                  Chưa. Đây là dự án đang phát triển cho MoMo TechContest, chưa tích hợp API MoMo,
-                  rạp hay cửa hàng. Đơn, vé và thanh toán trong demo không có giá trị giao dịch
-                  thật.
+                  Mở MiMi bằng trình duyệt trên điện thoại, máy tính bảng hoặc máy tính. Bạn cũng có
+                  thể thêm MiMi vào màn hình chính để mở nhanh, không cần tìm trên kho ứng dụng.
                 </p>
               </details>
               <details>
                 <summary>
-                  Thông tin của mình được lưu ở đâu?
+                  Mình có thể vừa trò chuyện vừa chạm không?
                   <Icon name="plus" size={19} />
                 </summary>
                 <p>
-                  Hồ sơ và đơn demo được lưu trên trình duyệt của bạn. Đăng xuất sẽ xóa dữ liệu
-                  demo. Hội thoại chỉ giữ trong phiên và mất khi tải lại. Bạn nên dùng thông tin thử
-                  nghiệm.
+                  Có nhé. Bạn có thể nhắn MiMi rồi chạm để chọn hoặc đổi ý ngay trên màn hình. MiMi
+                  vẫn giữ những gì bạn đã chọn. Trò chuyện bằng giọng nói đang được phát triển.
                 </p>
               </details>
               <details>
                 <summary>
-                  Dùng trên điện thoại được không?
+                  MiMi có tự quyết định thay mình không?
                   <Icon name="plus" size={19} />
                 </summary>
                 <p>
-                  Được. Trên iPhone, mở MiMi bằng Safari, chọn Chia sẻ → Thêm vào Màn hình chính,
-                  bật “Mở dưới dạng ứng dụng web” nếu có rồi chọn Thêm. Icon MiMi sẽ mở thẳng vào
-                  ứng dụng. Gọi thoại và chuyển sang MoMo vẫn đang được phát triển.
+                  Bạn có thể xem, sửa và kiểm tra lựa chọn trước khi xác nhận. MiMi hỗ trợ chuẩn bị;
+                  quyết định cuối cùng luôn thuộc về bạn.
                 </p>
               </details>
             </div>
@@ -439,7 +549,7 @@ export function LandingPage() {
           <div className={styles.footerBar}>
             <Brand />
             <span>MiMi · Bạn cứ nói, MiMi lo!</span>
-            <span>Dự án dự thi MoMo TechContest</span>
+            <span>Trợ lý nhỏ, giúp thật nhiều.</span>
             <button onClick={() => jump('landing-top')}>
               Về đầu trang <Icon name="arrowRight" size={16} />
             </button>

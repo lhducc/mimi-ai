@@ -1,20 +1,38 @@
-# Landing page MiMi
+# Landing page MiMi — Product Showcase
 
-Kind: software — landing page cho trợ lý AI voice first MiMi.
+Kind: software. MiMi là người bạn AI cho nhu cầu hằng ngày; luồng đặt vé là ví dụ cho năng lực sản phẩm.
 
-Nhận diện: giữ lavender/hồng/tím, Be Vietnam Pro, logo và mascot từ bộ asset của dự án. Brief thương hiệu được ưu tiên trước palette ngẫu nhiên hoặc quy tắc cấm lavender của taste skill. Dùng UI thật được viết bằng React cho minh họa; không cần ảnh stock hay asset AI mới.
+Brief ngày 23/11/2026: giữ lavender–hồng–tím, Be Vietnam Pro, mascot gốc, kính mờ và quỹ đạo. Nội dung giới thiệu sản phẩm chính thức; bỏ nhãn demo/mô phỏng trên giao diện. Backend giữ nguyên. Tài khoản hiện lưu trên thiết bị; Voice và thanh toán đang phát triển; Jollibee chưa có menu/đặt món. Không tuyên bố các tích hợp chưa có đã hoạt động.
 
-Người xem: người muốn hiểu ý tưởng và trải nghiệm bản UI của dự án MoMo TechContest. Hành động chính: “Khám phá bản demo” → `/#home`. Landing tại `/` hoặc `/#landing`, không thay thế home của ứng dụng.
+## Mạch nội dung
 
-Giọng: MiMi thân thiện, nói tiếng Việt ngắn, giải thích bằng tình huống cụ thể. Không tuyên bố đã có AI voice, API đặt hàng, thanh toán hoặc PWA cài đặt được. Không số liệu tăng trưởng, đánh giá, khách hàng hay thông số hiệu năng giả.
+1. Hero: slogan đã duyệt, everyday AI companion, Web/PWA; giữ thẻ cài trong cột nội dung. Không mở đầu bằng yêu cầu tìm ghế.
+2. Multi-platform: screenshot trang chủ desktop và điện thoại trong khung thiết bị. Web responsive/PWA; không tuyên bố native app hay đồng bộ giữa thiết bị.
+3. MiMi AI: hội thoại tiếng Việt, ngữ cảnh trong hành trình, nhập/chạm và cá tính MiMi. Screenshot Calling thật; giọng nói ghi đang phát triển.
+4. Dynamic UI: lựa chọn hiện theo từng bước; sơ đồ ghế tương tác là một ví dụ. Người dùng chỉnh và xác nhận.
+5. Hệ dịch vụ: vé phim, Jollibee, Highlands; screenshot từng module, trạng thái Jollibee rõ. Mở rộng thêm dịch vụ trong tương lai, không bịa đối tác.
+6. Quyền quyết định, FAQ và CTA Bắt đầu cùng MiMi.
 
-## Nội dung và hình ảnh
+## Hình sản phẩm và motion
 
-1. Hero: “Bạn cứ nói, MiMi lo!”; mô tả trợ lý AI voice first, badge bản UI, hai hành động mở app/xem cách hoạt động. Mascot chào lớn cùng quỹ đạo và lời nhờ mẫu. Một màn desktop, mobile được tăng chiều cao theo nội dung.
-2. Tình huống: nhóm bạn cần ghế liền nhau. UI sơ đồ dùng thuật toán `findAdjacentSeats` và fixture ghế của app, thay đổi quy mô nhóm và xem kết quả thật trong demo. Không microphone hoặc API. Một màn desktop, nội dung tự tăng trên màn nhỏ.
-3. Tiện ích: minh họa đặt món và hồ sơ điền sẵn, dẫn đến đúng màn demo. Hai bố cục nội dung khác hero, artwork cinema/coffee và chi tiết liên hệ có cấu trúc. Một màn desktop.
-4. Quyền quyết định và FAQ: chuẩn bị qua MiMi, người dùng kiểm tra/sửa/xác nhận. CTA mở demo, câu hỏi về trạng thái hiện tại, thanh toán và dữ liệu. Kết hợp footer, không thêm các section filler. Chiều cao theo nội dung.
+Sáu ảnh WebP từ ứng dụng thật tại frontend/public/showcase/. Script frontend/scripts/capture-landing.mjs chụp Chrome với reduced motion, chờ font/ảnh; PNG nguồn tại artifacts/showcase/. MIMI_CAPTURE_URL trỏ Vite local. Cần Playwright Chrome và Python Pillow. Không dùng AI vẽ lại UI/chữ/mascot.
 
-Motion: hero entrance một lần, phản hồi hover/press; các phần hiện đầy đủ không cần cuộn để kích hoạt. Tôn trọng reduced motion, không hiệu ứng chạy vô hạn hay scroll-jacking. Không dùng shader/moment kit ngẫu nhiên vì phần tương tác chọn ghế và artwork MiMi là trọng tâm của brief.
+Hero entrance giữ nguyên. Section reveal qua IntersectionObserver, chỉ bật sau khi JS khởi tạo; không có observer vẫn hiện nội dung. Thiết bị nổi nhẹ, quỹ đạo thở, sao xoay chậm bằng keyframes; card hover/press. Reduced motion tắt reveal và vòng lặp; không scroll-jacking.
 
-Kiểm tra: desktop 1440/1366/1024, tablet 768, mobile 390/320; điều hướng, CTA, menu, keyboard, FAQ, chọn nhóm/ghế, chuyển landing ↔ app, không tràn ngang. Chạy check và Playwright; taste gate ghi kết quả riêng, không thay thế kiểm tra hành vi.
+## Kiểm tra
+
+Responsive 1440/1366/1024/768/390/320; ảnh sau font/asset tải với reduced motion. Kiểm tra riêng motion bình thường và thay đổi reduced motion, điều hướng/focus, FAQ, preview ghế, menu, install và các luồng có đổi nhãn. Kết quả ghi trong ui-review.md. Không coi build thành công là full taste gate hoặc đã có backend production.
+
+## Cập nhật viewport và copy — 24/11/2026
+
+Giữ nhận diện/hero đã duyệt; không đổi palette hoặc font theo bộ mẫu khác. Voice: gần gũi, có lời mời và chất MiMi; giải thích bằng điều người dùng làm được. Từ ngữ quen thuộc: trò chuyện, chạm chọn, đổi giờ, ghế cạnh nhau, thêm vào màn hình chính. Không dùng PWA, Voice First hay Dynamic UI làm lời giới thiệu cho người chưa biết IT. Không tuyên bố giọng nói hoặc giao dịch đã tích hợp.
+
+Mỗi chương desktop chiếm phần màn hình dưới header: hero, thiết bị, trò chuyện, lựa chọn theo nhu cầu, dịch vụ, FAQ. Header sticky; điều hướng chỉ cuộn vùng landing đến đúng vị trí dưới header và chuyển focus. Không khóa cuộn theo từng nấc. Desktop kiểm tra 1920×1080, 1440×900, 1366×768, 1024×768. Mobile/tablet dọc ưu tiên đọc và thao tác, được dài hơn một màn; FAQ/thẻ cài mở rộng có thể tăng chiều cao.
+
+Thiết bị dùng ảnh app mới sau khi khôi phục lời chào/companion/banner homepage. Chỉ xóa lời dẫn lặp ở màn tác vụ. Hero nói sản phẩm bằng ví dụ buổi xem phim và ly nước, giữ slogan đã duyệt và trạng thái giọng nói đang phát triển.
+
+## Bổ sung trình diễn — 24/11/2026
+
+Giữ bố cục viewport-fit, tăng lại tiêu đề hero và phần kết theo ảnh cũ. Khối thiết bị chiếm diện tích lớn hơn bằng cách chồng phone lên desktop và dùng bề rộng tính theo chiều cao chương. Không cân viewport bằng thu nhỏ toàn bộ.
+
+Motion có mục đích: hero đưa mắt từ lời chào đến hành động, mascot/quỹ đạo gợi sự hiện diện MiMi, hai thiết bị xuất hiện lệch nhịp để làm rõ hai bố cục. Hiệu ứng dùng transform/opacity, không thay geometry/cuộn; reduced motion hiện nội dung tĩnh. Giữ menu/focus/FAQ và nội dung hiện tại.

@@ -1,3 +1,4 @@
+import { captureUi } from './helpers/captureUi'
 import { test, expect } from '@playwright/test'
 
 test('production manifest, iPhone metadata and original icon are served correctly', async ({
@@ -83,6 +84,6 @@ test('installed iPhone mode opens the app and a controlled reload works offline'
       .every((image) => image.complete && image.naturalWidth > 0),
   )
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-  await page.screenshot({ path: '../artifacts/ui/pwa-offline-iphone-size.png' })
+  await captureUi(page, { path: '../artifacts/ui/pwa-offline-iphone-size.png' })
   await context.setOffline(false)
 })

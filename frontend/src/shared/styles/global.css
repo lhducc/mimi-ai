@@ -77,3 +77,12 @@ a {
   background: #d9a7ed;
   color: #40154f;
 }
+/* iOS zooms focused form controls below 16px. Keep touch inputs readable;
+   this must win over compact component/breakpoint rules without locking pinch zoom. */
+@media (max-width: 800px), (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='hidden']),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}

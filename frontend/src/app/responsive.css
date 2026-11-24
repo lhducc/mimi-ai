@@ -581,57 +581,6 @@
   .profile-form input {
     font-size: 12px;
   }
-  .auth-screen {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    padding: 63px 22px 40px;
-    gap: 25px;
-  }
-  .auth-back {
-    top: 12px;
-    left: 22px;
-  }
-  .auth-visual {
-    width: 100%;
-  }
-  .auth-visual .brand-art {
-    width: 145px;
-    height: 65px;
-  }
-  .auth-visual .mascot {
-    width: 225px;
-    margin: -3px 0 -15px;
-  }
-  .auth-visual h1 {
-    font-size: 27px;
-  }
-  .auth-visual p {
-    font-size: 10px;
-    margin-bottom: 0;
-  }
-  .auth-star {
-    top: 80px;
-    right: 15%;
-    font-size: 25px;
-  }
-  .auth-form-panel {
-    width: 100%;
-    padding: 27px 22px;
-  }
-  .auth-form-panel > .mimi-avatar {
-    display: none;
-  }
-  .auth-form-panel h2 {
-    font-size: 21px;
-  }
-  .auth-form-panel > p {
-    font-size: 11px;
-  }
-  .demo-notice {
-    font-size: 10px;
-    margin: 20px 0;
-  }
   .empty-state {
     min-height: 440px;
     padding: 20px 5px;

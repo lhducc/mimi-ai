@@ -12,7 +12,7 @@ export function SeatsPage() {
     if (booking.seats.includes(seat))
       setBooking({ ...booking, seats: booking.seats.filter((item) => item !== seat) })
     else if (booking.seats.length < 10) setBooking({ ...booking, seats: [...booking.seats, seat] })
-    else notify('Bạn có thể chọn tối đa 10 ghế trong bản trải nghiệm.')
+    else notify('Bạn có thể chọn tối đa 10 ghế mỗi lần.')
   }
   function suggest() {
     const seats = findAdjacentSeats(count)
@@ -60,8 +60,7 @@ export function SeatsPage() {
       <div className="assistant-seat glass">
         <Avatar />
         <div>
-          <strong>Để MiMi chọn ghế liền nhau nhé?</strong>
-          <p>Ưu tiên vị trí gần trung tâm phòng chiếu.</p>
+          <strong>Chọn ghế liền nhau</strong>
           <div className="seat-assist-controls">
             <div className="stepper">
               <button
@@ -134,7 +133,7 @@ export function SeatsPage() {
             ))}
           </div>
         </div>
-        <p className="seat-note">Sơ đồ ghế mô phỏng · Chưa giữ chỗ tại rạp</p>
+        <p className="seat-note">Lựa chọn của bạn · Chưa giữ chỗ tại rạp</p>
       </section>
       <div className="checkout-summary glass">
         <div>

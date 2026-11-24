@@ -18,6 +18,12 @@ Trước khi đổi giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-s
 
 ## Hoàn tất thay đổi giao diện
 
+- Được chụp và giữ screenshot trong lúc chỉnh giao diện để xem render, so sánh và tham chiếu. Bật `MIMI_CAPTURE_UI=1` khi cần chụp; test thông thường không cần lưu hàng loạt. Khi người dùng chốt final để deploy, dọn ảnh QA có thể tạo lại trong `artifacts/ui`, không phải xóa ngay sau mỗi lần xem. Giữ asset runtime, ảnh tham chiếu đã duyệt trong `docs/design/references` và file người dùng yêu cầu bàn giao; chỉ giữ thêm ảnh QA tiêu biểu nếu thực sự cần tham chiếu. Dùng `captureUi` trong test thay vì gọi `page.screenshot` trực tiếp.
+
+- Phản hồi do ứng dụng kiểm soát phải dùng nhận diện MiMi. Dùng `Form` và `FieldError` từ `frontend/src/shared/ui/Form.tsx` cho mọi form; mỗi trường có `name`, nhãn truy cập rõ, lỗi inline và focus tới lỗi đầu tiên. Giữ validation nghiệp vụ; không chỉ tắt kiểm tra mặc định rồi bỏ kiểm tra dữ liệu.
+- Không dùng `alert`/`confirm`/`prompt`, `reportValidity()` hoặc thuộc tính DOM `title` làm thông báo/hướng dẫn. Tái sử dụng toast và dialog MiMi hiện có; lỗi ngay tại ô, trạng thái tác vụ tại vùng liên quan. ESLint chặn các cách dùng mặc định này và `<form>` ngoài thành phần chung.
+- Các hộp cấp quyền/cài đặt do trình duyệt hoặc hệ điều hành sở hữu (GPS, microphone, cài ứng dụng) không thể thay giao diện: chỉ gọi sau thao tác chủ động và dùng phản hồi MiMi cho trạng thái/kết quả. Không giả lập hộp cấp quyền hoặc tuyên bố đã cấp quyền khi chưa có.
+
 - Kiểm tra trạng thái có/không có dữ liệu và tương tác liên quan; xem render thực tế ở desktop và mobile. Với màn có biểu mẫu, kiểm tra nội dung phía dưới, lỗi, focus và CTA không bị che.
 - Chạy `npm run check` và các bài kiểm thử phù hợp. Chỉ thêm test cho hành vi hoặc rủi ro có ý nghĩa; không viết test chỉ để chép lại markup.
 - Xem ảnh sau khi asset/font tải xong; dùng reduced motion khi chụp để không đánh giá nhầm trạng thái giữa animation.

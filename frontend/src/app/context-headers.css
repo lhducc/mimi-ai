@@ -51,24 +51,8 @@
   font-size: 12px;
   white-space: nowrap;
 }
-.account-page,
 .library-page {
   gap: 20px;
-}
-.profile-section-heading h2 {
-  font-size: 16px;
-  margin: 0;
-  letter-spacing: -0.3px;
-}
-.profile-section-heading p {
-  margin: 6px 0 0;
-  font-size: 12px;
-  line-height: 1.8;
-  color: #795688;
-}
-.profile-preferences-heading {
-  padding-top: 20px;
-  border-top: 1px solid #e7d1ef;
 }
 .library-tabs {
   display: flex;
@@ -182,12 +166,8 @@
   .library-tab {
     font-size: 11px;
   }
-  .account-page,
   .library-page {
     gap: 17px;
-  }
-  .profile-section-heading p {
-    font-size: 11px;
   }
 }
 @media (max-width: 360px) {

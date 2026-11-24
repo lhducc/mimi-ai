@@ -20,7 +20,7 @@ Nếu thiết bị vẫn dùng icon/metadata cũ, đóng các cửa sổ MiMi v�
 
 ## Nút cài trên landing
 
-Thẻ “MiMi ngay trên màn hình chính” nằm dưới mascot của hero (mobile là một hàng riêng), căn trái với icon cạnh nội dung. Lắng nghe beforeinstallprompt từ lúc khởi tạo app, kể cả khi người dùng đang ở route khác. Khi có sự kiện, hiện Cài MiMi và gọi prompt đúng từ thao tác người dùng; event chỉ dùng một lần. Không hiển thị thành công chỉ vì userChoice accepted: chờ appinstalled. Khi người dùng từ chối, cho phép xem hướng dẫn; lỗi prompt cũng mở hướng dẫn. Nếu đang chạy standalone hoặc vừa nhận appinstalled, hiện Mở MiMi thay hành động cài.
+Thẻ “MiMi ngay trên màn hình chính” nằm trong cột nội dung hero, thay vị trí CTA Khám phá bản demo (mobile nằm trước mascot), căn trái với icon cạnh nội dung. Lắng nghe beforeinstallprompt từ lúc khởi tạo app, kể cả khi người dùng đang ở route khác. Khi có sự kiện, hiện Cài MiMi và gọi prompt đúng từ thao tác người dùng; event chỉ dùng một lần. Không hiển thị thành công chỉ vì userChoice accepted: chờ appinstalled. Khi người dùng từ chối, cho phép xem hướng dẫn; lỗi prompt cũng mở hướng dẫn. Nếu đang chạy standalone hoặc vừa nhận appinstalled, hiện Mở MiMi thay hành động cài.
 
 Khi không có lời mời cài, nút Cách cài MiMi mở dialog native có các lựa chọn iPhone/iPad, Android và Máy tính. iPhone dùng hướng dẫn Chia sẻ → Thêm vào Màn hình chính; website không thể tự mở hộp cài native như Chromium. Dialog hỗ trợ Escape, giữ focus bên trong và trả focus về nút mở, nội dung dài cuộn được. Không giả lập là cài xong. Safari và các trình duyệt không hỗ trợ sự kiện vẫn dùng hướng dẫn được.
 
@@ -46,3 +46,7 @@ Kết quả PWA ghi trong `frontend/test-results-pwa` (không commit) để khô
 Kiểm thử trên Chrome headless không thay thế việc cài từ Safari trên iPhone vật lý. Chưa xác nhận trên thiết bị người dùng, và không tuyên bố notification, microphone hay thanh toán đã hoạt động. Runtime dependencies có `npm audit --omit=dev` sạch tại thời điểm triển khai; npm audit đầy đủ còn 4 moderate trong chuỗi build của Workbox/glob/minimatch, chưa dùng override major hoặc audit fix --force.
 
 Tham khảo: [WebKit về Home Screen web apps và manifest](https://webkit.org/blog/13878/), [đăng ký service worker trong Vite PWA](https://vite-pwa-org.netlify.app/guide/register-service-worker), [chiến lược cập nhật](https://vite-pwa-org.netlify.app/guide/service-worker-strategies-and-behaviors).
+
+## Ô nhập trên iPhone
+
+Giữ cỡ chữ input/textarea/select tối thiểu16px ở mobile và thiết bị pointer:coarse để tránh focus auto-zoom. Không khóa zoom người dùng bằng viewport metadata. Quy tắc nằm trong shared/styles/global.css để các style gọn ở Voice/checkout không làm ô nhập nhỏ lại. Test mobile-inputs.spec.ts kiểm tra computed font và viewport; vẫn cần kiểm tra bàn phím/zoom trên iPhone vật lý.

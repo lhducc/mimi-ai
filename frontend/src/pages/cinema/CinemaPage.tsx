@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useApp } from '@/app/AppContext'
-import { Avatar } from '@/shared/ui/Brand'
 import { Icon } from '@/shared/ui/Icon'
 import { movies, theaters, showtimes } from '@/mocks/catalog'
 import { MovieCard } from '@/features/cinema/MovieCard'
@@ -12,15 +11,7 @@ export function CinemaPage() {
   return (
     <div className="page-stack">
       <div className="page-heading">
-        <span className="eyebrow">MIMI CINEMA</span>
-        <h1>Một chiếc hẹn với điện ảnh</h1>
-        <p>Chọn bộ phim bạn thích, MiMi tìm chỗ ngồi phù hợp.</p>
-      </div>
-      <div className="assistant-message">
-        <Avatar />
-        <p>
-          Mình đã chọn vài bộ phim cho bạn nè. Bạn muốn một chuyến phiêu lưu hay một chút vui vẻ?
-        </p>
+        <h1>Chọn phim</h1>
       </div>
       <div className="filter-row" aria-label="Lọc thể loại">
         {['Tất cả', 'Hoạt hình', 'Hành động', 'Khoa học viễn tưởng'].map((item) => (
@@ -48,7 +39,7 @@ export function CinemaPage() {
       <section className="booking-options glass">
         <div className="section-heading">
           <h2>
-            <Icon name="pin" /> Chọn rạp của bạn
+            <Icon name="pin" /> Chọn rạp
           </h2>
           <span className="muted">TP. Hồ Chí Minh</span>
         </div>
@@ -71,7 +62,7 @@ export function CinemaPage() {
         <h2 className="option-title">
           <Icon name="calendar" /> Chọn suất chiếu
         </h2>
-        <p className="muted">Hôm nay · Suất chiếu minh họa</p>
+        <p className="muted">Hôm nay</p>
         <div className="showtime-grid">
           {showtimes.map((time) => (
             <button

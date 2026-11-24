@@ -40,3 +40,9 @@ Xác minh domain có trạng thái valid, HTTPS hoạt động, landing và app 
 Không coi việc có file cấu hình là đã deploy hoặc đã gắn domain; trạng thái phải được xác nhận từ Vercel và URL công khai.
 
 Tài liệu: [Vite trên Vercel](https://vercel.com/docs/frameworks/frontend/vite), [cấu hình dự án](https://vercel.com/docs/project-configuration), [thêm domain](https://vercel.com/docs/domains/working-with-domains/add-a-domain).
+
+## Chốt phát hành giao diện — 24/11/2026
+
+Người dùng đã yêu cầu push → PR → merge main → deploy bản giao diện hiện tại. Trước phát hành: main local khớp origin/main, không có unmerged files; npm run check đạt,39 bài frontend và2 bài PWA production đạt. QA screenshot đã dọn và không tái tạo trong test thường. Kiểm tra file thay đổi không phát hiện mẫu credential; .env.local/.vercel/artifacts tiếp tục được ignore. Project Vercel xác nhận mimi-ai, repo lhducc/mimi-ai, production branch main, root repo và output frontend/dist đúng.
+
+Bản này gồm landing/home đã duyệt, Calling Dynamic UI, tài khoản/onboarding/GPS và phản hồi form MiMi. Backend vẫn chưa triển khai, các giới hạn demo/xác minh/voice/thanh toán giữ như mô tả chức năng. Khi merge xong cần xác nhận deployment Ready, SHA merge và domain production; không coi build local là bằng chứng đã phát hành.

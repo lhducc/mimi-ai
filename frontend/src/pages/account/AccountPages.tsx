@@ -1,209 +1,682 @@
-import { useState } from 'react'
+import { Form, FieldError } from '@/shared/ui/Form'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useApp } from '@/app/AppContext'
-import { Brand, Mascot, Avatar } from '@/shared/ui/Brand'
+import { Brand, Mascot, ProductArt } from '@/shared/ui/Brand'
 import { Icon } from '@/shared/ui/Icon'
 import { PageHeader } from '@/shared/ui/PageHeader'
+import { normalizePhone, validPhone, POLICY_VERSION } from '@/features/account/types'
+import type { Address } from '@/features/account/types'
+import { AddressFields } from './AddressFields'
+import { AccountDialog, PrivacyPolicy } from './PrivacyPolicy'
+import styles from './Account.module.css'
 
-export function LoginPage() {
-  const { signIn, go } = useApp()
+function newAddress(): Address {
+  return { id: crypto.randomUUID(), label: 'Nhà', detail: '', area: '' }
+}
+function cleanAddress(value: Address) {
+  return {
+    ...value,
+    label: value.label.trim(),
+    detail: value.detail.trim(),
+    area: value.area.trim(),
+  }
+}
+function validAddress(value: Address) {
+  return Boolean(value.label.trim() && value.detail.trim() && value.area.trim())
+}
+function AccountVisual() {
   return (
-    <div className="auth-screen">
-      <button className="auth-back text-button" onClick={() => go('home')}>
-        <Icon name="arrowLeft" size={18} /> Về trang chủ
-      </button>
-      <div className="auth-visual">
-        <Brand />
-        <Mascot />
-        <h1>
-          Bạn cứ nói,
+    <aside className={styles.visual}>
+      <Brand />
+      <div className={styles.welcomeCopy}>
+        <h2>
+          Chào bạn,
           <br />
-          MiMi lo!
-        </h1>
+          <span>MiMi đây!</span>
+        </h2>
         <p>
-          Một trợ lý nhỏ cho những điều
+          Hẹn nhau ở rạp, hay một ly cà phê?
           <br />
-          bạn muốn làm mỗi ngày.
+          Cùng MiMi bắt đầu nhé.
         </p>
-        <span className="auth-star">✦</span>
       </div>
-      <section className="auth-form-panel glass">
-        <Avatar />
-        <span className="eyebrow">MÌNH LÀM QUEN NHÉ</span>
-        <h2>Chào bạn đến với MiMi</h2>
-        <p>
-          Đăng nhập để lưu sở thích và tìm lại
-          <br />
-          những chiếc hẹn, món ngon của bạn.
-        </p>
-        <div className="demo-notice">
-          <Icon name="shield" />
-          <span>Đây là bản UI trải nghiệm. Chưa có đăng nhập thật và không yêu cầu mật khẩu.</span>
-        </div>
-        <button className="primary-button full" onClick={signIn}>
-          Tiếp tục bằng tài khoản demo <Icon name="arrowRight" size={19} />
+      <div className={styles.mascotHalo}>
+        <span className={styles.welcomeOrbit} aria-hidden="true" />
+        <span className={styles.welcomeFilm} aria-hidden="true">
+          <ProductArt kind="popcorn" />
+        </span>
+        <Mascot pose="welcome" />
+        <span className={styles.welcomeCoffee} aria-hidden="true">
+          <ProductArt kind="coffee" />
+        </span>
+        <span className={styles.welcomeStar} aria-hidden="true">
+          ✦
+        </span>
+      </div>
+    </aside>
+  )
+}
+export function LoginPage() {
+  const { signIn, hasAccount, go } = useApp()
+  const [mode, setMode] = useState<'login' | 'register'>('login')
+  const [phone, setPhone] = useState('')
+  const [otp, setOtp] = useState('')
+  const [verify, setVerify] = useState(false)
+  const [error, setError] = useState('')
+  const [policy, setPolicy] = useState(false)
+  function submit(e: FormEvent) {
+    e.preventDefault()
+    setError('')
+    const normalized = normalizePhone(phone)
+    if (!validPhone(normalized)) {
+      setError('Nhập số điện thoại Việt Nam hợp lệ gồm 10 chữ số.')
+      return
+    }
+    if (!verify) {
+      if (mode === 'register' && hasAccount(normalized)) {
+        setError('Số này đã có tài khoản. Chọn Đăng nhập nhé.')
+        return
+      }
+      if (mode === 'login' && !hasAccount(normalized)) {
+        setError('Chưa có tài khoản với số này. Bạn chọn Đăng ký nhé.')
+        return
+      }
+      setPhone(normalized)
+      setVerify(true)
+      return
+    }
+    if (otp !== '123456') {
+      setError('Mã xác nhận chưa đúng. Nhập 123456 để tiếp tục.')
+      return
+    }
+    if (!signIn(normalized, mode === 'register' ? { name: '', email: '' } : undefined)) {
+      setError('Trạng thái tài khoản đã thay đổi. Quay lại kiểm tra số điện thoại nhé.')
+    }
+  }
+  return (
+    <main className={`${styles.auth} ${styles.loginScreen}`}>
+      <button className={`text-button ${styles.back}`} onClick={() => go('landing')}>
+        <Icon name="arrowLeft" size={18} /> Về trang giới thiệu
+      </button>
+      <AccountVisual />
+      <section className={`${styles.authCard} glass`}>
+        <h1>
+          {verify ? 'Xác nhận số điện thoại' : mode === 'login' ? 'Đăng nhập' : 'Đăng ký tài khoản'}
+        </h1>
+        {verify && <p className={styles.intro}>Số điện thoại: {phone}</p>}
+        {!verify && (
+          <p className={styles.loginIntro}>Một tài khoản, những lựa chọn của riêng bạn.</p>
+        )}
+        {!verify && (
+          <div className={styles.tabs} aria-label="Chọn đăng nhập hoặc đăng ký">
+            {(['login', 'register'] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={mode === value}
+                className={mode === value ? styles.active : ''}
+                onClick={() => {
+                  setMode(value)
+                  setError('')
+                }}
+              >
+                {value === 'login' ? 'Đăng nhập' : 'Đăng ký'}
+              </button>
+            ))}
+          </div>
+        )}
+        <Form className={styles.fields} onSubmit={submit}>
+          {verify ? (
+            <>
+              <div className={styles.demoNotice}>
+                <Icon name="shield" size={20} />
+                <p>
+                  Mã xác nhận: <strong>123456</strong> · Không gửi SMS.
+                </p>
+              </div>
+              <label>
+                Mã xác nhận
+                <input
+                  autoFocus
+                  name="otp"
+                  aria-label="Mã xác nhận"
+                  data-pattern-message="Mã xác nhận cần đủ 6 chữ số nhé."
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  required
+                  value={otp}
+                  onChange={(e) => setOtp(e.target.value)}
+                  placeholder="123456"
+                />
+                <FieldError name="otp" />
+              </label>
+            </>
+          ) : (
+            <>
+              <label>
+                Số điện thoại
+                <input
+                  name="phone"
+                  aria-label="Số điện thoại"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  required
+                  maxLength={20}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="Số điện thoại của bạn"
+                />
+                <FieldError name="phone" />
+              </label>
+            </>
+          )}
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          )}
+          <button className="primary-button full" type="submit">
+            {verify ? 'Xác nhận & tiếp tục' : mode === 'register' ? 'Tạo tài khoản' : 'Tiếp tục'}
+            <Icon name="arrowRight" size={18} />
+          </button>
+          {verify && (
+            <button
+              className="text-button"
+              type="button"
+              onClick={() => {
+                setVerify(false)
+                setOtp('')
+                setError('')
+              }}
+            >
+              Đổi thông tin đăng nhập
+            </button>
+          )}
+        </Form>
+        <button type="button" className={styles.loginPolicy} onClick={() => setPolicy(true)}>
+          <Icon name="shield" size={15} /> Chính sách dữ liệu
         </button>
-        <span className="auth-note">Hồ sơ demo chỉ lưu trên trình duyệt này.</span>
       </section>
-    </div>
+      {policy && <PrivacyPolicy close={() => setPolicy(false)} />}
+    </main>
   )
 }
 export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
-  const { profile, saveProfile, go, signOut, signedIn, requireLogin, notify } = useApp()
+  const { profile, saveProfile, signOut, signedIn, requireLogin, notify, deleteAccount, go } =
+    useApp()
   const [draft, setDraft] = useState(profile)
+  const [step, setStep] = useState(1)
+  const onboardingRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (onboarding) onboardingRef.current?.scrollTo({ top: 0, behavior: 'instant' })
+  }, [step, onboarding])
+  const [editing, setEditing] = useState(false)
+  const [address, setAddress] = useState<Address>(() => profile.addresses?.[0] ?? newAddress())
+  const [addressEditor, setAddressEditor] = useState<Address | null>(null)
   const [error, setError] = useState('')
-  function submit(event: FormEvent) {
-    event.preventDefault()
+  const [consent, setConsent] = useState(false)
+  const [policy, setPolicy] = useState(false)
+  const [confirm, setConfirm] = useState<'logout' | 'delete' | null>(null)
+  const addresses = profile.addresses ?? []
+  function submit(e: FormEvent) {
+    e.preventDefault()
+    setError('')
     if (!draft.name.trim()) {
       setError('Bạn cho MiMi biết tên muốn được gọi nhé.')
       return
     }
-    if (draft.phone && !/^0\d{9}$/.test(draft.phone.replaceAll(' ', ''))) {
-      setError('Số điện thoại cần có 10 chữ số và bắt đầu bằng 0.')
+    if (!draft.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())) {
+      setError('Bạn kiểm tra lại email nhé.')
       return
     }
-    setError('')
-    saveProfile({ ...draft, name: draft.name.trim(), ready: true })
-    notify('MiMi đã lưu thông tin trên trình duyệt này.')
-    if (!onboarding) go('profile')
+    if (onboarding && step === 1) {
+      saveProfile({ ...draft, ready: false })
+      setStep(2)
+      return
+    }
+    if (onboarding && (!validAddress(address) || !consent)) {
+      setError('Điền địa chỉ và đồng ý chính sách để hoàn tất nhé.')
+      return
+    }
+    const first = cleanAddress(address)
+    saveProfile({
+      ...draft,
+      phone: profile.phone,
+      name: draft.name.trim(),
+      email: draft.email.trim(),
+      ready: true,
+      ...(onboarding
+        ? {
+            addresses: [first],
+            defaultAddressId: first.id,
+            area: first.area,
+            consent: { version: POLICY_VERSION, acceptedAt: new Date().toISOString() },
+          }
+        : {}),
+    })
+    setEditing(false)
+    notify(onboarding ? 'Đã thiết lập tài khoản.' : 'Đã lưu thông tin của bạn.')
   }
+  function saveAddress(e: FormEvent) {
+    e.preventDefault()
+    if (!addressEditor || !validAddress(addressEditor)) {
+      setError('Điền đủ tên và địa chỉ, không chỉ khoảng trắng nhé.')
+      return
+    }
+    const next = cleanAddress(addressEditor)
+    const items = addresses.some((a) => a.id === next.id)
+      ? addresses.map((a) => (a.id === next.id ? next : a))
+      : [...addresses, next]
+    saveProfile({
+      ...profile,
+      addresses: items,
+      area: profile.defaultAddressId === next.id ? next.area : profile.area,
+    })
+    setAddressEditor(null)
+    setError('')
+    notify('Đã lưu địa chỉ.')
+  }
+  function removeAddress(id: string) {
+    const items = addresses.filter((a) => a.id !== id)
+    if (!items.length) {
+      notify('Giữ ít nhất một địa chỉ cho tài khoản. Bạn có thể chỉnh sửa địa chỉ này.')
+      return
+    }
+    const defaultId = profile.defaultAddressId === id ? items[0]!.id : profile.defaultAddressId
+    saveProfile({
+      ...profile,
+      addresses: items,
+      defaultAddressId: defaultId,
+      area: items.find((a) => a.id === defaultId)?.area ?? profile.area,
+    })
+  }
+  const basicFields = (
+    <>
+      <label>
+        <span>
+          Tên MiMi gọi bạn{' '}
+          <b className={styles.required} aria-hidden="true">
+            *
+          </b>
+        </span>
+        <input
+          aria-label="Tên MiMi gọi bạn"
+          name="name"
+          autoComplete="given-name"
+          required
+          maxLength={40}
+          value={draft.name}
+          onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+          placeholder="Ví dụ: An"
+        />
+        <FieldError name="name" />
+      </label>
+      <label>
+        <span>
+          Số điện thoại{' '}
+          <b className={styles.required} aria-hidden="true">
+            *
+          </b>
+        </span>
+        <input
+          aria-label="Số điện thoại"
+          name="phone"
+          type="tel"
+          value={profile.phone}
+          required
+          aria-required="true"
+          readOnly
+        />
+      </label>
+      <label>
+        <span>
+          Email{' '}
+          <b className={styles.required} aria-hidden="true">
+            *
+          </b>
+        </span>
+        <input
+          aria-label="Email"
+          name="email"
+          required
+          type="email"
+          autoComplete="email"
+          maxLength={120}
+          value={draft.email}
+          onChange={(e) => setDraft({ ...draft, email: e.target.value })}
+          placeholder="ban@example.com"
+        />
+        <FieldError name="email" />
+      </label>
+    </>
+  )
   if (!signedIn)
     return (
       <div className="empty-state">
         <Mascot pose="thinking" />
-        <h1>Mình làm quen nhé?</h1>
-        <p>Đăng nhập demo để lưu thông tin và sở thích của bạn.</p>
+        <h1>Tài khoản</h1>
+        <p>Đăng nhập để quản lý hồ sơ và địa chỉ.</p>
         <button className="primary-button" onClick={() => requireLogin('profile')}>
-          Đăng nhập demo <Icon name="arrowRight" size={18} />
+          Đăng nhập / Đăng ký
+          <Icon name="arrowRight" size={18} />
         </button>
       </div>
     )
-  return (
-    <div className="page-stack account-page">
-      {onboarding ? (
-        <div className="page-heading">
-          <span className="eyebrow">{onboarding ? 'CHÀO NGƯỜI BẠN MỚI' : 'GÓC NHỎ CỦA BẠN'}</span>
-          <h1>{onboarding ? 'Cho MiMi hiểu bạn hơn nhé' : 'Thông tin của bạn'}</h1>
-          <p>
-            {onboarding
-              ? 'Một chút thông tin để mỗi gợi ý đều hợp ý bạn.'
-              : 'Bạn có thể thay đổi bất cứ khi nào muốn.'}
-          </p>
-        </div>
-      ) : (
-        <PageHeader
-          title={profile.name || 'Hồ sơ của bạn'}
-          identity={profile.name || 'Bạn'}
-          icon="user"
-          detail="Thông tin cá nhân"
-        />
-      )}
-      {onboarding && (
-        <div className="assistant-message">
-          <Avatar />
-          <p>
-            Thông tin này giúp mình điền sẵn khi bạn đặt vé. Bạn vẫn xem và sửa lại trước khi xác
-            nhận nha.
-          </p>
-        </div>
-      )}
-      <form className="profile-form glass" onSubmit={submit}>
-        <div className="profile-section-heading">
-          <h2>Thông tin liên hệ</h2>
-          <p>MiMi điền sẵn khi đặt vé. Bạn luôn có thể sửa trước khi xác nhận.</p>
-        </div>
-        <label>
-          Tên MiMi gọi bạn <span>*</span>
-          <input
-            name="name"
-            autoComplete="given-name"
-            maxLength={30}
-            value={draft.name}
-            onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-            placeholder="Ví dụ: An"
-            required
-          />
-        </label>
-        <div className="form-grid">
-          <label>
-            Email nhận vé
-            <input
-              name="email"
-              type="email"
-              autoComplete="email"
-              value={draft.email}
-              onChange={(e) => setDraft({ ...draft, email: e.target.value })}
-              placeholder="ban@example.com"
-            />
-          </label>
-          <label>
-            Số điện thoại
-            <input
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              inputMode="tel"
-              value={draft.phone}
-              onChange={(e) => setDraft({ ...draft, phone: e.target.value })}
-              placeholder="Số điện thoại nhận vé"
-            />
-          </label>
-        </div>
-        <div className="profile-section-heading profile-preferences-heading">
-          <h2>Sở thích của bạn</h2>
-        </div>
-        <label>
-          Khu vực thường ghé
-          <select value={draft.area} onChange={(e) => setDraft({ ...draft, area: e.target.value })}>
-            <option>TP. Hồ Chí Minh</option>
-            <option>Hà Nội</option>
-            <option>Đà Nẵng</option>
-            <option>Khu vực khác</option>
-          </select>
-        </label>
-        <fieldset>
-          <legend>
-            Bạn thích xem thể loại nào? <small>Không bắt buộc</small>
-          </legend>
-          <div className="filter-row">
-            {['Hành động', 'Hoạt hình', 'Tình cảm', 'Hài', 'Khoa học viễn tưởng'].map((genre) => (
-              <button
-                type="button"
-                key={genre}
-                className={`chip ${draft.genres.includes(genre) ? 'active' : ''}`}
-                aria-pressed={draft.genres.includes(genre)}
-                onClick={() =>
-                  setDraft({
-                    ...draft,
-                    genres: draft.genres.includes(genre)
-                      ? draft.genres.filter((item) => item !== genre)
-                      : [...draft.genres, genre],
-                  })
-                }
-              >
-                {genre}
-              </button>
-            ))}
+  if (onboarding)
+    return (
+      <main
+        ref={onboardingRef}
+        className={`${styles.auth} ${styles.onboarding} ${step === 1 ? styles.basicSetup : ''}`}
+      >
+        <header className={styles.setupHeader}>
+          <Brand />
+          <button className="text-button" onClick={() => go('landing')}>
+            <Icon name="arrowLeft" size={17} />
+            Về trang giới thiệu
+          </button>
+        </header>
+        <aside className={styles.setupStory}>
+          <h2>
+            Chào {draft.name || 'bạn'},<br />
+            mình làm quen nhé.
+          </h2>
+          <p>{step === 1 ? 'Rất vui được gặp bạn.' : 'Thêm một nơi thân quen.'}</p>
+          <div className={styles.setupMascot}>
+            <Mascot pose={step === 1 ? 'callIdle' : 'callListening'} />
           </div>
-        </fieldset>
-        {error && (
-          <p role="alert" className="form-error">
-            {error}
-          </p>
+          <div className={styles.identityPreview}>
+            <span>{draft.name.trim().charAt(0).toLocaleUpperCase('vi') || 'M'}</span>
+            <div>
+              <strong>{draft.name || 'Người bạn mới'}</strong>
+              <small>
+                {step === 1
+                  ? draft.email || profile.phone
+                  : address.detail || address.area || `Địa chỉ: ${address.label || 'Nhà'}`}
+              </small>
+            </div>
+            <Icon name={step === 1 ? 'user' : 'pin'} size={22} />
+          </div>
+        </aside>
+        <section className={`${styles.authCard} glass`} aria-label="Thiết lập tài khoản">
+          <div className={styles.setupProgress}>
+            <span>BƯỚC {step} / 2</span>
+            <span>{step === 1 ? 'Thông tin cơ bản' : 'Địa chỉ'}</span>
+          </div>
+          <div className={styles.progressTrack}>
+            <span style={{ width: step === 1 ? '50%' : '100%' }} />
+          </div>
+          <h1>{step === 1 ? 'Thông tin của bạn' : 'Địa chỉ đầu tiên'}</h1>
+          <Form className={styles.fields} onSubmit={submit} key={step}>
+            {step === 1 ? (
+              <div className={styles.basicGrid}>{basicFields}</div>
+            ) : (
+              <>
+                <AddressFields value={address} change={setAddress} />
+                <div className={styles.consentBox}>
+                  <label className={styles.checkbox}>
+                    <input
+                      type="checkbox"
+                      name="consent"
+                      data-required-message="Bạn cần đồng ý chính sách dữ liệu để bắt đầu cùng MiMi."
+                      checked={consent}
+                      onChange={(e) => setConsent(e.target.checked)}
+                      required
+                    />
+                    <span>
+                      Tôi đồng ý lưu và sử dụng thông tin theo{' '}
+                      <button
+                        aria-label="Đọc chính sách dữ liệu"
+                        className={styles.policyLink}
+                        type="button"
+                        onClick={() => setPolicy(true)}
+                      >
+                        chính sách dữ liệu
+                      </button>
+                      .
+                    </span>
+                  </label>
+                  <FieldError name="consent" />
+                </div>
+              </>
+            )}
+            {error && (
+              <p role="alert" className="form-error">
+                {error}
+              </p>
+            )}
+            <div className={styles.setupActions}>
+              {step === 2 && (
+                <button
+                  className={styles.backStep}
+                  aria-label="Quay lại thông tin"
+                  type="button"
+                  onClick={() => {
+                    setStep(1)
+                    setError('')
+                  }}
+                >
+                  <Icon name="arrowLeft" size={18} />
+                  Quay lại
+                </button>
+              )}
+              <button className="primary-button full" type="submit">
+                {step === 1 ? 'Tiếp tục đến địa chỉ' : 'Bắt đầu cùng MiMi'}
+                {step === 1 ? (
+                  <Icon name="arrowRight" size={18} />
+                ) : (
+                  <span className={styles.actionArrow}>
+                    <Icon name="arrowRight" size={18} />
+                  </span>
+                )}
+              </button>
+            </div>
+          </Form>
+        </section>
+        {policy && <PrivacyPolicy close={() => setPolicy(false)} />}
+      </main>
+    )
+  return (
+    <div className={`page-stack ${styles.profile}`}>
+      <PageHeader
+        title={profile.name || 'Hồ sơ của bạn'}
+        identity={profile.name || 'Bạn'}
+        icon="user"
+        detail="Tài khoản & địa chỉ của bạn"
+      />
+      <section className={`${styles.card} glass`}>
+        <div className={styles.cardHeading}>
+          <div>
+            <h2>Thông tin cá nhân</h2>
+          </div>
+          {!editing && (
+            <button
+              className="soft-button"
+              onClick={() => {
+                setDraft(profile)
+                setEditing(true)
+                setError('')
+              }}
+            >
+              Chỉnh sửa
+            </button>
+          )}
+        </div>
+        {editing ? (
+          <Form className={styles.fields} onSubmit={submit}>
+            {basicFields}
+            {error && (
+              <p role="alert" className="form-error">
+                {error}
+              </p>
+            )}
+            <div className={styles.actions}>
+              <button className="primary-button" type="submit">
+                Lưu thông tin
+              </button>
+              <button
+                className="soft-button"
+                type="button"
+                onClick={() => {
+                  setEditing(false)
+                  setError('')
+                }}
+              >
+                Hủy chỉnh sửa
+              </button>
+            </div>
+          </Form>
+        ) : (
+          <dl className={styles.details}>
+            <div>
+              <dt>Tên MiMi gọi bạn</dt>
+              <dd>{profile.name}</dd>
+            </div>
+            <div>
+              <dt>Số điện thoại</dt>
+              <dd>{profile.phone}</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>{profile.email || 'Chưa thêm email'}</dd>
+            </div>
+          </dl>
         )}
-        <p className="privacy-note">
-          <Icon name="shield" size={17} />
-          Chỉ nên nhập thông tin thử nghiệm. Dữ liệu lưu tại trình duyệt; chưa gửi đến MoMo hoặc
-          rạp.
-        </p>
-        <button type="submit" className="primary-button full">
-          {onboarding ? 'Bắt đầu cùng MiMi' : 'Lưu thông tin'} <Icon name="arrowRight" size={19} />
+      </section>
+      <section className={`${styles.card} glass`}>
+        <div className={styles.cardHeading}>
+          <div>
+            <h2>Địa chỉ của bạn</h2>
+            <p>Chọn một địa chỉ mặc định để MiMi điền sẵn.</p>
+          </div>
+          <button
+            className="soft-button"
+            disabled={addresses.length >= 20}
+            onClick={() => {
+              setAddressEditor(newAddress())
+              setError('')
+            }}
+          >
+            <Icon name="plus" size={17} />
+            Thêm địa chỉ
+          </button>
+        </div>
+        <div className={styles.addressList}>
+          {addresses.map((item) => (
+            <article className={styles.address} key={item.id}>
+              <div className={styles.addressTitle}>
+                <span className={styles.addressIcon}>
+                  <Icon name="pin" size={20} />
+                </span>
+                <h3>{item.label}</h3>
+                {profile.defaultAddressId === item.id && (
+                  <span className={styles.badge}>Mặc định</span>
+                )}
+              </div>
+              <p>
+                {item.detail}
+                <br />
+                {item.area}
+              </p>
+              {item.location && <small className={styles.note}>Đã ghim vị trí GPS</small>}
+              <div className={styles.addressActions}>
+                <button
+                  className="text-button"
+                  onClick={() => {
+                    setAddressEditor(item)
+                    setError('')
+                  }}
+                  aria-label={`Sửa địa chỉ ${item.label}`}
+                >
+                  Chỉnh sửa
+                </button>
+                {profile.defaultAddressId !== item.id && (
+                  <button
+                    className="text-button"
+                    onClick={() =>
+                      saveProfile({ ...profile, defaultAddressId: item.id, area: item.area })
+                    }
+                  >
+                    Đặt mặc định
+                  </button>
+                )}
+                <button
+                  className="text-button"
+                  onClick={() => removeAddress(item.id)}
+                  aria-label={`Xóa địa chỉ ${item.label}`}
+                >
+                  Xóa
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className={`${styles.card} ${styles.session}`}>
+        <div>
+          <h2>Quản lý tài khoản</h2>
+          <p>Đăng xuất vẫn giữ tài khoản trên thiết bị này.</p>
+        </div>
+        <button className={styles.logout} onClick={() => setConfirm('logout')}>
+          <Icon name="logout" size={20} />
+          Đăng xuất
         </button>
-      </form>
-      {!onboarding && (
-        <button className="text-button logout-button" onClick={signOut}>
-          <Icon name="logout" size={18} /> Đăng xuất và xóa dữ liệu demo trên máy
+      </section>
+      <div className={styles.privacyActions}>
+        <button className="text-button" onClick={() => setPolicy(true)}>
+          <Icon name="shield" size={16} />
+          Chính sách dữ liệu
         </button>
+        <button className="text-button" onClick={() => setConfirm('delete')}>
+          Xóa tài khoản / rút đồng ý
+        </button>
+      </div>
+      {policy && <PrivacyPolicy close={() => setPolicy(false)} />}
+      {addressEditor && (
+        <AccountDialog
+          title={
+            addresses.some((a) => a.id === addressEditor.id) ? 'Chỉnh sửa địa chỉ' : 'Thêm địa chỉ'
+          }
+          close={() => setAddressEditor(null)}
+        >
+          <Form className={styles.fields} onSubmit={saveAddress}>
+            <AddressFields value={addressEditor} change={setAddressEditor} />
+            {error && (
+              <p className="form-error" role="alert">
+                {error}
+              </p>
+            )}
+            <button className="primary-button full" type="submit">
+              Lưu địa chỉ
+            </button>
+          </Form>
+        </AccountDialog>
+      )}
+      {confirm && (
+        <AccountDialog
+          title={confirm === 'logout' ? 'Đăng xuất khỏi MiMi?' : 'Xóa tài khoản?'}
+          close={() => setConfirm(null)}
+        >
+          <p className={styles.intro}>
+            {confirm === 'logout'
+              ? 'Tài khoản, địa chỉ và lựa chọn đã lưu vẫn còn trên trình duyệt này để bạn đăng nhập lại.'
+              : 'Hồ sơ, địa chỉ, bản ghi đồng ý và lựa chọn đã lưu của số điện thoại này sẽ bị xóa khỏi trình duyệt. Bạn có thể tạo lại tài khoản sau.'}
+          </p>
+          <div className={styles.actions}>
+            <button className="soft-button" onClick={() => setConfirm(null)}>
+              Ở lại
+            </button>
+            <button
+              className={styles.logout}
+              onClick={confirm === 'logout' ? signOut : deleteAccount}
+            >
+              {confirm === 'logout' ? 'Xác nhận đăng xuất' : 'Xóa & rút đồng ý'}
+            </button>
+          </div>
+        </AccountDialog>
       )}
     </div>
   )
