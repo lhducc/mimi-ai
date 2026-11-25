@@ -1,0 +1,157 @@
+.surface {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  max-width: 980px;
+  margin: 0 auto;
+  width: 100%;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.heading :is(h1, h2) {
+  margin: 10px 0;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.7px;
+}
+.heading p {
+  color: #80638e;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+.badge {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  color: #9137b1;
+  font-size: 12px;
+}
+.form {
+  display: grid;
+  gap: 20px;
+  padding: clamp(18px, 3vw, 30px);
+  border-radius: 24px;
+}
+.form p,
+.form h3 {
+  margin: 0;
+  line-height: 1.6;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.fields label {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  font-size: 14px;
+}
+.fields input,
+.fields select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid #d9c4e1;
+  background: #fff9;
+  color: #432152;
+  font: inherit;
+}
+.trips {
+  display: grid;
+  gap: 14px;
+}
+.trip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-radius: 22px;
+  padding: 22px;
+}
+.trip h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+.trip p {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+.trip small {
+  color: #80638e;
+}
+.trip > div:last-child {
+  display: grid;
+  gap: 14px;
+  text-align: right;
+}
+.seats {
+  width: min(100%, 260px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 34px;
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px solid #d9c4e1;
+  border-radius: 24px;
+}
+.seats > span {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 12px;
+  color: #80638e;
+  margin-bottom: 8px;
+}
+.seats button {
+  min-height: 46px;
+  background: #fff9;
+  border: 1px solid #bd94cc;
+  border-radius: 12px;
+  color: #63327c;
+}
+.seats button.selected {
+  background: #963bb6;
+  color: white;
+}
+.seats button:disabled {
+  opacity: 0.38;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.actions > * {
+  flex: 1;
+}
+.notice {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: 30px;
+  border-radius: 24px;
+  line-height: 1.6;
+}
+@media (max-width: 550px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .trip {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .trip > div:last-child {
+    text-align: left;
+  }
+}
