@@ -1,0 +1,108 @@
+import type { DemoOrder, Reminder, Service } from '@/shared/types/services'
+import { orderStatus } from '@/shared/lib/orderProgress'
+export const normalizeRequest = (value: string) =>
+  value
+    .toLocaleLowerCase('vi')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+type Context = {
+  profile: { name: string; email: string; phone: string; area: string }
+  orders: DemoOrder[]
+  reminders: Reminder[]
+  signedIn: boolean
+}
+export type RequestResult =
+  | { kind: 'service'; service: Service }
+  | { kind: 'answer'; text: string; addReminder?: boolean; unrecognized?: boolean }
+export function resolveRequest(raw: string, context: Context): RequestResult {
+  const text = normalizeRequest(raw)
+  const answer = (text: string): RequestResult => ({ kind: 'answer', text })
+  if (/jollibee|ga ran/.test(text))
+    return answer(
+      'Jollibee đang sắp mở trên MiMi. Bạn có thể thử vé phim, vé xe hoặc Highlands trước nhé.',
+    )
+  if (/may bay|khach san|ve tau|metro/.test(text))
+    return answer('Dịch vụ này đang phát triển. MiMi hiện có vé phim, vé xe và Highlands demo nhé.')
+  if (/nhac|cong viec|viec can|lich hen/.test(text)) {
+    if (!context.signedIn)
+      return answer('Đăng nhập để mình giữ danh sách công việc riêng cho bạn nhé.')
+    if (/nhac|them viec/.test(text))
+      return {
+        kind: 'answer',
+        text: 'Mình giúp bạn lưu việc nhé. Bạn kiểm tra nội dung và chọn thời gian ở bên dưới. Nhắc việc hiện chỉ lưu trên thiết bị, chưa có thông báo nền.',
+        addReminder: true,
+      }
+    const pending = context.reminders
+      .filter((item) => !item.done)
+      .sort((a, b) => a.at.localeCompare(b.at))
+    return answer(
+      pending.length
+        ? `Bạn còn ${pending.length} việc: ${pending.map((item) => `${item.text} (${new Date(item.at).toLocaleString('vi-VN')})`).join('; ')}. Các việc được lưu local, chưa có thông báo nền.`
+        : 'Danh sách việc của bạn đang trống. Thêm một việc nhỏ để MiMi giữ giúp nhé.',
+    )
+  }
+  if (/dia chi|ho so|email|so dien thoai|ten toi|thong tin ca nhan/.test(text)) {
+    if (!context.signedIn)
+      return answer('Bạn đăng nhập trước để mình xem thông tin cá nhân đã lưu nhé.')
+    return answer(
+      /dia chi/.test(text)
+        ? `Khu vực đã lưu của bạn: ${context.profile.area || 'chưa có'}. Bạn có thể sửa địa chỉ ở mục Cá nhân.`
+        : `${context.profile.name} · ${context.profile.phone} · ${context.profile.email}. Đây là thông tin hồ sơ demo đang lưu trên thiết bị.`,
+    )
+  }
+  if (
+    /cua toi|da dat|da luu|sap toi|lich trinh|khi nao|may gio|trang thai|don hang|don cua|ve cua|hom nay co gi|ke hoach/.test(
+      text,
+    )
+  ) {
+    if (!context.signedIn)
+      return answer('Đăng nhập để mình xem vé, đơn và lịch trình đã lưu của bạn nhé.')
+    const kind = /xe|chuyen di/.test(text)
+      ? 'bus'
+      : /phim|rap/.test(text)
+        ? 'cinema'
+        : /highland|ca phe|do uong|don/.test(text)
+          ? 'food'
+          : undefined
+    const relevant = context.orders.filter((order) => !kind || order.kind === kind)
+    const sorted = [...relevant].sort((a, b) =>
+      (a.scheduledAt ?? a.createdAt).localeCompare(b.scheduledAt ?? b.createdAt),
+    )
+    const upcoming = sorted.filter(
+      (order) =>
+        order.status !== 'cancelled' &&
+        order.status !== 'completed' &&
+        order.scheduledAt &&
+        new Date(order.scheduledAt).getTime() >= Date.now(),
+    )
+    const list = /sap toi|lich trinh|khi nao|may gio/.test(text) ? upcoming : sorted
+    const lines = list.map((order) => `${order.title}: ${order.detail}. ${orderStatus(order)}.`)
+    if (!kind && /sap toi|lich trinh|ke hoach/.test(text))
+      lines.push(
+        ...context.reminders
+          .filter((item) => !item.done && new Date(item.at).getTime() >= Date.now())
+          .sort((a, b) => a.at.localeCompare(b.at))
+          .map(
+            (item) => `Việc cần nhớ: ${item.text} · ${new Date(item.at).toLocaleString('vi-VN')}.`,
+          ),
+      )
+    return answer(
+      lines.length
+        ? lines.join('\n') +
+            '\nĐây là dữ liệu demo lưu trên thiết bị; vé/đơn chưa được phát hành và chưa có thông báo nền.'
+        : 'Chưa có lựa chọn phù hợp được lưu. Bạn có thể đặt thử dịch vụ hoặc xem toàn bộ ở Ví tiện ích nhé.',
+    )
+  }
+  if (/ve xe|xe khach|di da lat|di vung tau|di can tho/.test(text))
+    return { kind: 'service', service: 'bus' }
+  if (/highland|ca phe|bac xiu|do uong|phin sua/.test(text))
+    return { kind: 'service', service: 'highlands' }
+  if (/phim|rap|ghe|suat chieu|muon xem|dune|deadpool|wolverine|manh ghep cam xuc/.test(text))
+    return { kind: 'service', service: 'cinema' }
+  return {
+    kind: 'answer',
+    unrecognized: true,
+    text: 'Trong bản demo này, mình giúp xem vé/đơn đã lưu, lịch trình, hồ sơ và danh sách việc; hoặc cùng bạn đặt vé phim, vé xe, Highlands. Bạn thử “Lịch trình sắp tới của tôi” nhé.',
+  }
+}

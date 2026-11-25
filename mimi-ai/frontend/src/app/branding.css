@@ -1,0 +1,71 @@
+/* Artwork has a role per context; logos and small avatars remain stable brand anchors. */
+.brand-illustration {
+  display: block;
+  flex-shrink: 0;
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  pointer-events: none;
+}
+.product-art-image {
+  background-image: none;
+  object-fit: contain;
+}
+.mascot-listening,
+.mascot-thinking,
+.mascot-companion {
+  object-fit: contain;
+}
+.cinema-banner > .brand-illustration {
+  position: absolute;
+  width: clamp(115px, 14dvh, 155px);
+  height: clamp(115px, 14dvh, 155px);
+  right: 5px;
+  bottom: 3px;
+}
+.food-hero > .brand-illustration {
+  position: absolute;
+  width: 185px;
+  height: 185px;
+  right: 4px;
+  bottom: 0;
+}
+.food-latte {
+  background: radial-gradient(ellipse, #eee1fc, #f4e3f52e);
+}
+.empty-state > .brand-illustration {
+  width: 180px;
+  height: 180px;
+}
+.companion-orb .mascot-welcome {
+  width: calc(100% + 10px);
+  left: -5px;
+  top: -2px;
+}
+@media (max-width: 760px) {
+  .cinema-banner > .brand-illustration {
+    width: 140px;
+    height: 140px;
+    right: -3px;
+    bottom: 0;
+  }
+  .food-hero > .brand-illustration {
+    width: 140px;
+    height: 140px;
+    right: -2px;
+  }
+  .empty-state > .brand-illustration {
+    width: 160px;
+    height: 160px;
+  }
+}
+@media (max-width: 370px) {
+  .cinema-banner > .brand-illustration {
+    width: 115px;
+    height: 115px;
+  }
+  .food-hero > .brand-illustration {
+    width: 120px;
+    height: 120px;
+  }
+}

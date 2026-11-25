@@ -1,0 +1,196 @@
+.panel {
+  width: min(600px, calc(100vw - 24px));
+  max-height: min(820px, calc(100dvh - 32px));
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid #fff;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #fff9ff, #f6e7fc);
+  box-shadow: 0 24px 90px #37134c40;
+  color: #432152;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.panel::backdrop {
+  background: #29123765;
+  backdrop-filter: blur(5px);
+}
+.header,
+.header > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.header h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.demo {
+  color: #80638e;
+  font-size: 12px;
+  margin: 10px 0 20px;
+}
+.reply {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.reply img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.reply p {
+  line-height: 1.7;
+  font-size: 14px;
+  white-space: pre-line;
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+.suggestions button {
+  padding: 10px 12px;
+  min-height: 44px;
+  font-size: 12px;
+  color: #7b438b;
+  border: 1px solid #d8bee1;
+  border-radius: 16px;
+  background: #fff7;
+}
+.composer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  border: 1px solid #d8bee1;
+  background: #fff9;
+  border-radius: 18px;
+  padding: 6px;
+}
+.composer input {
+  min-width: 0;
+  flex: 1;
+  width: 0;
+  border: 0;
+  padding: 10px;
+  background: transparent;
+  color: #432152;
+  min-height: 44px;
+  font-size: 16px;
+}
+.tasks {
+  border-top: 1px solid #d8bee1;
+  margin-top: 24px;
+  padding-top: 16px;
+}
+.taskHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.taskHeading h3 {
+  font-size: 16px;
+  margin: 0;
+}
+.tasks ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.tasks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tasks li label {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+  min-height: 44px;
+}
+.tasks li label > span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.tasks input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  accent-color: #a538b6;
+}
+.tasks small {
+  display: block;
+  font-size: 11px;
+  color: #80638e;
+  margin-top: 5px;
+}
+.done {
+  text-decoration: line-through;
+  color: #80638e;
+}
+.reminderForm {
+  display: grid;
+  gap: 12px;
+  padding: 16px 0;
+}
+.reminderForm label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+.reminderForm input {
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px;
+  font-size: 16px;
+  background: #fff9;
+  border: 1px solid #d8bee1;
+  border-radius: 12px;
+  color: #432152;
+}
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.services button {
+  flex: 1;
+  font-size: 12px;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 440px) {
+  .reply {
+    display: block;
+  }
+  .reply img {
+    float: right;
+    width: 60px;
+    height: 60px;
+    margin: 0 0 6px 8px;
+  }
+  .reply::after {
+    content: '';
+    display: block;
+    clear: both;
+  }
+}
