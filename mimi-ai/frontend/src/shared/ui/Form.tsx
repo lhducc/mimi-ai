@@ -6,9 +6,12 @@ import styles from './Form.module.css'
 export function Form({
   onSubmit,
   onChangeCapture,
+  validate,
   children,
   ...props
-}: Omit<ComponentProps<'form'>, 'noValidate'>) {
+}: Omit<ComponentProps<'form'>, 'noValidate'> & {
+  validate?: (field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => string
+}) {
   const id = useId()
   const [errors, setErrors] = useState<Record<string, string>>({})
   function updateField(
@@ -31,7 +34,7 @@ export function Form({
     let first: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | undefined
     for (const field of Array.from(event.currentTarget.elements)) {
       if (!isControl(field) || !field.name) continue
-      const message = fieldMessage(field)
+      const message = fieldMessage(field) || validate?.(field) || ''
       updateField(field, message)
       if (message) {
         next[field.name] = message
@@ -52,16 +55,17 @@ export function Form({
         onSubmit={submit}
         onChangeCapture={(event) => {
           onChangeCapture?.(event)
-          const field = event.target
-          if (!isControl(field) || !errors[field.name]) return
-          const message = fieldMessage(field)
-          updateField(field, message)
-          setErrors((previous) => {
-            const next = { ...previous }
-            if (message) next[field.name] = message
-            else delete next[field.name]
-            return next
-          })
+          for (const field of Array.from(event.currentTarget.elements)) {
+            if (!isControl(field) || !errors[field.name]) continue
+            const message = fieldMessage(field) || validate?.(field) || ''
+            updateField(field, message)
+            setErrors((previous) => {
+              const next = { ...previous }
+              if (message) next[field.name] = message
+              else delete next[field.name]
+              return next
+            })
+          }
         }}
       >
         {children}

@@ -48,9 +48,7 @@ export function ServiceDirectory() {
               </span>
               <span className={styles.name}>{service.name}</span>
               {!target && <span className={styles.status}>Đang phát triển</span>}
-              {target === 'jollibee' && (
-                <span className={styles.status}>Sắp có</span>
-              )}
+              {target === 'jollibee' && <span className={styles.status}>Sắp có</span>}
             </>
           )
           return (

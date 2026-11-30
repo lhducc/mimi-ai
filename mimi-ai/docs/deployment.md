@@ -27,7 +27,7 @@ Project Vercel trước khi chuyển dùng Node.js 26.x; build production đã �
 
 Vercel CLI liên kết bằng `.vercel/` và có thể tạo `.env.local` chứa OIDC token. Cả hai đã được loại khỏi Git; không commit hoặc sao chép nội dung token vào tài liệu.
 
-Landing nằm tại `/`, app tại `/#home`. Router hiện dùng hash nên không cần rewrite SPA riêng. Backend vẫn trống. Bản deploy chỉ có hành vi demo đang được ghi rõ trong UI.
+Landing nằm tại `/`, app tại `/#home`. Router hiện dùng hash nên không cần rewrite SPA riêng. Cấu hình Vercel này chỉ deploy frontend; backend FastAPI/worker model hiện chạy local và không được đưa lên Vercel bằng cấu hình này. Chưa có deployment backend công khai. Bản frontend public vẫn chỉ có hành vi demo nếu không có backend tương thích được cấu hình riêng.
 
 PWA production tạo manifest/service worker khi build, launch URL `/?source=pwa#home`. Vercel headers trong `vercel.json` ngăn giữ worker/manifest cũ qua HTTP cache. Xem [hướng dẫn cài và kiểm tra PWA](pwa.md); icon đã cài từ bản website trước cần được thêm lại trên iPhone.
 

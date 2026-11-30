@@ -58,7 +58,11 @@ export function AddressFields({
               current.detail === initial.detail ? result.detail || current.detail : current.detail,
             area: current.area === initial.area ? result.area || current.area : current.area,
           })
-          setStatus('Đã tìm thấy địa chỉ gần bạn. Kiểm tra và bổ sung số nhà nếu cần nhé.')
+          setStatus(
+            result.detail
+              ? 'Đã tìm thấy địa chỉ gần bạn. Bạn kiểm tra lại tên đường và số nhà nhé.'
+              : 'Mới tìm được khu vực gần bạn. Bạn bổ sung số nhà và tên đường nhé.',
+          )
         } catch {
           if (id === request.current)
             setStatus(

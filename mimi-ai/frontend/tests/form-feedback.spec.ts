@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
 })
 
-test('login and OTP use inline errors, focus the field and never trigger native validation', async ({
+test('login and registration use inline errors, focus the field and never trigger native validation', async ({
   page,
 }) => {
   await page.goto('/#login')
@@ -27,6 +27,7 @@ test('login and OTP use inline errors, focus the field and never trigger native 
   await expect(phone).toBeFocused()
   await expect(phone).toHaveAttribute('aria-invalid', 'true')
   await expect(phone).toHaveAccessibleDescription('Bạn nhập số điện thoại nhé.')
+  await page.getByLabel('Mật khẩu', { exact: true }).fill('mimi123')
   await page.evaluate(async () => {
     await document.fonts.ready
     await Promise.all([...document.images].map((image) => image.decode()))
@@ -34,15 +35,24 @@ test('login and OTP use inline errors, focus the field and never trigger native 
   })
   await captureUi(page, { path: '../artifacts/ui/feedback-login-desktop.png' })
   await phone.fill('0901234567')
-  await expect(phone).not.toHaveAttribute('aria-invalid')
-  await expect(page.getByRole('alert')).toHaveCount(0)
+  await expect(phone).toHaveAccessibleDescription(
+    'Chưa có tài khoản với số này. Bạn chọn Đăng ký nhé.',
+  )
   await page.getByRole('button', { name: 'Đăng ký', exact: true }).click()
   await page.getByRole('button', { name: 'Tạo tài khoản' }).click()
-  const otp = page.getByLabel('Mã xác nhận', { exact: true })
-  await otp.fill('12')
-  await page.getByRole('button', { name: 'Xác nhận & tiếp tục' }).click()
-  await expect(otp).toBeFocused()
-  await expect(otp).toHaveAccessibleDescription('Mã xác nhận cần đủ 6 chữ số nhé.')
+  const password = page.getByLabel('Mật khẩu', { exact: true })
+  await expect(password).toBeFocused()
+  await expect(password).toHaveAccessibleDescription('Bạn nhập mật khẩu nhé.')
+  await password.fill('mimi123')
+  const confirmation = page.getByLabel('Xác nhận mật khẩu', { exact: true })
+  await confirmation.fill('different')
+  await page.getByRole('button', { name: 'Tạo tài khoản' }).click()
+  await expect(confirmation).toBeFocused()
+  await expect(confirmation).toHaveAccessibleDescription(
+    'Mật khẩu xác nhận chưa khớp. Bạn nhập lại nhé.',
+  )
+  await password.fill('different')
+  await expect(confirmation).not.toHaveAttribute('aria-invalid')
   await expect(page.locator('body')).toHaveAttribute('data-native-invalid', '0')
 })
 

@@ -13,6 +13,18 @@
     "check": "npm run typecheck && npm run lint && npm run build",
     "test": "npm run test --workspace @mimi/frontend",
     "test:pwa": "npm run build && npm run test:pwa --workspace @mimi/frontend",
+    "backend": "node backend/run.mjs serve",
+    "test:backend": "node backend/run.mjs test",
+    "test:backend-server": "node backend/run.mjs smoke-server",
+    "ai:doctor": "node backend/run.mjs doctor",
+    "models:vad": "node backend/run.mjs vad",
+    "models:tts": "node backend/run.mjs tts",
+    "models:codec": "node backend/run.mjs codec",
+    "models:stt": "node backend/run.mjs stt",
+    "voice:smoke-stt": "node backend/run.mjs smoke-stt",
+    "voice:smoke-vad": "node backend/run.mjs smoke-vad",
+    "voice:smoke-tts": "node backend/run.mjs smoke-tts",
+    "ai:benchmark": "node backend/run.mjs benchmark",
     "format": "npm run format --workspace @mimi/frontend"
   }
 }

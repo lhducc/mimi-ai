@@ -59,6 +59,8 @@ test('theater-first task remembers a named movie, compares real fixtures and inv
   await page.getByRole('button', { name: 'Xem lại lựa chọn', exact: true }).click()
   await page.getByRole('button', { name: 'Tự chọn dịch vụ' }).click()
   await page.getByRole('button', { name: 'Gọi MiMi', exact: true }).first().click()
+  await expect(page).toHaveURL(/#voice$/)
+  await expect(page.getByRole('region', { name: 'MiMi bên bạn', exact: true })).toHaveCount(0)
   await expect(page.locator('[data-surface="cinema.review"]')).toBeVisible()
   await page.reload()
   await page.getByRole('button', { name: /Tiếp tục lựa chọn đang có/ }).click()

@@ -4,7 +4,7 @@ import { useApp } from './AppContext'
 import type { Page } from './AppContext'
 import { Icon } from '@/shared/ui/Icon'
 import type { IconName } from '@/shared/ui/Icon'
-import { Brand, Mascot, Wave } from '@/shared/ui/Brand'
+import { Brand, Wave } from '@/shared/ui/Brand'
 const navigation: { page: Page; label: string; icon: IconName }[] = [
   { page: 'home', label: 'Trang chủ', icon: 'home' },
   { page: 'tickets', label: 'Tiện ích', icon: 'grid' },
@@ -12,49 +12,15 @@ const navigation: { page: Page; label: string; icon: IconName }[] = [
   { page: 'history', label: 'Lịch sử', icon: 'history' },
   { page: 'profile', label: 'Cá nhân', icon: 'user' },
 ]
-function VoiceCompanion() {
-  const { openAssistant, startService } = useApp()
-  return (
-    <aside className="companion">
-      <div className="companion-status">
-        <span /> MiMi luôn ở đây
-      </div>
-      <div className="companion-orb">
-        <Mascot pose="welcome" />
-        <span className="orb-star">✦</span>
-      </div>
-      <h2>
-        Bạn cứ nói,
-        <br />
-        MiMi lo!
-      </h2>
-      <p>
-        Một lời nói, bớt nhiều thao tác.
-        <br />
-        Cùng MiMi lên kế hoạch hôm nay nhé.
-      </p>
-      <button className="companion-call" onClick={openAssistant}>
-        <Wave />
-        <span>Hỏi MiMi ngay</span>
-      </button>
-      <div className="companion-divider" />
-      <span className="small-label">THỬ CÙNG MIMI</span>
-      <button className="suggestion-bubble" onClick={openAssistant}>
-        “Lịch trình sắp tới của mình?” <Icon name="calendar" size={17} />
-      </button>
-      <button
-        className="suggestion-bubble"
-        onClick={() => startService('bus', 'Mình muốn đặt vé xe')}
-      >
-        “Cùng mình lên kế hoạch chuyến đi” <Icon name="arrowRight" size={17} />
-      </button>
-      <div className="companion-footer">
-        <Icon name="shield" size={15} /> Bạn luôn là người xác nhận thanh toán
-      </div>
-    </aside>
-  )
-}
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({
+  children,
+  assistant,
+  assistantActive,
+}: {
+  children: ReactNode
+  assistant: ReactNode
+  assistantActive: boolean
+}) {
   const { page, go, signedIn, profile, requireLogin, openAssistant } = useApp()
   const [notifications, setNotifications] = useState(false)
   const active = ['cinema', 'bus', 'seats', 'checkout', 'food', 'highlands', 'jollibee'].includes(
@@ -64,6 +30,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     : page
   return (
     <div
+      data-assistant-active={assistantActive}
       className={`app-shell page-${page} ${page === 'voice' ? 'voice-layout' : ''} ${['bus', 'seats', 'checkout'].includes(page) ? 'booking-layout' : ''}`}
     >
       <a
@@ -181,7 +148,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           >
             {children}
           </main>
-          {!['voice', 'bus', 'seats', 'checkout'].includes(page) && <VoiceCompanion />}
+          {!['voice', 'bus', 'seats', 'checkout'].includes(page) && assistant}
         </div>
         <footer className="desktop-footer">
           <button className="text-button" onClick={() => go('landing')}>

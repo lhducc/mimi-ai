@@ -16,6 +16,7 @@ import styles from './VoicePage.module.css'
 
 export function VoicePage() {
   const app = useApp()
+  const { ai, aiReply } = app
   const { booking, go, requireLogin, messages, voiceRequest, setVoiceRequest } = app
   const task = useVoiceTask(app)
   const [input, setInput] = useState('')
@@ -71,16 +72,46 @@ export function VoicePage() {
   }, [workspaceState])
   const movie = movies.find((movie) => movie.id === booking.movieId) ?? movies[0]!
   const active = service === 'cinema' ? task.step !== 'welcome' : service !== null
-  const callPose = task.pending
-    ? 'callThinking'
-    : mic
-      ? 'callListening'
-      : active
-        ? 'callWaiting'
-        : 'callIdle'
-  function send(text: string) {
+  const callPose =
+    ai.enabled && ai.conversationActive
+      ? ai.phase === 'thinking' || ai.phase === 'transcribing'
+        ? 'callThinking'
+        : ai.recording
+          ? 'callListening'
+          : 'callWaiting'
+      : task.pending
+        ? 'callThinking'
+        : mic
+          ? 'callListening'
+          : active
+            ? 'callWaiting'
+            : 'callIdle'
+  function send(text: string, fromHandoff = false) {
     if (!text.trim()) return
+    if (ai.enabled && !fromHandoff) {
+      if (ai.send(text)) {
+        setInput('')
+        setComposerOpen(false)
+      }
+      return
+    }
     setSubmittedRequest(text.trim())
+    if (fromHandoff && app.voiceService) {
+      // The validated AI proposal already chose the service. Parsing the same
+      // transcript again here can let an incidental destination overwrite it.
+      setServiceRequest(text)
+      setAnswer('')
+      if (app.voiceService === 'cinema') task.send(text)
+      else {
+        task.interrupt()
+        if (!ai.enabled) {
+          const reply = app.voiceService === 'bus' ? 'Bạn muốn đi đâu?' : 'Bạn muốn uống gì?'
+          setAnswer(reply)
+          app.setMessages([...messages, { role: 'user', text }, { role: 'assistant', text: reply }])
+        }
+      }
+      return
+    }
     const result = resolveRequest(text, app)
     if (result.kind === 'service') {
       setServiceRequest(text)
@@ -90,10 +121,7 @@ export function VoicePage() {
         task.send(text)
       } else {
         task.interrupt()
-        const reply =
-          result.service === 'bus'
-            ? 'Bạn muốn đi đâu?'
-            : 'Bạn muốn uống gì?'
+        const reply = result.service === 'bus' ? 'Bạn muốn đi đâu?' : 'Bạn muốn uống gì?'
         setAnswer(reply)
         app.setMessages([...messages, { role: 'user', text }, { role: 'assistant', text: reply }])
       }
@@ -114,7 +142,7 @@ export function VoicePage() {
     setComposerOpen(false)
     inputToggle.current?.focus({ preventScroll: true })
   }
-  const consumeRequest = useEffectEvent((text: string) => send(text))
+  const consumeRequest = useEffectEvent((text: string) => send(text, true))
   const lastRequest = useRef('')
   useEffect(() => {
     if (!voiceRequest) {
@@ -122,9 +150,18 @@ export function VoicePage() {
       return
     }
     if (lastRequest.current === voiceRequest) return
-    lastRequest.current = voiceRequest
-    setVoiceRequest('')
-    consumeRequest(voiceRequest)
+    // StrictMode replays mount effects. Consume only after that replay has settled,
+    // otherwise useVoiceTask's first cleanup cancels the request's response timer.
+    let active = true
+    queueMicrotask(() => {
+      if (!active || lastRequest.current === voiceRequest) return
+      lastRequest.current = voiceRequest
+      setVoiceRequest('')
+      consumeRequest(voiceRequest)
+    })
+    return () => {
+      active = false
+    }
   }, [voiceRequest, setVoiceRequest])
   const reply =
     answer && messages.at(-1)?.text === answer
@@ -180,7 +217,13 @@ export function VoicePage() {
           </div>
           <div className={styles.voiceContent}>
             <div className={styles.voiceStatus}>
-              <span className={styles.wave} aria-hidden="true" data-active={mic && !task.pending}>
+              <span
+                className={styles.wave}
+                aria-hidden="true"
+                data-active={
+                  ai.enabled ? ai.recording || ai.phase === 'speaking' : mic && !task.pending
+                }
+              >
                 {Array.from({ length: 9 }, (_, i) => (
                   <i
                     key={i}
@@ -189,33 +232,72 @@ export function VoicePage() {
                 ))}
               </span>
               <span>
-                {task.pending ? 'Bạn · MiMi đang xử lý' : mic ? 'Voice demo · Chưa thu âm' : 'MiMi · Demo'}
+                {ai.enabled
+                  ? ai.startingMic
+                    ? 'Đang mở micro…'
+                    : ai.recording
+                      ? 'MiMi đang nghe'
+                      : ai.phase === 'speaking'
+                        ? 'MiMi đang nói'
+                        : ai.busy
+                          ? 'MiMi đang suy nghĩ'
+                          : 'MiMi sẵn sàng trò chuyện'
+                  : task.pending
+                    ? 'Bạn · MiMi đang xử lý'
+                    : mic
+                      ? 'Voice demo · Chưa thu âm'
+                      : 'MiMi · Demo'}
               </span>
             </div>
             <div role="status" aria-live="polite">
               <h1 ref={heading} tabIndex={-1} className={styles.reply}>
-                {task.pending && service === 'cinema' ? submittedRequest : reply}
+                {ai.enabled
+                  ? ai.error || aiReply
+                  : task.pending && service === 'cinema'
+                    ? submittedRequest
+                    : reply}
               </h1>
             </div>
           </div>
           <div className={styles.callControls}>
             <button
-              aria-label={mic ? 'Tắt chế độ giọng nói' : 'Bật chế độ giọng nói'}
-              aria-pressed={mic}
+              aria-label={
+                ai.enabled
+                  ? ai.conversationActive
+                    ? 'Kết thúc cuộc nói chuyện'
+                    : 'Bắt đầu cuộc nói chuyện'
+                  : mic
+                    ? 'Tắt chế độ giọng nói'
+                    : 'Bật chế độ giọng nói'
+              }
+              aria-pressed={ai.enabled ? ai.conversationActive : mic}
               onClick={() => {
+                if (ai.enabled) {
+                  ai.toggleRecording()
+                  return
+                }
                 if (task.pending) task.interrupt()
                 setMic(!mic)
               }}
             >
-              <Icon name={mic ? 'mic' : 'micOff'} size={21} />
+              <Icon
+                name={(ai.enabled ? ai.conversationActive : mic) ? 'mic' : 'micOff'}
+                size={21}
+              />
             </button>
-            <button aria-label="Ngắt lời MiMi" onClick={task.interrupt}>
+            <button
+              aria-label="Ngắt lời MiMi"
+              onClick={() => (ai.enabled ? ai.interrupt() : task.interrupt())}
+            >
               <Icon name="volume" size={20} />
             </button>
             <button
               className={styles.end}
               aria-label="Kết thúc phiên gọi"
-              onClick={() => go('home')}
+              onClick={() => {
+                ai.cancel()
+                go('home')
+              }}
             >
               <Icon name="close" size={21} />
             </button>

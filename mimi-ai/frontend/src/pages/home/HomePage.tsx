@@ -6,11 +6,11 @@ import { MovieCard } from '@/features/cinema/MovieCard'
 import { ServiceDirectory } from './ServiceDirectory'
 import { HomeHero } from './HomeHero'
 export function HomePage() {
-  const { go, profile, setBooking, booking, requireLogin } = useApp()
+  const { go, profile, setBooking, booking, requireLogin, openAssistant } = useApp()
   return (
     <div className="home-page">
       <HomeHero name={profile.name} />
-      <button className="ask-bar glass" onClick={() => go('voice')}>
+      <button className="ask-bar glass" onClick={openAssistant}>
         <span className="ask-mic">
           <Icon name="mic" />
         </span>
