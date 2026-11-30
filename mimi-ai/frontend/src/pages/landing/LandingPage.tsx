@@ -112,7 +112,7 @@ function SeatPreview() {
 }
 
 export function LandingPage() {
-  const { signedIn, profile } = useApp()
+  const { signedIn, profile, openAssistant } = useApp()
   const [menuOpen, setMenuOpen] = useState(false)
   const landingRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -195,6 +195,15 @@ export function LandingPage() {
             className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}
             aria-label="Giới thiệu MiMi"
           >
+            <button
+              aria-label="Hỏi MiMi tại màn này"
+              onClick={() => {
+                setMenuOpen(false)
+                openAssistant()
+              }}
+            >
+              <Icon name="mic" size={17} /> Hỏi MiMi
+            </button>
             <button onClick={() => jump('landing-platform')}>Đa thiết bị</button>
             <button onClick={() => jump('landing-story')}>MiMi có gì?</button>
             <button onClick={() => jump('landing-everyday')}>Dịch vụ</button>

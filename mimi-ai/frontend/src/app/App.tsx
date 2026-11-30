@@ -1,3 +1,4 @@
+import { digestPassword } from '@/features/account/password'
 import type { Profile } from '@/features/account/types'
 import { useEffect, useRef, useState } from 'react'
 import { HomePage } from '@/pages/home/HomePage'
@@ -13,10 +14,12 @@ import { HistoryPage } from '@/pages/library/LibraryPages'
 import { TicketsPage } from '@/pages/library/TicketsPage'
 import { BusPage } from '@/pages/bus/BusPage'
 import { PersonalAssistant } from '@/features/assistant/PersonalAssistant'
+import { useAiAssistant } from '@/features/assistant/useAiAssistant'
 import { Mascot } from '@/shared/ui/Brand'
 import type { DemoOrder, Reminder, Service } from '@/shared/types/services'
 import { serviceNames } from '@/shared/types/services'
 import transitionStyles from './ServiceTransition.module.css'
+import assistantLayout from './AssistantLayout.module.css'
 import { AppContext } from './AppContext'
 import type { Page, Message } from './AppContext'
 import type { VoiceTaskState } from '@/features/voice/useVoiceTask'
@@ -62,7 +65,10 @@ export function App() {
   const [signedIn, setSignedIn] = useStoredState('mimi.demo.signedIn', false)
   const [profile, setProfile] = useStoredState<Profile>('mimi.demo.profile', emptyProfile)
   const [accounts, setAccounts] = useStoredState<
-    Record<string, { profile: Profile; orders: DemoOrder[]; reminders?: Reminder[] }>
+    Record<
+      string,
+      { profile: Profile; orders: DemoOrder[]; reminders?: Reminder[]; passwordHash?: string }
+    >
   >('mimi.demo.accounts', {})
   const [orders, setOrders] = useStoredState<DemoOrder[]>('mimi.demo.orders', [])
   const [reminders, setReminders] = useStoredState<Reminder[]>('mimi.demo.reminders', [])
@@ -73,6 +79,21 @@ export function App() {
   const transitionTimers = useRef<number[]>([])
   useEffect(() => () => transitionTimers.current.forEach(window.clearTimeout), [])
   const [messages, setMessages] = useState<Message[]>([])
+  const [aiReply, setAiReply] = useState('MiMi đây! Bạn cứ nói nhé.')
+  const ai = useAiAssistant(`${signedIn}:${profile.phone}`, {
+    onReply: setAiReply,
+    onExchange: (user, reply) =>
+      setMessages((previous) => [
+        ...previous,
+        { role: 'user', text: user },
+        { role: 'assistant', text: reply },
+      ]),
+    onService: (service, request) => {
+      if (page === 'voice' && voiceService === service) return false
+      startService(service, request)
+      return true
+    },
+  })
   const [voiceTask, setVoiceTask] = useState<VoiceTaskState>({
     step: 'welcome',
     count: 2,
@@ -99,6 +120,7 @@ export function App() {
     return () => window.clearTimeout(timer)
   }, [toast])
   function go(next: Page) {
+    setAssistantOpen(false)
     if (next === page) window.scrollTo({ top: 0, behavior: 'smooth' })
     else {
       location.hash = next
@@ -136,11 +158,23 @@ export function App() {
   function hasAccount(phone: string) {
     return Boolean(accounts[phone])
   }
-  function signIn(phone: string, registration?: { name: string; email: string }) {
+  async function signIn(phone: string, password: string, registration = false) {
     const existing = accounts[phone]
-    if (registration ? Boolean(existing) : !existing) return false
-    const next = existing?.profile ?? { ...emptyProfile, ...registration, phone }
-    if (!existing) setAccounts({ ...accounts, [phone]: { profile: next, orders: [] } })
+    if (!validPhone(phone) || !password.trim()) return false
+    if (registration ? Boolean(existing) || password.length < 6 : !existing) return false
+    const passwordHash = await digestPassword(password)
+    // Existing OTP demo accounts keep their data and use the old demo code as password.
+    if (
+      !registration &&
+      passwordHash !== (existing?.passwordHash ?? (await digestPassword('123456')))
+    )
+      return false
+    const next = existing?.profile ?? { ...emptyProfile, phone }
+    setAccounts({
+      ...accounts,
+      [phone]: { ...existing, profile: next, orders: existing?.orders ?? [], passwordHash },
+    })
+    setAssistantOpen(false)
     setProfile(next)
     setOrders(existing?.orders ?? [])
     setReminders(existing?.reminders ?? [])
@@ -166,7 +200,10 @@ export function App() {
   }
   function saveProfile(next: Profile) {
     setProfile(next)
-    setAccounts({ ...accounts, [next.phone]: { profile: next, orders, reminders } })
+    setAccounts({
+      ...accounts,
+      [next.phone]: { ...accounts[next.phone], profile: next, orders, reminders },
+    })
     if (!isOnboarded(profile) && isOnboarded(next))
       go(
         pages.includes(nextPage) && !['login', 'onboarding'].includes(nextPage) ? nextPage : 'home',
@@ -176,18 +213,27 @@ export function App() {
     const nextOrders = [order, ...orders]
     setOrders(nextOrders)
     if (signedIn)
-      setAccounts({ ...accounts, [profile.phone]: { profile, orders: nextOrders, reminders } })
+      setAccounts({
+        ...accounts,
+        [profile.phone]: { ...accounts[profile.phone], profile, orders: nextOrders, reminders },
+      })
   }
   function updateOrder(order: DemoOrder) {
     const nextOrders = orders.map((item) => (item.id === order.id ? order : item))
     setOrders(nextOrders)
     if (signedIn)
-      setAccounts({ ...accounts, [profile.phone]: { profile, orders: nextOrders, reminders } })
+      setAccounts({
+        ...accounts,
+        [profile.phone]: { ...accounts[profile.phone], profile, orders: nextOrders, reminders },
+      })
   }
   function saveReminders(next: Reminder[]) {
     if (!signedIn) return
     setReminders(next)
-    setAccounts({ ...accounts, [profile.phone]: { profile, orders, reminders: next } })
+    setAccounts({
+      ...accounts,
+      [profile.phone]: { ...accounts[profile.phone], profile, orders, reminders: next },
+    })
   }
   function deleteAccount() {
     const remaining = { ...accounts }
@@ -271,10 +317,35 @@ export function App() {
     default:
       content = <HomePage />
   }
+  const assistant = (
+    <PersonalAssistant
+      ai={ai}
+      reply={aiReply}
+      onReply={setAiReply}
+      active={assistantOpen}
+      onActivate={() => setAssistantOpen(true)}
+      profile={profile}
+      signedIn={signedIn}
+      orders={orders}
+      reminders={reminders}
+      saveReminders={saveReminders}
+      onClose={() => setAssistantOpen(false)}
+      onLogin={() => {
+        setAssistantOpen(false)
+        requireLogin(page)
+      }}
+      onService={startService}
+      onExchange={(user, reply) =>
+        setMessages([...messages, { role: 'user', text: user }, { role: 'assistant', text: reply }])
+      }
+    />
+  )
   return (
     <AppContext
       value={{
         page,
+        ai,
+        aiReply,
         go,
         profile,
         saveProfile,
@@ -295,7 +366,16 @@ export function App() {
         voiceRequest,
         setVoiceRequest,
         startService,
-        openAssistant: () => setAssistantOpen(true),
+        openAssistant: () => {
+          if (
+            window.matchMedia('(max-width: 1050px)').matches ||
+            ['landing', 'login', 'onboarding', 'voice', 'bus', 'seats', 'checkout'].includes(
+              current,
+            )
+          )
+            go('voice')
+          else setAssistantOpen(true)
+        },
         messages,
         setMessages,
         voiceTask,
@@ -304,47 +384,31 @@ export function App() {
         requireLogin,
       }}
     >
-      {current === 'login' || current === 'landing' || current === 'onboarding' ? (
-        content
-      ) : (
-        <AppShell>{content}</AppShell>
-      )}
-      {assistantOpen && (
-        <PersonalAssistant
-          profile={profile}
-          signedIn={signedIn}
-          orders={orders}
-          reminders={reminders}
-          saveReminders={saveReminders}
-          onClose={() => setAssistantOpen(false)}
-          onLogin={() => {
-            setAssistantOpen(false)
-            requireLogin(page)
-          }}
-          onService={startService}
-          onExchange={(user, reply) =>
-            setMessages([
-              ...messages,
-              { role: 'user', text: user },
-              { role: 'assistant', text: reply },
-            ])
-          }
-        />
-      )}
+      <div className={assistantLayout.experience}>
+        <div className={assistantLayout.screen}>
+          {current === 'login' || current === 'landing' || current === 'onboarding' ? (
+            content
+          ) : (
+            <AppShell assistant={assistant} assistantActive={assistantOpen}>
+              {content}
+            </AppShell>
+          )}
+          {toast && (
+            <div className="toast" role="status">
+              <Icon name="sparkles" size={20} />
+              <span>{toast}</span>
+              <button aria-label="Đóng thông báo" onClick={() => setToast('')}>
+                <Icon name="close" size={17} />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
       {transition && (
         <div className={transitionStyles.stinger} role="status">
           <Mascot pose="welcome" />
           <strong>Cùng MiMi nhé!</strong>
           <span>Đang mở {serviceNames[transition]}</span>
-        </div>
-      )}
-      {toast && (
-        <div className="toast" role="status">
-          <Icon name="sparkles" size={20} />
-          <span>{toast}</span>
-          <button aria-label="Đóng thông báo" onClick={() => setToast('')}>
-            <Icon name="close" size={17} />
-          </button>
         </div>
       )}
     </AppContext>

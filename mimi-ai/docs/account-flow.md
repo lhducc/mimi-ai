@@ -1,10 +1,12 @@
 # Luồng tài khoản MiMi (frontend demo)
 
+Cập nhật29/11/2026: đã có [API backend nghiệp vụ](backend-business.md) cho account/address/consent/session và dữ liệu riêng từng tài khoản. FE mô tả dưới đây vẫn dùng localStorage, chưa nối API; tài khoản demo cũ không tự chuyển vào database.
+
 ## Phạm vi
 
-Đăng ký / đăng nhập bằng số điện thoại Việt Nam, chuẩn hóa +84 về 0; dùng OTP mô phỏng 123456 được công bố trên màn hình. Không SMS, mật khẩu, xác minh quyền sở hữu hoặc backend thật. Tài khoản chỉ tồn tại trong trình duyệt đã tạo; không dùng cho dữ liệu thật hoặc kiểm soát truy cập thực tế.
+Đăng ký / đăng nhập bằng số điện thoại Việt Nam, chuẩn hóa +84 về 0; đăng ký thêm mật khẩu (ít nhất 6 ký tự) và xác nhận mật khẩu; đăng nhập bằng số điện thoại và mật khẩu. Bỏ OTP, không SMS, xác minh quyền sở hữu hoặc backend thật. Mật khẩu được lưu dưới dạng SHA-256 trong dữ liệu tài khoản local, chỉ phục vụ demo FE, không phải xác thực an toàn bằng máy chủ. Tài khoản OTP cũ chưa có mật khẩu giữ nguyên dữ liệu và dùng mật khẩu demo 123456. Tài khoản chỉ tồn tại trong trình duyệt đã tạo; không dùng cho dữ liệu thật hoặc kiểm soát truy cập thực tế.
 
-Đăng ký và đăng nhập dùng cùng form số điện thoại; onboarding dùng lại số này, không yêu cầu nhập lại. Tên và email cùng số điện thoại là các trường cần có, chỉ điền một lần trong onboarding:
+Đăng ký và đăng nhập dùng chung màn hình với hai tab; onboarding dùng lại số này, không yêu cầu nhập lại. Tên và email cùng số điện thoại là các trường cần có, chỉ điền một lần trong onboarding:
 
 1. Kiểm tra thông tin cơ bản.
 2. Nhập một địa chỉ đầu tiên (nhãn, địa chỉ chi tiết, phường/xã và tỉnh/thành phố), tùy chọn ghim GPS; đọc chính sách và tự tick đồng ý trước khi hoàn tất.
@@ -24,6 +26,10 @@ Mở rộng24/11/2026: accounts giữ thêm reminders tùy chọn theo tài kho�
 ## Vị trí
 
 Dùng navigator.geolocation.getCurrentPosition chỉ sau thao tác bấm. Trình duyệt xin quyền riêng, HTTPS hoặc localhost cần thiết. Lấy một lần, timeout 10 giây, không watchPosition/theo dõi nền. Lưu latitude, longitude, accuracy cùng địa chỉ khi người dùng lưu; có thể gỡ tọa độ. Hủy/đóng editor bỏ kết quả pending. Sau khi người dùng bấm nút với thông báo gửi tọa độ, gọi Photon/komoot một lần để reverse-geocode từ OpenStreetMap. Điền địa chỉ chi tiết và khu vực từ kết quả, không ghi đè trường người dùng vừa sửa trong lúc chờ. Timeout tra cứu 8 giây; đóng editor/gỡ vị trí hủy request. Không gửi tên, email hay số điện thoại kèm tọa độ. Dịch vụ nhận IP của trình duyệt; có attribution OpenStreetMap. Không tự điền khi không có kết quả và không dùng vị trí IP làm GPS. Người dùng kiểm tra/sửa địa chỉ gần đúng, bổ sung số nhà; lỗi mạng/ngoại tuyến có thể nhập tay. Thiếu hỗ trợ, bị từ chối quyền, lỗi định vị hoặc timeout đều có hướng nhập tay. Quyền thật trên thiết bị vẫn phụ thuộc OS/trình duyệt; test mô phỏng không thay thế kiểm tra điện thoại vật lý.
+
+Tối ưu Photon29/11/2026 (đã sửa hồi quy giới hạn bán kính): một request lấy tối đa5 kết quả, dùng phạm vi tìm kiếm mặc định của Photon. Không loại toàn bộ kết quả vì tâm đối tượng khu vực nằm xa GPS. Kiểm tra GeoJSON/tọa độ; chỉ gợi ý đường trong100m và không xa hơn đường gần nhất quá30m, sau đó ưu tiên mức đầy đủ và khoảng cách. Chỉ gợi ý số nhà khi sai số GPS và khoảng cách tới đối tượng đều<=50m. Nếu không có đường đủ gần, dùng khu vực của kết quả hợp lệ gần nhất và để người dùng bổ sung chi tiết; không mượn số nhà/tên đường ở xa. Hỗ trợ name của đối tượng city/county/state/country khi trường cùng tên thiếu. Các ngưỡng là quy tắc chọn gợi ý của MiMi, không chứng nhận đúng địa chỉ. Không ghép số nhà/đường/khu vực từ các đối tượng khác nhau. Không thêm provider, API key hay lấy vị trí nền.
+
+Bổ sung theo phản hồi địa chỉ chi tiết29/11/2026: giữ cách lấy khu vực. Nếu lượt chung chỉ có khu vực, gọi thêm tối đa một lượt Photon layer=street tại cùng tọa độ để tránh khu phố/quán chiếm hết5 kết quả. Lượt bổ sung chỉ điền detail, không thay area của lượt đầu; lỗi/rỗng/timeout ở lượt bổ sung vẫn trả khu vực đã lấy được. Không dùng tên trạm bus hoặc đối tượng highway bất kỳ làm tên đường; chỉ dùng street hoặc name của đối tượng type=street. Giữ kiểm tra khoảng cách đường/số nhà, không tự tạo số nhà còn thiếu. Tổng tối đa2 request/lần bấm, chỉ1 nếu lượt đầu đã có chi tiết; vẫn dùng chung deadline8giây và AbortSignal.
 
 ## Chính sách dữ liệu
 

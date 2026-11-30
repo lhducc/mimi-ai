@@ -1,17 +1,6 @@
-export const seatRows = ['A', 'B', 'C', 'D', 'E', 'F']
-export const reservedSeats = new Set([
-  'B4',
-  'B5',
-  'B6',
-  'C9',
-  'D1',
-  'D2',
-  'E8',
-  'E9',
-  'F3',
-  'F4',
-  'F5',
-])
+import fixture from '../../../../fixtures/services.json' with { type: 'json' }
+export const seatRows = fixture.seatRows
+export const reservedSeats = new Set(fixture.reservedSeats)
 export function findAdjacentSeats(
   count: number,
   reserved: ReadonlySet<string> = reservedSeats,

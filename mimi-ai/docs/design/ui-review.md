@@ -2,6 +2,12 @@ GATE: OPEN 41 — đã dùng đủ 3 vòng taste checker. Không có waiver.
 
 # Kiểm tra UI MiMi
 
+## 30/11/2026 — Dọn dự án trước khi push
+
+Bỏ selector CSS trợ lý cũ không còn dùng và xử lý bàn phím của thanh trợ lý đã gỡ; giữ khung layout và UI đã duyệt. Dọn import Python thừa, bỏ placeholder backend/.gitkeep, chuẩn hóa định dạng frontend bằng Prettier. README gốc/service và hướng dẫn deploy ghi đúng backend local, FE còn dùng dữ liệu demo và giới hạn tích hợp; tài liệu AI đưa cập nhật mới nhất lên đầu, giữ số đo lịch sử. Test quỹ đạo Home cập nhật theo card desktop/Escape và Calling mobile, không tìm nút đóng giao diện cũ.
+
+Kiểm tra cuối: npm run check đạt; toàn bộ FE 87 đạt, 1 test Photon mạng thật opt-in được skip; backend 60 đạt; PWA production/offline 2 đạt; Prettier và git diff --check đạt. Một lượt test trước bị va chạm thư mục trace do chạy hai lệnh Playwright chung output; đã chạy lại toàn bộ FE tuần tự và đạt. Quét 102 file thêm/sửa trong index không thấy giá trị key local, mẫu credential hoặc model/audio/database/cache. Các file runtime local được giữ ngoài Git; dọn cache/kết quả test có thể tái tạo. Không đổi model/key, không deploy hoặc thay đổi UI nghiệp vụ trong bước dọn này.
+
 ## Mở rộng asset nhận diện
 
 Đã thêm 8 PNG do built-in imagegen tạo với ảnh MiMi gốc làm tham chiếu: lắng nghe, suy nghĩ, hướng dẫn; minh họa điện ảnh, hội thoại trống, coffee break; bạc xỉu và combo hai burger. Đã xác minh cả 8 file có kênh alpha và lưu vào workspace. Các file gốc giữ nguyên.
@@ -541,3 +547,81 @@ Gom frontend, backend trống, docs, npm workspace/lockfile, cấu hình định
 Ghi nhận pipeline voice dự kiến và mục tiêu benchmark đổi LLM trong docs/voice-architecture.md. Backend/microphone/STT/LLM/TTS vẫn chưa tích hợp; không bổ sung giao diện hoặc thay đổi hành vi ứng dụng trong lần này. npm run check đạt (typecheck/lint/build). Không thực hiện visual QA mới hay full taste gate vì thay đổi chỉ liên quan tổ chức thư mục/tài liệu/cấu hình; các test hồi quy được ghi kết quả bên dưới sau khi hoàn tất.
 
 Kết quả hồi quy: npm test đạt 53/53; npm run test:pwa đạt 2/2, cả hai lệnh kết thúc exit 0. Môi trường sandbox kẹt ở bước teardown Vite sau khi tất cả ca báo đạt; đã xác định và dừng đúng hai server do lượt test tạo, sau đó nhận được summary thành công. Không lưu screenshot mới trong test thường. Hai cấu hình Vercel đều trỏ tới bản build mimi-ai/frontend/dist/index.html đã tồn tại.
+
+
+### 29/11/2026 — Đăng ký/đăng nhập bằng mật khẩu, bỏ OTP
+
+Theo brief FE demo đi thi: đăng ký gồm số điện thoại, mật khẩu tối thiểu6 ký tự và xác nhận mật khẩu; đăng nhập gồm số điện thoại và mật khẩu. Bỏ bước xác nhận OTP. Giữ artwork, nhận diện và bố cục MiMi. Chuẩn hóa số+84 về0, báo lỗi inline/focus cho số sai, tài khoản trùng/chưa có, mật khẩu ngắn hoặc xác nhận không khớp; sai mật khẩu trả lỗi gắn với trường mật khẩu. Form chung nhận validator nghiệp vụ và kiểm tra lại các trường đang có lỗi khi sửa trường liên quan.
+
+Tài khoản vẫn local/demo FE, không backend/SMS. Lưu digest SHA-256 để không lưu nguyên mật khẩu; không coi đây là xác thực an toàn bằng máy chủ. Bảo toàn hash khi cập nhật hồ sơ/đơn/reminders. Tài khoản OTP cũ không có hash giữ dữ liệu và dùng mật khẩu demo123456; đăng nhập sẽ ghi digest. Chính sách dữ liệu và account-flow đã được cập nhật.
+
+npm run check đạt (typecheck/lint/build). Lượt full53 bài đầu có49 đạt;3 ca còn giả định luồng/form cũ và1 ca lỗi artifact do hai lượt test cùng dùng thư mục kết quả. Đã sửa các giả định OTP/nút submit/số trường, chạy lại riêng toàn bộ nhóm account/form-feedback/password-auth:17/17 đạt, gồm cả ca artifact trước đó. Sau chỉnh bước chọn tab rõ ràng trong bài chụp responsive,3/3 bài password-auth chạy lại đạt. Không tuyên bố đã chạy full56 ca trong một lượt cuối. Các luồng cinema/bus/Highlands/voice và viewport đạt ở lượt full ban đầu.
+
+Đã xem ảnh sau font/ảnh decode, reduced motion: đăng ký1440/320 và đăng nhập390; form nhỏ cuộn tới CTA, focus lỗi đầu tiên nhìn thấy, không tràn ngang. Có kiểm tra tương tác đăng nhập/đăng ký ở1440/390/320. Vite sandbox kẹt teardown đã được dừng đúng tiến trình do test tạo; lượt chạy nhóm cuối ngoài sandbox kết thúc exit0. Không chạy full taste gate/PWA production/thiết bị vật lý đợt này; chưa push/deploy. Không chỉnh nội dung voice-architecture đang có thay đổi của người dùng.
+
+
+### 29/11/2026 — Tối ưu chọn địa chỉ Photon
+
+Giữ Photon/OpenStreetMap và một request sau mỗi thao tác lấy vị trí. Đổi limit1 thành5, radius0.2km theo tài liệu API Photon. Lọc GeoJSON Point/tọa độ và khoảng cách trước khi xếp hạng; ưu tiên đường gần, sau đó địa chỉ có số nhà trong phạm vi hẹp. Không chọn đường cách hơn100m hoặc xa hơn đường gần nhất quá30m; chỉ gợi ý số nhà khi sai số GPS và khoảng cách đối tượng đều<=50m. Không ghép các phần từ nhiều đối tượng. Đây là heuristic gợi ý, không cam kết địa chỉ đúng nhà.
+
+Không lấy tên khu phố/quán làm địa chỉ chi tiết; hỗ trợ tên đối tượng đường khi không có street. Nếu chỉ có khu vực, giữ ô chi tiết để người dùng bổ sung và phản hồi Mới tìm được khu vực gần bạn. Vẫn giữ nội dung người dùng sửa trong khi chờ, xử lý lỗi mạng/từ chối quyền và cho nhập tay. Không thêm dịch vụ trả phí, key, map picker hoặc vị trí nền. Cập nhật tài liệu account-flow và fixtures GeoJSON cũ.
+
+Kiểm tra17/17 bài account và Photon đạt; sau bổ sung bỏ qua tọa độ sai cấu trúc, chạy lại6/6 bài Photon đạt (exit0). Bao gồm chọn kết quả thứ hai thay khu phố, loại địa chỉ xa, GPS kém không điền số nhà, chỉ có khu vực, tên đường dạng street, dữ liệu rỗng/sai, một request mỗi lần bấm và không ghi đè nội dung đang nhập. npm run check đạt typecheck/lint/build. Đã xem ảnh photon-street-1440 và photon-area-390 sau font/ảnh decode, reduced motion; CTA cuộn tới được và không tràn ngang. Không chạy full suite/full taste gate/PWA production đợt này. Test dùng fixtures, chưa kiểm chứng lại tại địa điểm thật trong ảnh người dùng hoặc trên iPhone vật lý; độ đầy đủ vẫn phụ thuộc dữ liệu Photon. Chưa push/deploy, giữ các thay đổi login và voice-architecture đang có.
+
+
+### 29/11/2026 — Phiên MiMi trong trang, thay popup trợ lý
+
+Theo góp ý mới: có thể tương tác với MiMi tại mọi màn, câu hỏi thường giữ nguyên màn; chỉ yêu cầu dịch vụ mới chuyển Stinger tới Calling. PersonalAssistant dùng section có tên truy cập, không showModal/backdrop/focus trap. App giữ phiên xuyên route, truyền dữ liệu/callback; AssistantLayout tách vùng trang và thanh phiên trong flex layout có chiều cao thực, không overlay ghế/form. Mic topbar, Hỏi MiMi ngay, thanh hỏi Home và điều hướng Gọi MiMi bật phiên tại chỗ. Màn tài khoản có mic trong header, landing có mục hỏi MiMi trong navigation; không thêm footer chiếm chiều cao khi phiên chưa mở. Việc cần nhớ nằm trong disclosure; vẫn thêm/xong/xóa và tách theo tài khoản. Toast nằm trong vùng trang để không phủ ô nhập phiên.
+
+Câu chào/cảm ơn/giờ thiết bị và một số câu thường có phản hồi local; dữ liệu cá nhân/đơn/lịch trình giữ route. Ý định đặt dịch vụ nhận trước tra hồ sơ khi câu có nhắc địa chỉ; nhắc việc không bị nhầm thành đặt vé; từ nghe không còn bị ghép nhầm với ghế. Bộ luật vẫn giới hạn, chưa nối LLM, microphone, STT/TTS hay backend. Stinger giữ thời điểm330/700ms, chuyển đúng yêu cầu ban đầu một lần; reduced motion đi thẳng tới Calling. visualViewport điều chỉnh khung khi nhập với bàn phím mobile, ẩn điều hướng tạm và dọn listeners/styles khi đóng. Đổi tài khoản/đăng xuất đóng phiên và xóa trao đổi như trước.
+
+Lượt kiểm tra đầu phát hiện khung app chưa co theo vùng dành cho phiên; đã sửa specificity chiều cao, kiểm tra chỗ nhập/form/ghế. Rà full phát hiện footer gọi MiMi chiếm chiều cao onboarding/landing; đã chuyển lối gọi vào header/navigation. Test cũ coi Gọi MiMi là điều hướng trực tiếp đã đổi sang xác minh bật phiên tại chỗ rồi dùng lịch sử trình duyệt để quay lại Calling. Có2 ca bus bị reset trong lúc Vite reload khi chỉnh layout; lượt cuối chạy khi code đã cố định. Kết quả cuối và visual QA ghi tiếp bên dưới.
+
+
+Kết quả cuối: npm run check đạt typecheck/lint/build (exit0). Toàn bộ70/70 bài FE đạt trong lượt code cố định (Playwright3 workers,1.5phút);6/6 ca global-assistant chạy lại để chụp ảnh cuối đạt (exit0). Đã xác minh câu thường giữ route, nội dung sửa hồ sơ/email checkout và ghế không mất, phiên giữ qua điều hướng, không có dialog, public login giữ draft, lịch trình/đơn/reminders tách tài khoản, dịch vụ chuyển Stinger một lần và giữ yêu cầu vào transcript, reduced motion bỏ chuyển cảnh. Bàn phím mobile được mô phỏng qua visualViewport: ô nhập trong vùng nhìn thấy, đóng phiên khôi phục bottom nav. Lượt full còn bao gồm đăng nhập mật khẩu/Photon, landing/onboarding fit, các dịch vụ và Calling/viewport cũ.
+
+Đã xem ảnh global-mimi-seats-1440/390/320 cuối sau font/ảnh decode và reduced motion: thanh phiên nằm ngoài vùng trang, không backdrop, form/ghế cuộn trong vùng riêng; toast không phủ composer. Ảnh QA lưu trong mimi-ai/artifacts/ui. Cập nhật architecture, chuẩn UI/UX và kịch bản demo theo luồng mới. Chưa chạy full taste gate, PWA production hoặc thiết bị vật lý/keyboard iOS thật trong đợt này; không tuyên bố voice thật/AI backend đã hoạt động. Chưa push/deploy. Giữ các thay đổi login/Photon trước đó và voice-architecture của người dùng.
+
+
+### 29/11/2026 — Sửa hồi quy Photon không lấy được địa chỉ
+
+Người dùng báo sau tối ưu không còn lấy được địa chỉ. Kiểm tra code tìm thấy việc giới hạn truy vấn radius0.2km và loại toàn bộ đối tượng cách hơn200m có thể làm mất cả khu vực hợp lệ (tọa độ của đối tượng có thể là tâm khu vực). Bỏ radius truy vấn và bỏ bộ lọc200m toàn cục; vẫn lấy5 kết quả/một request và giữ quy tắc khoảng cách cho đường/số nhà. Nếu không có chi tiết đủ gần, chọn khu vực hợp lệ gần nhất, không dùng đường/số nhà xa. Nhận name theo loại city/county/state/country để không mất tên khu vực khi trường cùng tên không có. Không đổi layout/copy, không thêm dịch vụ hay key.
+
+npm run check đạt typecheck/lint/build.19/19 ca account/Photon đạt (exit0), bao gồm test mới tâm khu vực700m/1500m, city3000m vẫn trả area và không gợi ý đường xa. Có kiểm tra Photon thật bằng tọa độ mẫu10.77,106.69: cả API có/không radius trả200 tại thời điểm kiểm tra; vì vậy không khẳng định radius bị API từ chối. Thêm live browser test opt-in MIMI_LIVE_PHOTON=1 và chạy thành công: gọi từ origin MiMi thực, không mock Photon, trả200 và điền được khu vực, kiểm tra cả CORS/kết nối. Các lần chạy thông thường bỏ qua test mạng này. Không kiểm chứng đúng tọa độ/thiết bị ở lần người dùng gặp lỗi; chưa deploy. Không chạy lại full suite hay chụp UI mới vì thay đổi là lọc dữ liệu/fallback, giao diện không đổi. Tài liệu account-flow đã sửa quy tắc hiện hành; các mốc tối ưu cũ phía trên là lịch sử.
+
+
+### 29/11/2026 — Tập trung địa chỉ chi tiết, giữ kết quả khu vực
+
+Người dùng làm rõ phường/xã/tỉnh/thành phố đang ổn; điểm yếu là số nhà/tên đường. Giữ logic area; nếu lượt Photon chung không có detail, thêm một lượt layer=street để tên đường không bị loại khỏi top5 bởi khu phố/POI. Chỉ dùng detail từ lượt bổ sung; lỗi/rỗng/xa/timeout không làm mất khu vực đã có. Khi lượt đầu đủ detail không gọi thêm. Không lấy tên trạm xe buýt chỉ vì osm_key=highway làm tên đường. Không tự tạo số nhà nếu nguồn thiếu; vẫn yêu cầu người dùng kiểm tra gợi ý. Không đổi giao diện hoặc luồng GPS/form.
+
+npm run check đạt;21/21 test account/Photon đạt, bao gồm live browser gọi Photon thật, giới hạn request1/2 theo dữ liệu, fallback tìm đường giữ area gốc và lỗi fallback không làm hỏng kết quả, trạm bus không trở thành tên đường. API Photon thật layer=street với tọa độ mẫu10.77,106.69 trả200 và5 tên đường. Truy vấn địa chỉ trong ảnh bằng forward search chưa trả đúng số35 Linh Trung; không kết luận đã kiểm chứng đúng GPS tại địa điểm người dùng. Không hứa Photon có đủ số nhà. Không chụp UI mới vì không đổi render/copy, không chạy lại full suite đợt này; chưa deploy. account-flow cập nhật giới hạn hiện hành tối đa2 request; các ghi nhận1 request trước đó là lịch sử.
+
+
+## 29/11/2026 — Nối AI local ở thanh MiMi
+
+Thêm kết nối WebSocket bật riêng ở PersonalAssistant, giữ nhận diện và bố cục inline hiện có. Mặc định vẫn là demo; AI chỉ bật qua query dev `?ai=local` hoặc biến môi trường frontend. Nhãn thể hiện kết nối/LLM chưa bật; chưa xin microphone hoặc giả transcript. Có thông báo lỗi tại panel và nút Dừng phản hồi, hủy audio và bỏ sự kiện lượt cũ. Truy vấn cá nhân được resolver nhận diện tiếp tục ở local; không tự kèm profile/orders/reminders vào request model. Đề xuất dịch vụ được kiểm tra catalog trước khi chuyển; Calling vẫn dùng controller demo.
+
+Sửa việc tiêu thụ request đầu vào Calling sau StrictMode effect replay để timer phản hồi không bị cleanup hủy mất. Gom fixture cinema/bus/Highlands dùng chung frontend/backend; dữ liệu và lựa chọn demo giữ nguyên.
+
+Kiểm tra: npm run check đạt; 29 test browser liên quan đạt (ai-session, multi-service, voice-interaction, global-assistant, global-assistant-input, form-feedback). Có kiểm tra desktop/mobile và 320 px ở các luồng hồi quy. Đã xem screenshot AI 1440/390; không có overflow ở bài kiểm tra mới, trạng thái dừng phản hồi rõ. 20 test backend và smoke HTTP/WebSocket thật đạt; không gọi API trả phí. Chỉ visual QA phạm vi thay đổi, không chạy hoặc tuyên bố full taste gate toàn app. D3 còn bị HTTP 403/token gated scope; VietASR checkpoint và GPT model ID/ngân sách chưa chốt. Xem docs/ai-build-status.md để phân biệt phần đã chạy thật với phần chuẩn bị.
+
+
+## 29/11/2026 — Micro cho trợ lý AI local
+
+Giữ bố cục MiMi đã duyệt, thêm nút Nói với MiMi / Gửi lời nói khi backend có STT và LLM. Chỉ xin micro sau thao tác bấm; hiện trạng thái thu âm và transcript, dừng hoặc đóng giải phóng track. Từ chối quyền vẫn nhập chữ được; quyền cấp muộn sau hủy cũng được giải phóng. Mỗi lượt tối đa 29 giây; chưa tự nghe liên tục hoặc kết thúc theo im lặng. Calling vẫn demo.
+
+11 test AI frontend đạt (5 test micro và 6 test session cũ), bao gồm 320/390/1440 px; đã xem cả ba screenshot, không tràn ngang hoặc che nút. npm run check đạt. Đây là QA phạm vi micro, không chạy hoặc tuyên bố full taste gate toàn app. Micro dùng thiết bị giả Chrome; chuỗi model thật kiểm bằng WAV tổng hợp, chưa thử giọng người dùng qua micro thật. Backend 41 test đạt, server loopback đạt.
+
+
+## 29/11/2026 — Sửa theo card tím và Calling rảnh tay đã chốt
+
+Gỡ UI thanh trợ lý phía dưới do triển khai sai yêu cầu. Giữ card tím, mascot, tiêu đề “Bạn cứ nói, MiMi lo!”, nút chính và hai gợi ý. Ô chat chuyển xuống vị trí footer cũ và bỏ dòng xác nhận thanh toán. Khi trò chuyện, trạng thái nghe/nghĩ/nói thay đúng hai dòng mô tả; giữ chiều cao và tăng độ rõ của chữ, không đẩy phần còn lại. Sóng/ánh sáng thể hiện cuộc nói chuyện và có reduced motion.
+
+Một lần bật là nghe; Silero tự nhận hết câu, sau khi trả lời nghe tiếp, không bắt bấm Gửi. Phiên AI ở App giữ qua Stinger vào Calling cũ; không hủy suy luận/ngữ cảnh khi chuyển màn. Nút Gọi MiMi trên điều hướng được trả lại màn Calling. AI bật riêng; các workspace dịch vụ vẫn dùng sandbox/demo. Chưa tự bắt lời nói xen lúc TTS phát; có điều khiển Ngắt lời trong Calling và lệnh kết thúc bằng giọng ở lượt nghe.
+
+Kiểm tra 31 bài frontend khác nhau qua các lượt chạy: card 1440/1920, micro giả Chrome, tự chốt và nghe tiếp, giữ WebSocket qua Stinger, từ chối/quyền cấp muộn, Escape, dữ liệu cá nhân local, hồi quy cinema/bus/Highlands và Calling mobile 320/390. Hai kiểm tra layout cuối được chạy lại sau khi sửa selector tiêu đề; không coi lỗi selector cũ là lỗi bố cục. Đã xem ảnh idle/listening sau khi asset/font tải xong, xác nhận nội dung chính không co/dịch và mô tả không đổi chiều cao. 47 test backend đạt, gồm VietASR thật qua WebSocket không có audio.end; npm run check đạt. Không gọi generation API trong kiểm tra UI/VAD này; không chạy hoặc tuyên bố full taste gate toàn app hay kiểm thử người khiếm thị.
+## Card tím: dùng vùng slogan cho hội thoại — 29/11/2026
+
+Theo yêu cầu mới nhất, khi Calling thật dùng vùng slogan và mô tả để hiển thị trạng thái nghe/nghĩ/nói, transcript và phản hồi. Trạng thái thường giữ slogan gốc; mascot, nút gọi, gợi ý và ô nhắn cuối card giữ vị trí. Transcript và phản hồi lấy riêng từ sự kiện AI, không suy ra từ chuỗi thông báo. Phản hồi còn hiển thị khi bắt đầu nghe lượt tiếp theo, thay khi có transcript mới. Nội dung dài cuộn trong vùng riêng, có focus và cuộn bàn phím.
+
+Đã xem ảnh sau khi font/asset tải ở 1440×1000, 1920×1000 và phản hồi dài ở 1440×760; kiểm tra không dịch chuyển CTA/ô nhập khi đổi trạng thái. `npm run check` đạt. Nhóm AI/session/global assistant đạt 18 ca; sau đó nhóm voice chạy lại đạt 6 ca, gồm ca mới kiểm tra phản hồi dài và cuộn bằng bàn phím (19 ca riêng biệt). Có kiểm tra mobile 320/390 giữ lối Calling sẵn có. Các ca này dùng WebSocket giả lập và micro giả của Chrome, không phải benchmark nhận diện/đọc giọng người thật hoặc kiểm thử khả dụng với người khiếm thị. Ảnh QA trong `artifacts/ui/card-final-listening-*.png`, `card-conversation-response-*.png`, `card-conversation-long-1440.png`.

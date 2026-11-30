@@ -107,7 +107,16 @@ test('all orbit phases fit the hero on desktop and mobile without covering copy 
     expect(outOfBounds, `orbit bounds at ${width}`).toBe(false)
     await captureUi(page, { path: `../artifacts/ui/hero-orbit-${width}.png` })
     await page.getByRole('button', { name: 'Hỏi MiMi điều bạn đang cần…' }).click()
-    await expect(page.getByRole('button', { name: 'Nhập yêu cầu', exact: true })).toBeVisible()
-    await expect(page.locator('[data-orbit-item]')).toHaveCount(0)
+    if (width! <= 1050) {
+      await expect(page).toHaveURL(/#voice$/)
+      await expect(page.getByRole('complementary', { name: 'Trạng thái MiMi' })).toBeVisible()
+    } else {
+      const assistant = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
+      await expect(assistant).toHaveAttribute('data-assistant-active', 'true')
+      await expect(page).toHaveURL(/#home$/)
+      await expect(page.locator('[data-orbit-item]')).toHaveCount(5)
+      await page.keyboard.press('Escape')
+      await expect(assistant).toHaveAttribute('data-assistant-active', 'false')
+    }
   }
 })

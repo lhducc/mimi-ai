@@ -107,12 +107,12 @@ test('addresses and account data survive logout and remain isolated across accou
   await page.getByRole('button', { name: 'Xóa & rút đồng ý' }).click()
   await page.goto('/#login')
   await page.getByLabel('Số điện thoại', { exact: true }).fill('0901234567')
-  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click()
-  await page.getByLabel('Mã xác nhận').fill('000000')
-  await page.getByRole('button', { name: 'Xác nhận & tiếp tục' }).click()
-  await expect(page.getByRole('alert')).toContainText('Mã xác nhận chưa đúng')
-  await page.getByLabel('Mã xác nhận').fill('123456')
-  await page.getByRole('button', { name: 'Xác nhận & tiếp tục' }).click()
+  await page.getByLabel('Mật khẩu', { exact: true }).fill('wrong-password')
+  await page.locator('form').getByRole('button', { name: 'Đăng nhập', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('Mật khẩu chưa đúng')
+  await expect(page.getByLabel('Mật khẩu', { exact: true })).toBeFocused()
+  await page.getByLabel('Mật khẩu', { exact: true }).fill('mimi123')
+  await page.locator('form').getByRole('button', { name: 'Đăng nhập', exact: true }).click()
   await page.goto('/#profile')
   await expect(page.getByText('Địa chỉ đã sửa')).toBeVisible()
   await page.reload()
@@ -131,6 +131,7 @@ test('GPS requires opt-in and denied permission still allows a manual address', 
       json: {
         features: [
           {
+            geometry: { type: 'Point', coordinates: [106.69, 10.77] },
             properties: {
               housenumber: '12',
               street: 'Đường mẫu',
@@ -306,7 +307,8 @@ test('account forms and dialogs remain scrollable at desktop and small mobile si
 test('unknown/duplicate accounts and unavailable GPS show recoverable errors', async ({ page }) => {
   await page.goto('/#login')
   await page.getByLabel('Số điện thoại', { exact: true }).fill('0901234567')
-  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click()
+  await page.getByLabel('Mật khẩu', { exact: true }).fill('mimi123')
+  await page.locator('form').getByRole('button', { name: 'Đăng nhập', exact: true }).click()
   await expect(page.getByRole('alert')).toContainText('Chưa có tài khoản')
   await register(page)
   await page.getByRole('button', { name: 'Tiếp tục đến địa chỉ' }).click()
@@ -330,6 +332,8 @@ test('unknown/duplicate accounts and unavailable GPS show recoverable errors', a
   await page.goto('/#login')
   await page.getByRole('button', { name: 'Đăng ký', exact: true }).click()
   await page.getByLabel('Số điện thoại', { exact: true }).fill('0901234567')
+  await page.getByLabel('Mật khẩu', { exact: true }).fill('mimi123')
+  await page.getByLabel('Xác nhận mật khẩu', { exact: true }).fill('mimi123')
   await page.getByRole('button', { name: 'Tạo tài khoản' }).click()
   await expect(page.getByRole('alert')).toContainText('đã có tài khoản')
 })
@@ -352,7 +356,7 @@ test('landing sign-in and incomplete onboarding can return to public landing', a
   await expect(page.getByRole('heading', { name: 'Thông tin của bạn', exact: true })).toBeVisible()
 })
 
-test('sign-in and sign-up keep card and action positions stable', async ({ page }) => {
+test('sign-in and sign-up keep card alignment and all fields accessible', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#login')
   await page.evaluate(() => document.fonts.ready)
@@ -363,17 +367,17 @@ test('sign-in and sign-up keep card and action positions stable', async ({ page 
     [320, 640],
   ]) {
     await page.setViewportSize({ width: width!, height: height! })
-    await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click()
+    await page.getByRole('button', { name: 'Đăng nhập', exact: true }).first().click()
     await page.getByRole('main').evaluate((el) => el.scrollTo(0, 0))
     const card = page.locator('section').first()
     const before = await card.boundingBox()
-    const action = await page.getByRole('button', { name: 'Tiếp tục', exact: true }).boundingBox()
     await page.getByRole('button', { name: 'Đăng ký', exact: true }).click()
     const after = await card.boundingBox()
-    const registerAction = await page.getByRole('button', { name: 'Tạo tài khoản' }).boundingBox()
-    expect(Math.abs(before!.height - after!.height)).toBeLessThanOrEqual(2)
-    expect(Math.abs(before!.y - after!.y)).toBeLessThanOrEqual(2)
-    expect(Math.abs(action!.y - registerAction!.y)).toBeLessThanOrEqual(2)
+    const registerAction = page.getByRole('button', { name: 'Tạo tài khoản' })
+    expect(Math.abs(before!.x - after!.x)).toBeLessThanOrEqual(2)
+    expect(Math.abs(before!.width - after!.width)).toBeLessThanOrEqual(2)
+    await registerAction.scrollIntoViewIfNeeded()
+    await expect(registerAction).toBeInViewport({ ratio: 1 })
     if (width! >= 1366)
       expect(
         await page.getByRole('main').evaluate((el) => el.scrollHeight <= el.clientHeight + 1),
@@ -404,7 +408,14 @@ test('reverse geocoding failure keeps manual address and pending lookup cannot o
   await page.route('https://photon.komoot.io/reverse?**', async (route) => {
     await wait
     await route.fulfill({
-      json: { features: [{ properties: { street: 'Đường tra cứu', city: 'Thành phố tra cứu' } }] },
+      json: {
+        features: [
+          {
+            geometry: { type: 'Point', coordinates: [106.69, 10.77] },
+            properties: { street: 'Đường tra cứu', city: 'Thành phố tra cứu' },
+          },
+        ],
+      },
     })
   })
   await page.getByRole('button', { name: 'Lấy vị trí hiện tại' }).click()
@@ -425,7 +436,14 @@ test('onboarding fits desktop with GPS feedback and all basic fields require val
   await context.setGeolocation({ latitude: 10.77, longitude: 106.69, accuracy: 58 })
   await page.route('https://photon.komoot.io/reverse?**', (route) =>
     route.fulfill({
-      json: { features: [{ properties: { street: 'Đường mẫu', city: 'TP. Hồ Chí Minh' } }] },
+      json: {
+        features: [
+          {
+            geometry: { type: 'Point', coordinates: [106.69, 10.77] },
+            properties: { street: 'Đường mẫu', city: 'TP. Hồ Chí Minh' },
+          },
+        ],
+      },
     }),
   )
   await page.goto('/#login')

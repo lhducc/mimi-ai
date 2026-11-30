@@ -2,7 +2,7 @@
 
 ## Phạm vi và lựa chọn đã chốt
 
-- Hiện tại làm frontend và UI/UX trước; backend giữ trống cho đến khi người dùng yêu cầu triển khai. Các luồng đăng nhập, voice, đơn và thanh toán hiện là demo; không trình bày như đã tích hợp thật.
+- Backend nghiệp vụ local đã được người dùng yêu cầu triển khai: xem [backend nghiệp vụ](docs/backend-business.md). Tách Controller → Service → Repository, entity/DTO riêng; MiMi sở hữu tài khoản, địa chỉ, reminder, consent và phiên. Catalog thuộc service đối tác, chỉ đọc qua adapter sandbox; đơn chỉ tạo/xem/hủy theo điều kiện, không sửa/xóa tùy ý. FE hiện vẫn chạy demo local, voice/đối tác/thanh toán chưa tích hợp thật; không trình bày như đã hoàn tất kết nối.
 - Người dùng yêu cầu tắt ponytail. Không tự áp dụng skill/workflow ponytail.
 - Khi thiết kế, sửa hoặc đánh giá UI/UX, sử dụng `design-taste-frontend` nếu skill có sẵn. Áp dụng theo brief ứng dụng MiMi; các quy tắc dành cho landing page không được thay thế nhận diện và bố cục ứng dụng đã duyệt.
 

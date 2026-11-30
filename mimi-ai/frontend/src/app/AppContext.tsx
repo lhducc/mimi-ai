@@ -3,6 +3,7 @@ import { createContext, useContext } from 'react'
 import type { Booking } from '@/features/cinema/types'
 import type { DemoOrder, Reminder, Service } from '@/shared/types/services'
 import type { VoiceTaskState } from '@/features/voice/useVoiceTask'
+import type { AiAssistant } from '@/features/assistant/useAiAssistant'
 export type Page =
   | 'landing'
   | 'home'
@@ -21,12 +22,14 @@ export type Page =
   | 'onboarding'
 export type Message = { role: 'user' | 'assistant'; text: string }
 export type AppState = {
+  ai: AiAssistant
+  aiReply: string
   page: Page
   go: (page: Page) => void
   profile: Profile
   saveProfile: (profile: Profile) => void
   signedIn: boolean
-  signIn: (phone: string, registration?: { name: string; email: string }) => boolean
+  signIn: (phone: string, password: string, registration?: boolean) => Promise<boolean>
   hasAccount: (phone: string) => boolean
   deleteAccount: () => void
   signOut: () => void

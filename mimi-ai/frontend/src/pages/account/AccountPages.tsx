@@ -58,40 +58,29 @@ function AccountVisual() {
   )
 }
 export function LoginPage() {
-  const { signIn, hasAccount, go } = useApp()
+  const { signIn, hasAccount, go, openAssistant } = useApp()
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [phone, setPhone] = useState('')
-  const [otp, setOtp] = useState('')
-  const [verify, setVerify] = useState(false)
+  const [password, setPassword] = useState('')
+  const [confirmation, setConfirmation] = useState('')
   const [error, setError] = useState('')
+  const [pending, setPending] = useState(false)
   const [policy, setPolicy] = useState(false)
-  function submit(e: FormEvent) {
+  const passwordRef = useRef<HTMLInputElement>(null)
+  async function submit(e: FormEvent) {
     e.preventDefault()
+    if (pending) return
     setError('')
-    const normalized = normalizePhone(phone)
-    if (!validPhone(normalized)) {
-      setError('Nhập số điện thoại Việt Nam hợp lệ gồm 10 chữ số.')
-      return
-    }
-    if (!verify) {
-      if (mode === 'register' && hasAccount(normalized)) {
-        setError('Số này đã có tài khoản. Chọn Đăng nhập nhé.')
-        return
+    setPending(true)
+    try {
+      if (!(await signIn(normalizePhone(phone), password, mode === 'register'))) {
+        setError('Mật khẩu chưa đúng. Bạn kiểm tra lại nhé.')
+        requestAnimationFrame(() => passwordRef.current?.focus())
       }
-      if (mode === 'login' && !hasAccount(normalized)) {
-        setError('Chưa có tài khoản với số này. Bạn chọn Đăng ký nhé.')
-        return
-      }
-      setPhone(normalized)
-      setVerify(true)
-      return
-    }
-    if (otp !== '123456') {
-      setError('Mã xác nhận chưa đúng. Nhập 123456 để tiếp tục.')
-      return
-    }
-    if (!signIn(normalized, mode === 'register' ? { name: '', email: '' } : undefined)) {
-      setError('Trạng thái tài khoản đã thay đổi. Quay lại kiểm tra số điện thoại nhé.')
+    } catch {
+      setError('Chưa thể đăng nhập. Bạn thử lại nhé.')
+    } finally {
+      setPending(false)
     }
   }
   return (
@@ -99,103 +88,121 @@ export function LoginPage() {
       <button className={`text-button ${styles.back}`} onClick={() => go('landing')}>
         <Icon name="arrowLeft" size={18} /> Về trang giới thiệu
       </button>
+      <button
+        className={`icon-button ${styles.assistantEntry}`}
+        aria-label="Hỏi MiMi tại màn này"
+        onClick={openAssistant}
+      >
+        <Icon name="mic" size={21} />
+      </button>
       <AccountVisual />
       <section className={`${styles.authCard} glass`}>
-        <h1>
-          {verify ? 'Xác nhận số điện thoại' : mode === 'login' ? 'Đăng nhập' : 'Đăng ký tài khoản'}
-        </h1>
-        {verify && <p className={styles.intro}>Số điện thoại: {phone}</p>}
-        {!verify && (
-          <p className={styles.loginIntro}>Một tài khoản, những lựa chọn của riêng bạn.</p>
-        )}
-        {!verify && (
-          <div className={styles.tabs} aria-label="Chọn đăng nhập hoặc đăng ký">
-            {(['login', 'register'] as const).map((value) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={mode === value}
-                className={mode === value ? styles.active : ''}
-                onClick={() => {
-                  setMode(value)
-                  setError('')
-                }}
-              >
-                {value === 'login' ? 'Đăng nhập' : 'Đăng ký'}
-              </button>
-            ))}
-          </div>
-        )}
-        <Form className={styles.fields} onSubmit={submit}>
-          {verify ? (
-            <>
-              <div className={styles.demoNotice}>
-                <Icon name="shield" size={20} />
-                <p>
-                  Mã xác nhận: <strong>123456</strong> · Không gửi SMS.
-                </p>
-              </div>
-              <label>
-                Mã xác nhận
-                <input
-                  autoFocus
-                  name="otp"
-                  aria-label="Mã xác nhận"
-                  data-pattern-message="Mã xác nhận cần đủ 6 chữ số nhé."
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  pattern="[0-9]{6}"
-                  maxLength={6}
-                  required
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value)}
-                  placeholder="123456"
-                />
-                <FieldError name="otp" />
-              </label>
-            </>
-          ) : (
-            <>
-              <label>
-                Số điện thoại
-                <input
-                  name="phone"
-                  aria-label="Số điện thoại"
-                  type="tel"
-                  inputMode="tel"
-                  autoComplete="tel"
-                  required
-                  maxLength={20}
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Số điện thoại của bạn"
-                />
-                <FieldError name="phone" />
-              </label>
-            </>
-          )}
-          {error && (
-            <p className="form-error" role="alert">
-              {error}
-            </p>
-          )}
-          <button className="primary-button full" type="submit">
-            {verify ? 'Xác nhận & tiếp tục' : mode === 'register' ? 'Tạo tài khoản' : 'Tiếp tục'}
-            <Icon name="arrowRight" size={18} />
-          </button>
-          {verify && (
+        <h1>{mode === 'login' ? 'Đăng nhập' : 'Đăng ký tài khoản'}</h1>
+        <p className={styles.loginIntro}>Một tài khoản, những lựa chọn của riêng bạn.</p>
+        <div className={styles.tabs} aria-label="Chọn đăng nhập hoặc đăng ký">
+          {(['login', 'register'] as const).map((value) => (
             <button
-              className="text-button"
+              key={value}
               type="button"
+              disabled={pending}
+              aria-pressed={mode === value}
+              className={mode === value ? styles.active : ''}
               onClick={() => {
-                setVerify(false)
-                setOtp('')
+                setMode(value)
+                setPassword('')
+                setConfirmation('')
                 setError('')
               }}
             >
-              Đổi thông tin đăng nhập
+              {value === 'login' ? 'Đăng nhập' : 'Đăng ký'}
             </button>
+          ))}
+        </div>
+        <Form
+          key={mode}
+          className={styles.fields}
+          onSubmit={submit}
+          onChangeCapture={() => setError('')}
+          validate={(field) => {
+            if (field.name === 'phone') {
+              const normalized = normalizePhone(field.value)
+              if (!validPhone(normalized))
+                return 'Nhập số điện thoại Việt Nam hợp lệ gồm 10 chữ số.'
+              if (mode === 'register' && hasAccount(normalized))
+                return 'Số này đã có tài khoản. Chọn Đăng nhập nhé.'
+              if (mode === 'login' && !hasAccount(normalized))
+                return 'Chưa có tài khoản với số này. Bạn chọn Đăng ký nhé.'
+            }
+            if (field.name === 'confirmation') {
+              const original = field.form?.elements.namedItem('password') as HTMLInputElement
+              if (field.value !== original.value)
+                return 'Mật khẩu xác nhận chưa khớp. Bạn nhập lại nhé.'
+            }
+            return ''
+          }}
+        >
+          <label>
+            Số điện thoại
+            <input
+              name="phone"
+              aria-label="Số điện thoại"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              required
+              maxLength={20}
+              value={phone}
+              disabled={pending}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="Số điện thoại của bạn"
+            />
+            <FieldError name="phone" />
+          </label>
+          <label>
+            Mật khẩu
+            <input
+              ref={passwordRef}
+              name="password"
+              aria-label="Mật khẩu"
+              type="password"
+              autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+              required
+              minLength={mode === 'register' ? 6 : undefined}
+              value={password}
+              disabled={pending}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? 'login-error' : undefined}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder={mode === 'register' ? 'Ít nhất 6 ký tự' : 'Mật khẩu của bạn'}
+            />
+            <FieldError name="password" />
+          </label>
+          {mode === 'register' && (
+            <label>
+              Xác nhận mật khẩu
+              <input
+                name="confirmation"
+                aria-label="Xác nhận mật khẩu"
+                type="password"
+                autoComplete="new-password"
+                required
+                value={confirmation}
+                disabled={pending}
+                onChange={(e) => setConfirmation(e.target.value)}
+                placeholder="Nhập lại mật khẩu"
+              />
+              <FieldError name="confirmation" />
+            </label>
           )}
+          {error && (
+            <p id="login-error" className="form-error" role="alert">
+              {error}
+            </p>
+          )}
+          <button className="primary-button full" type="submit" disabled={pending}>
+            {pending ? 'Đang tiếp tục…' : mode === 'register' ? 'Tạo tài khoản' : 'Đăng nhập'}
+            <Icon name="arrowRight" size={18} />
+          </button>
         </Form>
         <button type="button" className={styles.loginPolicy} onClick={() => setPolicy(true)}>
           <Icon name="shield" size={15} /> Chính sách dữ liệu
@@ -206,8 +213,17 @@ export function LoginPage() {
   )
 }
 export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
-  const { profile, saveProfile, signOut, signedIn, requireLogin, notify, deleteAccount, go } =
-    useApp()
+  const {
+    profile,
+    saveProfile,
+    signOut,
+    signedIn,
+    requireLogin,
+    notify,
+    deleteAccount,
+    go,
+    openAssistant,
+  } = useApp()
   const [draft, setDraft] = useState(profile)
   const [step, setStep] = useState(1)
   const onboardingRef = useRef<HTMLElement>(null)
@@ -374,10 +390,18 @@ export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
       >
         <header className={styles.setupHeader}>
           <Brand />
-          <button className="text-button" onClick={() => go('landing')}>
-            <Icon name="arrowLeft" size={17} />
-            Về trang giới thiệu
-          </button>
+          <div className={styles.setupHeaderActions}>
+            <button className="text-button" onClick={() => go('landing')}>
+              <Icon name="arrowLeft" size={17} /> Về trang giới thiệu
+            </button>
+            <button
+              className="icon-button"
+              aria-label="Hỏi MiMi tại màn này"
+              onClick={openAssistant}
+            >
+              <Icon name="mic" size={21} />
+            </button>
+          </div>
         </header>
         <aside className={styles.setupStory}>
           <h2>

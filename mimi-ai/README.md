@@ -1,7 +1,7 @@
 # MiMi
 
 Ứng dụng AI voice first cho bài dự thi MoMo TechContest.
-Giai đoạn hiện tại tập trung UI/UX; backend được để trống.
+Frontend React/Vite có Calling nối STT → DeepSeek → giọng MiMi, chuyển dịch vụ qua Stinger và các luồng UI demo. Backend local FastAPI có điều phối voice cùng API tài khoản, hồ sơ, reminder và đơn sandbox. FE chưa nối API nghiệp vụ này; thao tác dữ liệu cá nhân/đơn trên FE vẫn dùng localStorage. Chưa tích hợp đối tác hoặc thanh toán thật.
 
 ## Chạy dự án
 
@@ -25,6 +25,9 @@ Chạy các lệnh từ thư mục `mimi-ai/` (từ gốc repo: `cd mimi-ai`). F
 | `npm run test` | Kiểm tra luồng demo và responsive bằng Chrome headless |
 | `npm run test:pwa` | Build và kiểm tra manifest, chế độ standalone và mở lại offline |
 | `npm run format` | Định dạng code bằng Prettier |
+| `npm run backend` | Chạy backend local tại cổng 8765 |
+| `npm run test:backend` | Kiểm tra backend với dữ liệu tạm/fixture |
+| `npm run test:backend-server` | Kiểm tra HTTP/WebSocket server local, không gọi API trả phí |
 
 ## Cấu trúc
 
@@ -59,7 +62,8 @@ mimi-ai/
 │   │   ├── pwa/               # Đăng ký/cập nhật PWA và hướng dẫn cài đặt
 │   │   └── main.tsx
 │   └── .env.example
-├── backend/                    # Trống, chỉ có .gitkeep
+├── backend/                    # FastAPI, voice workers, API nghiệp vụ và tests riêng
+├── fixtures/                   # Catalog sandbox dùng chung
 ├── docs/
 │   ├── architecture.md
 │   └── design/references/      # Ảnh mẫu thiết kế, không bundle vào ứng dụng
@@ -70,7 +74,9 @@ Xem [quy ước kiến trúc](docs/architecture.md) trước khi thêm tính nă
 
 Deploy frontend lên Vercel: xem [hướng dẫn deployment](docs/deployment.md). Cấu hình ở gốc repo chuyển lệnh vào `mimi-ai/`; cấu hình trong service hỗ trợ Root Directory `mimi-ai`.
 
-Định hướng voice streaming và thay thế LLM được ghi tại [voice architecture](docs/voice-architecture.md). Đây là kế hoạch triển khai tiếp theo; backend hiện vẫn trống.
+Xem [hướng dẫn backend](backend/README.md) để tạo Python venv, chuẩn bị model đã khóa revision và bật voice local. Key giữ trong `backend/.env.local`; model, cache, database và file audio không đưa vào Git. Dùng `/?ai=local#home` trên FE để bật kết nối AI local khi backend sẵn sàng. DeepSeek cần key và opt-in gọi thật; OpenAI đã bị loại khỏi runtime.
+
+[Voice architecture](docs/voice-architecture.md) phân biệt triển khai hiện tại với định hướng; [tiến độ AI](docs/ai-build-status.md) ghi số đo và giới hạn. [Backend nghiệp vụ](docs/backend-business.md) mô tả API đã có và phần FE còn cần nối. AI mới mở dịch vụ và khởi tạo UI; chưa điều khiển đầy đủ chọn rạp/phim/suất/ghế ở các lượt hội thoại tiếp theo.
 
 Khi làm giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-standard.md) và [nhận diện thương hiệu](docs/design/brand-direction.md). Hướng dẫn cho agent nằm ở [AGENTS.md](AGENTS.md). Màn chọn ghế đã được duyệt là ví dụ về bố cục theo tác vụ; viewport-fit áp dụng có chọn lọc, nội dung dài vẫn được cuộn.
 

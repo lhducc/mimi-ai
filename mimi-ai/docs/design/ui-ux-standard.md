@@ -1,5 +1,9 @@
 # Chuẩn UI/UX MiMi
 
+## Trạng thái áp dụng hiện tại — 30/11/2026
+
+Giữ giao diện MiMi đã duyệt. Không có thanh trợ lý dưới trang: hội thoại nằm trong card tím; Calling dùng UI tác vụ sẵn có. Khi gọi thật, vùng slogan/mô tả của card hiển thị trạng thái, transcript và phản hồi; khi thường vẫn giữ slogan. Ô nhắn nằm cuối card. Voice realtime và Stinger đã nối; điều khiển chi tiết rạp/phim/suất/ghế bằng AI và FE → API nghiệp vụ chưa hoàn tất. Các mục ghi theo ngày bên dưới là lịch sử hướng thiết kế, góp ý mới nhất được ưu tiên. Chi tiết runtime xem [tiến độ AI](../ai-build-status.md).
+
 ### Danh mục dịch vụ Plan 2 — 24/11/2026
 
 Home dùng lưới bốn cột theo đúng thứ tự ảnh MoMo người dùng cung cấp, tổng 14 dịch vụ. Giữ nhận diện MiMi và icon 3D mềm, không đổi thành giao diện MoMo. Thứ tự ưu tiên sandbox riêng: vé phim, vé xe, Highlands, Jollibee. Mười dịch vụ ngoài phạm vi này giảm độ nổi của artwork, giữ chữ rõ và nhãn Đang phát triển, không có hành động đặt dịch vụ. Bốn dịch vụ ưu tiên đủ màu; vé xe/Jollibee ghi Sắp có theo trạng thái FE thực tế. Danh mục dài cuộn tự nhiên, không ép vừa một viewport. Chưa triển khai sandbox/backend trong đợt cập nhật danh mục này.
@@ -186,10 +190,26 @@ Tiện ích là Ví tiện ích cho vé phim/vé xe/đồ uống, có lối vào
 
 Calling mở bằng3 dịch vụ khả dụng và Jollibee sắp mở, dùng artwork hiện có. Mobile dùng hàng gọn với icon trái/nội dung phải, cuộn tự nhiên tới đủ4 lựa chọn. Đổi dịch vụ ở hàng đầu, không chiếm thêm chiều cao vùng chọn ghế đã duyệt. Highlands có bước kiểm tra món/cách nhận/liên hệ/phí mẫu trước CTA. Vé xe có bước hành trình/chuyến/chỗ/liên hệ; nút lưu sau thông tin cần kiểm tra, không sticky đè form.
 
-Companion và mic trên topbar mở trợ lý tại màn hiện tại: hỏi lịch trình, vé/đơn, hồ sơ và công việc thì trả lời trong dialog; không tự đổi màn. Yêu cầu đặt dịch vụ mới đi qua Stinger tới Calling, giữ yêu cầu ban đầu, rồi người dùng chọn/xác nhận. Reduced motion bỏ chuyển cảnh. Voice vẫn nhập/chạm, không gọi microphone thật. Việc cần nhớ chỉ lưu local theo tài khoản, chưa có thông báo nền.
+Companion và mic trên topbar mở trợ lý tại màn hiện tại: hỏi lịch trình, vé/đơn, hồ sơ và công việc thì trả lời trong thanh phiên MiMi tại chỗ; không tự đổi màn. Yêu cầu đặt dịch vụ mới đi qua Stinger tới Calling, giữ yêu cầu ban đầu, rồi người dùng chọn/xác nhận. Reduced motion bỏ chuyển cảnh. Voice vẫn nhập/chạm, không gọi microphone thật. Việc cần nhớ chỉ lưu local theo tài khoản, chưa có thông báo nền.
 
 ### Calling tập trung UI tác vụ — góp ý24/11/2026
 
 Lời MiMi trong card tím đã hướng dẫn tác vụ. Surface vé xe/Highlands bên dưới không lặp thêm khối tiêu đề, slogan hoặc đoạn giới thiệu; bắt đầu ngay bằng form hành trình hoặc danh sách món. Giữ heading cho công nghệ hỗ trợ/focus khi chuyển bước, không chiếm diện tích thị giác. Nhãn Demo ngắn gọn nằm cùng trạng thái MiMi, thông tin cần kiểm tra/lỗi vẫn ở vùng liên quan.
 
 Desktop đủ rộng đặt danh sách món và giỏ Highlands cạnh nhau để hành động kiểm tra đơn nằm trong viewport; form tìm vé xe cũng truy cập được CTA ngay. Không thu nhỏ toàn giao diện để ép các form review dài vừa khung. Mobile và nội dung dài vẫn cuộn đầy đủ; không sticky CTA đè trường nhập.
+
+
+### Phiên MiMi xuyên màn — góp ý29/11/2026
+
+Thay cách mở popup trợ lý: Hỏi MiMi ngay, mic topbar, thanh hỏi Home và Gọi MiMi kích hoạt phiên trong bố cục màn hiện tại. Không backdrop, blur trang, modal hay focus trap; trang vẫn thao tác được. Thanh phiên có phản hồi hiện tại, ô nhập để thử voice demo và gợi ý; việc cần nhớ thu gọn theo nhu cầu. Không để các điều khiển đè lên ghế/form/CTA; bố cục dành chỗ cho thanh, nội dung dài cuộn được. Mobile dùng visualViewport khi bàn phím mở và khôi phục điều hướng khi đóng.
+
+Câu hỏi thông thường, hồ sơ, vé/đơn đã lưu và nhắc việc giữ nguyên route và dữ liệu đang sửa/chọn. Khi nhận yêu cầu dịch vụ mới, Stinger chuyển sang Calling (UI chat/tác vụ đã có) và tiêu thụ yêu cầu một lần; reduced motion bỏ animation. Phiên được giữ khi điều hướng giữa các màn; đăng xuất/đổi tài khoản đóng phiên. Landing/login/onboarding cũng có lối gọi tại chỗ. Voice vẫn là nhập/chạm demo, chưa thu/phát giọng nói hoặc nối LLM/backend. Quy ước này thay phần popup trợ lý ghi trước đó; dialog lịch sử trao đổi/xác nhận nghiệp vụ không bị thay đổi.
+
+
+## 29/11/2026 — Hội thoại trong card tím (hướng người dùng đã chốt)
+
+Không dùng thanh trợ lý phía dưới. Giữ nguyên card tím: mascot, tiêu đề, nút chính, hai gợi ý và bố cục trang. Khi gọi, trạng thái nghe/nghĩ/nói thay đúng hai dòng mô tả dưới “Bạn cứ nói, MiMi lo!”, giữ chiều cao để không đẩy layout. Ô chat nằm cuối card, thay hoàn toàn dòng “Bạn luôn là người xác nhận thanh toán”. Dùng sóng âm/ánh sáng để thể hiện phiên và tôn trọng reduced motion; không thêm panel khác.
+
+Cập nhật theo yêu cầu mới nhất 29/11: lúc vào phiên gọi thật, dùng chung vùng slogan và mô tả để hiện trạng thái, lời nhận diện và câu trả lời. Bình thường vẫn giữ nguyên slogan. Vùng hội thoại có chiều cao cố định theo vùng ban đầu; chữ dài cuộn bằng chuột/bàn phím, không đẩy nút gọi hay ô chat. Lời bạn có nhãn riêng, lời MiMi nổi bật hơn; giữ câu trả lời khi micro mở lượt tiếp theo, thay khi nhận lời nói mới.
+
+Người dùng chỉ bật cuộc nói chuyện một lần; VAD tự nhận hết lời, MiMi trả lời rồi nghe tiếp, không bắt bấm Gửi. Khi LLM xác định ý định dịch vụ qua tool hợp lệ, chạy Stinger sang UI Gọi MiMi có sẵn, giữ phiên thoại và ngữ cảnh. Không đổi nút điều hướng Gọi MiMi thành mở trợ lý phụ.

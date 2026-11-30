@@ -1,10 +1,14 @@
 # Quy ước frontend MiMi
 
+## Backend nghiệp vụ — 29/11/2026
+
+Đã triển khai API local `/api/v1` trong `backend/mimi/business/`, tách Controller → Service → Repository, entity/DTO riêng và SQLite có migration. MiMi CRUD tài khoản/hồ sơ, địa chỉ, reminder; ghi nhận consent và quản lý phiên. Catalog đối tác chỉ đọc qua adapter sandbox. Đơn chỉ tạo/xem/hủy theo quy tắc, không có API sửa/xóa tùy ý hoặc client xác nhận thanh toán. FE hiện vẫn dùng dữ liệu demo localStorage, chưa nối API này. Xem [backend nghiệp vụ](backend-business.md) cho schema, quyền, endpoint và giới hạn; các đoạn bên dưới mô tả giai đoạn FE trước đó.
+
 ## Phạm vi service trong repo chung
 
-Toàn bộ dự án MiMi nằm trong `mimi-ai/`: frontend, backend trống, tài liệu, npm workspace và lockfile riêng. Các đường dẫn trong tài liệu này tính từ `mimi-ai/`. Các sandbox service khác sẽ nằm cùng cấp, tự quản lý dependencies và cấu hình. Chạy các lệnh npm từ `mimi-ai/`; Git vẫn nằm ở gốc repo.
+Toàn bộ dự án MiMi nằm trong `mimi-ai/`: frontend, backend local, tài liệu, npm workspace và lockfile riêng. Backend Python có venv/dependencies riêng trong `backend/`. Các đường dẫn trong tài liệu này tính từ `mimi-ai/`. Các sandbox service khác sẽ nằm cùng cấp, tự quản lý dependencies và cấu hình. Chạy các lệnh npm từ `mimi-ai/`; Git vẫn nằm ở gốc repo.
 
-Định hướng voice streaming và lớp LLM có thể thay thế được ghi tại [voice architecture](voice-architecture.md); chưa triển khai backend hoặc tích hợp model.
+Định hướng voice streaming và lớp LLM có thể thay thế được ghi tại [voice architecture](voice-architecture.md). Backend local, DeepSeek và kết nối text/micro bật riêng đã có; VietASR và d3 chạy offline, chuỗi WAV tổng hợp → STT → LLM → TTS đã chạy thật. Chưa benchmark hội thoại micro người thật; Calling vẫn demo. Xem [tiến độ AI](ai-build-status.md) và [hướng dẫn backend](../backend/README.md).
 
 ## Hướng phụ thuộc
 
@@ -75,7 +79,7 @@ Mọi form dùng Form và FieldError từ shared/ui/Form. Form tắt tooltip nat
 
 Mỗi input/select/textarea cần name duy nhất trong form, nhãn truy cập rõ và FieldError theo name khi có ràng buộc. Trường được đánh aria-invalid và liên kết lỗi aria-describedby; lỗi focus đầu tiên, sửa đúng xóa phản hồi. Dùng data-pattern-message/data-required-message cho ràng buộc cần lời nhắn riêng. Không gọi reportValidity hoặc dùng browser validationMessage làm copy. Kiểm tra nghiệp vụ tiếp tục nằm tại feature/page.
 
-Các form đã áp dụng: login/OTP, onboarding, sửa hồ sơ, thêm/sửa địa chỉ, thông tin nhận vé và composer Calling. Dialog/toast đã có theo MiMi được tái sử dụng. Cấp quyền/cài ứng dụng vẫn do trình duyệt sở hữu. ESLint cấm raw form ngoài shared Form, alert/confirm/prompt toàn cục và window/globalThis, reportValidity và tooltip DOM title; title prop của component nội dung không bị ảnh hưởng.
+Các form đã áp dụng: đăng nhập/đăng ký bằng số điện thoại và mật khẩu, onboarding, sửa hồ sơ, thêm/sửa địa chỉ, thông tin nhận vé và composer Calling. Dialog/toast đã có theo MiMi được tái sử dụng. Cấp quyền/cài ứng dụng vẫn do trình duyệt sở hữu. ESLint cấm raw form ngoài shared Form, alert/confirm/prompt toàn cục và window/globalThis, reportValidity và tooltip DOM title; title prop của component nội dung không bị ảnh hưởng.
 
 ## Đa dịch vụ và trợ lý cá nhân — 24/11/2026
 
@@ -85,7 +89,7 @@ Các form đã áp dụng: login/OTP, onboarding, sửa hồ sơ, thêm/sửa đ
 
 `pages/library/TicketsPage` là Ví tiện ích, ghép bộ lọc, lối vào dịch vụ và `features/orders/OrderDetail`. Timeline chỉ đổi trạng thái khi người dùng bấm thử bước demo; cập nhật đơn ghi lại vào tài khoản local. Không coi confirmed/completed demo là kết quả từ đối tác hoặc giao dịch thật.
 
-`features/assistant/resolveRequest` là bộ luật intent giới hạn, không phải LLM: ưu tiên câu hỏi dữ liệu đã lưu, sau đó mới mở tác vụ dịch vụ. `PersonalAssistant` trả lời ngay trong dialog trên màn hiện tại và quản lý Reminder (thêm/xong/xóa); App truyền profile/orders/reminders và callback để feature không import AppContext. Reminder lưu theo tài khoản, chưa có lịch nền/push. Trợ lý có thể mở từ companion và nút mic topbar ở mọi màn app, kể cả chọn ghế/checkout. Điều hướng chính Gọi MiMi vẫn vào Calling.
+`features/assistant/resolveRequest` là bộ luật intent giới hạn, không phải LLM: ưu tiên câu hỏi dữ liệu đã lưu, sau đó mới mở tác vụ dịch vụ. `PersonalAssistant` trả lời trong thanh phiên MiMi nằm trong bố cục trang, không dùng dialog/backdrop, và quản lý Reminder (thêm/xong/xóa) trong disclosure; App truyền profile/orders/reminders và callback để feature không import AppContext. Reminder lưu theo tài khoản, chưa có lịch nền/push. Trợ lý có thể mở từ companion và nút mic topbar ở mọi màn app, kể cả chọn ghế/checkout. Điều hướng Gọi MiMi và thanh hỏi Home đều bật phiên tại chỗ. Landing/login/onboarding có lối gọi riêng. App giữ component phiên xuyên route; chuyển tác vụ dịch vụ đóng thanh và dùng Stinger tới Calling. AssistantLayout dành chỗ thực trong khung, trang hiện tại vẫn thao tác/cuộn và không bị thanh phiên che; visualViewport điều chỉnh khi bàn phím mobile mở. Đổi tài khoản/đăng xuất kết thúc phiên để không giữ phản hồi riêng tư.
 
 Stinger kéo dài700ms, đổi màn ở330ms và focus heading sau chuyển cảnh; reduced motion đi thẳng tới Calling. Yêu cầu ban đầu được tiêu thụ một lần, giữ nội dung trong transcript. Các feature không import nội bộ nhau; VoicePage là nơi ghép bộ phân loại, controller cinema và hai surface mới.
 
