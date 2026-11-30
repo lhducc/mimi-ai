@@ -1,0 +1,433 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MiMi Beverage Sandbox tool schemas",
+  "version": "1.2.0",
+  "base_url": "http://localhost:8080",
+  "headers": {
+    "X-Session-Id": "Bắt buộc cho mọi tool: mã phiên hội thoại MiMi.",
+    "X-Request-Id": "Khuyến nghị: mã truy vết của lượt gọi.",
+    "Idempotency-Key": "Bắt buộc khi tạo order hoặc payment; giữ nguyên khi retry cùng request.",
+    "Authorization": "Bearer <token CUSTOMER> của người dùng đã đăng nhập. Bắt buộc cho tool có \"auth\": \"bearer_customer\" (các endpoint /api/v1/me/*) và cần cho tool dùng điểm; các tool khác gửi kèm thì đơn được gắn với tài khoản (hạng, lượt dùng mã, điểm)."
+  },
+  "tool_policy": {
+    "free": "Tool đọc dữ liệu, hoặc chỉ sửa giỏ nháp chưa đặt (tạo giỏ, thêm món, hẹn giờ, dựng lại giỏ từ đơn cũ). Agent gọi tự do, không cần hỏi người dùng.",
+    "requires_user_confirmation": "Tool có \"requires_user_confirmation\": true (tạo đơn, tạo payment, hủy đơn, dùng điểm). Adapter PHẢI hiển thị tóm tắt (món, tổng tiền, cách nhận, giờ hẹn, số điểm) và nhận xác nhận rõ ràng của người dùng trong lượt hội thoại hiện tại trước khi gọi. Không suy diễn đồng ý từ lượt trước."
+  },
+  "tools": [
+    {
+      "name": "search_stores",
+      "description": "Tìm và lọc cửa hàng demo. Khi có tọa độ, kết quả đã sắp theo khoảng cách. q tìm không dấu theo tên/địa chỉ; district lấy giá trị từ get_store_areas (khớp đúng, không phân biệt dấu). Mỗi cửa hàng có city, district, opening_time, closing_time, is_open_now, supports_delivery, supports_pickup. Chỉ đề xuất cửa hàng mở và hỗ trợ cách nhận người dùng chọn.",
+      "http": { "method": "GET", "path": "/api/v1/beverage/stores" },
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+          "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+          "city": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "district": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "query": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "fulfillment_type": { "type": "string", "enum": ["PICKUP", "DELIVERY"] },
+          "open_now": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      },
+      "request_mapping": { "latitude": "lat", "longitude": "lng", "city": "city", "district": "district", "query": "q", "fulfillment_type": "fulfillment_type", "open_now": "open_now" }
+    },
+    {
+      "name": "get_store_areas",
+      "description": "Danh sách thành phố và quận/huyện có cửa hàng, để hỏi người dùng khu vực rồi lọc search_stores.",
+      "http": { "method": "GET", "path": "/api/v1/beverage/store-areas" },
+      "input_schema": { "type": "object", "additionalProperties": false }
+    },
+    {
+      "name": "get_trending_products",
+      "description": "Món bán chạy theo số lượng bán 30 ngày gần nhất (đơn đã thanh toán, không hủy), chỉ món còn bán. Mỗi món kèm sold_count. Dùng để gợi ý khi người dùng chưa biết uống gì.",
+      "http": { "method": "GET", "path": "/api/v1/beverage/products/trending" },
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "store_id": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 50, "default": 10 }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_my_suggestions",
+      "description": "Gợi ý riêng cho người dùng: reorder (tối đa 5 đơn gần nhất kèm items_summary, total, store để đặt lại) và favorites (5 món đặt nhiều nhất). Cần Bearer. Để đặt lại, gọi create_cart_from_order với order_id.",
+      "auth": "bearer_customer",
+      "http": { "method": "GET", "path": "/api/v1/me/suggestions" },
+      "input_schema": { "type": "object", "additionalProperties": false }
+    },
+    {
+      "name": "create_cart_from_order",
+      "description": "Dựng giỏ MỚI từ một đơn cũ (đặt lại). Món đã hết hoặc không còn hợp lệ bị bỏ qua và nằm trong issues với code ITEM_SKIPPED (không làm ready_to_checkout thành false): phải nói rõ món nào bị bỏ. Đơn của tài khoản chỉ chủ đơn dùng lại được (cần Bearer, nếu không: 403 NOT_ORDER_OWNER). Giỏ nháp, chưa đặt đơn.",
+      "http": { "method": "POST", "path": "/api/v1/beverage/carts/from-order" },
+      "input_schema": {
+        "type": "object",
+        "required": ["order_id"],
+        "properties": {
+          "order_id": { "type": "string", "format": "uuid" },
+          "fulfillment_type": { "type": "string", "enum": ["PICKUP", "DELIVERY"] },
+          "store_id": { "type": "string", "minLength": 1, "maxLength": 80 }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_cart_promotion_suggestions",
+      "description": "Gợi ý ưu đãi cho giỏ: best (mã giảm nhiều nhất dùng được ngay), usable (dùng ngay, giảm nhiều nhất trước) và upsell (mã còn thiếu tạm tính tối thiểu: add_more là số tiền cần thêm, discount_if_reached là số tiền giảm khi đạt mốc). Ví dụ nói: \"có ưu đãi 20K, thêm 60K để được\". Cần Bearer để lọc theo hạng và lượt dùng của người dùng. Áp mã bằng apply_promotion.",
+      "http": { "method": "GET", "path": "/api/v1/beverage/carts/{cart_id}/promotions" },
+      "input_schema": {
+        "type": "object",
+        "required": ["cart_id"],
+        "properties": { "cart_id": { "type": "string", "format": "uuid" } },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_recent_locations",
+      "description": "Địa điểm giao hàng gần đây của người dùng (bỏ trùng theo địa chỉ, mới nhất trước), để gợi ý \"giao tới chỗ lần trước nhé?\". Cần Bearer. Địa chỉ phải được người dùng xác nhận trước khi gửi vào update_cart.",
+      "auth": "bearer_customer",
+      "http": { "method": "GET", "path": "/api/v1/me/recent-locations" },
+      "input_schema": {
+        "type": "object",
+        "properties": { "limit": { "type": "integer", "minimum": 1, "maximum": 20, "default": 5 } },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_my_loyalty",
+      "description": "Điểm đang có (points), hạng và lịch sử điểm của người dùng. Dùng trước khi đề nghị dùng điểm. 1 điểm = 1đ. Cần Bearer.",
+      "auth": "bearer_customer",
+      "http": { "method": "GET", "path": "/api/v1/me/loyalty" },
+      "input_schema": { "type": "object", "additionalProperties": false }
+    },
+    {
+      "name": "list_notifications",
+      "description": "Thông báo của người dùng (trạng thái đơn, thanh toán, shipper, nhắc đơn hẹn giờ), mới nhất trước. Dùng khi không nhận được webhook hoặc người dùng hỏi \"đơn của mình sao rồi\". Cần Bearer.",
+      "auth": "bearer_customer",
+      "http": { "method": "GET", "path": "/api/v1/me/notifications" },
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "unread_only": { "type": "boolean", "default": false },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "mark_notification_read",
+      "description": "Đánh dấu một thông báo đã đọc sau khi MiMi đã báo cho người dùng. Trả 204.",
+      "auth": "bearer_customer",
+      "http": { "method": "POST", "path": "/api/v1/me/notifications/{notification_id}/read" },
+      "input_schema": {
+        "type": "object",
+        "required": ["notification_id"],
+        "properties": { "notification_id": { "type": "integer", "minimum": 1 } },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "mark_all_notifications_read",
+      "description": "Đánh dấu mọi thông báo đã đọc. Trả 204.",
+      "auth": "bearer_customer",
+      "http": { "method": "POST", "path": "/api/v1/me/notifications/read-all" },
+      "input_schema": { "type": "object", "additionalProperties": false }
+    },
+    {
+      "name": "schedule_cart",
+      "description": "Hẹn giờ nhận cho giỏ (đặt trước). Sớm nhất sau 15 phút, muộn nhất 7 ngày, phải trong giờ mở cửa của cửa hàng (opening_time/closing_time), tự làm tròn lên 5 phút: đọc scheduled_at trong response để đọc lại giờ đã làm tròn cho người dùng. Lỗi 422: SCHEDULED_TOO_SOON, SCHEDULED_TOO_FAR, SCHEDULED_STORE_CLOSED. Gửi scheduled_at là chuỗi rỗng để bỏ hẹn giờ. Chưa đặt đơn nên không cần xác nhận riêng; giờ hẹn được xác nhận lại cùng create_order.",
+      "http": { "method": "PATCH", "path": "/api/v1/beverage/carts/{cart_id}" },
+      "input_schema": {
+        "type": "object",
+        "required": ["cart_id", "scheduled_at"],
+        "properties": {
+          "cart_id": { "type": "string", "format": "uuid" },
+          "scheduled_at": { "type": "string", "maxLength": 40, "description": "ISO-8601 có múi giờ, ví dụ 2026-11-30T03:30:00Z. Chuỗi rỗng = nhận ngay." }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_points_to_use",
+      "description": "Dùng điểm để giảm tiền (1 điểm = 1đ). Bội số của 100, tối đa 50% tạm tính và không quá số điểm đang có (points_available trong cart). Cần Bearer (POINTS_REQUIRE_LOGIN nếu chưa đăng nhập). Lỗi 422: NOT_ENOUGH_POINTS, POINTS_LIMIT_EXCEEDED, POINTS_REQUIRE_LOGIN, INVALID_POINTS_AMOUNT. Điểm bị trừ khi create_order và được hoàn lại nếu đơn bị hủy. Gửi 0 để bỏ dùng điểm. Sau khi gọi, đọc pricing.points_discount và pricing.total mới cho người dùng.",
+      "auth": "bearer_customer",
+      "requires_user_confirmation": true,
+      "confirmation_summary": "Số điểm sẽ dùng, số tiền giảm tương ứng, tổng tiền mới của giỏ.",
+      "http": { "method": "PATCH", "path": "/api/v1/beverage/carts/{cart_id}" },
+      "input_schema": {
+        "type": "object",
+        "required": ["cart_id", "points_to_use"],
+        "properties": {
+          "cart_id": { "type": "string", "format": "uuid" },
+          "points_to_use": { "type": "integer", "minimum": 0, "multipleOf": 100 }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_categories",
+      "description": "Lấy các nhóm đồ uống để hiển thị lựa chọn.",
+      "http": { "method": "GET", "path": "/api/v1/beverage/categories" },
+      "input_schema": { "type": "object", "additionalProperties": false }
+    },
+    {
+      "name": "search_products",
+      "description": "Tìm món theo tên không dấu. Chỉ dùng giá API trả về; không tự đoán giá hoặc tình trạng còn hàng.",
+      "http": { "method": "GET", "path": "/api/v1/beverage/products" },
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "category_id": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "query": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "available_only": { "type": "boolean", "default": true }
+        },
+        "additionalProperties": false
+      },
+      "request_mapping": { "category_id": "category_id", "query": "q", "available_only": "available" }
+    },
+    {
+      "name": "get_product",
+      "description": "Lấy size và các tùy chọn hợp lệ của một món trước khi hỏi người dùng chọn đá, đường hoặc topping.",
+      "http": { "method": "GET", "path": "/api/v1/beverage/products/{product_id}" },
+      "input_schema": {
+        "type": "object",
+        "required": ["product_id"],
+        "properties": { "product_id": { "type": "string", "minLength": 1, "maxLength": 80 } },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_promotions",
+      "description": "Lấy mã ưu đãi đang dùng được. Vẫn phải đọc lại tổng tiền từ cart trước khi xác nhận.",
+      "http": { "method": "GET", "path": "/api/v1/beverage/promotions" },
+      "input_schema": { "type": "object", "additionalProperties": false }
+    },
+    {
+      "name": "create_cart",
+      "description": "Tạo giỏ hàng cho một phiên MiMi. Đây chưa phải đặt hàng và không cần người dùng xác nhận thanh toán.",
+      "http": { "method": "POST", "path": "/api/v1/beverage/carts" },
+      "input_schema": {
+        "type": "object",
+        "required": ["session_id"],
+        "properties": {
+          "session_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "store_id": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "fulfillment_type": { "type": "string", "enum": ["PICKUP", "DELIVERY"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_cart",
+      "description": "Đọc lại giỏ và giá server vừa tính. Chỉ tạo order khi ready_to_checkout là true.",
+      "http": { "method": "GET", "path": "/api/v1/beverage/carts/{cart_id}" },
+      "input_schema": {
+        "type": "object",
+        "required": ["cart_id"],
+        "properties": { "cart_id": { "type": "string", "format": "uuid" } },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_cart",
+      "description": "Đổi cửa hàng, cách nhận hoặc địa chỉ. Chỉ gửi địa chỉ người dùng đã xác nhận.",
+      "http": { "method": "PATCH", "path": "/api/v1/beverage/carts/{cart_id}" },
+      "input_schema": {
+        "type": "object",
+        "required": ["cart_id"],
+        "properties": {
+          "cart_id": { "type": "string", "format": "uuid" },
+          "store_id": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "fulfillment_type": { "type": "string", "enum": ["PICKUP", "DELIVERY"] },
+          "delivery_address": {
+            "type": "object",
+            "required": ["address_line", "latitude", "longitude"],
+            "properties": {
+              "address_line": { "type": "string", "minLength": 3, "maxLength": 400 },
+              "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+              "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+              "note": { "type": "string", "maxLength": 300 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "add_to_cart",
+      "description": "Thêm món đã chọn vào giỏ. Chỉ gửi size và option_id có trong get_product; backend là nguồn tính giá cuối.",
+      "http": { "method": "POST", "path": "/api/v1/beverage/carts/{cart_id}/items" },
+      "input_schema": {
+        "type": "object",
+        "required": ["cart_id", "product_id"],
+        "properties": {
+          "cart_id": { "type": "string", "format": "uuid" },
+          "product_id": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "size": { "type": "string", "enum": ["S", "M", "L"] },
+          "options": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 100 }, "maxItems": 12, "uniqueItems": true },
+          "quantity": { "type": "integer", "minimum": 1, "maximum": 20 },
+          "note": { "type": "string", "maxLength": 200 }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_cart_item",
+      "description": "Sửa size, tùy chọn, số lượng hoặc ghi chú của món trong giỏ. Nếu gửi options, danh sách mới thay toàn bộ danh sách cũ.",
+      "http": { "method": "PATCH", "path": "/api/v1/beverage/carts/{cart_id}/items/{item_id}" },
+      "input_schema": {
+        "type": "object",
+        "required": ["cart_id", "item_id"],
+        "properties": {
+          "cart_id": { "type": "string", "format": "uuid" },
+          "item_id": { "type": "string", "format": "uuid" },
+          "size": { "type": "string", "enum": ["S", "M", "L"] },
+          "options": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 100 }, "maxItems": 12, "uniqueItems": true },
+          "quantity": { "type": "integer", "minimum": 1, "maximum": 20 },
+          "note": { "type": "string", "maxLength": 200 }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "remove_cart_item",
+      "description": "Xóa một món khỏi giỏ trước khi đặt đơn.",
+      "http": { "method": "DELETE", "path": "/api/v1/beverage/carts/{cart_id}/items/{item_id}" },
+      "input_schema": {
+        "type": "object",
+        "required": ["cart_id", "item_id"],
+        "properties": {
+          "cart_id": { "type": "string", "format": "uuid" },
+          "item_id": { "type": "string", "format": "uuid" }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "apply_promotion",
+      "description": "Áp mã ưu đãi vào giỏ. Đọc lại cart để biết mã có áp được và tổng tiền mới.",
+      "http": { "method": "POST", "path": "/api/v1/beverage/carts/{cart_id}/promotion" },
+      "input_schema": {
+        "type": "object",
+        "required": ["cart_id", "code"],
+        "properties": {
+          "cart_id": { "type": "string", "format": "uuid" },
+          "code": { "type": "string", "pattern": "^[A-Za-z0-9_-]{3,40}$" }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "remove_promotion",
+      "description": "Gỡ mã ưu đãi đang gắn trên giỏ (người dùng đổi ý hoặc muốn thử mã khác). Trả về giỏ đã tính lại giá: promotion = null, pricing.discount = 0. Đọc lại pricing.total trước khi xác nhận với người dùng.",
+      "http": { "method": "DELETE", "path": "/api/v1/beverage/carts/{cart_id}/promotion" },
+      "input_schema": {
+        "type": "object",
+        "required": ["cart_id"],
+        "properties": { "cart_id": { "type": "string", "format": "uuid" } },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_order",
+      "description": "Tạo đơn từ cart. Chỉ gọi sau khi người dùng đã xem và xác nhận tổng tiền (đã trừ điểm nếu có), cửa hàng, cách nhận, giờ hẹn (nếu đặt trước) và thông tin liên hệ. expected_total phải bằng pricing.total vừa đọc. Nếu đơn dùng điểm, điểm bị trừ ngay khi tạo đơn. Mã đơn trả về dạng ddMMyy-XXXNNNN (ví dụ 291126-UAS1239).",
+      "requires_user_confirmation": true,
+      "confirmation_summary": "Món và số lượng, cửa hàng, cách nhận (và giờ hẹn nếu có), ưu đãi, số điểm dùng, tổng tiền phải trả.",
+      "http": { "method": "POST", "path": "/api/v1/beverage/orders", "requires_idempotency_key": true },
+      "input_schema": {
+        "type": "object",
+        "required": ["cart_id", "customer_name", "customer_phone", "expected_total", "idempotency_key"],
+        "properties": {
+          "cart_id": { "type": "string", "format": "uuid" },
+          "customer_name": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "customer_phone": { "type": "string", "pattern": "^[0-9+ -]{8,25}$" },
+          "expected_total": { "type": "integer", "minimum": 0 },
+          "note": { "type": "string", "maxLength": 255 },
+          "scheduled_at": { "type": "string", "maxLength": 40, "description": "Tùy chọn: ISO-8601, ghi đè giờ hẹn đã đặt trong giỏ. Lỗi 422: SCHEDULED_TOO_SOON, SCHEDULED_TOO_FAR, SCHEDULED_STORE_CLOSED." },
+          "idempotency_key": { "type": "string", "minLength": 8, "maxLength": 200 }
+        },
+        "additionalProperties": false
+      },
+      "request_mapping": { "customer_name": "customer.name", "customer_phone": "customer.phone" }
+    },
+    {
+      "name": "create_payment",
+      "description": "Tạo trang thanh toán sandbox cho đơn. Chỉ gọi sau khi người dùng xác nhận muốn thanh toán. Sau đó mở checkout_url cho người dùng tự chọn kết quả giả lập.",
+      "requires_user_confirmation": true,
+      "confirmation_summary": "Mã đơn và số tiền phải thanh toán (pricing.total của đơn).",
+      "http": { "method": "POST", "path": "/api/v1/payments", "requires_idempotency_key": true },
+      "input_schema": {
+        "type": "object",
+        "required": ["order_id", "idempotency_key"],
+        "properties": {
+          "order_id": { "type": "string", "format": "uuid" },
+          "idempotency_key": { "type": "string", "minLength": 8, "maxLength": 200 }
+        },
+        "additionalProperties": false
+      },
+      "request_body": { "reference_type": "BEVERAGE_ORDER", "reference_id": "$order_id" }
+    },
+    {
+      "name": "get_order_status",
+      "description": "Đọc trạng thái đơn và thanh toán từ backend. Chỉ nói thanh toán thành công khi payment_status là PAID.",
+      "http": { "method": "GET", "path": "/api/v1/beverage/orders/{order_id}" },
+      "input_schema": {
+        "type": "object",
+        "required": ["order_id"],
+        "properties": { "order_id": { "type": "string", "format": "uuid" } },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_order_by_code",
+      "description": "Tra đơn theo mã đơn người dùng đọc cho MiMi (dạng ddMMyy-XXXNNNN, ví dụ 291126-UAS1239; không phân biệt hoa thường). Trả về MẢNG gồm đúng 1 đơn (cùng cấu trúc get_order_status); không có thì 404 ORDER_NOT_FOUND. Lấy id trong kết quả để gọi get_order_status / cancel_order.",
+      "http": { "method": "GET", "path": "/api/v1/beverage/orders" },
+      "input_schema": {
+        "type": "object",
+        "required": ["order_code"],
+        "properties": { "order_code": { "type": "string", "pattern": "^[A-Za-z0-9-]{6,40}$" } },
+        "additionalProperties": false
+      },
+      "request_mapping": { "order_code": "code" }
+    },
+    {
+      "name": "cancel_order",
+      "description": "Hủy đơn chỉ sau khi người dùng yêu cầu. Phải kiểm tra allowed_actions có CANCEL trước khi gọi. Điểm đã dùng cho đơn được hoàn lại (REDEEM_REVERT); đơn đã thanh toán chuyển REFUND_PENDING.",
+      "requires_user_confirmation": true,
+      "confirmation_summary": "Mã đơn sẽ hủy, số tiền/điểm được hoàn.",
+      "http": { "method": "POST", "path": "/api/v1/beverage/orders/{order_id}/cancel" },
+      "input_schema": {
+        "type": "object",
+        "required": ["order_id"],
+        "properties": {
+          "order_id": { "type": "string", "format": "uuid" },
+          "reason": { "type": "string", "maxLength": 200 }
+        },
+        "additionalProperties": false
+      }
+    }
+  ],
+  "inbound_webhook": {
+    "description": "Sandbox gọi ra adapter của MiMi (cấu hình SANDBOX_PARTNER_WEBHOOK_URL, SANDBOX_PARTNER_WEBHOOK_SECRET) để MiMi chủ động nhắn người dùng. Không phải tool: adapter phải mở endpoint nhận.",
+    "method": "POST",
+    "signature": "Header X-Signature = HMAC-SHA256(raw body, secret) dạng hex thường. Adapter tính lại trên đúng chuỗi byte body nhận được và so sánh hằng thời gian; sai thì trả 401 và bỏ qua.",
+    "headers": ["X-Signature", "X-Webhook-Event", "Content-Type: application/json"],
+    "body": { "event": "string", "order_id": "uuid", "order_code": "string", "status": "OrderStatus", "payment_status": "OrderPaymentStatus", "occurred_at": "ISO-8601 UTC", "data": "object: title, message, user_id, store_id, store_name, fulfillment_type, total, scheduled_at" },
+    "events": ["PAYMENT_SUCCESS", "PAYMENT_FAILED", "ORDER_PREPARING", "ORDER_READY", "SHIPPER_ASSIGNED", "ORDER_DELIVERING", "ORDER_COMPLETED", "ORDER_CANCELLED", "SCHEDULED_REMINDER"],
+    "delivery": "Trả 2xx để xác nhận. Lỗi hoặc timeout 5 giây thì gửi lại tối đa 3 lần, cách nhau 2 giây (tổng 4 lần gọi). Lần gửi lại có body giống hệt byte (cùng occurred_at), nên dedupe theo (order_id, event, occurred_at). Không dedupe theo (order_id, event) hay (order_id, event, status): PAYMENT_FAILED có thể đến nhiều lần thật cho cùng đơn (mỗi lần thanh toán thất bại) và SHIPPER_ASSIGNED đến lại khi đổi shipper, cùng status. Nhật ký ở bảng webhook_delivery, xem qua GET /api/v1/admin/webhook-deliveries."
+  },
+  "not_exposed_to_agent": [
+    {
+      "path": "/api/v1/sandbox/payments/{paymentId}/simulate",
+      "reason": "Mô phỏng kết quả thanh toán là bước người dùng tự chọn trên checkout sandbox; không để LLM tự báo thanh toán thành công."
+    },
+    {
+      "path": "/api/v1/admin/*",
+      "reason": "Chỉ dùng cho quản trị sandbox với X-Admin-Key."
+    }
+  ]
+}

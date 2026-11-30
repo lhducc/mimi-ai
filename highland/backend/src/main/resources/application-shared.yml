@@ -1,0 +1,9 @@
+# Profile cho Shared Sandbox. Bắt buộc cấu hình qua biến môi trường, không có giá trị mặc định cho bí mật.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+sandbox:
+  admin-key: ${SANDBOX_ADMIN_KEY:}

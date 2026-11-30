@@ -1,0 +1,11 @@
+{
+  "name": "Shipper - Bamboo Bean Sandbox (Demo)",
+  "short_name": "Shipper",
+  "lang": "vi",
+  "start_url": "/shipper/",
+  "scope": "/shipper/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#b3282d",
+  "icons": [{ "src": "/shipper/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
