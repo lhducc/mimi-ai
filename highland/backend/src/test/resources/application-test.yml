@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:highlands-test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+
+sandbox:
+  admin-key: test-admin-key
+  ordering:
+    enforce-opening-hours: false
+  progress:
+    auto-advance: false
+  routing:
+    enabled: false
+  partner:
+    # Test khong bao gio goi ra ngoai: URL de trong (chi WebhookTest tro vao server gia cuc bo).
+    webhook-url: ""
+    webhook-retry-delay-ms: 20
+  jobs:
+    interval-ms: 3600000
