@@ -1,3 +1,4 @@
+import PageSkeleton from '../components/PageSkeleton';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
@@ -48,7 +49,7 @@ export default function PaymentPage() {
       <div className="pay-card">
         <div className="pay-brand">Sandbox Wallet</div>
         <p className="muted small">Cổng thanh toán giả lập · không dùng tiền thật</p>
-        {!payment && !error && <p>Đang tải…</p>}
+        {!payment && !error && <PageSkeleton />}
         {payment && (
           <>
             <div className="pay-amount">{formatVnd(payment.amount)}</div>

@@ -79,13 +79,13 @@ public class SeedPeopleService {
             new Sample(6, 13, 1, "bb-dien-bien-phu", null, null, null,
                     List.of(new Line("matcha-latte-da", "M", 2)), null, 2, null, null, null, null, false),
             new Sample(5, 20, 0, "bb-landmark-81", "Vinhomes Central Park, 208 Nguyễn Hữu Cảnh, Bình Thạnh", 10.7960,
-                    106.7190, List.of(new Line("nuoc-ep-cam", "M", 2), new Line("sinh-to-bo", "M", 1)), null, 2, 5,
+                    106.7190, List.of(new Line("nuoc-ep-cam", "M", 2), new Line("nuoc-ep-dua", "M", 1)), null, 2, 5,
                     "Nước ép tươi, sinh tố bơ béo.", 5, "Rất lịch sự.", false),
             new Sample(3, 10, 2, "bb-quang-trung", null, null, null,
                     List.of(new Line("ca-phe-den-da", "S", 1), new Line("bac-xiu-da", "M", 1)), null, 0, null, null,
                     null, null, false),
             new Sample(2, 16, 0, "bb-nguyen-hue", null, null, null, List.of(new Line("tra-sen-hat-sen", "L", 3)),
-                    "TRAME", 0, 5, "Trà sen vàng quá hợp khẩu vị.", null, null, false),
+                    "TRAME", 0, 5, "Trà hạt sen thơm, uống rất hợp khẩu vị.", null, null, false),
             new Sample(1, 11, 1, "bb-pasteur", "Tòa nhà Bitexco, 2 Hải Triều, Quận 1", 10.7716, 106.7044,
                     List.of(new Line("caramel-macchiato-da", "L", 2)), "FREESHIP", 1, 3, "Hơi ngọt so với mình.", 4,
                     null, false),
@@ -190,7 +190,7 @@ public class SeedPeopleService {
             ProductSize size = p.getSizes().stream().filter(x -> x.getCode().equals(l.size())).findFirst().orElseThrow();
             long lineTotal = size.getPrice() * l.qty();
             subtotal += lineTotal;
-            if (p.getCategory().getId().equals("tra")) {
+            if (p.getCategory().getId().equals("tra-trai-cay")) {
                 teaTotal += lineTotal;
             }
             items.add(new Object[] { UUID.randomUUID(), orderId, pos++, p.getId(), p.getName(), size.getCode(),

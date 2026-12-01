@@ -39,8 +39,7 @@ export default function PromoSuggestionBox({ cart, onApply }: { cart: Cart; onAp
           <div>
             <span className="promo-code">{best.code}</span>
             <strong className="discount"> −{formatVnd(best.discount)}</strong>
-            <div className="small muted">{best.title}</div>
-            {best.condition_text && <div className="small muted">{best.condition_text}</div>}
+            <div className="small muted">{best.condition_text || best.title}</div>
           </div>
           <button type="button" className="btn primary small" data-testid="promo-best-apply" onClick={() => onApply(best.code)}>
             Áp dụng

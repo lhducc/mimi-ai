@@ -5,6 +5,7 @@ import App from './App';
 import { AuthProvider } from './auth/AuthContext';
 import { CartProvider } from './cart/CartContext';
 import './styles.css';
+import './design.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

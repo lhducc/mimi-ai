@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { api, ApiError } from '../api/client';
 import type { OptionGroup, ProductDetail } from '../api/types';
 import { useCart } from '../cart/CartContext';
@@ -97,94 +97,136 @@ export default function ProductModal({ productId, onClose, onAdded }: Props) {
     }
   }
 
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
+
+  const minSizePrice = product ? Math.min(...product.sizes.map((s) => s.price)) : 0;
+  // Nhóm bắt buộc mà khách chưa chọn đủ: chặn nút thêm và nói rõ còn thiếu nhóm nào.
+  const missing = product
+    ? product.option_groups.filter((g) => g.required && (selection[g.id]?.length ?? 0) < Math.max(1, g.min_select))
+    : [];
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+      <div className="modal product-modal" role="dialog" aria-modal="true" aria-label={product?.name ?? 'Chọn món'} onClick={(e) => e.stopPropagation()}>
         <button className="modal-close" onClick={onClose} aria-label="Đóng">
-          ×
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
         </button>
-        {!product && !error && <p>Đang tải…</p>}
+        {!product && !error && (
+          <div className="modal-scroll" aria-busy="true">
+            <div className="modal-photo skeleton" />
+            <div className="modal-body">
+              <span className="skeleton skeleton-line" style={{ width: '60%', height: '1.5rem' }} />
+              <span className="skeleton skeleton-line" style={{ width: '90%' }} />
+              <span className="skeleton skeleton-line" style={{ width: '75%' }} />
+            </div>
+          </div>
+        )}
         {product && (
           <>
-            <div className="modal-head">
-              <ProductImage id={product.id} name={product.name} imageUrl={product.image_url} categoryId={product.category_id} />
-              <div>
-                <h2>{product.name}</h2>
-                <p className="muted">{product.description}</p>
-                {!product.available && <span className="tag sold-out">Tạm hết</span>}
+            <div className="modal-scroll">
+              <div className="modal-photo">
+                <ProductImage id={product.id} name={product.name} imageUrl={product.image_url} categoryId={product.category_id} />
+              </div>
+              <div className="modal-body">
+                <div className="modal-title-row">
+                  <h2>{product.name}</h2>
+                  {!product.available && <span className="tag sold-out">Hết hàng</span>}
+                </div>
+                {product.description && <p className="modal-desc">{product.description}</p>}
+
+                {product.sizes.length > 1 && (
+                  <fieldset className="option-group">
+                    <legend>
+                      <span className="option-title">Chọn size</span>
+                      <span className="req-mark required">Bắt buộc</span>
+                    </legend>
+                    <div className="option-list">
+                      {product.sizes.map((s) => {
+                        const extra = s.price - minSizePrice;
+                        return (
+                          <label key={s.code} className={'option-row' + (size === s.code ? ' active' : '')}>
+                            <input type="radio" name="size" checked={size === s.code} onChange={() => setSize(s.code)} />
+                            <span className="option-mark radio" aria-hidden />
+                            <span className="option-name">{s.label} <small className="muted">({s.code})</small></span>
+                            <span className="option-price">{extra > 0 ? `+${formatVnd(extra)}` : 'Giá gốc'}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+                )}
+
+                {product.option_groups.map((g) => {
+                  const multi = g.selection_type === 'MULTI';
+                  const chosen = selection[g.id] ?? [];
+                  return (
+                    <fieldset className="option-group" key={g.id} data-testid={`option-group-${g.id}`}>
+                      <legend>
+                        <span className="option-title">{g.name}</span>
+                        <span className={'req-mark' + (g.required ? ' required' : '')}>{g.required ? 'Bắt buộc' : 'Tùy chọn'}</span>
+                        {multi && <span className="option-hint">Chọn tối đa {g.max_select}</span>}
+                      </legend>
+                      <div className="option-list">
+                        {g.options.map((o) => {
+                          const on = chosen.includes(o.id);
+                          return (
+                            <label key={o.id} className={'option-row' + (on ? ' active' : '') + (o.available ? '' : ' off')}>
+                              <input
+                                type={multi ? 'checkbox' : 'radio'}
+                                name={g.id}
+                                checked={on}
+                                disabled={!o.available || (multi && !on && chosen.length >= g.max_select)}
+                                onChange={() => toggle(g, o.id)}
+                              />
+                              <span className={'option-mark ' + (multi ? 'check' : 'radio')} aria-hidden />
+                              <span className="option-name">{o.name}</span>
+                              <span className="option-price">{!o.available ? 'Hết' : o.price > 0 ? `+${formatVnd(o.price)}` : ''}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </fieldset>
+                  );
+                })}
+
+                <label className="field">
+                  <span className="option-title">Ghi chú cho quầy</span>
+                  <input value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} placeholder="VD: Ít ngọt" />
+                </label>
+
+                {error && <div className="alert error">{error}</div>}
               </div>
             </div>
-
-            {product.sizes.length > 1 && (
-              <fieldset className="option-group">
-                <legend>Chọn size</legend>
-                <div className="chips">
-                  {product.sizes.map((s) => (
-                    <button
-                      key={s.code}
-                      type="button"
-                      className={'chip' + (size === s.code ? ' active' : '')}
-                      onClick={() => setSize(s.code)}
-                    >
-                      {s.label} ({s.code}) · {formatVnd(s.price)}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-            )}
-
-            {product.option_groups.map((g) => (
-              <fieldset className="option-group" key={g.id}>
-                <legend>
-                  {g.name}
-                  <small className="muted">
-                    {g.selection_type === 'MULTI' ? ` · tối đa ${g.max_select}` : ''}
-                    {g.required ? '' : ' · không bắt buộc'}
-                  </small>
-                </legend>
-                <div className="chips">
-                  {g.options.map((o) => (
-                    <button
-                      key={o.id}
-                      type="button"
-                      disabled={!o.available}
-                      className={'chip' + (selection[g.id]?.includes(o.id) ? ' active' : '')}
-                      onClick={() => toggle(g, o.id)}
-                    >
-                      {o.name}
-                      {o.price > 0 ? ` +${formatVnd(o.price)}` : ''}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-            ))}
-
-            <label className="field">
-              <span>Ghi chú cho quầy</span>
-              <input value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} placeholder="VD: ít ngọt" />
-            </label>
-
-            {error && <div className="alert error">{error}</div>}
 
             <div className="modal-foot">
               <div className="qty">
                 <button type="button" onClick={() => setQuantity((q) => Math.max(1, q - 1))} aria-label="Giảm">
                   −
                 </button>
-                <span>{quantity}</span>
+                <span aria-live="polite">{quantity}</span>
                 <button type="button" onClick={() => setQuantity((q) => Math.min(20, q + 1))} aria-label="Tăng">
                   +
                 </button>
               </div>
-              <button className="btn primary" disabled={submitting || !product.available} onClick={submit}>
-                {product.available ? `Thêm vào giỏ · ${formatVnd(previewPrice)}` : 'Tạm hết hàng'}
+              <button className="btn primary add-btn" disabled={submitting || !product.available || missing.length > 0} onClick={submit}>
+                {!product.available
+                  ? 'Tạm hết hàng'
+                  : missing.length > 0
+                    ? `Chọn ${missing[0].name.toLowerCase()}`
+                    : `Thêm vào giỏ · ${formatVnd(previewPrice)}`}
               </button>
             </div>
           </>
         )}
-        {!product && error && <div className="alert error">{error}</div>}
+        {!product && error && <div className="modal-body"><div className="alert error">{error}</div></div>}
       </div>
     </div>
   );
 }
-
