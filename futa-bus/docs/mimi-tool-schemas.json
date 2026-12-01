@@ -1,0 +1,1201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MiMi Bus Booking Sandbox tool schemas (FUTA Bus Lines)",
+  "version": "2026-12-01",
+  "base_url": "http://localhost:8081",
+  "api_prefix": "/api/v1",
+  "notes": "Tài liệu đầy đủ cho bên MiMi: docs/MIMI-API.md. Mọi ví dụ id trong file này đã đối chiếu với dữ liệu thật ngày 2026-12-01. Danh sách endpoint chính xác nhất luôn là http://localhost:8081/v3/api-docs. Tiền chỉ tính ở backend; adapter không tự cộng trừ.",
+  "headers": {
+    "Authorization": "Bearer <token> lấy từ POST /api/v1/auth/login. Bắt buộc với tool có \"auth\": \"bearer_customer\". Token sống 7 ngày.",
+    "X-Session-Id": "Khuyến nghị: mã phiên hội thoại MiMi, để truy vết khi cần.",
+    "X-Request-Id": "Khuyến nghị: mã truy vết của lượt gọi. Lỗi RFC 7807 trả lại trường request_id."
+  },
+  "tool_policy": {
+    "free": "Tool chỉ đọc, hoặc chỉ giữ chỗ tạm và báo giá. Agent gọi được mà không cần hỏi người dùng. Riêng hold_seats chỉ gọi sau khi người dùng đã chọn chỗ.",
+    "requires_user_confirmation": "Tool có \"requires_user_confirmation\": true là create_booking, pay_booking, cancel_booking, change_booking. Adapter PHẢI hiện bản tóm tắt (confirmation_summary) và nhận đồng ý rõ ràng của người dùng trong lượt hội thoại hiện tại trước khi gọi. Không suy diễn đồng ý từ lượt trước."
+  },
+  "tools": [
+    {
+      "name": "search_trips",
+      "description": "Tìm chuyến xe theo điểm đi, điểm đến, ngày, số khách, khung giờ và loại xe. Tìm không dấu (\"can tho\" khớp \"Cần Thơ\"). Truyền return_date để tìm cả chiều về (khứ hồi). Kết quả có outbound (và inbound nếu khứ hồi), mỗi chuyến có giá, giờ đi/đến địa phương, số chỗ còn, loại xe, đánh giá. Chỉ đề xuất chuyến còn đủ chỗ cho số khách và chưa xuất bến.",
+      "requires_user_confirmation": false,
+      "auth": "none",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/bus/trips",
+        "in": "query"
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "origin",
+          "dest",
+          "date"
+        ],
+        "properties": {
+          "origin": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Thành phố đi.",
+            "examples": [
+              "TP. Hồ Chí Minh"
+            ]
+          },
+          "dest": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Thành phố đến.",
+            "examples": [
+              "Đà Lạt"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Ngày đi, YYYY-MM-DD (giờ Việt Nam).",
+            "examples": [
+              "2026-12-03"
+            ]
+          },
+          "return_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Ngày về nếu khứ hồi.",
+            "examples": [
+              "2026-12-06"
+            ]
+          },
+          "passengers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "default": 1,
+            "description": "Số khách. Tối đa 5 chỗ mỗi lần đặt."
+          },
+          "bus_type": {
+            "type": "string",
+            "enum": [
+              "bt-sleeper-40",
+              "bt-limousine-34",
+              "bt-seat-45",
+              "bt-limousine-9"
+            ],
+            "description": "Lọc theo loại xe."
+          },
+          "depart_from": {
+            "type": "string",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "description": "Giờ đi sớm nhất (HH:MM, giờ địa phương).",
+            "examples": [
+              "18:00"
+            ]
+          },
+          "depart_to": {
+            "type": "string",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "description": "Giờ đi muộn nhất (HH:MM, giờ địa phương).",
+            "examples": [
+              "23:59"
+            ]
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "depart",
+              "price_asc",
+              "price_desc",
+              "duration"
+            ],
+            "default": "depart"
+          }
+        },
+        "additionalProperties": false
+      },
+      "examples": [
+        {
+          "origin": "TP. Hồ Chí Minh",
+          "dest": "Đà Lạt",
+          "date": "2026-12-03",
+          "passengers": 2,
+          "bus_type": "bt-sleeper-40",
+          "depart_from": "18:00",
+          "depart_to": "23:59",
+          "sort": "price_asc"
+        }
+      ]
+    },
+    {
+      "name": "get_popular_routes",
+      "description": "Danh sách 8–12 tuyến phổ biến, kèm giá thấp nhất và ảnh điểm đến. Dùng khi người dùng chưa nói rõ đi đâu (\"đi đâu chơi cuối tuần?\"). Không cần tham số.",
+      "requires_user_confirmation": false,
+      "auth": "none",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/bus/routes/popular"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_trip_detail",
+      "description": "Chi tiết một chuyến: tuyến, xe, tiện nghi, giờ đi/đến, danh sách điểm đón (pickup_points) và điểm trả (dropoff_points) kèm giờ, chính sách hủy, hành lý, trẻ em. Dùng để hỏi người dùng chọn điểm lên và điểm xuống.",
+      "requires_user_confirmation": false,
+      "auth": "none",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/bus/trips/{trip_id}",
+        "in": {
+          "trip_id": "path"
+        }
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "trip_id"
+        ],
+        "properties": {
+          "trip_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Id chuyến lấy từ search_trips.",
+            "examples": [
+              "tr-rt-sg-dalat-20261205-0600"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_seat_map",
+      "description": "Sơ đồ chỗ theo từng tầng của một chuyến (decks[].seats[] có code, hàng, cột, status AVAILABLE/HELD/SOLD/BLOCKED, giá). Dùng để đọc ra \"còn 2 giường cạnh nhau tầng dưới\" và để người dùng chọn chỗ. Chỉ chỗ AVAILABLE mới chọn được. Cùng endpoint với get_trip_detail; adapter chỉ cần đọc trường decks.",
+      "requires_user_confirmation": false,
+      "auth": "none",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/bus/trips/{trip_id}",
+        "in": {
+          "trip_id": "path"
+        },
+        "response_select": "decks"
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "trip_id"
+        ],
+        "properties": {
+          "trip_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "examples": [
+              "tr-rt-sg-dalat-20261205-0600"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "hold_seats",
+      "description": "Giữ chỗ tạm 10 phút (ttl_seconds = 600) để không ai đặt trùng. Chỉ gọi sau khi người dùng đã chọn chỗ cụ thể. Tối đa 5 chỗ mỗi lần. Gọi lại với hold_token cũ để đổi danh sách chỗ. Lỗi thường gặp: SEAT_TAKEN, SEAT_NOT_FOUND, TOO_MANY_SEATS, TRIP_DEPARTED, TRIP_CANCELLED. Phải nói cho người dùng biết chỗ được giữ đến giờ nào (expires_at).",
+      "requires_user_confirmation": false,
+      "auth": "none",
+      "http": {
+        "method": "POST",
+        "path": "/api/v1/bus/trips/{trip_id}/hold",
+        "in": {
+          "trip_id": "path"
+        }
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "trip_id",
+          "seats"
+        ],
+        "properties": {
+          "trip_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "seats": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^([AB][0-9]{2}|[0-9]{2})$",
+              "description": "Mã chỗ: A01–A20 (tầng dưới), B01–B20 (tầng trên) hoặc 01–45 (ghế ngồi)."
+            },
+            "examples": [
+              [
+                "A05",
+                "A06"
+              ]
+            ]
+          },
+          "hold_token": {
+            "type": "string",
+            "description": "Token của lần giữ trước, nếu muốn đổi chỗ thay vì giữ thêm."
+          }
+        },
+        "additionalProperties": false
+      },
+      "examples": [
+        {
+          "trip_id": "tr-rt-sg-dalat-20261205-0600",
+          "seats": [
+            "A05",
+            "A06"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "release_hold",
+      "description": "Nhả chỗ đang giữ khi người dùng đổi ý hoặc không đặt nữa. Không cần gọi nếu hết hạn tự nhả hoặc đã tạo đơn thành công.",
+      "requires_user_confirmation": false,
+      "auth": "none",
+      "http": {
+        "method": "DELETE",
+        "path": "/api/v1/bus/trips/{trip_id}/hold/{hold_token}",
+        "in": {
+          "trip_id": "path",
+          "hold_token": "path"
+        }
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "trip_id",
+          "hold_token"
+        ],
+        "properties": {
+          "trip_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "hold_token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_quote",
+      "description": "Báo giá đầy đủ cho các chỗ đã chọn: từng dòng giá chỗ, subtotal, transfer_fee (trung chuyển), discount (mã giảm), points_discount (điểm), total, points_earn, promotion. Chỉ đọc total cho người dùng khi ready_to_checkout = true. Nếu issues[] có severity ERROR thì hỏi thêm hoặc sửa theo mã lỗi; severity WARN chỉ cảnh báo, không chặn. Tiền chỉ tính ở backend, adapter không tự cộng trừ.",
+      "requires_user_confirmation": false,
+      "auth": "optional_bearer_customer",
+      "auth_note": "Gửi Bearer nếu có để tính đúng hạng thành viên, điểm và mã giới hạn theo người dùng (NEWUSER, GOLDONLY, points_to_use cần đăng nhập).",
+      "http": {
+        "method": "POST",
+        "path": "/api/v1/bus/quote"
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "trip_id",
+          "seats"
+        ],
+        "properties": {
+          "trip_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "seats": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^([AB][0-9]{2}|[0-9]{2})$"
+            },
+            "examples": [
+              [
+                "A05",
+                "A06"
+              ]
+            ]
+          },
+          "pickup_station_id": {
+            "type": "string",
+            "description": "Id điểm đón từ pickup_points.",
+            "examples": [
+              "st-sg-mien-dong"
+            ]
+          },
+          "dropoff_station_id": {
+            "type": "string",
+            "description": "Id điểm trả từ dropoff_points."
+          },
+          "promo_code": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]{3,20}$",
+            "description": "Mã giảm giá. Hợp lệ thì có promotion và discount > 0; không hợp lệ thì có issues[] mã PROMO_*.",
+            "examples": [
+              "FUTA10"
+            ]
+          },
+          "points_to_use": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Số điểm muốn dùng. 1 điểm = 1đ, tối đa 50% giá trị đơn, cần đăng nhập."
+          },
+          "transfer_request": {
+            "type": "object",
+            "description": "Xe trung chuyển đón tại địa chỉ. Chỉ tuyến có supports_transfer mới nhận.",
+            "required": [
+              "address"
+            ],
+            "properties": {
+              "address": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300,
+                "examples": [
+                  "12 Lê Lợi, Quận 1"
+                ]
+              },
+              "latitude": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              }
+            },
+            "additionalProperties": false
+          },
+          "round_trip": {
+            "type": "object",
+            "description": "Chiều về nếu khứ hồi (cần cho ROUNDTRIP).",
+            "required": [
+              "trip_id",
+              "seats"
+            ],
+            "properties": {
+              "trip_id": {
+                "type": "string"
+              },
+              "seats": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 5,
+                "items": {
+                  "type": "string",
+                  "pattern": "^([AB][0-9]{2}|[0-9]{2})$"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "examples": [
+        {
+          "trip_id": "tr-rt-sg-dalat-20261205-0600",
+          "seats": [
+            "A05",
+            "A06"
+          ],
+          "pickup_station_id": "st-sg-mien-dong",
+          "dropoff_station_id": "st-dl-da-lat",
+          "promo_code": "FUTA10"
+        }
+      ]
+    },
+    {
+      "name": "suggest_promotions",
+      "description": "Gợi ý mã giảm cho đơn đang cân nhắc: mã dùng được ngay (usable) và mã sắp đủ điều kiện kèm \"thêm bao nhiêu nữa thì giảm nhiều hơn\" (upsell). Dùng để nói: \"Đang giảm 58.000đ, thêm 1 ghế nữa được giảm 100.000đ.\" Dùng Bearer nếu có để lọc theo hạng và đơn đầu tiên.",
+      "requires_user_confirmation": false,
+      "auth": "optional_bearer_customer",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/bus/promo-suggestions",
+        "in": "query"
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "trip_id",
+          "seats",
+          "total"
+        ],
+        "properties": {
+          "trip_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "seats": {
+            "type": "string",
+            "description": "Mã chỗ phân tách bằng dấu phẩy.",
+            "examples": [
+              "A05,A06"
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Tạm tính hiện tại (subtotal từ get_quote).",
+            "examples": [
+              580000
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_booking",
+      "description": "Tạo đơn đặt vé (trạng thái PENDING_PAYMENT, chưa thu tiền). Chỉ gọi sau khi người dùng đã xem và đồng ý chuyến, chỗ, điểm lên/xuống, hành khách, mã giảm, điểm dùng và tổng tiền. expected_total phải bằng đúng total vừa đọc cho người dùng; lệch thì nhận 409 PRICE_CHANGED kèm giá mới, phải xác nhận lại. Đơn chưa trả tiền sau 15 phút tự hủy. Trả mã đơn dạng ddMMyy-XXXNNNN, checkout_url và allowed_actions. Mỗi chỗ cần một hành khách.",
+      "requires_user_confirmation": true,
+      "confirmation_summary": "Chuyến (tuyến, ngày giờ), danh sách chỗ, điểm lên và điểm xuống, tên từng hành khách, người liên hệ, mã giảm và số tiền giảm, số điểm dùng, phí trung chuyển (nếu có), TỔNG TIỀN phải trả và hạn thanh toán 15 phút.",
+      "auth": "bearer_customer_or_contact",
+      "auth_note": "Cần đăng nhập, hoặc gửi đủ contact (tên, số điện thoại). Dùng điểm bắt buộc đăng nhập.",
+      "http": {
+        "method": "POST",
+        "path": "/api/v1/bookings"
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "trip_id",
+          "seats",
+          "pickup_station_id",
+          "dropoff_station_id",
+          "passengers",
+          "contact",
+          "expected_total"
+        ],
+        "properties": {
+          "trip_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "hold_token": {
+            "type": "string",
+            "description": "Token từ hold_seats. Nên gửi để đảm bảo chỗ vẫn còn giữ; hết hạn thì nhận HOLD_EXPIRED."
+          },
+          "seats": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^([AB][0-9]{2}|[0-9]{2})$"
+            },
+            "examples": [
+              [
+                "A05",
+                "A06"
+              ]
+            ]
+          },
+          "pickup_station_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dropoff_station_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passengers": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "required": [
+                "seat",
+                "name",
+                "phone"
+              ],
+              "properties": {
+                "seat": {
+                  "type": "string",
+                  "pattern": "^([AB][0-9]{2}|[0-9]{2})$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120,
+                  "examples": [
+                    "Nguyễn Minh Anh"
+                  ]
+                },
+                "phone": {
+                  "type": "string",
+                  "pattern": "^[0-9+ -]{8,25}$",
+                  "examples": [
+                    "0900000301"
+                  ]
+                },
+                "id_number": {
+                  "type": "string",
+                  "maxLength": 20,
+                  "description": "CCCD/CMND, có thể để trống."
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "contact": {
+            "type": "object",
+            "required": [
+              "name",
+              "phone"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "phone": {
+                "type": "string",
+                "pattern": "^[0-9+ -]{8,25}$"
+              },
+              "email": {
+                "type": "string",
+                "format": "email",
+                "maxLength": 160
+              }
+            },
+            "additionalProperties": false
+          },
+          "promo_code": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]{3,20}$"
+          },
+          "points_to_use": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "transfer_request": {
+            "type": "object",
+            "required": [
+              "address"
+            ],
+            "properties": {
+              "address": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "latitude": {
+                "type": "number"
+              },
+              "longitude": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          },
+          "expected_total": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Đúng bằng total vừa đọc từ get_quote và đã nói với người dùng.",
+            "examples": [
+              517000
+            ]
+          },
+          "round_trip": {
+            "type": "object",
+            "description": "Chiều về. Cùng dạng với phần đi (trip_id, seats, pickup_station_id, dropoff_station_id, passengers).",
+            "required": [
+              "trip_id",
+              "seats"
+            ],
+            "properties": {
+              "trip_id": {
+                "type": "string"
+              },
+              "seats": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 5,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "pickup_station_id": {
+                "type": "string"
+              },
+              "dropoff_station_id": {
+                "type": "string"
+              },
+              "passengers": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "examples": [
+        {
+          "trip_id": "tr-rt-sg-dalat-20261205-0600",
+          "hold_token": "hold-9f3c2a",
+          "seats": [
+            "A05",
+            "A06"
+          ],
+          "pickup_station_id": "st-sg-mien-dong",
+          "dropoff_station_id": "st-dl-da-lat",
+          "passengers": [
+            {
+              "seat": "A05",
+              "name": "Nguyễn Minh Anh",
+              "phone": "0900000301"
+            },
+            {
+              "seat": "A06",
+              "name": "Nguyễn Gia Hân",
+              "phone": "0900000301"
+            }
+          ],
+          "contact": {
+            "name": "Nguyễn Minh Anh",
+            "phone": "0900000301",
+            "email": "minhanh@example.com"
+          },
+          "promo_code": "FUTA10",
+          "expected_total": 517000
+        }
+      ]
+    },
+    {
+      "name": "pay_booking",
+      "description": "Lấy trang thanh toán (cổng ví giả lập kiểu MoMo) cho đơn PENDING_PAYMENT: đọc payment từ payment_id (đoạn cuối của checkout_url, ví dụ pay-...), trả lại trạng thái và đường dẫn thanh toán. Tool KHÔNG tự trừ tiền và KHÔNG chọn kết quả: MiMi chỉ đưa link cho người dùng, người dùng tự bấm Thành công/Thất bại/Hủy trên trang đó. Sau đó chờ webhook booking.paid hoặc đọc lại get_booking; chỉ báo \"đặt vé thành công\" khi payment_status = SUCCESS.",
+      "requires_user_confirmation": true,
+      "confirmation_summary": "Mã đơn, tuyến và giờ đi, SỐ TIỀN phải thanh toán (total của đơn) và hạn thanh toán (expires_at).",
+      "auth": "none",
+      "auth_note": "payment_id khó đoán và chỉ có trong response tạo đơn. Gửi Bearer nếu có.",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/payments/{payment_id}",
+        "in": {
+          "payment_id": "path"
+        }
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "payment_id"
+        ],
+        "properties": {
+          "payment_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Lấy từ checkout_url của create_booking: /thanh-toan/<payment_id>.",
+            "examples": [
+              "pay-4b7e91"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_booking",
+      "description": "Đọc đơn của người dùng đang đăng nhập theo mã đơn: status, payment_status, allowed_actions (chỉ đề xuất hành động có trong danh sách), chuyến, chỗ, điểm đón/trả, vé và qr_token. Dùng để biết đã thanh toán chưa và để tính số tiền hoàn trước khi hủy (đọc trip.depart_at và total).",
+      "requires_user_confirmation": false,
+      "auth": "bearer_customer",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/me/bookings/{code}",
+        "in": {
+          "code": "path"
+        }
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}-[A-Za-z]{3}[0-9]{4}$",
+            "description": "Mã đơn ddMMyy-XXXNNNN.",
+            "examples": [
+              "011226-ABC1234"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "lookup_booking_by_code",
+      "description": "Tra vé bằng mã đơn và số điện thoại, KHÔNG cần đăng nhập. Dùng khi người dùng đọc mã vé nhưng chưa đăng nhập. Sai số điện thoại hoặc sai mã thì không lộ thông tin đơn.",
+      "requires_user_confirmation": false,
+      "auth": "none",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/bookings/{code}",
+        "in": {
+          "code": "path",
+          "phone": "query"
+        }
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "code",
+          "phone"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}-[A-Za-z]{3}[0-9]{4}$",
+            "examples": [
+              "011226-ABC1234"
+            ]
+          },
+          "phone": {
+            "type": "string",
+            "pattern": "^[0-9+ -]{8,25}$",
+            "description": "Số điện thoại đặt vé.",
+            "examples": [
+              "0900000301"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cancel_booking",
+      "description": "Hủy vé. CHỈ gọi sau khi đã nói số tiền hoàn cho người dùng và họ đồng ý. Phải kiểm tra allowed_actions có CANCEL. Tỷ lệ hoàn theo thời gian còn lại đến giờ xuất bến: trên 24 giờ hoàn 90%, 12–24 giờ hoàn 70%, dưới 12 giờ không hoàn. Đơn chưa trả tiền hủy không mất phí. Trả refund_amount, refund_rate, payment_status (REFUND_PENDING khi có hoàn tiền).",
+      "requires_user_confirmation": true,
+      "confirmation_summary": "Mã đơn sẽ hủy, tuyến và giờ đi, tỷ lệ hoàn (90% / 70% / 0%) và SỐ TIỀN được hoàn dự kiến, nhấn mạnh việc hủy không thể hoàn tác.",
+      "auth": "bearer_customer",
+      "http": {
+        "method": "POST",
+        "path": "/api/v1/me/bookings/{code}/cancel",
+        "in": {
+          "code": "path"
+        }
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}-[A-Za-z]{3}[0-9]{4}$",
+            "examples": [
+              "011226-ABC1234"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "change_booking",
+      "description": "Đổi sang chuyến khác CÙNG TUYẾN. Chỉ khi còn trên 24 giờ trước giờ xuất bến; phí đổi 20% giá vé. Lỗi: CHANGE_TOO_LATE, CHANGE_DIFFERENT_ROUTE, SEAT_TAKEN. Phải nói phí đổi và chuyến mới cho người dùng trước khi gọi.",
+      "requires_user_confirmation": true,
+      "confirmation_summary": "Mã đơn, chuyến cũ -> chuyến mới (ngày giờ), chỗ mới, phí đổi 20% giá vé và tiền chênh lệch (nếu có).",
+      "auth": "bearer_customer",
+      "http": {
+        "method": "POST",
+        "path": "/api/v1/me/bookings/{code}/change",
+        "in": {
+          "code": "path"
+        }
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "code",
+          "trip_id",
+          "seats"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}-[A-Za-z]{3}[0-9]{4}$"
+          },
+          "trip_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Chuyến mới, cùng tuyến."
+          },
+          "seats": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^([AB][0-9]{2}|[0-9]{2})$"
+            },
+            "description": "Chỗ mới, số lượng bằng số chỗ của đơn."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "track_trip",
+      "description": "Theo dõi xe: status, vị trí xe (bus_position), đường đi (route_polyline), progress_percent, eta_minutes, next_stop và các mốc steps. Dùng để trả lời \"xe tới đâu rồi?\". Lấy trip_id từ trip.id của đơn.",
+      "requires_user_confirmation": false,
+      "auth": "none",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/bus/trips/{trip_id}/track",
+        "in": {
+          "trip_id": "path"
+        }
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "trip_id"
+        ],
+        "properties": {
+          "trip_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_my_bookings",
+      "description": "Danh sách vé của người dùng đang đăng nhập, mới nhất trước, có phân trang và lọc theo trạng thái. Dùng cho \"vé sắp tới của tôi\" hoặc \"đặt lại chuyến lần trước\".",
+      "requires_user_confirmation": false,
+      "auth": "bearer_customer",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/me/bookings",
+        "in": "query"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING_PAYMENT",
+              "CONFIRMED",
+              "CHECKED_IN",
+              "BOARDED",
+              "COMPLETED",
+              "CANCELLED",
+              "EXPIRED"
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_recent_searches",
+      "description": "5 lần tìm chuyến gần nhất của người dùng (origin, dest, date). Dùng để hỏi \"Bạn muốn đi lại TP.HCM - Đà Lạt như lần trước không?\".",
+      "requires_user_confirmation": false,
+      "auth": "bearer_customer",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/me/recent-searches"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_saved_passengers",
+      "description": "Danh sách người đi hay dùng của người dùng (tên, số điện thoại, giấy tờ). Dùng để điền nhanh hành khách; vẫn phải đọc lại cho người dùng xác nhận.",
+      "requires_user_confirmation": false,
+      "auth": "bearer_customer",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/me/passengers"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_notifications",
+      "description": "Thông báo của người dùng (đặt vé xong, thanh toán xong, sắp tới giờ xuất bến, xe đã xuất bến, chuyến bị hủy, hoàn tiền...). Dùng khi không chắc đã nhận đủ webhook. Truyền unread=true để chỉ lấy thông báo chưa đọc. Đánh dấu đã đọc bằng POST /api/v1/me/notifications/{id}/read hoặc /read-all (adapter gọi trực tiếp, không phải tool Agent).",
+      "requires_user_confirmation": false,
+      "auth": "bearer_customer",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/me/notifications",
+        "in": "query"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "unread": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_ticket",
+      "description": "Vé điện tử của đơn đã thanh toán: mã đơn, chỗ, hành khách, điểm lên, giờ và mã QR (qr_token). Chỉ đọc; chỉ có khi đơn CONFIRMED trở đi.",
+      "requires_user_confirmation": false,
+      "auth": "bearer_customer",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/me/bookings/{code}/ticket",
+        "in": {
+          "code": "path"
+        }
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}-[A-Za-z]{3}[0-9]{4}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_promotions",
+      "description": "Danh sách mã giảm giá của sandbox kèm điều kiện và trạng thái (ACTIVE, UPCOMING, EXPIRED, EXHAUSTED). Chỉ đề xuất mã ACTIVE; mã khác dùng để nói rõ vì sao không áp được.",
+      "requires_user_confirmation": false,
+      "auth": "none",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/bus/promotions"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_stations",
+      "description": "Tra bến xe, văn phòng, trạm trung chuyển theo thành phố, loại hoặc từ khóa (không dấu). Dùng khi người dùng nhắc tên một bến (\"Miền Đông\") và cần id để chọn điểm đón.",
+      "requires_user_confirmation": false,
+      "auth": "none",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/bus/stations",
+        "in": "query"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "BUS_STATION",
+              "OFFICE",
+              "TRANSFER"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "maxLength": 160
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_operator",
+      "description": "Thông tin nhà xe: tên, logo, điểm đánh giá, số lượt, dải ảnh, hướng dẫn lên xe (boarding_guide), chính sách hủy (cancel_policy) và hotline. Dùng khi khách hỏi \"nhà xe nào\", \"xe có wifi không\", \"hủy vé thế nào\". Hiện sandbox chỉ có một nhà xe là op-futa (Phương Trang).",
+      "requires_user_confirmation": false,
+      "auth": "none",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/bus/operators/{id}"
+      },
+      "parameters": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "examples": [
+              "op-futa"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "examples": [
+        {
+          "id": "op-futa"
+        }
+      ]
+    },
+    {
+      "name": "list_amenities",
+      "description": "Bảng tra tiện nghi: đổi mã trần trong bus_type.amenities (wifi, curtain, tv, ...) thành tên tiếng Việt để đọc cho khách, kèm tên icon. Gọi một lần rồi nhớ lại.",
+      "requires_user_confirmation": false,
+      "auth": "none",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/bus/amenities"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "examples": [
+        {}
+      ]
+    },
+    {
+      "name": "list_cities",
+      "description": "Danh sách thành phố có bến, kèm số bến mỗi nơi. Dùng để khớp tên khách nói với tên mà search_trips nhận, và để gợi ý khi khách nói tên không rõ.",
+      "requires_user_confirmation": false,
+      "auth": "none",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/bus/cities"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "examples": [
+        {}
+      ]
+    },
+    {
+      "name": "get_loyalty",
+      "description": "Hạng thành viên, điểm hiện có, điểm tích lũy, hạng kế tiếp và lịch sử điểm. Dùng khi khách hỏi \"tôi có bao nhiêu điểm\" hoặc trước khi dùng điểm giảm tiền. 1 điểm = 1đ, dùng tối đa 50% giá trị đơn.",
+      "requires_user_confirmation": false,
+      "auth": "bearer_customer",
+      "http": {
+        "method": "GET",
+        "path": "/api/v1/me/loyalty"
+      },
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "examples": [
+        {}
+      ]
+    }
+  ],
+  "inbound_webhook": {
+    "description": "Sandbox gọi ra adapter của MiMi để MiMi chủ động nhắn người dùng. Không phải tool: adapter phải mở endpoint nhận. Admin đăng ký URL qua POST /api/v1/admin/webhooks. Bí mật ký lấy từ SANDBOX_WEBHOOK_SECRET.",
+    "method": "POST",
+    "signature": "Header X-Futa-Signature = HMAC-SHA256(raw body, secret). Adapter tính lại trên đúng chuỗi byte body nhận được và so sánh hằng thời gian; sai thì trả 401 và bỏ qua. Định dạng chữ ký (hex thường hay có tiền tố sha256=) được ghi ở docs/mimi-integration.md; adapter nên chấp nhận cả hai.",
+    "headers": [
+      "X-Futa-Signature",
+      "Content-Type: application/json"
+    ],
+    "body": {
+      "event": "string",
+      "booking_code": "string ddMMyy-XXXNNNN",
+      "status": "BookingStatus",
+      "payment_status": "PaymentStatus",
+      "trip": {
+        "id": "string",
+        "depart_at": "ISO-8601 UTC"
+      },
+      "occurred_at": "ISO-8601 UTC"
+    },
+    "events": [
+      "booking.created",
+      "booking.paid",
+      "booking.cancelled",
+      "booking.status_changed",
+      "trip.departed",
+      "trip.arrived",
+      "trip.cancelled",
+      "refund.completed"
+    ],
+    "delivery": "Trả 2xx để xác nhận. Lỗi hoặc timeout thì sandbox thử lại 3 lần. Có thể nhận trùng; nên dedupe theo (booking_code, event, occurred_at). Mọi lần đẩy được lưu ở bảng webhook_delivery. Trạng thái đơn luôn lấy lại từ get_booking, không tin riêng webhook."
+  },
+  "not_exposed_to_agent": [
+    {
+      "path": "/api/v1/payments/{paymentId}/simulate",
+      "reason": "Mô phỏng kết quả thanh toán là bước người dùng tự chọn trên cổng ví giả lập; không để LLM tự báo thanh toán thành công."
+    },
+    {
+      "path": "/api/v1/admin/*",
+      "reason": "Chỉ dùng cho quản trị sandbox với X-Admin-Key hoặc token ADMIN. Gồm cả /admin/reset và /admin/webhooks."
+    },
+    {
+      "path": "/api/v1/staff/*",
+      "reason": "Dành cho phòng vé (STAFF): soát vé, bán vé tại quầy, chặn chỗ."
+    },
+    {
+      "path": "/api/v1/driver/*",
+      "reason": "Dành cho tài xế (DRIVER): điểm danh khách, đổi trạng thái chuyến, gửi vị trí xe."
+    },
+    {
+      "path": "/api/v1/payments/webhooks",
+      "reason": "Webhook thanh toán đi vào sandbox, có chữ ký HMAC; không phải việc của Agent."
+    }
+  ]
+}
