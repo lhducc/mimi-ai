@@ -8,7 +8,18 @@ Thư mục này chứa bản dump SQL đầy đủ (schema + data) của 3 datab
 | **LOTTE** | `lotte` | `lotte.sql` | 43 rạp, 69 phim, 129 phòng, 11.481 ghế, 18.469 suất chiếu, 3.653 đơn |
 | **CINESTAR** | `cinema` | `cinestar_cinema.sql` | 18 rạp, 106 phim, 57 phòng, 6.249 ghế, 6.842 suất chiếu, 2.359 đơn |
 
-## Khôi phục nhanh (1 lệnh)
+## Tự động import khi bấm Run project (mặc định)
+
+Chỉ cần `git pull` và bấm **Run** `CgvApplication`, `LotteApplication`, hoặc `CinestarApplication` (trong IntelliJ / VS Code hoặc `mvn spring-boot:run`):
+
+1. Nếu database (`lumio`, `lotte`, `cinema`) chưa tồn tại trên PostgreSQL local (`localhost:5432`, `postgres`/`root`), ứng dụng sẽ **tự động `CREATE DATABASE`**.
+2. Nếu database chưa có dữ liệu, `SqlDumpAutoImporter` sẽ **tự động import file `.sql` tương ứng** qua JDBC (`CopyManager`, không cần cài `psql` vào `PATH`).
+3. Flyway tự động chạy tiếp các migration mới nhất (`V20`–`V22`).
+4. Từ lần chạy thứ 2 trở đi, thấy DB đã có dữ liệu sẽ bỏ qua trong ~30ms.
+
+*(Để tắt tự động import nếu muốn: thêm `app.auto-import-sql=false`.)*
+
+## Khôi phục thủ công (tùy chọn)
 
 ### Windows (PowerShell)
 ```powershell
