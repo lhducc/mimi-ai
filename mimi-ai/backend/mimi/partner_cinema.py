@@ -1,0 +1,202 @@
+"""Live read-only adapter to local partner cinema backends (Cinestar, CGV, Lotte).
+
+Falls back cleanly when partner backends are offline or when running under pytest.
+"""
+from datetime import datetime, timedelta, timezone
+import json
+import os
+import re
+import time
+import urllib.request
+
+VIETNAM = timezone(timedelta(hours=7))
+PARTNER_PORTS = {
+    'cinestar': ('Cinestar', 8088),
+    'cgv': ('CGV', 8089),
+    'lotte': ('Lotte Cinema', 8091),
+}
+PARTNER_ID_RE = re.compile(r'^(cinestar|cgv|lotte):(\d+)$')
+
+_CACHE: dict[str, tuple[float, object]] = {}
+_TTL_SECONDS = 60.0
+
+
+def live_enabled() -> bool:
+    if os.environ.get('MIMI_LIVE_PARTNER_CINEMA') == '0':
+        return False
+    if os.environ.get('PYTEST_CURRENT_TEST') and os.environ.get('MIMI_LIVE_PARTNER_CINEMA') != '1':
+        return False
+    return True
+
+
+def parse_partner_id(value: str | None) -> tuple[str, int] | None:
+    if not value:
+        return None
+    m = PARTNER_ID_RE.match(value.strip())
+    if not m:
+        return None
+    return m.group(1), int(m.group(2))
+
+
+def _fetch_json(key: str, url: str, ttl: float = _TTL_SECONDS):
+    if not live_enabled():
+        return None
+    now = time.monotonic()
+    cached = _CACHE.get(key)
+    if cached and cached[0] > now:
+        return cached[1]
+    try:
+        req = urllib.request.Request(url, headers={'Accept': 'application/json'})
+        with urllib.request.urlopen(req, timeout=1.5) as resp:
+            if resp.status != 200:
+                return None
+            data = json.loads(resp.read().decode('utf-8'))
+            _CACHE[key] = (now + ttl, data)
+            return data
+    except Exception:
+        _CACHE[key] = (now + 10.0, None)
+        return None
+
+
+def _vn_date_time(iso: str) -> tuple[str, str]:
+    try:
+        dt = datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(VIETNAM)
+        return dt.date().isoformat(), dt.strftime('%H:%M')
+    except Exception:
+        return '', ''
+
+
+def live_cinemas(partner: str | None = None) -> list[dict]:
+    slugs = [partner] if partner in PARTNER_PORTS else list(PARTNER_PORTS)
+    items: list[dict] = []
+    for slug in slugs:
+        chain, port = PARTNER_PORTS[slug]
+        raw = _fetch_json(f'cinemas:{slug}', f'http://127.0.0.1:{port}/api/cinemas')
+        if not isinstance(raw, list):
+            continue
+        for c in raw:
+            if c.get('active') is False:
+                continue
+            items.append({
+                'id': f'{slug}:{c["id"]}',
+                'rawId': c['id'],
+                'partner': slug,
+                'chain': chain,
+                'name': c.get('name', '').strip(),
+                'city': (c.get('city') or 'TP. Hồ Chí Minh').strip(),
+                'address': (c.get('address') or '').strip(),
+            })
+    return items
+
+
+def live_movies(partner: str | None = None) -> list[dict]:
+    slugs = [partner] if partner in PARTNER_PORTS else list(PARTNER_PORTS)
+    items: list[dict] = []
+    for slug in slugs:
+        chain, port = PARTNER_PORTS[slug]
+        raw = _fetch_json(f'movies:{slug}', f'http://127.0.0.1:{port}/api/movies')
+        if not isinstance(raw, list):
+            continue
+        for m in raw:
+            status = m.get('status') or 'NOW_SHOWING'
+            if status == 'ARCHIVED':
+                continue
+            items.append({
+                'id': f'{slug}:{m["id"]}',
+                'rawId': m['id'],
+                'partner': slug,
+                'chain': chain,
+                'title': m.get('title', '').strip(),
+                'age': m.get('ageRating') or 'P',
+                'duration': m.get('durationMinutes') or 110,
+                'genre': m.get('genres') or 'Điện ảnh',
+                'status': status,
+            })
+    return items
+
+
+def live_showtimes(partner: str, cinema_raw_id: int, movie_raw_id: int | None = None) -> list[dict]:
+    if partner not in PARTNER_PORTS:
+        return []
+    _, port = PARTNER_PORTS[partner]
+    raw = _fetch_json(
+        f'showtimes:{partner}:{cinema_raw_id}',
+        f'http://127.0.0.1:{port}/api/showtimes?cinemaId={cinema_raw_id}',
+        ttl=30.0,
+    )
+    if not isinstance(raw, list):
+        return []
+    now_utc = datetime.now(timezone.utc)
+    result: list[dict] = []
+    for st in raw:
+        if movie_raw_id is not None and st.get('movieId') != movie_raw_id:
+            continue
+        starts_at = st.get('startsAt') or ''
+        date_str, time_str = _vn_date_time(starts_at)
+        if not date_str or not time_str:
+            continue
+        try:
+            started = datetime.fromisoformat(starts_at.replace('Z', '+00:00')) <= now_utc
+        except Exception:
+            started = False
+        cap = int(st.get('capacity') or 0)
+        taken = int(st.get('booked') or 0) + int(st.get('held') or 0)
+        sold_out = (st.get('published') is False) or started or (cap > 0 and taken >= cap)
+        result.append({
+            'id': f'{partner}:{st["id"]}',
+            'rawId': st['id'],
+            'partner': partner,
+            'movieId': f'{partner}:{st.get("movieId")}',
+            'movieRawId': st.get('movieId'),
+            'date': date_str,
+            'time': time_str,
+            'format': st.get('hallType') or '2D',
+            'room': st.get('hallName') or 'Phòng chiếu',
+            'available': max(0, cap - taken),
+            'soldOut': sold_out,
+            'minPrice': st.get('minPrice') or 75000,
+        })
+    result.sort(key=lambda s: (s['date'], s['time']))
+    return result
+
+
+def live_seats(partner: str, showtime_raw_id: int) -> list[dict]:
+    if partner not in PARTNER_PORTS:
+        return []
+    _, port = PARTNER_PORTS[partner]
+    raw = _fetch_json(
+        f'seats:{partner}:{showtime_raw_id}',
+        f'http://127.0.0.1:{port}/api/showtimes/{showtime_raw_id}/seats',
+        ttl=10.0,
+    )
+    if not isinstance(raw, dict) or not isinstance(raw.get('seats'), list):
+        return []
+    seats: list[dict] = []
+    for s in raw['seats']:
+        seats.append({
+            'id': f'{s["row"]}{s["number"]}',
+            'row': s['row'],
+            'number': int(s['number']),
+            'kind': (s.get('type') or 'STANDARD').lower(),
+            'occupied': (s.get('state') or 'AVAILABLE').upper() != 'AVAILABLE',
+            'price': int(s.get('price') or 75000),
+        })
+    return seats
+
+
+def live_cinema_summary(active_partner: str | None = None) -> dict | None:
+    cinemas = live_cinemas(active_partner)
+    movies = [m for m in live_movies(active_partner) if m['status'] == 'NOW_SHOWING']
+    if not cinemas and not movies:
+        return None
+    # Keep prompt/catalog compact by picking up to 30 cinemas (prioritizing active partner / HCM) and 40 movies.
+    hcm = [c for c in cinemas if 'hồ chí minh' in c['city'].lower() or 'hcm' in c['name'].lower()]
+    others = [c for c in cinemas if c not in hcm]
+    selected_cinemas = (hcm + others)[:30]
+    return {
+        'chains': ['Cinestar', 'CGV', 'Lotte Cinema'],
+        'theaters': [c['name'] for c in selected_cinemas],
+        'totalTheaters': len(cinemas),
+        'movies': [{'id': m['id'], 'title': m['title'], 'chain': m['chain']} for m in movies[:40]],
+        'totalMovies': len(movies),
+    }

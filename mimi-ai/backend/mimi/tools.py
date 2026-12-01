@@ -5,6 +5,14 @@ from pydantic import BaseModel, ConfigDict, Field
 from .business.sandbox import Sandbox
 from .business.entities import BusinessError
 from .catalog_entities import resolve_entity
+from .partner_cinema import (
+    live_cinema_summary,
+    live_cinemas,
+    live_movies,
+    live_seats,
+    live_showtimes,
+    parse_partner_id,
+)
 
 PARTNER = Sandbox()
 # Catalog ownership stays with the partner adapter, also used by business quotes.
@@ -63,7 +71,54 @@ TOOL_SCHEMAS = [{'type': 'function', 'function': {
 }} for name, model in MODELS.items()]
 
 
+def _find_live_cinema_and_movie(movie_id: str, theater: str):
+    cinemas = live_cinemas()
+    if not cinemas:
+        return None, None
+    cinema = next((c for c in cinemas if c['id'] == theater or c['name'] == theater), None)
+    if cinema is None:
+        try:
+            matched_name = resolve_entity(theater, [c['name'] for c in cinemas], 'theater')
+            cinema = next((c for c in cinemas if c['name'] == matched_name), None)
+        except Exception:
+            cinema = None
+    if cinema is None:
+        return None, None
+    movies = live_movies(cinema['partner'])
+    parsed_movie = parse_partner_id(movie_id)
+    movie = None
+    if parsed_movie and parsed_movie[0] == cinema['partner']:
+        movie = next((m for m in movies if m['rawId'] == parsed_movie[1]), None)
+    if movie is None:
+        movie = next((m for m in movies if m['id'] == movie_id), None)
+    if movie is None and movies:
+        try:
+            title = resolve_entity(movie_id, [m['title'] for m in movies], 'movieId')
+            movie = next((m for m in movies if m['title'] == title), None)
+        except Exception:
+            movie = None
+    return cinema, movie
+
+
 def sessions(movie_id, theater):
+    live_cinema, live_movie = _find_live_cinema_and_movie(movie_id, theater)
+    if live_cinema and live_movie:
+        items = live_showtimes(live_cinema['partner'], live_cinema['rawId'], live_movie['rawId'])
+        return [
+            {
+                'id': st['id'],
+                'rawId': st['rawId'],
+                'partner': st['partner'],
+                'date': st['date'],
+                'time': st['time'],
+                'format': st['format'],
+                'room': st['room'],
+                'available': st['available'],
+                'soldOut': st['soldOut'],
+                'minPrice': st['minPrice'],
+            }
+            for st in items[:25]
+        ]
     theater = resolve_entity(theater, CATALOG['theaters'], 'theater')
     if movie_id not in {m['id'] for m in CATALOG['movies']} or theater not in CATALOG['theaters']:
         raise ValueError('Unknown movie or theater')
@@ -89,6 +144,13 @@ def execute_tool(name: str, raw: str, ui_context=None):
     result, ui = {}, None
     if isinstance(args, CatalogArgs):
         result = PARTNER.read(args.service)
+        if args.service == 'cinema':
+            state = (ui_context or {}).get('state', {}) if (ui_context or {}).get('service') == 'cinema' else {}
+            parsed_branch = parse_partner_id(state.get('branchId'))
+            active_partner = parsed_branch[0] if parsed_branch else None
+            live = live_cinema_summary(active_partner)
+            if live:
+                result = {**result, **live, 'livePartnerCatalog': True}
     elif isinstance(args, CalendarArgs):
         for date in args.dates:
             datetime.strptime(date, '%Y-%m-%d')
@@ -107,17 +169,41 @@ def execute_tool(name: str, raw: str, ui_context=None):
         session = next((s for s in sessions(args.movieId, args.theater) if s['time'] == args.time), None)
         if session is None:
             raise ValueError('Unknown showtime')
-        reserved = set(session['reserved'])
-        candidates = []
-        for index, row in enumerate(CATALOG['seatRows']):
-            for start in range(1, 12 - args.count):
-                seats = [f'{row}{n}' for n in range(start, start + args.count)]
-                if not reserved.intersection(seats):
-                    score = abs(index - 3) * 2 + abs(start + (args.count - 1) / 2 - 5.5)
-                    candidates.append((score, seats))
-        candidates.sort(key=lambda c: c[0])
-        result = {'seats': candidates[0][1] if candidates else [], 'reserved': False,
-                  'unitPrice': CATALOG['seatPrice']}
+        if session.get('partner') and session.get('rawId'):
+            all_seats = live_seats(session['partner'], session['rawId'])
+            by_row: dict[str, list[dict]] = {}
+            for s in all_seats:
+                by_row.setdefault(s['row'], []).append(s)
+            candidates = []
+            rows_sorted = sorted(by_row.keys())
+            mid_row = len(rows_sorted) / 2
+            for r_idx, row in enumerate(rows_sorted):
+                row_seats = sorted(by_row[row], key=lambda x: x['number'])
+                for i in range(0, len(row_seats) - args.count + 1):
+                    chunk = row_seats[i:i + args.count]
+                    if all(not x['occupied'] for x in chunk) and all(
+                        chunk[j + 1]['number'] == chunk[j]['number'] + 1 for j in range(len(chunk) - 1)
+                    ):
+                        score = abs(r_idx - mid_row) * 2 + abs(chunk[0]['number'] - 5)
+                        candidates.append((score, [x['id'] for x in chunk], chunk[0]['price']))
+            candidates.sort(key=lambda c: c[0])
+            result = {
+                'seats': candidates[0][1] if candidates else [],
+                'reserved': False,
+                'unitPrice': candidates[0][2] if candidates else session.get('minPrice', 75000),
+            }
+        else:
+            reserved = set(session['reserved'])
+            candidates = []
+            for index, row in enumerate(CATALOG['seatRows']):
+                for start in range(1, 12 - args.count):
+                    seats = [f'{row}{n}' for n in range(start, start + args.count)]
+                    if not reserved.intersection(seats):
+                        score = abs(index - 3) * 2 + abs(start + (args.count - 1) / 2 - 5.5)
+                        candidates.append((score, seats))
+            candidates.sort(key=lambda c: c[0])
+            result = {'seats': candidates[0][1] if candidates else [], 'reserved': False,
+                      'unitPrice': CATALOG['seatPrice']}
     elif isinstance(args, SessionArgs):
         result = {'sessions': sessions(args.movieId, args.theater)}
     elif isinstance(args, BusArgs):

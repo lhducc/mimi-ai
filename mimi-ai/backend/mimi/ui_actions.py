@@ -1,8 +1,12 @@
 """Catalog-bound UI commands. No transaction, payment or arbitrary DOM access."""
+import re
 from typing import Annotated, Literal
 from pydantic import Field
 from .tools import Arguments, CATALOG
 from .catalog_entities import resolve_entity
+from .partner_cinema import live_cinemas, live_movies, parse_partner_id
+
+TIME_RE = re.compile(r'^\d{2}:\d{2}$')
 
 
 class UpdateUiArgs(Arguments):
@@ -29,13 +33,13 @@ UI_TOOL = {'type': 'function', 'function': {
 }}
 
 
-def validate_action(raw):
+def validate_action(raw, ui_context=None):
     args = UpdateUiArgs.model_validate_json(raw)
     patch = args.model_dump(exclude_none=True)
     service = patch.pop('service')
     allowed = {
         'bus': {'origin', 'destination', 'date', 'count', 'tripId', 'seats', 'step'},
-        'cinema': {'theater', 'movieId', 'time', 'count', 'seats', 'step'},
+        'cinema': {'theater', 'movieId', 'date', 'time', 'count', 'seats', 'step'},
         'highlands': {'productId', 'quantity', 'fulfillment', 'step'},
     }
     if not patch or set(patch) - allowed[service]: raise ValueError('INVALID_UI_FIELDS')
@@ -45,13 +49,35 @@ def validate_action(raw):
     if 'step' in patch and patch['step'] not in steps[service]: raise ValueError('INVALID_UI_STEP')
     for field in ('origin', 'destination'):
         if field in patch: patch[field] = resolve_entity(patch[field], CATALOG['busCities'], field)
-    if 'theater' in patch: patch['theater'] = resolve_entity(patch['theater'], CATALOG['theaters'], 'theater')
+    live_branch_list = live_cinemas() if service == 'cinema' else []
+    ui_state = (ui_context or {}).get('state', {}) if (ui_context or {}).get('service') == 'cinema' else {}
+    if 'theater' in patch:
+        theater_choices = list(dict.fromkeys([
+            *[c['name'] for c in live_branch_list],
+            *[b['name'] for b in ui_state.get('availableBranches', []) if isinstance(b, dict) and b.get('name')],
+            *CATALOG['theaters'],
+        ]))
+        patch['theater'] = resolve_entity(patch['theater'], theater_choices, 'theater')
     if 'movieId' in patch:
-        movies = CATALOG['movies']
+        active_partner = None
+        if 'theater' in patch:
+            matched_c = next((c for c in live_branch_list if c['name'] == patch['theater']), None)
+            active_partner = matched_c['partner'] if matched_c else None
+        if not active_partner:
+            parsed_branch = parse_partner_id(ui_state.get('branchId'))
+            active_partner = parsed_branch[0] if parsed_branch else None
+        live_movie_list = live_movies(active_partner) if live_branch_list else []
+        movies = [*live_movie_list, *CATALOG['movies']]
         if patch['movieId'] not in {m['id'] for m in movies}:
             title = resolve_entity(patch['movieId'], [m['title'] for m in movies], 'movieId')
             patch['movieId'] = next(m['id'] for m in movies if m['title'] == title)
-    if 'time' in patch and patch['time'] not in CATALOG['showtimes']: raise ValueError('UNKNOWN_SHOWTIME')
+    if 'time' in patch:
+        ui_times = {s.get('time') for s in ui_state.get('sessions', []) if isinstance(s, dict) and s.get('time')}
+        if live_branch_list or ui_times:
+            if not TIME_RE.match(patch['time']):
+                raise ValueError('UNKNOWN_SHOWTIME')
+        elif patch['time'] not in CATALOG['showtimes']:
+            raise ValueError('UNKNOWN_SHOWTIME')
     if 'tripId' in patch and patch['tripId'] not in {t['id'] for t in CATALOG['busTrips']}: raise ValueError('UNKNOWN_TRIP')
     if service == 'bus' and patch.get('count', 1) > 4: raise ValueError('INVALID_PASSENGER_COUNT')
     if 'productId' in patch:
