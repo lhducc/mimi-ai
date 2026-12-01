@@ -7,8 +7,11 @@ test('service roadmap keeps unavailable services inert and priority entries trut
   await page.goto('/#home')
   const directory = page.getByRole('region', { name: 'Dịch vụ MiMi' })
   await expect(directory.getByRole('listitem')).toHaveCount(14)
-  await expect(directory.getByText('Đang phát triển', { exact: true })).toHaveCount(10)
+  await expect(directory.getByText('Sắp ra mắt', { exact: true })).toHaveCount(11)
   await expect(directory.getByRole('button')).toHaveCount(4)
+  await expect(
+    directory.getByRole('button', { name: 'Jollibee Vietnam', exact: true }),
+  ).toHaveAccessibleDescription('Sắp ra mắt')
   await directory.getByRole('button', { name: 'Vé xe khách', exact: true }).click()
   await expect(page).toHaveURL(/#bus$/)
   await expect(page.getByRole('button', { name: 'Tìm chuyến', exact: true })).toBeVisible()

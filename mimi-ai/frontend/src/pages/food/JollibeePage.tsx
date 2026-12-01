@@ -15,7 +15,7 @@ export function JollibeePage() {
       </div>
       <section className={`glass ${styles.developing}`} aria-labelledby="jollibee-status">
         <ProductArt kind="jollibee" className={styles.logo} />
-        <span className={styles.badge}>Đang phát triển</span>
+        <span className={styles.badge}>Sắp ra mắt</span>
         <h2 id="jollibee-status">Chưa hỗ trợ đặt món</h2>
         <p>Chờ MiMi thêm chút nha, mình uống cà phê hay xem phim trước nhé?</p>
         <div className={styles.actions}>

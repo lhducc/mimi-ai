@@ -28,7 +28,7 @@ export function PersonalAssistant(props: Props) {
   const input = useRef<HTMLInputElement>(null)
   const tasksRef = useRef<HTMLDetailsElement>(null)
   const [text, setText] = useState('')
-  const { ai, reply, onReply: setReply } = props
+  const { ai, reply } = props
   const [adding, setAdding] = useState(false)
   const [tasksVisible, setTasksVisible] = useState(false)
   const [reminderText, setReminderText] = useState('')
@@ -63,13 +63,12 @@ export function PersonalAssistant(props: Props) {
       if (ai.send(raw)) setText('')
       return
     }
-    ai.cancel()
     if (result.kind === 'service') {
+      ai.cancel()
       props.onService(result.service, raw)
       return
     }
-    setReply(result.text)
-    props.onExchange(raw, result.text)
+    ai.replyLocally(raw, result.text)
     setText('')
     if (result.addReminder) {
       setReminderText(raw.replace(/^.*?nhắc(?:\s+tôi)?\s*/i, ''))
@@ -95,8 +94,9 @@ export function PersonalAssistant(props: Props) {
     setReminderText('')
     setAt('')
     setError('')
-    setReply(
-      'Đã lưu việc cần nhớ trên thiết bị. MiMi chưa gửi thông báo nền trong bản demo này nhé.',
+    ai.replyLocally(
+      reminderText.trim(),
+      'Đã lưu việc cần nhớ. Thông báo nền chưa được bật.',
     )
   }
   function close() {
@@ -109,6 +109,16 @@ export function PersonalAssistant(props: Props) {
     if (ai.connected && ai.capabilities.stt && ai.capabilities.llm) ai.startConversation()
   }
   const inSession = props.active || ai.conversationActive
+  const mascotPose =
+    ai.recording || ai.startingMic
+      ? 'callListening'
+      : ai.phase === 'speaking' || ai.phase === 'opening'
+        ? 'callSuggesting'
+        : ai.busy
+          ? 'callThinking'
+          : inSession
+            ? 'callWaiting'
+            : 'callIdle'
   const conversationLabel = ai.startingMic
     ? 'Đang mở micro…'
     : ai.recording
@@ -142,7 +152,7 @@ export function PersonalAssistant(props: Props) {
         MiMi luôn ở đây
       </div>
       <div className="companion-orb">
-        <Mascot pose="welcome" />
+        <Mascot pose={mascotPose} className={styles.companionMascot} />
         <span className="orb-star">✦</span>
       </div>
       <div className={styles.introStage} data-calling={ai.conversationActive}>
@@ -284,11 +294,11 @@ export function PersonalAssistant(props: Props) {
               ? ai.connected
                 ? ai.capabilities.llm
                   ? ai.capabilities.stt
-                    ? 'AI local · Sẵn sàng nghe'
-                    : 'AI local · Nhập chữ'
+                    ? 'Sẵn sàng nghe'
+                    : 'Nhập yêu cầu'
                   : 'AI chưa bật · Chưa thu âm'
                 : 'AI chưa kết nối · Chưa thu âm'
-              : 'Voice demo · Chưa thu âm'}
+              : 'Chưa thu âm'}
           </span>
         )}
       </div>
@@ -304,7 +314,7 @@ export function PersonalAssistant(props: Props) {
               <Icon name="plus" size={16} /> Thêm việc
             </button>
           </div>
-          <p className="data-note">Lưu local · Chưa có thông báo nền.</p>
+          <p className="data-note">Lưu trên thiết bị · Chưa có thông báo nền.</p>
           {adding && (
             <Form
               className={styles.reminderForm}

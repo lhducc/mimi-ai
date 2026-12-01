@@ -3,9 +3,8 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 're
 import { useApp } from '@/app/AppContext'
 import { Mascot } from '@/shared/ui/Brand'
 import { Icon } from '@/shared/ui/Icon'
-import { movies } from '@/mocks/catalog'
 import { useVoiceTask } from '@/features/voice/useVoiceTask'
-import { CinemaTaskSurface } from '@/features/cinema/CinemaTaskSurface'
+import { CinemaBookingSurface } from '@/features/cinema/CinemaBookingSurface'
 import { BusTaskSurface } from '@/features/bus/BusTaskSurface'
 import { HighlandsTaskSurface } from '@/features/food/HighlandsTaskSurface'
 import { resolveRequest } from '@/features/assistant/resolveRequest'
@@ -14,16 +13,47 @@ import { serviceNames } from '@/shared/types/services'
 import type { Service } from '@/shared/types/services'
 import styles from './VoicePage.module.css'
 
+const stageGuidance: Partial<Record<Service, Record<string, string>>> = {
+  cinema: {
+    branch: 'Bạn muốn xem ở rạp nào?',
+    movie: 'Bạn chọn phim nhé.',
+    time: 'Bạn muốn xem ngày nào, suất nào?',
+    seat: 'Bạn chạm vào ghế muốn chọn nhé.',
+    snacks: 'Bạn có muốn thêm bắp nước không?',
+    review: 'Bạn kiểm tra vé và thông tin nhận vé nhé.',
+    payment: 'Bạn kiểm tra tổng tiền trước khi lưu lựa chọn nhé.',
+    saved: 'Lựa chọn vé phim đã được lưu vào Ví tiện ích.',
+  },
+  bus: {
+    search: 'Bạn muốn đi từ đâu đến đâu, ngày nào?',
+    trips: 'Bạn chọn chuyến phù hợp nhé.',
+    seats: 'Bạn chạm vào chỗ muốn chọn nhé.',
+    stops: 'Bạn chọn điểm đón và điểm trả nhé.',
+    review: 'Bạn kiểm tra chuyến xe và thông tin hành khách nhé.',
+    payment: 'Bạn kiểm tra tổng tiền trước khi lưu lựa chọn nhé.',
+    saved: 'Lựa chọn vé xe đã được lưu vào Ví tiện ích.',
+  },
+  highlands: {
+    receive: 'Bạn nhận tại quán hay giao đến địa chỉ của mình?',
+    menu: 'Bạn chọn món và tùy chỉnh theo ý thích nhé.',
+    review: 'Bạn kiểm tra món, nơi nhận và thông tin liên hệ nhé.',
+    payment: 'Bạn kiểm tra tổng tiền trước khi lưu đơn nhé.',
+    saved: 'Lựa chọn Highlands đã được lưu vào Ví tiện ích.',
+  },
+}
+
 export function VoicePage() {
   const app = useApp()
   const { ai, aiReply } = app
-  const { booking, go, requireLogin, messages, voiceRequest, setVoiceRequest } = app
+  const { go, requireLogin, messages, voiceRequest, setVoiceRequest } = app
   const task = useVoiceTask(app)
+  const [stage, setStage] = useState('')
   const [input, setInput] = useState('')
   const [mic, setMic] = useState(false)
   const [submittedRequest, setSubmittedRequest] = useState('')
   const [composerOpen, setComposerOpen] = useState(false)
   const [answer, setAnswer] = useState('')
+  const [answerStep, setAnswerStep] = useState('')
   const [serviceRequest, setServiceRequest] = useState(voiceRequest)
   const service = app.voiceService ?? (task.step !== 'welcome' ? 'cinema' : null)
   const inputToggle = useRef<HTMLButtonElement>(null)
@@ -70,8 +100,9 @@ export function VoicePage() {
     workspaceScroll.current?.scrollTo({ top: 0 })
     heading.current?.focus({ preventScroll: true })
   }, [workspaceState])
-  const movie = movies.find((movie) => movie.id === booking.movieId) ?? movies[0]!
-  const active = service === 'cinema' ? task.step !== 'welcome' : service !== null
+  const active = service !== null
+  const publishUi = ai.ui.publish
+  useEffect(() => () => publishUi(null, {}), [publishUi])
   const callPose =
     ai.enabled && ai.conversationActive
       ? ai.phase === 'thinking' || ai.phase === 'transcribing'
@@ -86,8 +117,17 @@ export function VoicePage() {
           : active
             ? 'callWaiting'
             : 'callIdle'
+  function changeService() {
+    task.interrupt()
+    app.setVoiceService(null)
+    app.setVoiceTask({ step: 'welcome', count: 2 })
+    setStage('')
+    setAnswer('')
+    setServiceRequest('')
+  }
   function send(text: string, fromHandoff = false) {
     if (!text.trim()) return
+    setAnswerStep(stage)
     if (ai.enabled && !fromHandoff) {
       if (ai.send(text)) {
         setInput('')
@@ -101,11 +141,15 @@ export function VoicePage() {
       // transcript again here can let an incidental destination overwrite it.
       setServiceRequest(text)
       setAnswer('')
-      if (app.voiceService === 'cinema') task.send(text)
-      else {
+      {
         task.interrupt()
         if (!ai.enabled) {
-          const reply = app.voiceService === 'bus' ? 'Bạn muốn đi đâu?' : 'Bạn muốn uống gì?'
+          const reply =
+            app.voiceService === 'cinema'
+              ? 'Bạn chọn hệ thống rạp và chi nhánh nhé.'
+              : app.voiceService === 'bus'
+                ? 'Bạn muốn đi đâu?'
+                : 'Bạn muốn uống gì?'
           setAnswer(reply)
           app.setMessages([...messages, { role: 'user', text }, { role: 'assistant', text: reply }])
         }
@@ -117,8 +161,10 @@ export function VoicePage() {
       setServiceRequest(text)
       app.setVoiceService(result.service)
       if (result.service === 'cinema') {
-        setAnswer('')
-        task.send(text)
+        task.interrupt()
+        const reply = 'Bạn tiếp tục chọn rạp, phim và suất chiếu bên dưới nhé.'
+        setAnswer(reply)
+        app.setMessages([...messages, { role: 'user', text }, { role: 'assistant', text: reply }])
       } else {
         task.interrupt()
         const reply = result.service === 'bus' ? 'Bạn muốn đi đâu?' : 'Bạn muốn uống gì?'
@@ -126,8 +172,10 @@ export function VoicePage() {
         app.setMessages([...messages, { role: 'user', text }, { role: 'assistant', text: reply }])
       }
     } else if (service === 'cinema' && result.unrecognized) {
-      setAnswer('')
-      task.send(text)
+      task.interrupt()
+      const reply = 'Bạn có thể tiếp tục lựa chọn ở bên dưới nhé.'
+      setAnswer(reply)
+      app.setMessages([...messages, { role: 'user', text }, { role: 'assistant', text: reply }])
     } else {
       task.interrupt()
       setAnswer(result.text)
@@ -173,32 +221,17 @@ export function VoicePage() {
           : service === 'highlands'
             ? 'Bạn muốn uống gì?'
             : 'Hôm nay bạn muốn MiMi giúp gì?'
-  const context = [
-    ...(task.requestedMovie || task.movieChosen
-      ? [{ text: task.requestedMovie ?? movie.title, label: 'Đổi phim', step: 'movies' as const }]
-      : []),
-    ...(task.theaterChosen
-      ? [{ text: booking.theater, label: 'Đổi rạp', step: 'theaters' as const }]
-      : []),
-    ...(task.timeChosen ? [{ text: booking.time, label: 'Đổi suất', step: 'times' as const }] : []),
-    ...(booking.seats.length && task.timeChosen
-      ? [{ text: booking.seats.join(', '), label: 'Sửa ghế', step: 'seats' as const }]
-      : []),
-  ]
   return (
-    <div ref={session} className={styles.session} data-active={active} data-step={task.step}>
+    <div
+      ref={session}
+      className={styles.session}
+      data-active={active}
+      data-step={stage || task.step}
+    >
       <div className={styles.scroll} ref={workspaceScroll}>
         <header className={styles.header}>
           {active ? (
-            <button
-              className={styles.quiet}
-              onClick={() => {
-                task.interrupt()
-                app.setVoiceService(null)
-                app.setVoiceTask({ step: 'welcome', count: 2 })
-                setAnswer('')
-              }}
-            >
+            <button className={styles.quiet} onClick={changeService}>
               <Icon name="grid" size={17} /> Đổi dịch vụ
             </button>
           ) : (
@@ -245,8 +278,8 @@ export function VoicePage() {
                   : task.pending
                     ? 'Bạn · MiMi đang xử lý'
                     : mic
-                      ? 'Voice demo · Chưa thu âm'
-                      : 'MiMi · Demo'}
+                      ? 'Chưa thu âm'
+                      : 'MiMi'}
               </span>
             </div>
             <div role="status" aria-live="polite">
@@ -255,7 +288,11 @@ export function VoicePage() {
                   ? ai.error || aiReply
                   : task.pending && service === 'cinema'
                     ? submittedRequest
-                    : reply}
+                    : answer && answerStep === stage && messages.at(-1)?.text === answer
+                      ? answer
+                      : service
+                        ? (stageGuidance[service]?.[stage] ?? reply)
+                        : reply}
               </h1>
             </div>
           </div>
@@ -295,7 +332,11 @@ export function VoicePage() {
               className={styles.end}
               aria-label="Kết thúc phiên gọi"
               onClick={() => {
-                ai.cancel()
+                ai.endConversation()
+                task.interrupt()
+                app.setVoiceService(null)
+                app.setVoiceRequest('')
+                app.setVoiceTask({ step: 'welcome', count: 2 })
                 go('home')
               }}
             >
@@ -304,25 +345,7 @@ export function VoicePage() {
           </div>
         </aside>
         <section className={styles.workspace} aria-label="Không gian tác vụ với MiMi">
-          {active && service === 'cinema' && (
-            <nav className={styles.context} aria-label="Lựa chọn hiện tại">
-              {context.map((item) => (
-                <button
-                  key={item.label}
-                  aria-label={`${item.label}: ${item.text}`}
-                  onClick={() => task.navigate(item.step)}
-                >
-                  <span>{item.text}</span>
-                  <Icon name="chevronDown" size={14} />
-                </button>
-              ))}
-              <span className={styles.people}>
-                <Icon name="user" size={15} />
-                {task.count} người
-              </span>
-            </nav>
-          )}
-          {!service || (service === 'cinema' && task.step === 'welcome') ? (
+          {!service ? (
             <div className={styles.welcome}>
               <div className={styles.starters}>
                 {(['cinema', 'bus', 'highlands'] as Service[]).map((item) => (
@@ -352,72 +375,53 @@ export function VoicePage() {
                     <Icon name="arrowRight" />
                   </button>
                 ))}
-                <button onClick={() => go('jollibee')}>
+                <button className={styles.comingSoon} disabled>
                   <span className={styles.serviceArt}>
                     <ServiceArtwork service="jollibee" />
                   </span>
-                  <strong>Jollibee · Sắp mở</strong>
-                  <span>MiMi đang chuẩn bị thêm lựa chọn cho bạn</span>
-                  <Icon name="arrowRight" />
+                  <strong>
+                    Jollibee <small className={styles.serviceBadge}>Sắp ra mắt</small>
+                  </strong>
+                  <span>Chưa hỗ trợ đặt món</span>
                 </button>
               </div>
-              {booking.seats.length > 0 && (
-                <button className={styles.resume} onClick={() => task.navigate('review')}>
-                  <Icon name="history" size={19} />
-                  <span>
-                    Tiếp tục lựa chọn đang có{' '}
-                    <small>
-                      {movie.title} · {booking.time} · {booking.seats.join(', ')}
-                    </small>
-                  </span>
-                  <Icon name="arrowRight" size={18} />
-                </button>
-              )}
             </div>
           ) : service === 'bus' ? (
             <BusTaskSurface
+              onStepChange={setStage}
+              aiController={ai.ui}
               embedded
-              key={serviceRequest}
               request={serviceRequest}
               profile={app.profile}
               signedIn={app.signedIn}
               onLogin={() => requireLogin('voice')}
-              onSave={(order) => {
-                app.addOrder(order)
-                app.notify('Đã lưu vé xe demo vào Ví tiện ích.')
-                go('tickets')
-              }}
+              onSave={app.addOrder}
+              onTickets={() => go('tickets')}
+              onBack={changeService}
             />
           ) : service === 'highlands' ? (
             <HighlandsTaskSurface
+              onStepChange={setStage}
+              onBack={changeService}
+              aiController={ai.ui}
               embedded
               profile={app.profile}
               signedIn={app.signedIn}
               onLogin={() => requireLogin('voice')}
-              onSave={(order) => {
-                app.addOrder(order)
-                app.notify('Đã lưu đơn Highlands demo vào Ví tiện ích.')
-                go('tickets')
-              }}
+              onSave={app.addOrder}
+              onTickets={() => go('tickets')}
             />
-          ) : task.step !== 'welcome' ? (
-            <CinemaTaskSurface
-              surface={{
-                kind: task.step,
-                count: task.count,
-                compare: task.compare,
-                requestedMovie: task.requestedMovie,
-              }}
-              booking={booking}
-              onTheater={task.chooseTheater}
-              onMovie={task.chooseMovie}
-              onTime={task.chooseTime}
-              onSeat={task.toggleSeat}
-              onCount={task.setCount}
-              onSuggest={task.suggest}
-              onCompare={() => send('Suất nào còn nhiều ghế đẹp?')}
-              onNavigate={task.navigate}
-              onCheckout={() => requireLogin('checkout')}
+          ) : service === 'cinema' ? (
+            <CinemaBookingSurface
+              onStepChange={setStage}
+              embedded
+              profile={app.profile}
+              signedIn={app.signedIn}
+              aiController={ai.ui}
+              onBack={changeService}
+              onLogin={() => requireLogin('voice')}
+              onSave={app.addOrder}
+              onTickets={() => go('tickets')}
             />
           ) : null}
         </section>

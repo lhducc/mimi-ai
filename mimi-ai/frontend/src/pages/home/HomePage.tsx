@@ -51,6 +51,11 @@ export function HomePage() {
               movie={movie}
               onSelect={() => {
                 setBooking({ ...booking, movieId: movie.id, seats: [] })
+                try {
+                  sessionStorage.setItem('mimi.cinema.requestedMovie', movie.id)
+                } catch {
+                  /* The service still opens if storage is unavailable. */
+                }
                 go('cinema')
               }}
             />

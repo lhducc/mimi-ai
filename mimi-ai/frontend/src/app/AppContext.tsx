@@ -14,6 +14,7 @@ export type Page =
   | 'food'
   | 'highlands'
   | 'jollibee'
+  | 'accessibility'
   | 'voice'
   | 'tickets'
   | 'history'
@@ -24,6 +25,10 @@ export type Message = { role: 'user' | 'assistant'; text: string }
 export type AppState = {
   ai: AiAssistant
   aiReply: string
+  accessibilityPreferences: { output: 'reader' | 'mimi'; autoStart: boolean }
+  setAccessibilityPreferences: (value: { output: 'reader' | 'mimi'; autoStart: boolean }) => void
+  accessibilityMode: boolean
+  setAccessibilityMode: (enabled: boolean) => void
   page: Page
   go: (page: Page) => void
   profile: Profile

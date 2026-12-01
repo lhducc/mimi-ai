@@ -58,7 +58,7 @@ function AccountVisual() {
   )
 }
 export function LoginPage() {
-  const { signIn, hasAccount, go, openAssistant } = useApp()
+  const { signIn, hasAccount, go } = useApp()
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [phone, setPhone] = useState('')
   const [password, setPassword] = useState('')
@@ -87,13 +87,6 @@ export function LoginPage() {
     <main className={`${styles.auth} ${styles.loginScreen}`}>
       <button className={`text-button ${styles.back}`} onClick={() => go('landing')}>
         <Icon name="arrowLeft" size={18} /> Về trang giới thiệu
-      </button>
-      <button
-        className={`icon-button ${styles.assistantEntry}`}
-        aria-label="Hỏi MiMi tại màn này"
-        onClick={openAssistant}
-      >
-        <Icon name="mic" size={21} />
       </button>
       <AccountVisual />
       <section className={`${styles.authCard} glass`}>
@@ -213,17 +206,8 @@ export function LoginPage() {
   )
 }
 export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
-  const {
-    profile,
-    saveProfile,
-    signOut,
-    signedIn,
-    requireLogin,
-    notify,
-    deleteAccount,
-    go,
-    openAssistant,
-  } = useApp()
+  const { profile, saveProfile, signOut, signedIn, requireLogin, notify, deleteAccount, go } =
+    useApp()
   const [draft, setDraft] = useState(profile)
   const [step, setStep] = useState(1)
   const onboardingRef = useRef<HTMLElement>(null)
@@ -393,13 +377,6 @@ export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
           <div className={styles.setupHeaderActions}>
             <button className="text-button" onClick={() => go('landing')}>
               <Icon name="arrowLeft" size={17} /> Về trang giới thiệu
-            </button>
-            <button
-              className="icon-button"
-              aria-label="Hỏi MiMi tại màn này"
-              onClick={openAssistant}
-            >
-              <Icon name="mic" size={21} />
             </button>
           </div>
         </header>

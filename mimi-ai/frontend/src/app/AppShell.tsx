@@ -16,12 +16,14 @@ export function AppShell({
   children,
   assistant,
   assistantActive,
+  assistantAvailable,
 }: {
   children: ReactNode
   assistant: ReactNode
   assistantActive: boolean
+  assistantAvailable: boolean
 }) {
-  const { page, go, signedIn, profile, requireLogin, openAssistant } = useApp()
+  const { page, go, signedIn, profile, requireLogin, ai, setAccessibilityMode } = useApp()
   const [notifications, setNotifications] = useState(false)
   const active = ['cinema', 'bus', 'seats', 'checkout', 'food', 'highlands', 'jollibee'].includes(
     page,
@@ -31,7 +33,7 @@ export function AppShell({
   return (
     <div
       data-assistant-active={assistantActive}
-      className={`app-shell page-${page} ${page === 'voice' ? 'voice-layout' : ''} ${['bus', 'seats', 'checkout'].includes(page) ? 'booking-layout' : ''}`}
+      className={`app-shell page-${page} ${page === 'voice' ? 'voice-layout' : ''}`}
     >
       <a
         className="skip-link"
@@ -65,14 +67,10 @@ export function AppShell({
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <div className="sidebar-help">
-            <Icon name="sparkles" size={21} />
-            <p>
-              Một ngày dễ dàng hơn
-              <br />
-              <strong>cùng MiMi.</strong>
-            </p>
-          </div>
+          <button className="nav-item sidebar-accessibility" onClick={() => setAccessibilityMode(true)}>
+            <Icon name="headphones" />
+            <span>Chế độ trợ năng</span>
+          </button>
           <button
             className="account-button"
             onClick={() => (signedIn ? go('profile') : requireLogin('home'))}
@@ -103,15 +101,29 @@ export function AppShell({
             <Brand />
           </button>
           <div className="topbar-actions">
-            <span className="demo-label">
+            <span className="assistant-label">
               <span /> MiMi AI
             </span>
+            {assistantAvailable && (
+              <button
+                className="icon-button"
+                aria-label={ai.conversationActive ? 'Tắt micro' : 'Bật micro'}
+                aria-pressed={ai.conversationActive}
+                disabled={
+                  !ai.conversationActive &&
+                  (!ai.enabled || !ai.connected || !ai.capabilities.stt || !ai.capabilities.llm)
+                }
+                onClick={ai.toggleRecording}
+              >
+                <Icon name={ai.conversationActive ? 'mic' : 'micOff'} size={21} />
+              </button>
+            )}
             <button
               className="icon-button"
-              aria-label="Hỏi MiMi tại màn này"
-              onClick={openAssistant}
+              aria-label="Bật chế độ trợ năng"
+              onClick={() => setAccessibilityMode(true)}
             >
-              <Icon name="mic" size={21} />
+              <Icon name="headphones" size={21} />
             </button>
             <div className="notifications">
               <button
@@ -138,7 +150,7 @@ export function AppShell({
             </button>
           </div>
         </header>
-        <div className="workspace-columns">
+        <div className="workspace-columns" data-assistant-available={assistantAvailable}>
           <main
             id="main-content"
             tabIndex={-1}
@@ -148,7 +160,7 @@ export function AppShell({
           >
             {children}
           </main>
-          {!['voice', 'bus', 'seats', 'checkout'].includes(page) && assistant}
+          {assistantAvailable && page !== 'voice' && assistant}
         </div>
         <footer className="desktop-footer">
           <button className="text-button" onClick={() => go('landing')}>

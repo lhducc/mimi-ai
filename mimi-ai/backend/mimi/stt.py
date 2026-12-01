@@ -27,6 +27,24 @@ def verify_stt(model_dir):
             raise SttUnavailable('STT_CHECKSUM_MISMATCH')
 
 
+def verify_phowhisper(model_dir):
+    spec = json.loads((ROOT / 'model-manifest.json').read_text())['sttCandidates']['phowhisper']
+    directory = Path(model_dir)
+    if not (directory / 'verified.json').is_file():
+        raise SttUnavailable('STT_MODEL_NOT_READY')
+    record = json.loads((directory / 'verified.json').read_text())
+    if (record.get('repo'), record.get('revision')) != (spec['repo'], spec['revision']):
+        raise SttUnavailable('STT_REVISION_MISMATCH')
+    for name, expected in spec['sha256'].items():
+        path = directory / name
+        if not path.is_file():
+            raise SttUnavailable('STT_CHECKSUM_MISMATCH')
+        with path.open('rb') as file:
+            actual = hashlib.file_digest(file, 'sha256').hexdigest()
+        if actual != expected:
+            raise SttUnavailable('STT_CHECKSUM_MISMATCH')
+
+
 class VietAsr:
     automatic_endpointing = True
     def __init__(self, settings):
@@ -63,6 +81,7 @@ class VietAsr:
                 while True:
                     pcm = await queue.get()
                     if pcm is None:
+                        await emit('input.end', {'reason': 'speech-end'})
                         result = await exchange({'type': 'end'})
                         text = result.get('text', '').strip()
                         if not text:
@@ -76,6 +95,7 @@ class VietAsr:
                         await emit('transcript.partial', {'text': text[:2000]})
                         previous = text
                     if result.get('endpoint'):
+                        await emit('input.end', {'reason': 'speech-end'})
                         final = await exchange({'type': 'end'})
                         text = final.get('text', '').strip()
                         if not text:
@@ -92,3 +112,29 @@ class VietAsr:
             except BaseException:
                 await self.worker.close()
                 raise
+
+
+class PhoWhisper(VietAsr):
+    """Same bounded audio protocol, Silero endpoint then local whole-utterance decode."""
+    def __init__(self, settings):
+        self.settings = settings
+        self.lock = asyncio.Lock()
+        self.worker = ModelWorker('mimi.phowhisper_worker', {
+            'model_dir': str(settings.phowhisper_model_dir.resolve()),
+            'vad_model': str((ROOT / 'models/silero/silero_vad.onnx').resolve()),
+            'device': settings.phowhisper_device,
+        }, SttUnavailable, {'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1'}, python=settings.phowhisper_python)
+
+    @property
+    def ready(self):
+        return (self.settings.stt_enabled and self.settings.phowhisper_python.is_file() and
+                (self.settings.phowhisper_model_dir / 'verified.json').is_file() and
+                (ROOT / 'models/silero/silero_vad.onnx').is_file())
+
+
+def create_transcriber(settings):
+    if settings.stt_backend == 'phowhisper':
+        return PhoWhisper(settings)
+    if settings.stt_backend == 'vietasr':
+        return VietAsr(settings)
+    raise ValueError('Unknown STT backend')

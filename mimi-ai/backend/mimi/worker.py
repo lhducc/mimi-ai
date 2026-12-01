@@ -7,9 +7,10 @@ from .config import ROOT
 
 
 class ModelWorker:
-    def __init__(self, module, config, error, environment=None):
+    def __init__(self, module, config, error, environment=None, python=None):
         self.module, self.config, self.error = module, config, error
         self.environment = environment or {}
+        self.python = str(python or sys.executable)
         self.process = None
         self.starting = None
 
@@ -25,7 +26,7 @@ class ModelWorker:
             env.pop(key, None)
         env.update(PYTHONIOENCODING='utf-8', **self.environment)
         creation = asyncio.create_task(asyncio.create_subprocess_exec(
-            sys.executable, '-m', self.module, cwd=str(ROOT), env=env,
+            self.python, '-m', self.module, cwd=str(ROOT), env=env,
             stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.DEVNULL, limit=256_000))
         try:

@@ -2,6 +2,90 @@ GATE: OPEN 41 — đã dùng đủ 3 vòng taste checker. Không có waiver.
 
 # Kiểm tra UI MiMi
 
+## 30/11/2026 — FE preview đầy đủ luồng phim và FUTA
+
+Theo yêu cầu làm FE trước, dựng luồng nhiều bước với dữ liệu mẫu riêng cho ba hệ thống rạp và FUTA. Header chỉ nút back tròn/tiêu đề; card tím MiMi giữ bên phải các màn thủ công. Không thêm banner hoặc mô tả giới thiệu. Màn phim chọn hệ thống/chi nhánh, phim đang/sắp chiếu, ngày/suất, thường/VIP/ghế đôi, bắp nước có bỏ qua, liên hệ, review, thanh toán demo và lưu Ví. Màn FUTA không hỏi số người trước: chạm ghế cập nhật số vé/tổng tiền, có lọc giờ/loại xe/sort giá, layout 34/40 chỗ và bước đón/trả bắt buộc trước thông tin hành khách.
+
+Review desktop tách liên hệ và tóm tắt hai cột để đọc đủ trước submit. Mobile xếp theo thứ tự và cuộn đầy đủ; tầng xe dùng tab khi hẹp. Desktop hiện hai tầng cạnh nhau. Các chỗ không khả dụng bị khóa; hạng ghế và trạng thái có nhãn, không chỉ dựa vào màu. Chọn lại cùng dữ liệu không xóa ghế; đổi chi nhánh/phim/ngày/suất làm mất hiệu lực ghế phù hợp. Lùi bước, chuyển Calling hoặc đi qua đăng ký giữ draft/contact; đăng xuất/đổi tài khoản dọn dữ liệu. Lưu demo có guard chống lặp, không gọi thanh toán hay phát hành vé thật.
+
+QA zoom 100%: deviceScaleFactor 1, visualViewport.scale 1, đợi font/ảnh và reduced motion. Kiểm tra chiều cao content so với vùng main (không chỉ CTA) ở 1440×900, 1366×768 và 1280×720 cho các bước ngắn; danh sách chuyến dài được cuộn. Mobile 390×844/320×640 kiểm tra CTA tiếp cận được và không tràn ngang. Đã phát hiện và sửa CTA hụt mép ở danh sách phim/ghế, khoảng trống thừa trong footer, label bị đổi tên khi lỗi inline và review dài. Xe 40 chỗ được rà thêm ở 1280×720/320×640. Xem ảnh riêng từng màn và bảng tổng quan `artifacts/ui/booking-v2-overview-1366.png`; ảnh `booking-v2-*.png`.
+
+Kiểm tra đã chạy: 32 ca booking v2/account/mobile-inputs/partner/service-directory/viewport/assistant-access đạt, cộng 3 ca mới về dùng chung draft Calling, đăng ký giữa review và empty/xe 40 chỗ/hết hạn. Không coi bộ test v1 theo thứ tự/count/cấu trúc màn cũ là đặc tả của v2; chưa công bố full suite hoặc full taste gate đạt. Catalog/tool backend còn v1 nên không dùng test UI này để khẳng định AI/sandbox đối tác đã nối. Nội dung, giá, địa điểm, sơ đồ và trạng thái thanh toán hiện là bản xem thử FE.
+
+## 30/11/2026 — Đối chiếu nghiệp vụ trước khi thiết kế lại booking
+
+Nghiên cứu yêu cầu mới được ghi tại [booking-flow-research.md](../booking-flow-research.md): nguồn Cinestar/Lotte, giới hạn truy cập CGV, hướng dẫn Vexere/MoMo, hai luồng đề xuất, chênh lệch với prototype, controller dùng chung tay/AI, các quy tắc invalidate và tiêu chí nghiệm thu. Đây là đặc tả nghiên cứu, chưa triển khai luồng mới.
+
+Các đợt QA bố cục trước chỉ chứng minh hành vi đã kiểm thử của prototype; không chứng minh nghiệp vụ hiện tại tương đương website đối tác. Đã phát hiện catalog chỉ có chi nhánh Cinestar, thiếu ngày/hạng vé/bắp nước, nguồn ghế thủ công khác AI, xe bị ràng buộc count trước và chưa có đón/trả/lọc/layout riêng. Cần xử lý các điểm này từ catalog/state/schema trước khi tiếp tục thay CSS. Giữ quy ước header tối giản và card MiMi bên phải đã chốt.
+
+## 30/11/2026 — Dịch vụ thủ công và đường quay lại
+
+Header phim/xe/Highlands dùng cùng mẫu tối giản với Jollibee: nút tròn mũi tên và tiêu đề, bỏ mô tả/artwork/nhãn phụ theo đính chính của người dùng. Đưa card MiMi trở lại cột phải màn xe; nút Hỏi MiMi tại đây kích hoạt card hiện tại thay vì đổi route. Các màn ghế/checkout và Calling giữ bố cục riêng đã có.
+
+Vé xe có tiến trình bốn bước; form nhóm Hành trình, nút tìm chuyến gọn ở cuối bên phải desktop và full-width mobile. Nút đầu màn đi lần lượt review → chọn chỗ → chọn chuyến → hành trình → Home, giữ lựa chọn khi lùi; hủy timer khi quay lại lúc đang tải. Highlands review có nút quay lại menu và giữ giỏ. Phim desktop đủ rộng đặt danh sách thẻ ngang cạnh chọn rạp/suất; mobile dùng hai cột để tên phim và thông tin dễ đọc. Vùng chọn rạp có nhắc phim đang chọn; CTA vẫn sau thông tin cần kiểm tra.
+
+Kiểm tra: `npm run check` đạt. Lượt hồi quy 26 ca assistant-access/flows/global-assistant/manual-services/multi-service/ui-layout-review đạt; sau header tối giản chạy lại 10 ca manual-services/ui-layout-review/booking-layout/partner-modules/viewport đều đạt. Có kiểm tra card MiMi nằm bên phải nội dung ở desktop, quay lại giữ hành trình/chỗ/giỏ, focus sau chuyển bước, nút tìm chuyến hiện đủ ở desktop thấp. Xem ảnh cuối desktop 1366 và mobile 390/320 sau font/ảnh tải, reduced motion bật; ảnh `artifacts/ui/manual-*.png`. Hai lượt kiểm thử ban đầu từng chạy song song dùng chung thư mục Playwright khiến trace bị xóa (ENOENT lúc đóng browser context); đã chạy lại tuần tự, không coi đó là lỗi sản phẩm. Không chạy full taste gate hoặc kiểm thử thiết bị iOS thật; FE vẫn demo, chưa nối API nghiệp vụ/đối tác/thanh toán.
+
+## 30/11/2026 — Căn đều card trái của màn chọn ghế
+
+Theo ảnh góp ý, chiều cao sơ đồ ghế đang phân bổ dư vào các hàng auto khiến card thông tin phim và chọn ghế liền nhau bị tách xa. Khai báo hàng nội dung max-content, để hàng cuối nhận không gian dư; các card trái cùng mép, cùng chiều rộng và cách nhau 18px. Giữ sơ đồ/cỡ ghế và thứ tự mobile. Đã xem render 1366×768 sau khi tải font/ảnh; bổ sung kiểm tra tọa độ và khoảng cách ở 1366×768, 1280×720, 1024×768. Ba ca booking-layout/ui-layout-review đạt, bao gồm mobile 390/320; `npm run check` đạt.
+
+## 30/11/2026 — Rà UI toàn ứng dụng theo tác vụ và viewport
+
+Rà các màn Home/danh mục dịch vụ, phim, xe, Highlands, Jollibee, Calling, ghế, checkout, Ví tiện ích, hội thoại, hồ sơ; các bộ kiểm thử riêng bao phủ landing, login/đăng ký, hai bước onboarding, dialog và lỗi biểu mẫu. Sweep mới có tài khoản tên dài, ghế đã chọn, desktop 1366×768/1280×720, tablet 1024×768, mobile 390×844/320×640. Kiểm tra nội dung cuối vùng cuộn truy cập được, không tràn ngang; xem ảnh sau font/artwork tải và bật reduced motion. Ảnh `artifacts/ui/review-*.png`, cùng ảnh account/booking/partner từ bộ test hiện có.
+
+Các phát hiện đã sửa:
+
+- Chọn ghế desktop: tổng tiền/nút tiếp tục ở hàng toàn chiều ngang dưới sơ đồ nên bị đẩy khỏi viewport ở 1366×768. Chuyển khối này xuống dưới điều khiển chọn ghế trong cột trái, giữ nguyên sơ đồ và cỡ ghế. Nút tiếp tục và sơ đồ cùng hiện ở desktop đã kiểm tra, kể cả 1280×720; không dùng sticky hoặc overlay. Mobile vẫn giữ thứ tự đọc và cuộn tự nhiên.
+- Highlands mở trực tiếp: khi có giỏ vẫn xếp toàn menu trên giỏ, khiến nút Kiểm tra đơn nằm dưới vùng nhìn dù desktop đủ chỗ. Desktop rộng hơn 1100px chuyển menu và giỏ cạnh nhau, menu dùng thẻ ngang; header vẫn trên cả hai. Kiểm thử có đủ hai món trong giỏ, nút kiểm tra đơn hiện đủ ở 1440×900/1366×768/1280×720. Màn hẹp và form review dài vẫn cuộn.
+- Home: nhãn Jollibee đồng bộ “Sắp ra mắt” với Calling. Nút vẫn mở trang thông báo đang phát triển, thêm aria-describedby để trạng thái được trình đọc màn hình đọc cùng nút; không mở luồng đặt món chưa hỗ trợ.
+
+Giữ cuộn cho danh mục 14 dịch vụ, chọn phim/rạp/suất, danh sách vé/đơn và form hồ sơ/checkout dài. Không ép toàn app vừa viewport. Không thay đổi backend hoặc tuyên bố tích hợp đối tác/thanh toán thật. Không chạy full taste gate hoặc kiểm thử trên thiết bị iOS thật.
+
+Kết quả: `npm run check` đạt typecheck/lint/build; `git diff --check` không có lỗi khoảng trắng. Đợt rà đầu đạt 19 ca account/booking/mobile-inputs/partner/service-directory/viewport. Sau khi sửa, booking-layout và sweep mới đạt; lượt hồi quy cuối đạt 24 ca landing/multi-service/service-directory/ui-layout-review/voice-interaction. Tổng 41 ca riêng biệt trong đợt này, không cộng trùng các ca chạy lại. Ca sweep mới ban đầu gặp sai số dưới một pixel của tab cuộn ngang (tỷ lệ 0.9998); đổi ngưỡng kiểm tra khả năng tiếp cận nút cuối thành 0.99, còn kiểm tra CTA ghế/giỏ desktop vẫn yêu cầu tỷ lệ 1.
+
+## 30/11/2026 — Calling: bốn dịch vụ trong vùng nhìn desktop
+
+Thẻ dịch vụ chuyển sang icon bên trái, tên/mô tả bên phải để lưới 2×2 gọn hơn, giữ cỡ chữ và artwork. Jollibee có badge “Sắp ra mắt”, mô tả “Chưa hỗ trợ đặt món”, khóa thao tác và bỏ mũi tên điều hướng; giữ chữ rõ thay vì giảm opacity cả thẻ. Mobile vẫn là danh sách một cột, cuộn tự nhiên; không ép form tác vụ dài vừa viewport.
+
+Playwright đạt 3 ca: bố cục lựa chọn ở 1905×925, 1440×900, 1366×768, 1280×720, 1024×768, 390×844, 320×640; hồi quy bus/Highlands Calling; lưu review Highlands demo. Desktop kiểm tra đủ bốn thẻ nằm trước thanh nhập, mobile cuộn tới Jollibee không bị che, không tràn ngang. Đã xem ảnh desktop 1366 và mobile 320 sau khi font/ảnh tải, reduced motion bật; ảnh trong `artifacts/ui/calling-services-fit-*.png` và `calling-services-end-*.png`. `npm run check` đạt. Không chạy full taste gate toàn app; các luồng dịch vụ vẫn là FE demo.
+
+## 30/11/2026 — Chờ người dùng chọn suất và nhận nhu cầu đồ ăn
+
+Giữ layout Calling/card, sửa hành vi: giờ rảnh không tự chọn suất/đi tới ghế; câu chọn rõ mới áp dụng. Guard có ở backend executor và demo FE để câu có HH:mm trong điều kiện cũng không lọt nhánh chọn giờ. Giữ lựa chọn cũ cho tới yêu cầu đổi. Gà rán/gà chiên dùng LLM hiểu nhu cầu và nói đúng trạng thái Jollibee chưa hỗ trợ đặt món, không tự mở Highlands. Uống nước vẫn vào Highlands. Không thêm UI hoặc menu/checkout Jollibee.
+
+22 FE voice/global/ai-voice đạt; 8 ai-ui-actions đạt gồm4 DeepSeek thật. Ca mới kiểm times→giờ rảnh vẫn times→chọn21:15 mới seats trên FE thật. Những ca desktop/mobile, cuộn, Calling, hủy và chat chữ có giọng trong suite cũ vẫn đạt; không đánh giá lại style/taste gate vì không thay bố cục/artwork. npm run check và123 backend tests đạt. Không sửa dữ liệu thu âm/model.
+
+## 30/11/2026 — MiMi đọc cả phản hồi local
+
+Theo yêu cầu MiMi luôn voice, replyLocally phát nội dung qua turn.speak/TTS hiện có, gồm câu trả lời dịch vụ, cảm ơn, hồ sơ, nhắc việc và xác nhận lưu reminder. Không gửi các nội dung local sang LLM; TTS vẫn chạy local. Phản hồi dài chia phần tối đa 500 ký tự, đọc tuần tự; hủy/thay lượt/đổi tài khoản xóa hàng đợi. Giữ nội dung chữ khi TTS chưa sẵn sàng.
+
+AiSession đợi PCM đã xếp lịch phát hết trước khi báo turn.end cho hook, tránh mở lại micro và hủy âm thanh còn lại. Áp dụng cho cả LLM/TTS và câu có sẵn. Không tự bật micro khi chat chữ ngoài Calling. Không đổi UI, model hoặc phiên thu âm STT.
+
+Kiểm tra: npm run check đạt; 23 test ai-session/ai-voice/global-assistant đạt. Fixture Jollibee và cảm ơn kiểm turn.speak, AudioBufferSourceNode.start, server kết thúc trước PCM nhưng micro chỉ mở lại sau phát, nút kết thúc vẫn dừng. Test đọc tên riêng, stale audio sau hủy, quyền micro, Stinger và dữ liệu local vẫn đạt. Một lượt trước phát hiện thông báo TTS che nội dung local khi thiếu giọng; đã sửa để giữ cả câu trả lời và thông báo, chạy lại đạt. Đây là kiểm luồng với PCM/micro giả, không đo chất lượng phát âm TTS người thật.
+
+## 30/11/2026 — Yêu cầu đọc tên riêng không bị câu trả lời sẵn chặn
+
+Ưu tiên nhận yêu cầu đọc từ/chữ/câu/tên, phát âm, đánh vần, nói lại/nhắc lại trước luật dịch vụ. “đọc từ này \"Jollibee\"” gửi nguyên câu tới AI để phản hồi qua TTS thay vì hiển thị thông báo Jollibee sắp mở; khi AI tắt, báo cần kết nối giọng MiMi. Không thêm từ điển phát âm hoặc thay model.
+
+Test browser với micro giả kiểm request nguyên vẹn, PCM fixture được đưa vào AudioBufferSourceNode.start, rồi tiếp tục nghe trong cùng phiên. Đây là kiểm định tuyến/phát audio, không phải đánh giá phát âm tiếng Anh của TTS thật. Các test resolver giữ truy vấn Jollibee đơn thuần và giao dịch cũ. npm run check và 14 test ai-voice/global-assistant đạt.
+
+## 30/11/2026 — Chat chữ có sẵn giữ phiên Calling
+
+Sửa nhánh trả lời local (Jollibee sắp mở, lời cảm ơn, hồ sơ/nhắc việc) không gọi hủy cả cuộc nói chuyện. Hook thay lượt hiện tại, cập nhật câu hỏi/phản hồi trong card và tiếp tục nghe khi phiên đang bật; khi chưa gọi không tự bật micro. Nội dung local vẫn là chữ, chưa thêm TTS cho nhánh này. Nút kết thúc/Escape vẫn đóng phiên như cũ. Không đổi bố cục hay model.
+
+Kiểm tra npm run check đạt; 13 test ai-voice/global-assistant đạt, có hồi quy nhắn Jollibee và cảm ơn khi đang nghe, xác nhận audio.start mới và nút kết thúc vẫn hoạt động. Dùng Chrome/micro giả, không truy cập phiên thu âm STT của người dùng.
+
+## 30/11/2026 — Mascot Calling trong card tím
+
+Thay mascot chào toàn thân trong PersonalAssistant dùng chung bằng bộ Calling v3 có sẵn. Biểu cảm bám trạng thái nghe/xử lý/nói/chờ; kích thước 110% vòng tròn, căn giữa và giữ tỷ lệ để tai, bàn tay không bị cắt hoặc chạm chữ. Giữ nguyên flow card, slogan lúc nghỉ, vùng hội thoại và điều khiển. Không sửa phiên thu âm STT hay model.
+
+Kiểm tra: npm run check đạt; 12 test ai-voice/global-assistant đạt, gồm chu kỳ biểu cảm với micro giả, vị trí điều khiển không đổi, phản hồi dài cuộn được ở desktop thấp và lối Calling mobile 320/390 không tràn ngang. Đã xem ảnh sau tải font/asset, reduced motion: nghỉ 1440×1000, trả lời 1920×1000 và phản hồi dài 1440×760. Ảnh QA trong artifacts/ui/card-*.png. Không đánh giá lại toàn bộ taste gate trong thay đổi cục bộ này.
+
+## 30/11/2026 — AI cập nhật lựa chọn trong Calling
+
+Giữ nguyên layout đã duyệt, bổ sung controller thao tác state có xác nhận UI. Đã xem ảnh browser desktop của DeepSeek thật: form Đà Lạt → TP. Hồ Chí Minh giữ ngày, đổi số khách qua hai lượt; “Lạc Quốc Thanh” mở đúng Cinestar Quốc Thanh, Dune, suất 20:30, sơ đồ ghế chưa chọn. Fixture kiểm thêm đổi rạp làm mất hiệu lực ghế/suất, chọn lại bằng chạm rồi nói tiếp, Highlands giữ giỏ và bước xác nhận thủ công, từ chối revision cũ/action lạ. Form và màn chọn ghế dùng cùng UI hiện có, không thêm thanh/popup hay browser automation cho AI. Chi tiết kiểm thử/giới hạn ở ai-build-status.md; ảnh QA trong artifacts/ui/ai-live-*.png. Chưa đánh giá khả dụng với người khiếm thị hoặc độ chính xác STT trên tập giọng người thật.
+
 ## 30/11/2026 — Dọn dự án trước khi push
 
 Bỏ selector CSS trợ lý cũ không còn dùng và xử lý bàn phím của thanh trợ lý đã gỡ; giữ khung layout và UI đã duyệt. Dọn import Python thừa, bỏ placeholder backend/.gitkeep, chuẩn hóa định dạng frontend bằng Prettier. README gốc/service và hướng dẫn deploy ghi đúng backend local, FE còn dùng dữ liệu demo và giới hạn tích hợp; tài liệu AI đưa cập nhật mới nhất lên đầu, giữ số đo lịch sử. Test quỹ đạo Home cập nhật theo card desktop/Escape và Calling mobile, không tìm nút đóng giao diện cũ.
@@ -625,3 +709,355 @@ Kiểm tra 31 bài frontend khác nhau qua các lượt chạy: card 1440/1920, 
 Theo yêu cầu mới nhất, khi Calling thật dùng vùng slogan và mô tả để hiển thị trạng thái nghe/nghĩ/nói, transcript và phản hồi. Trạng thái thường giữ slogan gốc; mascot, nút gọi, gợi ý và ô nhắn cuối card giữ vị trí. Transcript và phản hồi lấy riêng từ sự kiện AI, không suy ra từ chuỗi thông báo. Phản hồi còn hiển thị khi bắt đầu nghe lượt tiếp theo, thay khi có transcript mới. Nội dung dài cuộn trong vùng riêng, có focus và cuộn bàn phím.
 
 Đã xem ảnh sau khi font/asset tải ở 1440×1000, 1920×1000 và phản hồi dài ở 1440×760; kiểm tra không dịch chuyển CTA/ô nhập khi đổi trạng thái. `npm run check` đạt. Nhóm AI/session/global assistant đạt 18 ca; sau đó nhóm voice chạy lại đạt 6 ca, gồm ca mới kiểm tra phản hồi dài và cuộn bằng bàn phím (19 ca riêng biệt). Có kiểm tra mobile 320/390 giữ lối Calling sẵn có. Các ca này dùng WebSocket giả lập và micro giả của Chrome, không phải benchmark nhận diện/đọc giọng người thật hoặc kiểm thử khả dụng với người khiếm thị. Ảnh QA trong `artifacts/ui/card-final-listening-*.png`, `card-conversation-response-*.png`, `card-conversation-long-1440.png`.
+
+## 30/11/2026 — Bỏ mic ở các màn không có nghiệp vụ
+
+Giới hạn nút gọi nhanh bằng danh sách màn được phép. Bỏ mic ở landing, đăng nhập/đăng ký và onboarding; ẩn cả mic topbar và card trợ lý ở trang Jollibee chưa có nghiệp vụ. Giữ điều hướng Gọi MiMi và các lối trải nghiệm có chủ đích. Điều hướng bằng nút hoặc hash sang màn không hỗ trợ sẽ hủy lượt và giải phóng micro. Giữ bố cục và nhận diện đã duyệt; trang không có card không để lại cột trống.
+
+`npm run check` đạt typecheck/lint/build. Lượt đầu 24 ca assistant-access, landing, password-auth, global-assistant và ai-voice đạt. Sau khi hoàn thiện xử lý điều hướng, chạy lại 17 ca assistant-access/global-assistant/ai-voice đều đạt, gồm micro giả đang gọi → đăng nhập: track kết thúc, gửi hủy lượt và không tự thu âm lại. Đã xem render login desktop/mobile và trang dịch vụ chưa sẵn sàng sau khi font/ảnh tải; kiểm tra phạm vi nút gọi ở 1440/390 và Calling mobile 320/390. Ảnh QA `artifacts/ui/assistant-access-*.png`. Không chạy full taste gate hoặc đánh giá STT bằng các test UI này.
+
+### 30/11/2026 — Nối mic topbar vào cuộc nói chuyện
+
+Thay hành vi chỉ mở card bằng bật/tắt phiên thu âm thật, dùng chung `ai.toggleRecording` với Calling. Icon, tên truy cập Bật/Tắt micro và aria-pressed đồng bộ; nền tím nhẹ khi bật, mờ khi AI chưa sẵn sàng. Tắt vẫn khả dụng khi mất kết nối trong phiên. Không đổi màn khi bấm và không tự mở lại sau khi tắt. Các test nhập chữ dùng CTA card hoặc điều hướng Calling thay cho nút mic cũ.
+
+`npm run check` đạt. 25 ca riêng biệt thuộc assistant-access/ai-session/global-assistant/multi-service đạt: lượt đầu 24 đạt, một tab Chrome crash ở bước onboarding trước khi tới thao tác mic; chạy lại riêng ca đó đạt. Sau khi thêm kiểm tra khóa nút khi AI tắt và đồng bộ Calling, cả 3 ca assistant-access chạy lại đạt. Dùng microphone giả và WebSocket giả, kiểm tra track kết thúc khi rời sang đăng nhập, không phải đánh giá STT thật. Không điều khiển tab demo của người dùng trong đợt sửa này; chưa chạy lại full taste gate hoặc chụp ảnh mới cho thay đổi icon nhỏ.
+
+
+## 30/11/2026 — Kiểm tra vé phim và vé xe
+
+Tách phần đặt vé bên trái và thông tin nhận vé/hành khách bên phải, bỏ các chip lặp lại ở bước kiểm tra. Giữ nút quay lại và card MiMi tím bên phải desktop. Ghế phim ghi loại, số chỗ và giá từng đơn vị (ghế đôi = 2 chỗ); bắp nước có giá từng món và tổng riêng, cộng rõ vào tổng thanh toán. FUTA ghi tầng, giá từng chỗ, địa chỉ và giờ đón–trả dự kiến, đánh dấu chuyến qua ngày. Nút sửa đặt ở đầu từng nhóm. Chưa đăng nhập chỉ hiện CTA đăng nhập; sau đăng ký trở về lựa chọn đang kiểm tra với thông tin tài khoản điền sẵn. Người dùng có thể sửa thông tin nhận vé.
+
+QA: `npm run check` đạt typecheck/lint/build. Bộ `booking-v2.spec.ts` kiểm tra toàn luồng ở 1440×900, 1366×768, 1280×720, 390×844 và 320×640, zoom 100%; thêm hồi quy đăng nhập, giữ lựa chọn/thông tin, lỗi điện thoại và chuyến qua ngày. Xem ảnh sau font/asset tải với reduced motion; nội dung dài trên mobile cuộn tự nhiên. Ảnh `artifacts/ui/booking-v2-{film,bus}-review-*.png`. Phạm vi vẫn là FE demo, chưa nối sandbox hoặc thanh toán thật.
+
+Kết quả cuối: 16/16 ca booking-v2 đạt. Test đưa con trỏ khỏi mép hover trước khi cuộn/chuyển thao tác để tránh trạng thái hover của chuột desktop ở viewport mobile. Đã xem bản vé phim 3 chỗ + combo 360.000đ và FUTA 3 chỗ 910.000đ ở desktop 1280×720.
+
+
+## 30/11/2026 — Thanh tiến trình đặt vé
+
+Nối các bước phim/FUTA bằng đường mảnh; đoạn đã hoàn tất có màu tím rõ hơn, bước hiện tại dùng vòng hồng–tím và viền trắng. Giữ nhãn ngang trên desktop; mobile đặt nhãn dưới vòng và nối đúng tâm, không xuống dòng hoặc cuộn ngang. Desktop thấp giữ vòng 24px để không tăng chiều cao màn chọn ghế. Đây là tiến trình đọc, không thêm nút nhảy bước chưa hợp lệ; giữ `aria-current="step"`. Đã xem render desktop/mobile sau font/asset tải; giữ card MiMi bên phải. `npm run check` đạt; kiểm tra hồi quy booking-v2 ở năm viewport, sửa khoảng cao trên 1280×720 sau lượt đầu.
+
+Kết quả: 16 ca riêng biệt booking-v2 đều đạt qua hai lượt; chạy lại cả 3 ca liên quan viewport 1280 và xe 40 chỗ sau chỉnh chiều cao đều đạt. Không chạy full taste gate.
+
+
+## 30/11/2026 — Tìm và so sánh chuyến xe
+
+Học cách phân cấp thông tin từ ảnh Vexere do người dùng cung cấp, giữ nhận diện MiMi. Tìm chuyến: icon xuất phát/đích, nút đổi chiều giữa hai điểm, ngày đi thành hàng riêng; CTA bên phải desktop và toàn hàng mobile. Card chuyến: trục giờ đi–đến với đường nối và icon, thời gian di chuyển, giá và số chỗ trống riêng, nhóm nhà xe/loại xe có thumbnail 3D. Bỏ chữ “Từ” trước giá theo yêu cầu. Thêm icon bộ lọc, rút gọn tùy chọn “Tất cả” để không cắt chữ ở 320px. Dùng minh họa xe khách cam tạo mới bằng imagegen theo yêu cầu (nguồn/prompt tại assets.md); không thêm ảnh quảng cáo/sự kiện, sao đánh giá hoặc cam kết xác nhận chỗ. Giữ back và card MiMi tím trên web.
+
+`npm run check` đạt. 17 ca booking-v2/mobile-inputs đạt; thêm ca đổi chiều, validation điểm đi/đến và vị trí/kích thước CTA theo viewport. Sau sửa cuối, chạy lại 6 ca FUTA ở 1440/1366/1280/390/320 và ca đổi chiều đều đạt (18 ca riêng biệt trong đợt này). Đã xem ảnh web/mobile sau font/asset tải với reduced motion, zoom 100%, gồm nguyên card 320px sau cuộn. Màn tìm vừa khung desktop; danh sách dài cuộn tự nhiên. Đây là FE fixture, chưa nối API FUTA; không chạy full taste gate.
+
+
+## 30/11/2026 — Căn hàng form hành trình
+
+Tách nhãn, icon, ô nhập và lỗi thành các hàng/cột Grid rõ ràng. Icon căn theo tâm control, không theo cả cụm nhãn; nút đổi chiều đồng tâm hàng control desktop. Ô ngày đi dùng đúng cột/kích thước với ô điểm đi; ba control cùng chiều cao 48px. Mobile giữ chung lề trái/phải và chỉnh đường nối tránh đè icon. Giữ thông báo lỗi bên dưới ô, không làm icon dịch theo chiều cao lỗi. Đã xem ảnh 1366 và 390px sau font/asset tải; kiểm tra luồng FUTA và form mobile ở năm viewport. `npm run check` đạt.
+
+
+## 01/12/2026 — Trục giờ và điểm đi–đến theo ảnh tham khảo
+
+Đưa thời lượng về cột trái giữa hai mốc giờ, bỏ icon đồng hồ và dòng “Đến dự kiến” trong card danh sách. Hai giờ cùng kích thước, giờ đến nhạt hơn; tên điểm đậm và thẳng hàng. Icon xuất phát dạng vòng đặc, đích màu hồng, nối bằng đường dọc bám chính xác cột icon của CSS Grid; không tính theo chiều cao dòng tên hoặc ghi chú qua ngày. Giữ `+1 ngày` riêng dưới giờ đến để không làm rộng cột. Thời lượng phân biệt giờ/phút (6 giờ 30 phút thay cho 6.5 giờ). Giữ bố cục, màu MiMi và card tím desktop.
+
+Đã xem ảnh mới desktop 1440 và mobile 320 sau khi font/ảnh tải, reduced motion. 8/8 ca FUTA đạt ở 1440/1366/1280/390/320, gồm đổi chiều và đăng nhập giữ chuyến qua ngày. Kiểm tra giới hạn chiều ngang/zoom 100% theo bộ booking-v2; danh sách dài cuộn tự nhiên. Không chạy full taste gate.
+
+
+## 01/12/2026 — Sơ đồ giường FUTA có mã chỗ
+
+Áp dụng bố trí trong ảnh người dùng gửi: hàng đầu hai giường hai bên, trống giữa; các hàng sau ba giường. Mã A/B giữ nguyên và tăng dần theo hàng: A01/A02, A03/A04/A05…A17; B tương ứng tầng trên. Fixture 40 chỗ tiếp tục tới A20/B20, chưa phải sơ đồ API đối tác đã xác nhận. Mỗi giường có mã, giá mẫu và gối biểu diễn bằng CSS; không dùng hình vé làm giường. Mã vẫn đọc được khi đang chọn/đã đặt. Đầu xe có biểu tượng vô lăng. Web hiển thị hai tầng cạnh nhau; mobile giữ chuyển tầng để vùng chạm không bị nhỏ. Giữ logic chọn nhiều chỗ và tính tổng.
+
+6/6 ca FUTA/xe 40 chỗ đạt ở 1440/1366/1280/390/320, gồm chọn chỗ, đổi điểm đón trả và thanh toán demo. Đã xem render 34 chỗ desktop/mobile và 40 chỗ desktop thấp ở zoom 100%, sau font/ảnh tải với reduced motion. Không chạy full taste gate.
+
+
+## 01/12/2026 — Điều hướng bằng tiến trình đặt vé
+
+Các bước đã hoàn tất trên thanh tiến trình phim/FUTA trở thành button, cho quay lại đúng màn bằng chuột/chạm/Tab–Enter. Bước hiện tại và bước chưa tới không nhảy được; thay đổi lựa chọn vẫn qua logic vô hiệu hóa dữ liệu phụ thuộc sẵn có. Quay lại chỉ đổi bước, không xóa ghế/bắp nước/điểm đón trả hoặc thông tin người nhận. Giữ bố cục thanh bước đã duyệt, thêm hover/focus và vùng bấm mở rộng không tăng chiều cao hay che nút cạnh bên.
+
+`npm run check` đạt. Mở rộng kiểm tra toàn luồng booking-v2 để bấm ngược từ kiểm tra về ghế, tiếp tục và đối chiếu ghế, bắp nước, điểm đón còn giữ; kiểm tra thao tác Enter và nút bước tương lai bị khóa. Đã xem render desktop, tiếp tục kiểm tra mobile theo năm viewport của bộ test.
+
+Kết quả cuối: 17/17 ca booking-v2 đạt, đã xem render desktop/mobile ở zoom 100%. Không chạy full taste gate.
+
+
+## 01/12/2026 — Vị trí tài xế và giá chung cho chuyến demo
+
+Đặt vô lăng phía trước bên trái tầng dưới, thẳng cột giường trái; tầng trên không có vô lăng. Bỏ giá khỏi từng giường, giữ mã và gối. Theo yêu cầu, fixture dùng cùng giá cho mọi chỗ trong một chuyến, bỏ phụ thu 20.000đ theo vị trí; review/payment/saved đều tính từ giá chung này. Giá đơn vị hiện một lần ở chú thích. Tổng tiền có nhãn riêng và số lớn, đậm màu hồng tím bên cạnh CTA desktop; mobile đặt cạnh số chỗ, CTA toàn hàng bên dưới. Tổng cập nhật được thông báo bằng aria-live.
+
+`npm run check` đạt. 8 ca FUTA/xe 40 chỗ/đăng nhập giữ chuyến đạt trên 1440/1366/1280/390/320; ca ba chỗ đối chiếu 3×290.000=870.000đ ở review. Đã xem render 1366 và 390 sau font/ảnh tải, zoom 100%. Quy tắc đồng giá là dữ liệu demo được chỉnh theo yêu cầu, chưa xác nhận giá từ API đối tác. Không chạy full taste gate.
+
+
+## 01/12/2026 — Gom thông tin chỗ và tổng tiền thành một cụm
+
+Theo bố cục người dùng đã duyệt, thanh cuối màn chọn chỗ có hai cụm: bên trái là số/mã chỗ ở dòng nhỏ, dưới là nhãn Tổng tiền cùng số tiền đậm; bên phải CTA căn giữa theo chiều cao cụm trái. Mobile một cột, nút rộng toàn hàng sau thông tin. Mã chỗ hiển thị/lưu theo thứ tự sơ đồ thay vì thứ tự bấm; không đổi lựa chọn, giá hoặc tổng. Giữ aria-live cho cụm thay đổi. Desktop thấp dùng khoảng cách gọn và giá 24px để không tăng cuộn ở xe 40 chỗ.
+
+`npm run check` đạt. 6 ca liên quan FUTA và xe 40 chỗ đạt qua hai lượt (chạy lại ca 40 chỗ sau chỉnh khoảng cao). Đã xem render 1366 và 390, zoom 100%, font/asset tải xong và reduced motion. Không chạy full taste gate.
+
+
+## 01/12/2026 — Căn vô lăng theo tâm giường A01
+
+Hàng đầu xe và lưới giường dùng chung khoảng cách cột qua CSS variable (10px desktop, 22px mobile). Vô lăng ở cột trái nay thẳng tâm A01 thay vì lệch do hai lưới có khoảng cách khác nhau. Giữ nguyên kích thước/vị trí các giường và hành vi chọn chỗ. Xem ảnh desktop sau font/asset tải; chạy lại hai ca toàn luồng FUTA ở 1366/390.
+
+
+## 01/12/2026 — Nhận diện MiMi cho màn lưu và trạng thái thanh toán
+
+Thay mẫu dấu check + chữ căn giữa bằng BookingOutcome dùng chung cho vé xe/phim. Dùng asset ví MiMi 3D đang có, vòng quỹ đạo và sao nhẹ, badge đúng trạng thái; không thêm mascot lớn cạnh companion desktop. Màn lưu có ảnh xe/poster của lựa chọn, tuyến/phim, chi nhánh/ngày/giờ, mã chỗ và giá trị. Thông báo demo giữ một lần, không diễn đạt như đã thanh toán/giữ chỗ/phát hành vé thật. CTA chính Xem trong Ví tiện ích bên phải, tìm/đặt khác bên trái; mobile xếp một cột và các nút rộng toàn hàng. Thất bại/hết hạn dùng cùng hệ nhưng tiêu đề, badge và CTA kiểm tra lại riêng, giữ lựa chọn để người dùng tiếp tục. Trạng thái thanh toán sẵn sàng vẫn giữ mô phỏng hiện có; bỏ nhánh UI cũ không thể tới sau khi tách trạng thái.
+
+`npm run check` đạt. 17/17 ca booking-v2 đạt toàn luồng ở 1440/1366/1280/390/320; sau tinh giản nội dung và nhánh trạng thái, 6 ca liên quan 1280/320, cả ba chuỗi rạp, thất bại/hết hạn chạy lại đều đạt. Xem render saved phim desktop, xe mobile, phim 320px và thất bại desktop sau font/asset tải với reduced motion. Dùng captureUi; danh sách/màn nội dung dài mobile cuộn tự nhiên, nút cuối được cuộn tới và thao tác thành công. Không chạy full taste gate.
+
+
+## 01/12/2026 — Sửa khôi phục trạng thái sau kết thúc tác vụ/phiên gọi
+
+Mở lại phim/xe sau saved bắt đầu từ bước đầu; đơn vẫn ở Ví, draft dở giữ khi đổi màn hoặc đăng nhập. Reload payment về review, không tự mở lượt thanh toán mới. Kết thúc Calling dọn màn tác vụ và đóng ngữ cảnh AI cũ; cancel lượt và kết thúc phiên có nghĩa riêng. Không đổi giao diện hoặc xóa lịch sử hiển thị/bản nháp dở. Kiểm thử kết thúc dùng WebSocket/micro giả, không đánh giá voice thật. Bộ booking-v2 đã chạy toàn luồng mở lại dịch vụ và giữ bản nháp ở năm viewport; thêm hồi quy reload payment, kết thúc dọn service và thay socket không tự mở mic. Xem phạm vi kiểm thử trong kết quả chạy của đợt này; không chạy full taste gate.
+
+
+## 01/12/2026 — Ví tập trung vào vé và đơn đã lưu
+
+Bỏ ba card mở vé phim/vé xe/Highlands khỏi đầu Ví tiện ích và CSS không còn dùng. Giữ artwork phân loại trong từng đơn, bộ lọc có số lượng và thao tác xem chi tiết. Rút gọn lời dẫn, sửa câu trạng thái trống để không còn hướng dẫn chọn dịch vụ “phía trên”. Khám phá/đặt mới vẫn qua Trang chủ/danh mục dịch vụ; không đổi dữ liệu đã lưu hoặc logic bộ lọc. Kiểm thử FUTA bổ sung chuyển lọc sang mục trống rồi trở lại vé xe sau lưu, kiểm tra danh sách còn nguyên và chụp captureUi theo năm viewport. Đã xem desktop sau font/asset tải, zoom 100%.
+
+Kết quả: npm run check đạt; 5/5 ca ở 1440/1366/1280/390/320 đạt. Đã xem ảnh desktop và mobile, không chạy full taste gate.
+
+
+## 01/12/2026 — Luồng Highlands FE sau nghiên cứu nghiệp vụ
+
+Giữ header back, lavender–hồng–tím, artwork hai món hiện có và card MiMi cột phải web. Đặt cách nhận/cửa hàng trước menu; delivery có khu vực, địa chỉ thủ công hoặc địa chỉ tài khoản. Điểm nhận/menu/giá/options đều ghi mẫu ở vùng liên quan, không có mô tả lấp chỗ. Menu gọn hai món, sửa cấu hình tại màn riêng có size/đá/ngọt/ghi chú món/số lượng và giá cập nhật. Giỏ tách cấu hình, gộp đúng cấu hình, sửa/xóa, giới hạn quantity; không ép ảnh/option không có dữ liệu. Bỏ h2 giỏ lặp với h1 và đường kẻ thừa. Review tách tóm tắt món/phí/tổng với contact, giữ tên truy cập khi lỗi; guest đăng nhập trước form, giữ giỏ và contact qua Calling. Kết quả và lỗi thanh toán dùng Ví MiMi, không tự đặt trạng thái quán/shipper.
+
+Kiểm tra UI ở 1440×900, 1366×768, 1280×720, 390×844, 320×640 bằng captureUi với reduced motion, chờ font/asset tải. Các màn ngắn desktop có assertion viewport-fit ở zoom 100%; giỏ dài/mobile cuộn tự nhiên. Đã xem menu desktop, tùy chọn 1280/mobile320, giỏ mobile390, review delivery1366. Điều chỉnh khoảng cách màn nhỏ theo chiều cao, không scale toàn UI. Nhóm option size/đá/ngọt và subtotal/fee/total đều có hồi quy; đang chạy đợt kiểm tra cuối, kết quả ghi ở dòng bổ sung bên dưới.
+
+Kết quả cuối Highlands FE v2: `npm run check` đạt typecheck/lint/build. Lượt hồi quy cuối 39/39 ca highlands-v2, booking-v2, account và mobile-inputs đạt; ca riêng Highlands trong ai-ui-actions cũng đạt (40 ca riêng biệt, không phải toàn bộ suite). WebSocket AI giả kiểm chứng shared context/ack và chặn thiếu ngữ cảnh nhận, quantity mơ hồ; chưa kiểm thử nhận yêu cầu size/options bằng model thật. Xem thêm kết quả Ví Highlands 1366 và nhận giao hàng 390. Không chạy full taste gate.
+
+
+## Highlands — minh hoạ đá và đường (01/12/2026)
+
+- Bổ sung SVG riêng trong HighlandsItemEditor: đá xanh trong, đường kem có hạt, số khối phân biệt bình thường/ít. Không thêm mức hay phần trăm ngoài fixture hiện tại; không dùng hình menu KOI làm asset.
+- Giữ nhãn radio, bàn phím và focus ring; trạng thái chọn có viền kép và chữ đậm. Desktop hình/chữ cùng hàng; mobile hình trên chữ để tránh ngắt nhãn.
+- Rà render 1440×900, 1280×720 và 320×640; kiểm tra luồng Highlands tại năm viewport. npm run check và 8 bài Highlands đạt; không chạy toàn bộ suite.
+
+
+## Highlands — bề mặt giỏ hàng trên menu (01/12/2026)
+
+Bọc số món, tổng giá và nút Xem giỏ hàng bằng nền trắng lavender, viền trắng và bo góc cùng hệ card. Bỏ đường phân cách cũ riêng tại menu; không thêm nền lồng vào footer trong giỏ. Desktop giữ giá trái/nút phải; mobile nút đủ hàng sau giá, thanh không cố định đè nội dung. Kiểm tra render desktop/mobile và viewport 100%; npm run check và 8 bài Highlands đạt.
+
+
+## Highlands — phân cấp điều hướng bước Chọn món (01/12/2026)
+
+- Bỏ ba màn ngang hàng menu/tùy chỉnh/giỏ trong cùng một bước. Giữ header và progress ở Chọn món; tùy chỉnh là modal desktop/sheet mobile; giỏ hiển thị dưới menu desktop và mở sheet từ thanh giỏ mobile.
+- Back trên header về bước nghiệp vụ trước. Hủy/đóng/Escape bỏ chỉnh sửa chưa lưu, trả focus về nơi mở; lưu từ giỏ mobile trở lại giỏ. Chặn AI ghi đè trong lúc thao tác lớp con. Giỏ và contact đã lưu vẫn giữ qua quay lại/đăng nhập; draft legacy cart được đưa về menu.
+- Desktop menu gọn khi có giỏ, giữ card MiMi bên phải; nội dung dài cuộn tự nhiên. Sheet cuộn riêng, không đặt CTA đè nội dung hay thanh điều hướng mobile. Rà modal 1280×720, giỏ desktop 1440 và mobile 390.
+
+Validation: npm run check đạt; 12/12 Playwright đạt (10 Highlands, 1 AI action Highlands, 1 mobile inputs). Bao gồm 5 viewport 1440/1366/1280/390/320, modal Escape/focus, sửa từ giỏ mobile rồi trở lại sheet, header back theo stage, reload/payment/login. Màn menu có hai cấu hình và tổng tiền đạt fit ở 1280×720 tại zoom 100%; danh sách dài hơn vẫn cuộn tự nhiên. Không chạy toàn bộ suite/backend.
+
+
+## Gọi MiMi — đồng bộ nghiệp vụ và tình huống (01/12/2026)
+
+- Cả ba surface có back theo stage, tiêu đề h2 dưới h1 trạng thái gọi; đầu/cuối tác vụ trở về danh sách dịch vụ. Giữ tiến trình click quay lại và lựa chọn chung với màn thủ công.
+- Highlands dùng menu + giỏ inline desktop, sheet mobile và editor modal giống bản thủ công. Chuyển dịch vụ hoặc sang tự chọn giữ cấu hình, ghi chú, số lượng và contact. FUTA lưu xong hiển thị BookingOutcome trong Calling thay vì chuyển ngay sang Ví.
+- Lời dẫn demo theo bước thực tế; lời đáp mới của yêu cầu nhập được giữ đến khi đổi bước. Không sửa lời đáp của AI local. Thanh phiên compact, nút điều khiển gọi active mobile 44px; ghế phim desktop bố trí công cụ bên trái và sơ đồ bên phải.
+- Phim sắp chiếu trống có nút trở về phim đang chiếu. Chuyến xe bán hết ghi Hết chỗ thay vì nút Chọn chuyến vô hiệu không rõ trạng thái. Film/bus chặn AI đổi lựa chọn khi thanh toán/đã lưu.
+
+Validation Calling: 39 trường hợp trong booking-v2/calling-booking/highlands-v2/mobile-inputs đã được kiểm tra; lần đầu 37 đạt, 2 lỗi được sửa và chạy lại nhóm 4/4 đạt. Thêm 1 bài AI Highlands mock WebSocket đạt (40 trường hợp duy nhất, không phải 40 bài trong một lần chạy xanh). Các tình huống mới gồm phim sắp chiếu trống/phục hồi, hết hạn thanh toán; FUTA tuyến không có chuyến, hết chỗ, bắt buộc đón/trả, thanh toán thất bại rồi lưu trong Calling; Highlands khu vực chưa giao, modal/sheet, sửa cấu hình, đổi dịch vụ giữ nháp và sang thủ công giữ review. 9 bài Calling qua 1280×720, 390×844, 320×640. Ghế phim desktop kiểm tra CTA và hàng ghế đôi cuối hiện đầy đủ. Hover không dịch chuyển nút trong vùng cuộn Calling để tránh rung ở mép cắt.
+
+Ảnh QA: artifacts/ui/calling-film-seats-1280.png, calling-highlands-customize-390.png, calling-highlands-menu-1280.png, calling-bus-saved-1280.png và các trạng thái tương ứng. Không kiểm thử voice người thật, sandbox, thanh toán thật hay toàn bộ suite legacy.
+
+
+## Accessibility Mode — UI và tự rà soát khả dụng (01/12/2026)
+
+Bản đầu bị người dùng nhận xét generic, thừa lời chào và mô tả phát triển. Đã bỏ toàn bộ khối Cùng MiMi/MiMi ở đây/Bạn muốn mình giúp gì hôm nay và mô tả bản xem trước mặc định. Người dùng duyệt hướng card hội thoại ngang: điều khiển trái, mascot gốc/quỹ đạo phải; waveform riêng trong nút bắt đầu, bề mặt tím và chi tiết sao MiMi. Nhập yêu cầu chỉ mở khi cần, không dùng form lớn để lấp màn hình. Hình ảnh giữ nhận diện, trạng thái vẫn có chữ và semantics.
+
+Tự rà soát theo cách không nhìn màn hình chỉ là mô phỏng, không đại diện trải nghiệm người khiếm thị: DOM đi từ điều khiển hội thoại tới tác vụ; Tab sau main tới nút chính; disabled không chen vào Tab; mở nhập focus đúng ô; modal cài đặt giữ focus/Tab/Shift+Tab và Escape. Mobile 320×640 thu gọn vùng artwork, thấy trọn bắt đầu/tắt micro/ngắt lời/kết thúc ở zoom 100%; nút có nhãn đầy đủ và vùng chạm 44–68px. Quản lý vé có lối trực tiếp qua header và dữ liệu vẫn truy cập được khi network offline; icon vé là vector không phụ thuộc tải ảnh. Ghế phim trong mode tăng vùng chạm, cuộn vùng sơ đồ thay vì nén nhỏ ghế.
+
+Nguồn đọc reader và MiMi được chọn rõ trong cài đặt. Reader không phát lại PCM TTS của MiMi, chỉ công bố câu trả lời cuối; dừng vòng nghe sau chốt lượt để không thu tiếng screen reader. Không tự phát hiện hay bật screen reader hệ điều hành. Auto-start chỉ thử với quyền micro granted/trang visible và preference cho phép; nếu nền tảng không mở được, hủy attempt sau timeout và trả nút bắt đầu về trạng thái dùng được. Đã sửa end-session vẫn khả dụng giữa các lượt reader; dừng phiên công bố trạng thái, không hiển thị lỗi đỏ.
+
+Validation: npm run check đạt. 11 bài accessibility-mode đạt, gồm 4 viewport 1440×900/1280×720/390×844/320×640; lựa chọn chế độ, thiếu voice, bàn phím, dialog, nguồn đọc, xem/đọc vé offline, quyền micro từ chối, disconnect/retry, Chrome micro giả với WebSocket phản hồi giả, reader một lượt không tự thu lại âm thanh và fallback khi tự mở micro bị chặn. 8 bài ai-voice và 9 ai-session qua các lượt chạy hồi quy; 9 Calling qua vòng kiểm tra trước đó (37 trường hợp duy nhất tổng cộng, không phải 37 trong cùng một lần chạy). Test fixture voice được đổi từ hai mốc timer sang sự kiện chủ động để không bỏ lỡ trạng thái speaking khi chụp; selector handoff legacy được cập nhật theo surface v2, không khôi phục luồng count hành khách cũ.
+
+Ảnh: artifacts/ui/accessibility-ready-{1440,1280,390,320}.png; accessibility-listening-1440.png, accessibility-thinking-1440.png, accessibility-review-*.png, accessibility-microphone-denied-1440.png, accessibility-disconnected-1440.png, accessibility-tickets-offline-1440.png. Đã xem desktop/mobile nhỏ và dữ liệu vé. Chưa đánh giá với NVDA/VoiceOver/TalkBack, thiết bị vật lý, người khiếm thị hoặc audit WCAG chuyên dụng; chưa nối nghiệp vụ/sandbox/thanh toán thật hay hoàn tất agent hội thoại không cần nhìn xuyên suốt.
+
+
+## Accessibility — chỉnh hướng mascot và điều khiển (01/12/2026)
+
+Theo feedback mới nhất: đảo bố cục bên trong card hội thoại ngang thành mascot/quỹ đạo trái, nguồn đọc/trạng thái/nút phải. Cả cụm điều khiển căn chung cột, giữ asset nguyên bản không lật chữ M. Không đổi thứ tự DOM/focus của các nút; mobile giữ một cột và đủ nút ở 320×640. Card khi đang có nghiệp vụ vẫn ở bên phải workspace. Đã xem screenshot desktop1440/mobile320, chạy npm run check và 11 bài accessibility-mode; cập nhật hướng hiện hành trong ui-ux-standard và accessibility-mode.md.
+
+
+## Chốt UI nghiệp vụ và trợ năng trước landing/video (01/12/2026)
+
+- Lưu quyết định về phạm vi launch, demo, dịch vụ đang phát triển và thứ tự hoàn thiện tại docs/product-direction.md; dẫn từ AGENTS.md để tiếp tục làm không mất context.
+- Cài đặt dùng công tắc Giọng trả lời của MiMi bật/tắt, không ngụ ý thay thế hay bật trình đọc màn hình hệ điều hành. Giữ preference cũ, dừng âm thanh khi mở cài đặt; cả hàng nhãn có vùng bấm lớn. Rà ảnh phát hiện min-height input làm méo công tắc và đã sửa.
+- Vé & đơn bao quát cả Highlands, có bộ lọc và số lượng theo loại dịch vụ. Mobile dùng select có nhãn; trạng thái rỗng dùng artwork đúng dịch vụ và một nút Xem tất cả. Giữ focus khi lọc, công bố số kết quả.
+- Review ba nghiệp vụ có Đọc lại thông tin trong trợ năng. Nội dung lấy từ draft hiện tại: ghế đôi/số chỗ, bắp nước, đón/trả, cấu hình món, phí giao hàng khi áp dụng, tổng tiền và thông tin liên hệ. Đọc lại không tạo đơn hay tự xác nhận; người dùng vẫn sửa và chủ động tiếp tục. Dùng chung useReadout với vé đã lưu; không đổi bố cục thủ công/Calling khi host không cung cấp callback.
+
+Validation: npm run check đạt. Nhóm 57 bài accessibility-mode/booking-v2/calling-booking/highlands-v2 đạt; chạy lại riêng bài focus/persist cài đặt sau sửa công tắc đạt. Bộ trợ năng gồm 19 bài, kiểm tra lọc có/rỗng trên desktop/mobile, đọc lại cả ba review và thay đổi ghế phản ánh tổng tiền mới. Đã xem ảnh bộ lọc 1280/320, review Highlands desktop và cài đặt giọng bật/tắt 1440. Ảnh trong artifacts/ui/accessibility-wallet-filter-*.png, accessibility-review-readback-*.png, accessibility-settings-voice-*.png. Không coi đây là kiểm thử toàn suite, tích hợp sandbox/thanh toán thật hoặc đánh giá với người khiếm thị/VoiceOver/TalkBack. Landing và video chưa chỉnh trong đợt này.
+
+
+## Trợ năng — bỏ viền cả workspace sau F5 (01/12/2026)
+
+Nguyên nhân: focus được đưa tới main sau tải/đổi trang để hỗ trợ điều hướng, nhưng rule :focus-visible toàn cục thắng .main nên vẽ khung tím quanh workspace, đặc biệt khi reload bằng bàn phím. Thêm .main:focus chỉ cho shell trợ năng; vẫn giữ focus main, thứ tự Tab và viền focus từng nút. Không blur hay tắt focus toàn ứng dụng.
+
+Validation: npm run check đạt; 4 bài trợ năng 1440/1280/390/320 đạt, bổ sung kiểm tra reload giữ focus main không outline và Tab tới nút Bắt đầu có outline. Đã xem ảnh accessibility-reload-keyboard-focus-1440.png: hết khung workspace, focus nút vẫn rõ.
+
+
+## Trợ năng — chuyển nhanh về chế độ thường (01/12/2026)
+
+Nhãn Chế độ trợ năng trên header trở thành button có icon đổi chiều, nền/viền MiMi và nhãn truy cập nêu rõ hành động. Hiện ở desktop/tablet/mobile, vùng chạm tối thiểu 44px. Dùng chung hành động với cài đặt: dừng giọng thiết bị, kết thúc phiên AI và lưu preference chế độ thường, không xóa draft nghiệp vụ. Mobile 320 giữ logo/nút cùng hàng sau khi sửa specificity font-size.
+
+Validation: npm run check đạt; 6 bài gồm 5 viewport 1440/1280/1024/390/320 và focus/persist cài đặt đạt. Sau sửa font-size chạy lại 5 viewport đạt. Kiểm tra nút hiện đủ, chuyển bằng Enter, reload vẫn ở chế độ thường; xem ảnh ready-320 và ready-1440.
+
+
+## Trợ năng — tỷ lệ mascot mobile (01/12/2026)
+
+Ảnh mascot trước đây cao hơn vùng portrait 20px ở cả breakpoint mobile thường và màn thấp, tạo cảm giác chạm dòng trạng thái. Đồng bộ khung/ảnh: 170px ở màn mobile thường, 110px ở màn thấp; khi có nghiệp vụ là 110px. Giữ object-fit contain, không cắt hay bóp ảnh; quỹ đạo/sao thu cùng tỷ lệ. Không giảm vùng chạm nút để dành chỗ cho artwork.
+
+Validation: npm run check đạt; 5 bài trợ năng 1440/1280/1024/390/320 đạt. Bổ sung kiểm tra ảnh mobile kết thúc trước trạng thái tối thiểu 8px; xem lại ready-390/320 sau chỉnh. Desktop giữ nguyên tỷ lệ.
+
+
+## Trợ năng — gọn tiêu đề tác vụ, cân card MiMi và nhập yêu cầu (01/12/2026)
+
+Theo phản hồi mới nhất, giữ thiết kế card MiMi dọc; không áp dụng đề xuất tự thu thành compact card. Desktop card thích ứng chiều cao cột tác vụ với giới hạn theo viewport, không kéo dài theo danh sách/form. Bỏ hàng tên dịch vụ lớn lặp: h1 giữ ẩn thị giác, tiêu đề bước h2 và Đổi dịch vụ chung ServiceHeader qua action slot tùy chọn. Action chỉ cấp từ host trợ năng; Calling/thủ công không đổi bố cục. Mobile button có nhãn truy cập và vùng chạm 44px.
+
+Bỏ details/summary Nhập yêu cầu cho MiMi mặc định. Dùng chung nút icon chat/chevron, aria-expanded/controls và Form MiMi giữa màn chờ/trong tác vụ, mở focus textarea; gửi bên phải desktop, không lặp placeholder vé xe khi đang ở dịch vụ khác. Dọn CSS của khối tiêu đề/disclosure cũ.
+
+Validation: npm run check đạt; 29/29 Playwright accessibility-mode + calling-booking đạt (20 trợ năng, 9 Calling). Đã thêm mở/đóng/focus ô nhập khi đang review ở năm viewport và kiểm tra CTA chọn ghế hiện trọn ở 1280×720. Lần đầu 3 assertion cũ giả định header luôn trong viewport không còn đúng sau mở ô nhập cuộn xuống; cập nhật bài kiểm tra cuộn tới nút trước khi thao tác bàn phím, rồi chạy lại nhóm xanh. Xem render film-time/film-seats 1280, film-time390 và task-composer1280/390. Màn suất desktop fit nội dung chính; mobile/danh sách/form dài cuộn tự nhiên. Không đánh giá NVDA/VoiceOver/TalkBack hoặc toàn bộ suite.
+
+
+## Landing — câu chuyện sản phẩm, giọng signature và wallpaper gốc (01/12/2026)
+
+Giữ hero đã duyệt, bỏ Sắp có ở giọng nói. Bấm/chạm mascot phát lời chào signature “Xin chàooo, Hôm nay MiMi có thể giúp gì cho bạn?” bằng file d3 thu sẵn, có transcript khi phát, dừng/phát lại và cleanup khi rời trang; hover không tự phát. Không yêu cầu micro chỉ để nghe lời chào.
+
+Gộp giải thích dài thành cảnh hội thoại có ba giờ bấm được, đồng bộ lựa chọn và phản hồi cục bộ. Bỏ ba card đối tác, thay bằng bức tranh nhiều nhu cầu quanh MiMi. Cảnh timeline mô tả tầm nhìn ngữ cảnh cá nhân có nhãn đang phát triển ngay cạnh tiêu đề và FAQ nêu rõ; không triển khai năng lực Personal Assistant hay tạo đơn từ các cảnh landing. Bổ sung cách tương tác giọng/chạm, dẫn vào trợ năng thật. Footer giữ nền tím, một lời mời và CTA, bỏ lời nhắn lặp dưới mascot.
+
+Wallpaper ban đầu sinh toàn thân bị người dùng từ chối. Toàn bộ ảnh đó bị loại khỏi runtime và khỏi hướng tham chiếu. Bản cuối dàn Brand + mascot bán thân gốc suy nghĩ/lắng nghe trên CSS riêng cho màn desktop/mobile; xuất PNG tại artifacts/exports/landing để dùng tiếp trong video. Hai màn hình không che nhân vật chính. Mobile hero đưa mascot lên trước đoạn giới thiệu/cài đặt; không thu nhỏ cả giao diện để ép một màn. Desktop các section nội dung mặc định fit dưới navigation ở 1440×900, 1366×768, 1024×768; mở FAQ/nội dung dài vẫn được cuộn tự nhiên. Bàn phím cuộn focus về vùng thấy được dưới sticky header, không can thiệp header/dialog/skip link.
+
+Validation: npm run check đạt; nhóm 15 Playwright landing + landing-install đạt, gồm 7 viewport 1440/1366/1024/820/768/390/320, đổi lựa chọn, menu, route home/voice/accessibility, cài PWA/fallback dialog, reduced motion, phát/dừng/kết thúc lời chào và bàn phím. Đã xem ảnh desktop/mobile các section, PNG wallpaper và điều chỉnh khung đa thiết bị để không vượt viewport desktop. Ảnh QA artifacts/ui/landing-landing-*.png. Chưa chạy toàn bộ suite hoặc kiểm thử thiết bị vật lý/screen reader; chưa đánh giá chất lượng giọng với người dùng.
+
+### Kết quả taste gate tổng quát
+
+GATE: FAIL 32 (round 2 of 3). Không tuyên bố toàn bộ taste gate đạt. Vòng đầu 37 findings; đã sửa tương phản release note, vùng chạm nút cài từ 42 lên 44px, focus control bị header che và chiều cao phần đa thiết bị. Các kết quả còn lại cần diễn giải theo app: checker đòi literal .wrap nên không nhận CSS Modules và báo content 0% dù render có đủ; hash home/voice/accessibility là route app có test điều hướng thực; có visual HTML tương tác nhưng checker không nhận app-frame theo mẫu; rule focus landmark còn quét CSS của màn nghiệp vụ/trợ năng không hiện ở landing; hero mobile cho cuộn theo brief thay vì co nhỏ để vừa một màn. Những quy tắc thêm CTA ở mọi section, random art direction/dealt moment và hard-fact trong headline không được dùng để thay brief MiMi người dùng đã duyệt. Không chỉnh code checker, không che nội dung khỏi kiểm tra, không thêm waiver để giả PASS. Báo cáo máy nằm trong .taste-skill/gate và gate.json (artifact có thể tái tạo).
+
+
+## Landing — bỏ Xin chào và duy trì chuyển động mascot (01/12/2026)
+
+Người dùng yêu cầu bỏ phần Xin chàooo vì TTS không kéo dài tự nhiên. Đã xuất lại audio bằng giọng d3 hiện có, còn đúng “Hôm nay MiMi có thể giúp gì cho bạn?” (2,32 giây), đồng bộ transcript và version URL để tránh cache cũ. Không cắt âm theo mốc đoán. Mascot trước chỉ chạy floatOnce một vòng ba giây nên trông đứng yên sau lượt nghe: đổi riêng hero sang vòng lặp nhẹ liên tục; phone giữ animation một lượt. Waveform chạy trong suốt audio và nghỉ khi audio xong. Vẫn tôn trọng prefers-reduced-motion, phát/dừng/rời trang giữ nguyên hành vi.
+
+Validation: npm run check đạt; 2 bài Playwright audio lifecycle và reduced motion đạt. Bài audio xác nhận animation infinite từ trước khi phát đến sau audio.end và currentTime tiếp tục tăng; transcript mới, phát/dừng/phát lại, cleanup khi rời trang vẫn đạt. Không thay đổi bố cục hay artwork, không chạy lại toàn bộ suite.
+
+
+## Landing — sửa cụm CTA/mascot đoạn kết sau feedback bố cục (01/12/2026)
+
+Người dùng phản ánh mascot lệch, cột trái rỗng và tách rời tiêu đề/nút. Lỗi này đã xuất hiện trong ảnh QA trước nhưng bị bỏ sót khi đánh giá; test layout xanh không thay thế nhận xét thị giác. Bỏ position:absolute/right/bottom và padding-bottom giả của closingInvite. Đặt mascot + CTA trong flex row thật ngay dưới headline, mascot trái, CTA phải; dùng dáng callSuggesting hướng về CTA, không lật artwork. Bỏ dòng eyebrow tiếng Anh để headline trái và FAQ phải bắt đầu cùng trục ngang. Mobile co riêng artwork 130px và giữ nút vùng chạm đủ lớn; không thêm filler để lấp khoảng trống.
+
+Validation: npm run check đạt; 8 bài layout landing ở 1920/1440/1366/1024/820/768/390/320 đạt. Đã xem ảnh render footer thực ở 1440, 1366, 320 trong vòng sửa và bản cuối 1920/390. Bố cục có/không mở FAQ vẫn cuộn tự nhiên. Ảnh artifacts/ui/landing-landing-questions-*.png; không coi full taste gate đã đạt từ thay đổi này.
+
+
+## Landing — căn lại wallpaper hai thiết bị (01/12/2026)
+
+Theo feedback, mobile đặt mascot trên/logo dưới; web chọn phương án 2 người dùng đề xuất: cùng trục giữa, mascot trên/logo dưới. Giữ nguyên hình suy nghĩ và lắng nghe, đặt tâm hai artwork tại 50% bề ngang và chia vùng theo tỷ lệ riêng từng màn. Không lật hình hay tự tạo nhân vật. Đã xuất lại cả hai PNG wallpaper để đồng bộ với landing.
+
+Validation: npm run check đạt; 8 bài layout 1920/1440/1366/1024/820/768/390/320 đạt. Đã xem ảnh render phần đa thiết bị ở 1440 và 390, cùng PNG mobile xuất riêng để đánh giá vị trí thực của hai artwork. Nhân vật trên desktop không bị điện thoại che. Ảnh artifacts/ui/landing-landing-platform-1440.png và -390.png; exports/landing/mimi-wallpaper-{desktop,mobile}.png.
+
+
+## Landing — làm lại phần Mỗi ngày sau feedback hình ảnh rời rạc (01/12/2026)
+
+Người dùng nhận xét section mascot nằm giữa vòng elip và nhiều icon xung quanh là xấu. Bỏ toàn bộ vòng orbit/mascot/icon đặt vị trí tuyệt đối của scene cũ, không tái dùng kiểu rải icon này làm template. Bố cục mới có headline căn trái, một câu dẫn ở cột phải; bên dưới là bốn cụm minh họa lớn theo nhu cầu đi lại/gặp gỡ/ăn uống/nghỉ ngơi, chung đường chân và khoảng cách. Bệ sáng mềm và sắc nền riêng giúp artwork cùng hệ MiMi; không bao thành card dịch vụ hoặc chèn screenshot/đối tác. Mobile thành lưới 2×2, chỉ giữ nhãn ngắn, không thêm mô tả lặp lại ý của tiêu đề. Dọn CSS absolute scene cũ và import bus không còn dùng.
+
+Validation: npm run check đạt; 8 bài layout 1920/1440/1366/1024/820/768/390/320 đạt; sau cắt các subtitle lặp đã chụp/chạy lại nhóm layout. Đã xem render desktop1440/1024 và mobile390/320, kiểm tra khoảng cách, nhãn và đường chân ảnh. Mobile nhỏ cuộn tự nhiên; không ép cả section vào một màn. Ảnh artifacts/ui/landing-landing-everyday-*.png. Không tuyên bố full taste gate hoặc toàn suite đạt từ thay đổi này.
+
+
+## Wallpaper — thu khoảng cách logo/mascot (01/12/2026)
+
+Theo yêu cầu, kéo logo desktop từ top79% lên74%, mobile từ74% lên65%; giữ mascot và trục giữa. Đã xuất lại hai PNG, xem ảnh render đa thiết bị1440; hai bài layout1440/390 và npm run check đạt.
+
+
+## Landing — chuyển động và lời dẫn FAQ (01/12/2026)
+
+Theo yêu cầu, thêm nhịp nổi nhẹ khác pha cho bốn cụm minh họa, điện thoại và mascot đoạn kết; hero có wrapper để tách animation lơ lửng khỏi hover của artwork. Các thành phần trong cảnh hội thoại/timeline xuất hiện một lượt theo thứ tự khi cảnh đi vào viewport, không fade cả section hoặc che nội dung khi không có JS. Hover trên thiết bị có chuột phóng nhẹ minh họa, underline menu và đổi màu FAQ; không làm thay đổi luồng bố cục. IntersectionObserver chỉ bật/tạm nghỉ vòng lặp theo visibility. Có nút Tạm dừng hiệu ứng/Bật hiệu ứng ở footer, và prefers-reduced-motion tắt toàn bộ hiệu ứng trang trí. Audio waveform vẫn chỉ chạy trong lúc phát.
+
+Đổi menu Bạn muốn biết và tiêu đề Bạn muốn biết thêm? thành Hiểu thêm về MiMi theo feedback câu từ.
+
+Validation: npm run check và 14 bài landing đạt. Có kiểm tra animation pause/resume, ra/vào viewport, giảm chuyển động, audio lifecycle, keyboard và 8 viewport từ1920 tới320. Đã xem lại render hero1440 và đoạn kết390, nội dung/CTA không bị chuyển động làm thay đổi bố cục. Không tuyên bố full taste gate đã đạt.
+
+
+## Landing — hai câu voice ngẫu nhiên (01/12/2026)
+
+Theo feedback mới, thêm lại Xin chào đọc bình thường và thêm slogan. Mỗi lần kích hoạt mới chọn ngẫu nhiên giữa hai WAV thu sẵn: Xin chào! Hôm nay MiMi có thể giúp gì cho bạn? / Bạn cứ nói, MiMi lo!. Transcript lấy cùng entry với audio, có version URL chống cache cũ. Dừng giữa chừng và cleanup khi rời trang giữ nguyên; request sequence ngăn lỗi play cũ ghi đè trạng thái mới khi bấm liên tiếp.
+
+Validation: npm run check và 3 bài audio lifecycle/reduced motion/pause animation đạt. Test ép hai đầu Math.random để kiểm tra cả clip/copy, không phụ thuộc may rủi của random; audio kết thúc thì mascot vẫn chuyển động. Không thay bố cục.
+
+
+## Landing — lời dẫn đa thiết bị (01/12/2026)
+
+Khôi phục nguyên câu người dùng thích: “Mở MiMi trên điện thoại hay máy tính. Thêm vào màn hình chính để lần sau gặp nhau nhanh hơn.” Ưu tiên giọng thân thiện, dễ hiểu và nói rõ thiết bị; không rút gọn máy móc chỉ để ít chữ.
+
+
+## Landing — khôi phục headline đa thiết bị (01/12/2026)
+
+Người dùng chọn eyebrow “Ở ĐÂU CŨNG CÓ MIMI” và headline hai dòng “Một MiMi. / Trên màn hình bạn quen.” thay bản rút thành “Trên màn hình / bạn quen.” Giữ nguyên câu dẫn thân thiện đã khôi phục.
+
+
+## Landing — minh họa product riêng cho nói/chạm (01/12/2026)
+
+Theo yêu cầu mới nhất, không dùng screenshot ứng dụng làm minh họa. Dựng scene riêng bằng HTML/CSS với asset ly bạc xỉu và mascot gốc: yêu cầu cụ thể → đồ uống và lượng đá → MiMi phản hồi. Hai chế độ giữ cùng ngữ cảnh; Chạm chọn cho thử đổi lượng đá, phản hồi đồng bộ và có aria-live. Đây là minh họa tương tác trên landing, không gọi micro, không tạo giỏ hay đơn thật. Bỏ icon lớn và câu chung chung của panel cũ, không thêm ảnh sinh mới hoặc thay đổi mascot.
+
+Đã xem render desktop 1440 và mobile 390; kiểm tra thêm 1366/320, chuyển chế độ và chọn lượng đá. Typecheck/lint/build đạt. Ảnh QA chỉ dùng tự review, không nhúng vào product. Không tuyên bố kiểm thử VoiceOver/TalkBack thực trên thiết bị từ các kiểm tra layout này.
+
+
+## Everyday showcase — Playful Premium (01/12/2026)
+
+Review: bốn asset cùng tỷ lệ, cùng baseline và cùng bệ khiến section thành danh sách ngang, không có điểm nhấn hay mạch kể chuyện. Redesign giữ headline/palette và artwork gốc, đổi sang composition bất đối xứng: vé phim lớn làm anchor, xe ở nhịp trên, đồ uống ở nhịp dưới. Một mảng nền phẳng, bóng nhẹ và nét nối mảnh tạo chiều sâu, không thêm glass/card/glow. Bỏ máy bay/khách sạn; phạm vi minh họa là ba luồng FE hiện có (phim, FUTA, Highlands), không khẳng định tích hợp đối tác/voice/payment thật.
+
+Ba cụm chọn bằng chuột/chạm/bàn phím; aria-pressed thể hiện lựa chọn. Cùng một conversational preview đổi yêu cầu, lời MiMi (aria-live) và đích CTA theo dịch vụ. Không autoplay micro, không ghi đơn. Float dùng cơ chế pause/offscreen/reduced-motion có sẵn. Mobile giữ ảnh phim làm anchor rồi đến hai cụm phụ, cho cuộn tới preview thay vì ép nhỏ vào một viewport.
+
+Self-review: đã xem screenshot 1440/1366 và 390/320; sửa sprite quá nhỏ bằng asset popcorn PNG gốc độ phân giải cao, khóa ảnh trong khung tránh intrinsic sizing làm chạm vùng hội thoại, sửa nền xoay tràn ngang mobile và nét nối chạy qua chữ. Kiểm tra landing trên 8 viewport từ 320 đến 1920, keyboard, chuyển dịch vụ/CTA, giảm chuyển động/pause; bổ sung kiểm tra khoảng cách ảnh với hội thoại. Bộ 15 bài landing đạt trước vòng chỉnh khoảng cách cuối; vòng layout 9 bài phát hiện hai màn thấp chỉ có 5px khoảng cách và đã sửa, 3 bài 1440/1366/1024 kiểm lại đạt. npm run check đạt. Gate tổng trang vẫn báo 32 lỗi cũ được reuse, chủ yếu nhận diện CSS Modules/SPA và tiêu chí ngoài brief; không tuyên bố gate toàn trang đạt hoặc thêm waiver.
+
+
+## Làm lại showcase và thay giọng nghe thử — 01/12/2026
+
+Người dùng bác composition phân tán và trạng thái chọn quá yếu. Bỏ toàn bộ joyStage/joyMoment và đường nối cũ. Scene mới có bộ chọn dịch vụ cố định, nền tím + dấu tích; một preview duy nhất đổi artwork, lời trò chuyện, lựa chọn và CTA đồng thời. Lựa chọn bên trong có viền kép/dấu tích và xác nhận cạnh CTA. Không có gallery bốn cột hay mascot lặp trong preview. Ba artwork mới dùng built-in imagegen; prompt và master được lưu theo assets.md. Mobile xếp scene thành một cột, vùng chạm >=44px, cho cuộn thay vì thu toàn UI.
+
+Nguồn nghe thử chuyển sang ba clip người dùng gửi; hai MP3 copy nguyên file, WAV lấy 5s đầu. Kiểm tra audio duration/nhánh random phát đúng clip và transcript, bấm dừng, kết thúc tự nhiên, rời route dừng và animation không bị chết sau phát. Đã xem render cả 3 scene ở desktop1440/mobile390, layout tại 1920/1440/1366/1024/820/768/390/320. Đã sửa test cũ phải scope khung giờ theo section vì preview mới cũng có giờ. Không đổi backend hay tạo đơn thật từ minh họa.
+
+
+Validation cuối của bản làm lại: npm run check đạt; 16 bài landing (8 kích thước, audio random 3 clip, bàn phím, pause/reduced motion và feedback lựa chọn desktop/mobile) đạt. WAV 5s kết thúc trong khoảng nghỉ của file gốc. Artwork được duyệt qua ảnh render trong cả ba ngữ cảnh trước bàn giao. Không tuyên bố taste gate tổng trang đạt từ kết quả test này.
+
+
+## Refine section giọng nói/chạm — 01/12/2026
+
+Giữ card AccessibilityScene cùng layout, artwork ly/mascot, tabs và interaction đã được duyệt. Chỉ thêm micro-illustration đá gốc (ba viên/bình thường, một viên/ít đá) vào lựa chọn và badge; tách nguyên RecipeIllustration của Highlands sang shared/ui để tái sử dụng đúng kiến trúc, Highlands giữ class và rendering cũ. Dòng cuối đổi thành “Có chế độ trợ năng khi bạn cần.”, bỏ tên VoiceOver/TalkBack và tuyên bố dùng cùng reader khỏi section theo yêu cầu.
+
+Bên trái: headline “Nói một câu. / Chạm, đúng ý.” tăng weight800/size44–64px, line-height1.08, tracking-2.6px desktop; mobile40–54px, tracking-1.7px. Paragraph nói rõ có thể đổi lựa chọn khi đang trò chuyện. Không thêm badge/card/trang trí. Giữ nền context trước trắng nhạt, dùng lavender phẳng ở section này, giữ gradient ấm ở platform tiếp theo để tránh ba section cùng gradient. Tự xem render1440/390, kiểm tra thêm 1920/1366/1024/820/768/320 bằng tests; kiểm tra đổi lựa chọn/feedback cũ vẫn chạy. npm run check đạt. Không coi typography hay test này là kiểm thử screen reader thực tế.
+
+Kiểm tra sau khi chỉnh cỡ SVG: 9 bài landing/Highlands đạt, gồm pickup/delivery và các biến thể đồ uống, quay lại/modal; đã xem lại ảnh Chạm chọn ở1440/390, icon không đè nhãn, có khoảng cách trước phần phản hồi.
+
+
+## Cụm cuối trang tĩnh và chuyển động đa thiết bị — 01/12/2026
+
+Theo feedback mới, bỏ nút Tạm dừng/Bật hiệu ứng và state motionPaused. Bỏ loop của mascot cuối trang, không dịch chuyển CTA khi hover/press; tăng kích thước mascot desktop, tăng chữ/chiều cao CTA và dùng nền trắng rõ hơn. Mobile cỡ mascot/CTA thích ứng để không xuống dòng hoặc tràn ở320px. Không thay artwork hay câu chữ.
+
+Chuyển float4.8s từ riêng phoneDevice lên deviceStage chứa cả web và điện thoại, giữ hai khung cùng phase/biên độ trên desktop/mobile. Vẫn ngừng loop ngoài viewport và tôn trọng prefers-reduced-motion. Chưa tuyên bố tuân thủ WCAG toàn bộ animation khi bỏ manual pause theo yêu cầu này.
+
+Validation: npm run check đạt;11 bài layout/reduced-motion/device-sync ở8 kích thước320–1920 đạt. Đã xem ảnh footer1440/320; test xác nhận footer mascot không có animation, CTA không translate khi hover, hai thiết bị dùng cùng parent motion và dừng ở reduced-motion. Các ghi chú pause button cũ được thay bởi quyết định này.
+
+
+## Landing: bỏ nội dung gợi nhớ — quyết định mới nhất 01/12/2026
+
+Theo yêu cầu người dùng, bỏ hẳn section gợi ý theo lịch/ngữ cảnh và FAQ “MiMi đã hiểu lịch trình của mình chưa?”. Landing dùng giọng giới thiệu sản phẩm hoàn chỉnh, không đưa nhãn demo/đang phát triển hay ghi chú tiến độ vào nội dung quảng bá. Không thay bằng khẳng định tính năng ghi nhớ đang hoạt động; phần này không còn nằm trong câu chuyện landing. Nghiệp vụ/tích hợp thực và định hướng Personal Assistant bên trong tài liệu kỹ thuật giữ phạm vi riêng.
+
+Validation: đã xem footer1440 sau khi bỏ FAQ; npm run check và 9 bài landing/layout ở8 kích thước đạt. Rà source landing không còn các từ demo, mô phỏng, đang phát triển, lịch trình, ghi nhớ hoặc ContextScene/CSS liên quan.
+
+
+## Bổ sung FAQ MiMi — 01/12/2026
+
+Thêm ba câu về dùng trên trình duyệt/thêm màn hình chính, tìm vé/đơn đã lưu trong Ví tiện ích và chuyển sang chế độ trợ năng. Tổng sáu câu, trả lời ngắn và trực tiếp, giữ native accordion và styling hiện có. Không đưa nội dung lịch trình/gợi nhớ, demo hoặc tiến độ vào lại landing. Đã xem footer1366 và chạy kiểm tra layout/accordion desktop1440/1366, mobile390/320; không đổi giao diện hay hành vi ở các section khác.
+
+
+## Sidebar — sửa cụm cuối lệch trục (01/12/2026)
+
+Bỏ slogan trang trí lặp “Một ngày dễ dàng hơn cùng MiMi.” vì không giúp thao tác, icon lệch và text bị chia ba dòng. Nút trợ năng dùng cùng nav-item/icon22px và trục icon–nhãn với menu; rộng toàn hàng, cao48px, cách tài khoản12px. Ở sidebar190px giảm riêng padding phải, giữ font12px và một dòng, không đẩy lệch trục trái hay thu nhỏ chữ. Dọn CSS sidebar-help không còn dùng.
+
+Đã đo ở1440/1280/1024/820 và xem ảnh1440/1024: icon trợ năng trùng tọa độ x với menu, nhãn một dòng. Kiểm tra390 sidebar ẩn theo thiết kế; nút trợ năng topbar giữ nguyên. Chrome xác nhận nút sidebar chuyển sang #accessibility ở1440/1024. npm run check đạt; không thêm test chỉ sao chép markup.
+
+Rà thêm account-button ở sidebar hẹp: tiêu đề giữ một dòng, tên dài dùng ellipsis, icon/avatar không bị co; ảnh1024 được xem lại sau sửa.
+
+
+## Chốt final và dọn dự án — 01/12/2026
+
+Đã hoàn tất yêu cầu bỏ nhãn thử nghiệm khỏi UI, gỡ công cụ thử trạng thái và dọn ảnh QA/code cũ. Giữ dữ liệu người dùng và các trạng thái chưa phát hành/chưa gửi đơn/chưa tính phí. Đã xem render1440/390 và sửa căn phải CTA sau khi bỏ mô tả. Chi tiết file, validation102 trường hợp hiện hành +2PWA, và các test v1 ngoài phạm vi còn lệch nằm trong [báo cáo final](../final-ui-cleanup.md). Không tuyên bố toàn bộ bộ test hoặc tích hợp production hoàn tất.
+
+
+## CTA landing yêu cầu đăng nhập — 01/12/2026
+
+Theo yêu cầu mới, mọi CTA tính năng từ landing dùng LandingFeatureLink và requireLogin hiện hành. Guest tới #login, lưu đúng destination; đăng nhập/đăng ký xong và qua onboarding quay lại đúng tính năng. Signed-in vào thẳng tính năng. Áp dụng cả header/footer Mở MiMi, Calling, trợ năng và CTA phim/xe/Highlands trong scene. Không thay giao diện, menu section, audio nghe thử hoặc thẻ cài ứng dụng.
+
+Kiểm tra guest/signed-in tại1440/390 với6 đích đến và CTA footer; returnTo giữ qua reload; đăng ký/onboarding và đăng nhập lại đi đúng đích. npm run check đạt. Bộ kiểm tra landing/account/install/auth:36/36 đạt. Không mở rộng thành thay đổi xác thực backend hoặc các deep link của luồng khác.

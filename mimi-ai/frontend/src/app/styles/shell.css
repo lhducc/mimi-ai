@@ -102,20 +102,17 @@
   margin-top: auto;
   padding-top: 32px;
 }
-.sidebar-help {
-  display: flex;
-  gap: 12px;
-  color: #ac63c2;
-  padding: 22px 15px;
-}
-.sidebar-help p {
+.sidebar-accessibility {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 12px;
+  color: #8b35aa;
   font-size: 12px;
-  line-height: 1.9;
-  margin: 0;
 }
-.sidebar-help strong {
-  color: #775088;
-  font-weight: 600;
+.sidebar-accessibility > svg { flex-shrink: 0; }
+.sidebar-accessibility > span { white-space: nowrap; }
+@media (max-width: 1250px) {
+  .sidebar-accessibility { padding-right: 10px; }
 }
 .account-button {
   display: flex;
@@ -134,6 +131,18 @@
   max-width: 106px;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.account-button > span:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+.account-button strong {
+  max-width: 100%;
+  white-space: nowrap;
+}
+.account-button > svg,
+.account-button .user-avatar {
+  flex-shrink: 0;
 }
 .account-button small {
   font-size: 9px;
@@ -170,7 +179,7 @@
   align-items: center;
   gap: 17px;
 }
-.demo-label {
+.assistant-label {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -181,7 +190,7 @@
   color: #865b98;
   font-size: 10px;
 }
-.demo-label > span {
+.assistant-label > span {
   width: 5px;
   height: 5px;
   background: #b45bcb;
@@ -210,6 +219,14 @@
   border-radius: 50%;
   color: #663180;
   flex-shrink: 0;
+}
+.topbar-actions .icon-button[aria-pressed='true'] {
+  background: #ecd9fa;
+  color: #8e1bba;
+}
+.topbar-actions .icon-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 .notifications {
   position: relative;
@@ -247,6 +264,9 @@
   grid-template-columns: minmax(0, 1fr) 292px;
   gap: 30px;
   align-items: start;
+}
+.workspace-columns[data-assistant-available='false'] {
+  grid-template-columns: minmax(0, 1fr);
 }
 .main-content {
   min-width: 0;

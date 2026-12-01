@@ -1,4 +1,5 @@
 import { Microphone } from './microphone'
+import type { UiState } from './uiActions'
 
 export type AiCapabilities = { llm: boolean; tts: boolean; stt: boolean; demoTools: boolean }
 export type AiEvent = {
@@ -28,6 +29,7 @@ const errorCopy: Record<string, string> = {
   STT_NO_SPEECH: 'MiMi chưa nghe rõ lời nói. Bạn thử nói lại nhé.',
   STT_BACKPRESSURE: 'Âm thanh đến nhanh hơn khả năng xử lý. Bạn thử lại nhé.',
   STT_FAILED: 'MiMi chưa nhận được lời nói. Bạn thử lại hoặc nhập chữ nhé.',
+  STT_PHOWHISPER_FAILED: 'Chưa xử lý được giọng nói. Bạn thử nói lại hoặc nhắn MiMi nhé.',
 }
 export function aiErrorCopy(code: unknown) {
   return typeof code === 'string' && errorCopy[code]
@@ -37,6 +39,28 @@ export function aiErrorCopy(code: unknown) {
 
 /** One account session; requests are never replayed automatically after a disconnect. */
 export class AiSession {
+  setUiContext(context: { service: string | null; revision: number; state: UiState }) {
+    if (this.ready && this.socket?.readyState === WebSocket.OPEN)
+      this.socket.send(JSON.stringify({ version: 1, type: 'ui.context', ...context }))
+  }
+
+  isCurrentTurn(turn: unknown) {
+    return typeof turn === 'string' && turn === this.turn && !this.closed
+  }
+
+  acknowledgeUi(turnId: string, actionId: string, ok: boolean, error?: string) {
+    if (this.isCurrentTurn(turnId) && this.socket?.readyState === WebSocket.OPEN)
+      this.socket.send(
+        JSON.stringify({
+          version: 1,
+          type: 'ui.result',
+          turnId,
+          actionId,
+          ok,
+          ...(error ? { error } : {}),
+        }),
+      )
+  }
   private socket: WebSocket | null = null
   private sessionId: string | null = null
   private sequence = 0
@@ -48,11 +72,24 @@ export class AiSession {
   private closed = false
   private ready = false
   private turnTimer: ReturnType<typeof setTimeout> | undefined
+  private playbackTimer: ReturnType<typeof setTimeout> | undefined
   private connectTimer: ReturnType<typeof setTimeout> | undefined
   private microphone: Microphone | null = null
   private finishingMicrophone: Microphone | null = null
   private recordingTimer: ReturnType<typeof setTimeout> | undefined
   private speechReady = false
+  private speechOutput = true
+  setSpeechOutputEnabled(enabled: boolean) {
+    this.speechOutput = enabled
+    if (!enabled) {
+      this.sources.forEach((source) => {
+        source.stop()
+        source.disconnect()
+      })
+      this.sources.clear()
+      this.audioTail = 0
+    }
+  }
 
   constructor(private callbacks: Callbacks) {}
 
@@ -62,7 +99,7 @@ export class AiSession {
     this.socket = socket
     this.connectTimer = setTimeout(() => {
       if (!this.ready)
-        this.fail('Chưa kết nối được AI local. Bạn kiểm tra backend rồi mở lại trợ lý nhé.')
+        this.fail('Chưa kết nối được MiMi. Bạn thử lại sau nhé.')
     }, 8000)
     socket.onmessage = (message) => {
       try {
@@ -102,7 +139,19 @@ export class AiSession {
         if (event.type === 'turn.end' && event.turnId === this.turn) {
           this.releaseMicrophone()
           clearTimeout(this.turnTimer)
-          this.turn = null
+          // Server generation can finish while PCM is still queued in the browser.
+          // Keep the turn busy until playback ends so reopening the mic cannot cut it off.
+          const finish = () => {
+            if (event.turnId !== this.turn || this.closed) return
+            this.turn = null
+            this.callbacks.onEvent(event)
+          }
+          const remaining = this.audioContext
+            ? Math.max(0, this.audioTail - this.audioContext.currentTime) * 1000
+            : 0
+          if (remaining > 0) this.playbackTimer = setTimeout(finish, remaining + 30)
+          else finish()
+          return
         }
         this.callbacks.onEvent(event)
       } catch {
@@ -110,24 +159,32 @@ export class AiSession {
       }
     }
     socket.onerror = () =>
-      this.fail('Chưa kết nối được AI local. Bạn kiểm tra backend rồi mở lại trợ lý nhé.')
+      this.fail('Chưa kết nối được MiMi. Bạn thử lại sau nhé.')
     socket.onclose = () => {
       if (!this.closed) this.fail('Kết nối AI đã ngắt. Bạn mở lại trợ lý để thử tiếp nhé.')
     }
   }
 
   send(text: string) {
+    return this.startTextTurn(text, 'turn.text', 2000)
+  }
+
+  speak(text: string) {
+    return this.startTextTurn(text, 'turn.speak', 500)
+  }
+
+  private startTextTurn(text: string, type: 'turn.text' | 'turn.speak', limit: number) {
     if (
       !this.ready ||
       this.socket?.readyState !== WebSocket.OPEN ||
       !text.trim() ||
-      text.length > 2000
+      text.length > limit
     )
       return false
     this.cancel()
     this.turn = crypto.randomUUID()
     this.audioSequence = 0
-    this.socket.send(JSON.stringify({ version: 1, type: 'turn.text', turnId: this.turn, text }))
+    this.socket.send(JSON.stringify({ version: 1, type, turnId: this.turn, text }))
     this.turnTimer = setTimeout(() => {
       this.cancel()
       this.callbacks.onError(aiErrorCopy('TURN_TIMEOUT'))
@@ -136,6 +193,7 @@ export class AiSession {
   }
 
   enableAudio() {
+    if (!this.speechOutput) return
     // Called only from the user's send gesture; a suspended browser context stays optional.
     try {
       this.audioContext ??= new AudioContext({ sampleRate: 48000 })
@@ -259,7 +317,7 @@ export class AiSession {
     const raw = atob(event.data)
     if (!raw.length || raw.length % 2 || raw.length > 96000) throw Error('audio size')
     const context = this.audioContext
-    if (!context || context.state !== 'running') return
+    if (!this.speechOutput || !context || context.state !== 'running') return
     const buffer = context.createBuffer(1, raw.length / 2, 48000)
     const samples = buffer.getChannelData(0)
     for (let i = 0; i < samples.length; i++) {
@@ -280,6 +338,7 @@ export class AiSession {
   cancel() {
     this.releaseMicrophone()
     clearTimeout(this.turnTimer)
+    clearTimeout(this.playbackTimer)
     if (this.turn && this.socket?.readyState === WebSocket.OPEN)
       this.socket.send(JSON.stringify({ version: 1, type: 'turn.cancel', turnId: this.turn }))
     this.turn = null
@@ -298,6 +357,7 @@ export class AiSession {
   }
 
   close() {
+    if (this.closed) return
     this.cancel()
     this.closed = true
     this.ready = false

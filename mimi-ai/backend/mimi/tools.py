@@ -4,10 +4,14 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field
 from .business.sandbox import Sandbox
 from .business.entities import BusinessError
+from .catalog_entities import resolve_entity
 
 PARTNER = Sandbox()
 # Catalog ownership stays with the partner adapter, also used by business quotes.
 CATALOG = PARTNER.catalog
+# MiMi service availability, separate from partner-owned menus/catalogs.
+SERVICE_STATUS = {'jollibee': {'name': 'Jollibee', 'category': 'gà rán/đồ ăn',
+                             'status': 'developing', 'canOrder': False}}
 
 
 class Arguments(BaseModel):
@@ -21,6 +25,11 @@ class CatalogArgs(Arguments):
 class SessionArgs(Arguments):
     movieId: str
     theater: str
+
+
+class CalendarArgs(Arguments):
+    movieId: str
+    dates: Annotated[list[Annotated[str, Field(pattern=r'^\d{4}-\d{2}-\d{2}$')]], Field(min_length=1, max_length=7)]
 
 
 class SeatsArgs(SessionArgs):
@@ -39,11 +48,12 @@ class SurfaceArgs(Arguments):
     surface: Literal['theaters', 'movies', 'times', 'seats', 'search', 'menu']
 
 
-MODELS = {'catalog': CatalogArgs, 'cinema_sessions': SessionArgs,
+MODELS = {'catalog': CatalogArgs, 'cinema_sessions': SessionArgs, 'cinema_schedule': CalendarArgs,
           'cinema_adjacent_seats': SeatsArgs, 'bus_search': BusArgs, 'show_service': SurfaceArgs}
 DESCRIPTIONS = {
-    'catalog': 'Read the demo catalog. Only these IDs and prices exist; no real transactions.',
-    'cinema_sessions': 'Read fixture-only showtimes/seats, without local order claims. Recheck order availability before booking.',
+    'cinema_schedule': 'Read date-specific showtimes from the current cinema UI calendar for the selected branch. Query all candidate dates together (up to 7); filter returned times by the user preference. Does not select a date/time or reserve seats. Prefer this over cinema_sessions when dates matter.',
+    'catalog': 'Read the demo catalog. For what movies are available/now showing, list cinema movies first; no movie or theater is needed. Only these IDs and prices exist; no real transactions.',
+    'cinema_sessions': 'Read showtimes for one known movie and theater, not the list of available movies. Use catalog for movie discovery. Fixture-only, without local order claims. Recheck availability before booking.',
     'cinema_adjacent_seats': 'Suggest adjacent seats from partner fixtures only, without local order claims. Does not reserve or buy them.',
     'bus_search': 'Read demo bus trips for the given date/route. Fixture-only; does not check local order claims or reserve seats.',
     'show_service': 'Suggest a supported service UI surface; does not confirm any transaction.',
@@ -54,6 +64,7 @@ TOOL_SCHEMAS = [{'type': 'function', 'function': {
 
 
 def sessions(movie_id, theater):
+    theater = resolve_entity(theater, CATALOG['theaters'], 'theater')
     if movie_id not in {m['id'] for m in CATALOG['movies']} or theater not in CATALOG['theaters']:
         raise ValueError('Unknown movie or theater')
     result = []
@@ -69,7 +80,7 @@ def sessions(movie_id, theater):
     return result
 
 
-def execute_tool(name: str, raw: str):
+def execute_tool(name: str, raw: str, ui_context=None):
     if name not in MODELS:
         raise ValueError('Unknown tool')
     if len(raw) > 16000:
@@ -78,6 +89,20 @@ def execute_tool(name: str, raw: str):
     result, ui = {}, None
     if isinstance(args, CatalogArgs):
         result = PARTNER.read(args.service)
+    elif isinstance(args, CalendarArgs):
+        for date in args.dates:
+            datetime.strptime(date, '%Y-%m-%d')
+        state = (ui_context or {}).get('state', {}) if (ui_context or {}).get('service') == 'cinema' else {}
+        calendar = next((movie for movie in state.get('showtimeCalendar', [])
+                         if movie.get('movieId') == args.movieId), None)
+        if not state.get('branchId') or calendar is None:
+            result = {'error': 'CINEMA_CALENDAR_REQUIRED', 'instruction': 'Open cinema and select the requested branch/movie before querying its calendar. Do not invent dates or times.'}
+        else:
+            days = {day['date']: day['times'] for day in calendar['days']}
+            result = {'theater': state.get('theater'), 'movieId': args.movieId,
+                      'days': [{'date': date, 'times': days[date]} for date in dict.fromkeys(args.dates) if date in days],
+                      'unknownDates': [date for date in dict.fromkeys(args.dates) if date not in days],
+                      'availabilityScope': 'current-ui-calendar', 'reservationChecked': False}
     elif isinstance(args, SeatsArgs):
         session = next((s for s in sessions(args.movieId, args.theater) if s['time'] == args.time), None)
         if session is None:
@@ -96,6 +121,8 @@ def execute_tool(name: str, raw: str):
     elif isinstance(args, SessionArgs):
         result = {'sessions': sessions(args.movieId, args.theater)}
     elif isinstance(args, BusArgs):
+        args.origin = resolve_entity(args.origin, CATALOG['busCities'], 'origin')
+        args.destination = resolve_entity(args.destination, CATALOG['busCities'], 'destination')
         datetime.strptime(args.date, '%Y-%m-%d')
         if args.origin not in CATALOG['busCities'] or args.destination not in CATALOG['busCities'] or args.origin == args.destination:
             raise ValueError('Invalid route')

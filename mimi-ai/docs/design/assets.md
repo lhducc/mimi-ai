@@ -131,3 +131,41 @@ HomeHero dùng lại mascot/mimi-companion.png (pose chỉ tay về cụm chữ 
 Tạo5 PNG RGBA bằng **built-in imagegen**: mic, ticket, popcorn, coffee, food, lưu tại `frontend/src/shared/assets/decorations/orbit/`. Tham chiếu phong cách là `mascot/mimi-companion.png`: chất liệu3D mềm bóng, lavender/hồng/tím, điểm cyan; đồ ăn giữ màu vàng/nâu tự nhiên. Không tạo lại mascot. Prompt chính xác từng ảnh, đường dẫn nguồn/runtime và công cụ tại [hero-orbit-prompts.json](hero-orbit-prompts.json). Mic có dấu hiệu M theo nhận diện MiMi; các icon còn lại không có logo đối tác.
 
 Giữ PNG gốc; runtime xuất WebP RGBA256×256 bằng Pillow (LANCZOS, quality90, method6), tổng57.774byte (khoảng56KB), alpha được giữ. Đây chỉ là xuất kích thước/định dạng, không vẽ lại asset bằng công cụ hậu kỳ. Thay props tạm popcorn/coffee từ sheet và mic SVG ở Home bằng cả5 ảnh riêng cùng phong cách; các nơi khác vẫn dùng sheet cũ. Chụp lại2 showcase Home từ UI thật với reduced motion.
+
+
+### Minh họa xe khách — 30/11/2026
+
+`frontend/src/shared/assets/illustrations/intercity-coach.png`: xe khách cam nền trong suốt, tạo bằng built-in imagegen theo yêu cầu người dùng. Dùng thumbnail trong card chuyến xe. Là minh họa loại dịch vụ, không phải ảnh đội xe/loại ghế thực tế của FUTA; không có logo, thông số tiện ích hay tuyên bố đối tác. Không dùng các ảnh quảng cáo/sự kiện đã xem thử từ website FUTA.
+
+Prompt:
+
+> Create a single polished app UI asset: one modern Vietnamese intercity sleeper coach, warm orange body, ivory lower trim, dark plum tinted windows, soft rounded but convincingly proportioned long coach body, three-quarter front side view facing left, full vehicle visible and centered with modest transparent margin. Premium soft glossy 3D illustration for MiMi lavender and pink travel app, restrained lavender studio rim lighting, readable silhouette even in a 96px thumbnail. True transparent background, only delicate grounding shadow. No lettering, no logos, no text, no people, no scenery, no advertising, no poster or UI. Generic coach illustration, not a photo or representation of a specific operator's actual fleet.
+
+
+## Landing: wallpaper gốc và lời chào signature — 01/12/2026
+
+- Wallpaper render trực tiếp từ Brand/Mascot + CSS của landing: desktop dùng mimi-thinking.png, mobile dùng mimi-listening.png. Không dùng các ảnh toàn thân đã sinh thử bằng imagegen vì sai thiết kế nhân vật theo feedback mới nhất. Không có asset bitmap mới từ imagegen được gắn runtime trong đợt này.
+- File xuất PNG dùng cho tài liệu/video: artifacts/exports/landing/mimi-wallpaper-desktop.png (1600×1000), mimi-wallpaper-mobile.png (720×1440); tái tạo bằng export-wallpapers.mjs trong cùng thư mục, chờ decode toàn bộ ảnh trước khi chụp.
+- Audio runtime: frontend/public/audio/mimi-hello.wav, 48kHz mono PCM, 2,32 giây. Lời hiện hành: “Hôm nay MiMi có thể giúp gì cho bạn?”; bỏ “Xin chàooo” theo feedback người dùng. URL audio có version v=2 để tránh phát bản cũ từ cache Sinh offline bằng SpeechSynthesizer d3 và reference MiMi hiện có của backend; không gọi LLM/API trả phí, không chứa dữ liệu cá nhân. Chỉ phát sau khi bấm mascot, có dừng/kết thúc và dừng khi rời landing. Hover không tự phát. Đây là lời chào thu sẵn, không giả hội thoại live.
+
+
+### Cập nhật lời nghe thử random — 01/12/2026
+
+Đã thay audio cũ bằng mimi-hello.wav?v=3 (2,88s): “Xin chào! Hôm nay MiMi có thể giúp gì cho bạn?” và thêm mimi-tagline.wav?v=1 (1,92s): “Bạn cứ nói, MiMi lo!”. Cả hai dùng d3 + reference MiMi hiện hành, PCM mono48kHz; Xin chào không kéo dài. Chọn ngẫu nhiên khi bấm phát mới, transcript đúng clip; đang phát thì bấm để dừng. Không đổi artwork/animation.
+
+
+## Showcase riêng và audio người dùng — 01/12/2026
+
+Theo feedback không lặp asset/pose mascot giữa các section, tạo 3 artwork mới bằng built-in imagegen, tham chiếu chất liệu/màu từ cinema-evening.png: ghế đôi rạp phim + vé, xe giường nằm thu nhỏ trên đường cong, cà phê sữa + phin trên khay. Không có logo/mascot mới; minh họa dịch vụ, không đại diện hình thật đối tác. Runtime WebP giữ alpha: frontend/public/showcase/everyday-cinema.webp, everyday-bus.webp, everyday-coffee.webp. PNG master trong artifacts/exports/showcase/. Prompt đầy đủ tại [showcase-prompts.md](showcase-prompts.md).
+
+Thay phần nghe thử bằng ba file do người dùng cung cấp, không dùng d3 ở landing nữa:
+- mimi-greeting-hello.mp3: sao chép nguyên MP3 xin chào.mp3.
+- mimi-greeting-helo.wav: lấy đúng 5 giây đầu Hé lô Mimi.wav, PCM 24kHz mono; vùng cuối đoạn là khoảng nghỉ trước câu kế tiếp, không normalize/re-encode giọng.
+- mimi-greeting-tagline.mp3: sao chép nguyên MP3 Bạn cứ nói mimi lo.mp3.
+
+Ngẫu nhiên một trong ba khi bấm mascot, chữ đúng câu; không autoplay/hover. Kiểm tra trình duyệt phát/dừng/kết thúc và animation sau audio; nguồn gốc nghe hay/chất giọng là file người dùng chọn, không tuyên bố đo chất lượng cảm nhận.
+
+
+## Dọn bản final — 01/12/2026
+
+Các mục screenshot runtime 23–24/11 và hai WAV d3 phía trên là lịch sử đã thay thế. Đã bỏ sáu screenshot WebP cũ và capture-landing.mjs; landing hiện dùng scene tự dựng, wallpaper gốc và ba everyday-*.webp. Đã bỏ mimi-hello.wav/mimi-tagline.wav; chỉ ba mimi-greeting-* do người dùng gửi còn là runtime. Giữ toàn bộ nguồn artwork/ảnh tham chiếu và exports tài liệu/video. QA trong artifacts/ui, local, home-refresh, showcase đã được dọn theo chốt final.

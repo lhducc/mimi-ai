@@ -18,6 +18,13 @@ export type RequestResult =
 export function resolveRequest(raw: string, context: Context): RequestResult {
   const text = normalizeRequest(raw)
   const answer = (text: string): RequestResult => ({ kind: 'answer', text })
+  // A quoted brand/title is the text to pronounce, not a request to open its service.
+  if (/\b(doc (?:tu|chu|cau|ten|giup|cho|lai)|phat am|danh van|noi lai|nhac lai)\b/.test(text))
+    return {
+      kind: 'answer',
+      unrecognized: true,
+      text: 'Bạn bật giọng MiMi để nghe nội dung nhé.',
+    }
   const service: Service | undefined = /ve xe|xe khach|di da lat|di vung tau|di can tho/.test(text)
     ? 'bus'
     : /highland|ca phe|bac xiu|do uong|phin sua/.test(text)
@@ -36,12 +43,18 @@ export function resolveRequest(raw: string, context: Context): RequestResult {
     )
   )
     return { kind: 'service', service }
-  if (/jollibee|ga ran/.test(text))
+  if (/jollibee/.test(text))
     return answer(
       'Jollibee đang sắp mở trên MiMi. Bạn có thể thử vé phim, vé xe hoặc Highlands trước nhé.',
     )
+  if (/\bga (ran|chien)\b/.test(text))
+    return {
+      kind: 'answer',
+      unrecognized: true,
+      text: 'Jollibee sắp ra mắt. Bạn có thể chọn vé phim, vé xe hoặc Highlands nhé.',
+    }
   if (/may bay|khach san|ve tau|metro/.test(text))
-    return answer('Dịch vụ này đang phát triển. MiMi hiện có vé phim, vé xe và Highlands demo nhé.')
+    return answer('Dịch vụ này sắp ra mắt. Bạn có thể chọn vé phim, vé xe hoặc Highlands nhé.')
   if (/^(xin chao|chao|hello|hi|alo)\b/.test(text))
     return answer(
       `Chào ${context.signedIn ? context.profile.name.trim().split(/\s+/).at(-1) || 'bạn' : 'bạn'}! MiMi ở đây. Bạn cứ hỏi, mình cùng xem nhé.`,
@@ -53,7 +66,7 @@ export function resolveRequest(raw: string, context: Context): RequestResult {
     )
   if (/highlands? la gi/.test(text))
     return answer(
-      'Highlands Coffee là chuỗi cà phê. Trên MiMi, bạn có thể thử chọn món và lưu đơn demo; chưa gửi tới cửa hàng.',
+      'Bạn có thể chọn đồ uống Highlands, tùy chỉnh theo ý mình và lưu vào Ví tiện ích.',
     )
   if (/hom nay.*(met|buon)|minh (met|buon)|toi (met|buon)/.test(text))
     return answer('MiMi ở đây với bạn. Mình nghỉ một chút rồi cùng làm từng việc nhỏ nhé.')
@@ -81,7 +94,7 @@ export function resolveRequest(raw: string, context: Context): RequestResult {
     return answer(
       /dia chi/.test(text)
         ? `Khu vực đã lưu của bạn: ${context.profile.area || 'chưa có'}. Bạn có thể sửa địa chỉ ở mục Cá nhân.`
-        : `${context.profile.name} · ${context.profile.phone} · ${context.profile.email}. Đây là thông tin hồ sơ demo đang lưu trên thiết bị.`,
+        : `${context.profile.name} · ${context.profile.phone} · ${context.profile.email}. Đây là thông tin hồ sơ đã lưu của bạn.`,
     )
   }
   if (
@@ -123,7 +136,7 @@ export function resolveRequest(raw: string, context: Context): RequestResult {
     return answer(
       lines.length
         ? lines.join('\n') +
-            '\nĐây là dữ liệu demo lưu trên thiết bị; vé/đơn chưa được phát hành và chưa có thông báo nền.'
+            '\nCác lựa chọn đã lưu chưa phải vé hoặc đơn đã xác nhận.'
         : 'Chưa có lựa chọn phù hợp được lưu. Bạn có thể đặt thử dịch vụ hoặc xem toàn bộ ở Ví tiện ích nhé.',
     )
   }
@@ -131,6 +144,6 @@ export function resolveRequest(raw: string, context: Context): RequestResult {
   return {
     kind: 'answer',
     unrecognized: true,
-    text: 'Trong bản demo này, mình giúp xem vé/đơn đã lưu, lịch trình, hồ sơ và danh sách việc; hoặc cùng bạn đặt vé phim, vé xe, Highlands. Bạn thử “Lịch trình sắp tới của tôi” nhé.',
+    text: 'Mình giúp bạn chọn vé phim, vé xe, đồ uống Highlands hoặc xem lại các lựa chọn đã lưu. Bạn muốn bắt đầu từ đâu?',
   }
 }

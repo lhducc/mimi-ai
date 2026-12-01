@@ -152,7 +152,7 @@
   .topbar-actions {
     gap: 9px;
   }
-  .topbar-actions .demo-label {
+  .topbar-actions .assistant-label {
     display: none;
   }
   .notification-popover {

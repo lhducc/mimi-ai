@@ -24,6 +24,8 @@ const commands = {
   'smoke-tts': ['scripts/smoke_tts.py'],
   'smoke-server': ['scripts/smoke_server.py'],
   benchmark: ['scripts/benchmark_text.py'],
+  'collect-stt': ['-m', 'training.collect'],
+  'stt-dataset': ['-m', 'training.dataset'],
 }
 const command = process.argv[2] || 'serve'
 if (!Object.hasOwn(commands, command)) {

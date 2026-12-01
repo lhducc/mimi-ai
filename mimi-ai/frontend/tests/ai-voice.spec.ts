@@ -24,6 +24,8 @@ for (const width of [1440, 1920]) {
     const packets: Record<string, unknown>[] = []
     let turns = 0
     let firstTurn = ''
+    let beginReply: () => void = () => {}
+    let finishReply: () => void = () => {}
     await page.routeWebSocket('**/api/session', (socket) => {
       let sequence = 0
       let ended = false
@@ -54,11 +56,11 @@ for (const width of [1440, 1920]) {
           emit('input.end', p.turnId, { reason: 'speech-end' })
           emit('transcript.final', p.turnId, { text: 'Chào MiMi' })
           emit('state', p.turnId, { state: 'thinking' })
-          setTimeout(() => {
+          beginReply = () => {
             emit('assistant.final', p.turnId, { text: 'MiMi ở đây.' })
             emit('state', p.turnId, { state: 'speaking' })
-          }, 800)
-          setTimeout(() => emit('turn.end', p.turnId), 2200)
+          }
+          finishReply = () => emit('turn.end', p.turnId)
         }
         if (p.type === 'audio.chunk' && p.turnId === firstTurn && p.sequence === 1)
           emit('transcript.partial', p.turnId, { text: 'Chào MiMi' })
@@ -82,6 +84,7 @@ for (const width of [1440, 1920]) {
     const main = await page.locator('#main-content').boundingBox()
     const description = card.getByText('Một lời nói, bớt nhiều thao tác.')
     await expect(description).toBeVisible()
+    await expect(card.locator('.mascot')).toHaveClass(/mascot-callIdle/)
     const callBefore = await card
       .getByRole('button', { name: 'Hỏi MiMi ngay', exact: true })
       .boundingBox()
@@ -89,17 +92,22 @@ for (const width of [1440, 1920]) {
     await captureUi(page, { path: `../artifacts/ui/card-final-idle-${width}.png` })
     await card.getByRole('button', { name: 'Hỏi MiMi ngay', exact: true }).click()
     await expect(card).toHaveAttribute('data-voice-state', 'listening')
+    await expect(card.locator('.mascot')).toHaveClass(/mascot-callListening/)
     await expect(card.getByRole('status')).toHaveText('MiMi đang nghe bạn.')
     const conversation = card.getByRole('region', { name: 'Nội dung cuộc nói chuyện' })
     await expect(conversation).toContainText('Chào MiMi')
     await expect(card.getByRole('heading', { name: /Bạn cứ nói/ })).toHaveCount(0)
     await captureUi(page, { path: `../artifacts/ui/card-final-listening-${width}.png` })
     await expect(card).toHaveAttribute('data-voice-state', 'thinking')
+    await expect(card.locator('.mascot')).toHaveClass(/mascot-callThinking/)
     await expect(card.getByRole('status')).toHaveText('MiMi đang suy nghĩ…')
+    beginReply()
     await expect(card).toHaveAttribute('data-voice-state', 'speaking')
+    await expect(card.locator('.mascot')).toHaveClass(/mascot-callSuggesting/)
     await expect(card.getByRole('status')).toHaveText('MiMi đang nói với bạn.')
     await expect(conversation).toContainText('MiMi ở đây.')
     await captureUi(page, { path: `../artifacts/ui/card-conversation-response-${width}.png` })
+    finishReply()
     await expect.poll(() => turns).toBe(2)
     await expect(card).toHaveAttribute('data-voice-state', 'listening')
     expect(packets.some((p) => p.type === 'audio.end')).toBe(false)
@@ -227,17 +235,25 @@ test('the same voice session survives intent and Stinger into the original Calli
       if (p.type === 'audio.chunk' && p.sequence === 3 && !routed) {
         routed = true
         emit('input.end', p.turnId)
-        emit('transcript.final', p.turnId, { text: 'Đặt vé xe đi Đà Lạt cho hai người' })
+        emit('transcript.final', p.turnId, { text: 'Đặt vé xe đi Đà Lạt cho ba người' })
         emit('state', p.turnId, { state: 'thinking' })
         emit('ui.proposal', p.turnId, {
           catalogVersion: 'mimi-sandbox-v1',
           service: 'bus',
           surface: 'search',
         })
-        setTimeout(() => {
-          emit('assistant.final', p.turnId, { text: 'Mình cùng chọn chuyến nhé.' })
-          emit('turn.end', p.turnId)
-        }, 1000)
+        emit('ui.action', p.turnId, {
+          catalogVersion: 'mimi-sandbox-v1',
+          actionId: 'voice-action',
+          service: 'bus',
+          expectedRevision: null,
+          patch: { destination: 'Đà Lạt', count: 3, step: 'search' },
+        })
+      }
+      if (p.type === 'ui.result' && p.actionId === 'voice-action') {
+        expect(p.ok).toBe(true)
+        emit('assistant.final', p.turnId, { text: 'Đã điền hành trình cho ba người.' })
+        emit('turn.end', p.turnId)
       }
     })
   })
@@ -249,12 +265,177 @@ test('the same voice session survives intent and Stinger into the original Calli
   await expect(page.getByText('Đang mở Vé xe khách', { exact: true })).toBeVisible()
   await expect(page).toHaveURL(/#voice$/)
   await expect(page.getByLabel('Điểm đến')).toHaveValue('Đà Lạt')
+  await expect(page.locator('[data-bus-step="search"]')).toBeVisible()
+  await expect(page.locator('select[name=count]')).toHaveCount(0)
   await expect.poll(() => starts).toBe(2)
   expect(connections).toBe(openedConnections)
   await expect(page.getByRole('complementary', { name: 'Trạng thái MiMi' })).toContainText(
     'MiMi đang nghe',
   )
   await page.getByRole('button', { name: 'Kết thúc phiên gọi' }).click()
+})
+
+test('local text replies keep Calling listening and explicit End still stops it', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const start = AudioBufferSourceNode.prototype.start
+    Object.assign(window, { mimiPlayed: 0 })
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      const state = window as unknown as { mimiPlayed: number }
+      state.mimiPlayed++
+      return start.apply(this, args)
+    }
+  })
+  const packets: Record<string, unknown>[] = []
+  await page.routeWebSocket('**/api/session', (socket) => {
+    let sequence = 1
+    socket.send(
+      JSON.stringify({
+        version: 1,
+        sessionId: 'local-reply',
+        sequence: 1,
+        turnId: null,
+        type: 'session.ready',
+        capabilities: { llm: true, stt: true, tts: true, demoTools: true },
+      }),
+    )
+    socket.onMessage((raw) => {
+      const packet = JSON.parse(String(raw))
+      packets.push(packet)
+      if (packet.type !== 'turn.speak') return
+      const emit = (type: string, payload = {}) =>
+        socket.send(
+          JSON.stringify({
+            ...payload,
+            version: 1,
+            sessionId: 'local-reply',
+            sequence: ++sequence,
+            turnId: packet.turnId,
+            type,
+          }),
+        )
+      emit('state', { state: 'speaking' })
+      // 750ms of queued PCM; turn.end arrives before playback is done.
+      emit('audio.chunk', {
+        format: 'pcm_s16le',
+        sampleRate: 48000,
+        channels: 1,
+        audioSequence: 0,
+        data: Buffer.alloc(72000).toString('base64'),
+      })
+      emit('turn.end')
+    })
+  })
+  await page.goto('/?ai=local#home')
+  const card = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
+  await expect(card).toHaveAttribute('data-ai-connected', 'true')
+  await card.getByRole('button', { name: 'Hỏi MiMi ngay', exact: true }).click()
+  await expect(card).toHaveAttribute('data-voice-state', 'listening')
+  for (const [text, reply] of [
+    ['Jollibee', 'Jollibee đang sắp mở'],
+    ['Cảm ơn nha', 'Có MiMi đây!'],
+  ]) {
+    const starts = packets.filter((packet) => packet.type === 'audio.start').length
+    await card.getByLabel('Yêu cầu cho trợ lý').fill(text)
+    await card.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
+    await expect(card.getByRole('region', { name: 'Nội dung cuộc nói chuyện' })).toContainText(
+      reply,
+    )
+    await expect(card).toHaveAttribute('data-voice-state', 'speaking')
+    await page.waitForTimeout(450)
+    expect(packets.filter((packet) => packet.type === 'audio.start')).toHaveLength(starts)
+    await expect
+      .poll(() => packets.filter((packet) => packet.type === 'audio.start').length)
+      .toBeGreaterThan(starts)
+    await expect(card).toHaveAttribute('data-voice-state', 'listening')
+    await expect(card.getByRole('button', { name: 'Kết thúc cuộc nói chuyện' })).toBeVisible()
+  }
+  expect(packets.some((packet) => packet.type === 'turn.text')).toBe(false)
+  expect(
+    packets.filter((packet) => packet.type === 'turn.speak').map((packet) => packet.text),
+  ).toEqual([
+    expect.stringContaining('Jollibee đang sắp mở'),
+    expect.stringContaining('Có MiMi đây!'),
+  ])
+  expect(await page.evaluate(() => (window as unknown as { mimiPlayed: number }).mimiPlayed)).toBe(
+    2,
+  )
+  await card.getByRole('button', { name: 'Kết thúc cuộc nói chuyện' }).click()
+  await expect(card.getByRole('button', { name: 'Hỏi MiMi ngay', exact: true })).toBeVisible()
+  const startsAfterEnd = packets.filter((packet) => packet.type === 'audio.start').length
+  // Also allow the normal automatic-listen delay to elapse after explicit End.
+  await page.waitForTimeout(600)
+  expect(packets.filter((packet) => packet.type === 'audio.start')).toHaveLength(startsAfterEnd)
+  await expect(card).toHaveAttribute('data-voice-state', 'idle')
+})
+
+test('reading a brand sends the original request to AI and plays audio without ending Calling', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const start = AudioBufferSourceNode.prototype.start
+    Object.assign(window, { mimiPlayed: 0 })
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      const state = window as unknown as { mimiPlayed: number }
+      state.mimiPlayed++
+      return start.apply(this, args)
+    }
+  })
+  const requests: string[] = []
+  let starts = 0
+  await page.routeWebSocket('**/api/session', (socket) => {
+    let sequence = 0
+    const emit = (type: string, turnId: string | null, payload = {}) =>
+      socket.send(
+        JSON.stringify({
+          ...payload,
+          version: 1,
+          sessionId: 'read-brand',
+          sequence: ++sequence,
+          type,
+          turnId,
+        }),
+      )
+    emit('session.ready', null, {
+      capabilities: { llm: true, stt: true, tts: true, demoTools: true },
+    })
+    socket.onMessage((raw) => {
+      const packet = JSON.parse(String(raw))
+      if (packet.type === 'audio.start') starts++
+      if (packet.type !== 'turn.text') return
+      requests.push(packet.text)
+      emit('assistant.final', packet.turnId, { text: 'Jollibee.' })
+      emit('state', packet.turnId, { state: 'speaking' })
+      emit('audio.chunk', packet.turnId, {
+        format: 'pcm_s16le',
+        sampleRate: 48000,
+        channels: 1,
+        audioSequence: 0,
+        data: Buffer.alloc(4800).toString('base64'),
+      })
+      setTimeout(() => emit('turn.end', packet.turnId), 300)
+    })
+  })
+  await page.goto('/?ai=local#home')
+  const card = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
+  await expect(card).toHaveAttribute('data-ai-connected', 'true')
+  await card.getByRole('button', { name: 'Hỏi MiMi ngay', exact: true }).click()
+  await expect(card).toHaveAttribute('data-voice-state', 'listening')
+  const text = 'đọc từ này "Jollibee"'
+  await card.getByLabel('Yêu cầu cho trợ lý').fill(text)
+  await card.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
+  await expect.poll(() => requests).toEqual([text])
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { mimiPlayed: number }).mimiPlayed))
+    .toBe(1)
+  await expect.poll(() => starts).toBe(2)
+  await expect(card).toHaveAttribute('data-voice-state', 'listening')
+  await expect(card.getByRole('region', { name: 'Nội dung cuộc nói chuyện' })).toContainText(
+    'Jollibee.',
+  )
+  await expect(card).not.toContainText('Jollibee đang sắp mở')
+  await card.getByRole('button', { name: 'Kết thúc cuộc nói chuyện' }).click()
 })
 
 test('denied microphone keeps the bottom-of-card text input available', async ({ page }) => {

@@ -2,6 +2,44 @@ import { test, expect, type Page } from '@playwright/test'
 import { registerAndOnboard } from './helpers/account'
 import { captureUi } from './helpers/captureUi'
 
+test('Calling service choices fit desktop and remain reachable on small screens', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const [width, height] of [
+    [1905, 925],
+    [1440, 900],
+    [1366, 768],
+    [1280, 720],
+    [1024, 768],
+    [390, 844],
+    [320, 640],
+  ]) {
+    await page.setViewportSize({ width: width!, height: height! })
+    await page.goto('/#voice')
+    await page.reload()
+    await settled(page)
+    const workspace = page.getByRole('region', { name: 'Không gian tác vụ với MiMi' })
+    const choices = workspace.getByRole('button')
+    await expect(choices).toHaveCount(4)
+    const comingSoon = workspace.getByRole('button', { name: /Jollibee.*Sắp ra mắt/ })
+    await expect(comingSoon).toBeDisabled()
+    await expect(comingSoon).toContainText('Chưa hỗ trợ đặt món')
+    if (width! >= 1024) {
+      for (const choice of await choices.all())
+        await expect(choice).toBeInViewport({ ratio: 1 })
+      const bounds = (await workspace.boundingBox())!
+      const dock = (await page.getByRole('button', { name: 'Nhập yêu cầu', exact: true }).boundingBox())!
+      expect(bounds.y + bounds.height).toBeLessThanOrEqual(dock.y)
+    }
+    await captureUi(page, { path: `../artifacts/ui/calling-services-fit-${width}.png` })
+    if (width! < 1024) {
+      await comingSoon.scrollIntoViewIfNeeded()
+      await expect(comingSoon).toBeInViewport({ ratio: 1 })
+      await captureUi(page, { path: `../artifacts/ui/calling-services-end-${width}.png` })
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  }
+})
+
 test('Calling keeps bus and Highlands tasks close to MiMi without duplicate introductions', async ({
   page,
 }) => {
@@ -118,7 +156,13 @@ for (const width of [1440, 390, 320]) {
     await captureUi(page, { path: `../artifacts/ui/wallet-bus-${width}.png` })
     await page.reload()
     await expect(page.getByRole('heading', { name: 'TP. Hồ Chí Minh → Đà Lạt' })).toBeVisible()
-    await page.getByRole('button', { name: 'Hỏi MiMi tại màn này' }).click()
+    await page
+      .locator(
+        (page.viewportSize()?.width ?? 1440) <= 1050
+          ? '.bottom-nav .bottom-voice'
+          : '.companion-call',
+      )
+      .click()
     if (width > 1050) {
       const panel = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
       await panel.getByLabel('Yêu cầu cho trợ lý').fill('Lịch trình sắp tới của tôi')
@@ -144,19 +188,19 @@ for (const width of [1440, 390, 320]) {
   })
 }
 
-test('Highlands in Calling saves delivery review and tracks explicit demo progress', async ({
+test('Highlands in Calling saves delivery review without manual status controls', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await account(page)
   await page.goto('/#voice')
-  await expect(page.getByRole('button', { name: /Jollibee · Sắp mở/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Jollibee.*Sắp ra mắt/ })).toBeDisabled()
   await page.getByRole('button', { name: /Highlands Coffee.*Chọn món/ }).click()
   await page.getByRole('button', { name: 'Thêm Phin sữa đá', exact: true }).click()
   await page.getByRole('button', { name: 'Kiểm tra đơn', exact: true }).click()
   await page.getByLabel('Giao đến địa chỉ').check()
   await page.getByLabel('Địa chỉ nhận món').fill('')
-  await page.getByRole('button', { name: 'Lưu đơn demo' }).click()
+  await page.getByRole('button', { name: 'Lưu đơn' }).click()
   await expect(page.getByLabel('Địa chỉ nhận món')).toBeFocused()
   await page.getByLabel('Địa chỉ nhận món').fill('Địa chỉ giao thử nghiệm')
   await expect(page.getByText('54.000 ₫')).toBeVisible()
@@ -165,20 +209,25 @@ test('Highlands in Calling saves delivery review and tracks explicit demo progre
     await settled(page)
     await captureUi(page, { path: `../artifacts/ui/highlands-review-${width}.png` })
   }
-  await page.getByRole('button', { name: 'Lưu đơn demo' }).click()
+  await page.getByRole('button', { name: 'Lưu đơn' }).click()
   await page.getByRole('button', { name: 'Xem chi tiết' }).click()
-  await page.getByRole('button', { name: 'Thử bước: Đã xác nhận (demo)' }).click()
-  await page.getByRole('button', { name: 'Thử bước: Đang pha chế (demo)' }).click()
+  await expect(page.getByRole('button', { name: /^Thử bước:/ })).toHaveCount(0)
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.getByRole('button', { name: 'Hỏi MiMi tại màn này' }).click()
+  await page
+    .locator(
+      (page.viewportSize()?.width ?? 1440) <= 1050
+        ? '.bottom-nav .bottom-voice'
+        : '.companion-call',
+    )
+    .click()
   const card = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
   await card.getByLabel('Yêu cầu cho trợ lý').fill('Đơn Highlands của tôi')
   await card.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
-  await expect(card.getByRole('status')).toContainText('Đang pha chế (demo)')
+  await expect(card.getByRole('status')).toContainText('Đã lưu lựa chọn')
   await page.keyboard.press('Escape')
   await page.reload()
   await expect(
-    page.locator('article').getByText('Đang pha chế (demo)', { exact: true }),
+    page.locator('article').getByText('Đã lưu lựa chọn', { exact: true }),
   ).toBeVisible()
 })
 
@@ -187,7 +236,13 @@ test('personal tasks persist by account and service request uses Stinger once', 
 }) => {
   await account(page)
   await page.goto('/#profile')
-  await page.getByRole('button', { name: 'Hỏi MiMi tại màn này' }).click()
+  await page
+    .locator(
+      (page.viewportSize()?.width ?? 1440) <= 1050
+        ? '.bottom-nav .bottom-voice'
+        : '.companion-call',
+    )
+    .click()
   const panel = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
   await panel.getByLabel('Yêu cầu cho trợ lý').fill('Danh sách công việc')
   await panel.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
@@ -204,7 +259,13 @@ test('personal tasks persist by account and service request uses Stinger once', 
   await panel.getByRole('checkbox', { name: /Chuẩn bị đồ/ }).check()
   await page.keyboard.press('Escape')
   await page.reload()
-  await page.getByRole('button', { name: 'Hỏi MiMi tại màn này' }).click()
+  await page
+    .locator(
+      (page.viewportSize()?.width ?? 1440) <= 1050
+        ? '.bottom-nav .bottom-voice'
+        : '.companion-call',
+    )
+    .click()
   await panel.getByLabel('Yêu cầu cho trợ lý').fill('Danh sách công việc')
   await panel.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
   await panel.locator('summary').click()
@@ -234,7 +295,13 @@ test('personal tasks persist by account and service request uses Stinger once', 
   await page.getByRole('button', { name: 'Xác nhận đăng xuất' }).click()
   await page.goto('/#login')
   await registerAndOnboard(page, '0912345678', 'Bình')
-  await page.getByRole('button', { name: 'Hỏi MiMi tại màn này' }).click()
+  await page
+    .locator(
+      (page.viewportSize()?.width ?? 1440) <= 1050
+        ? '.bottom-nav .bottom-voice'
+        : '.companion-call',
+    )
+    .click()
   await expect(panel.getByRole('checkbox', { name: /Chuẩn bị đồ/ })).toHaveCount(0)
   await page.keyboard.press('Escape')
   await page.goto('/#profile')
@@ -244,7 +311,13 @@ test('personal tasks persist by account and service request uses Stinger once', 
   await page.getByLabel('Số điện thoại', { exact: true }).fill('0901234567')
   await page.getByLabel('Mật khẩu', { exact: true }).fill('mimi123')
   await page.locator('form').getByRole('button', { name: 'Đăng nhập', exact: true }).click()
-  await page.getByRole('button', { name: 'Hỏi MiMi tại màn này' }).click()
+  await page
+    .locator(
+      (page.viewportSize()?.width ?? 1440) <= 1050
+        ? '.bottom-nav .bottom-voice'
+        : '.companion-call',
+    )
+    .click()
   await panel.getByLabel('Yêu cầu cho trợ lý').fill('Danh sách công việc')
   await panel.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
   await panel.locator('summary').click()

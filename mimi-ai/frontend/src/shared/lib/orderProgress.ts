@@ -8,10 +8,10 @@ export function orderStatus(order: DemoOrder) {
   const status = order.status ?? 'saved'
   return {
     saved: 'Đã lưu lựa chọn',
-    confirmed: 'Đã xác nhận (demo)',
-    preparing: 'Đang pha chế (demo)',
-    ready: order.fulfillment === 'delivery' ? 'Đang giao (demo)' : 'Sẵn sàng nhận (demo)',
-    completed: order.kind === 'food' ? 'Đã nhận món (demo)' : 'Đã sử dụng (demo)',
+    confirmed: 'Đã xác nhận',
+    preparing: 'Đang pha chế',
+    ready: order.fulfillment === 'delivery' ? 'Đang giao' : 'Sẵn sàng nhận',
+    completed: order.kind === 'food' ? 'Đã nhận món' : 'Đã sử dụng',
     cancelled: 'Đã hủy lựa chọn',
   }[status]
 }

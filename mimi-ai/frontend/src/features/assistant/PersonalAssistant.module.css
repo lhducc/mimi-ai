@@ -1,6 +1,15 @@
 .card {
   outline: none;
 }
+.card :global(.companion-orb) .companionMascot {
+  width: 110%;
+  height: 110%;
+  max-width: none;
+  left: 50%;
+  top: -7%;
+  transform: translateX(-50%);
+  object-fit: contain;
+}
 .cardChat {
   margin-top: 24px;
 }

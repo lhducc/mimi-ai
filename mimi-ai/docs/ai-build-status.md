@@ -1,5 +1,71 @@
 # Tiến độ triển khai AI MiMi — cập nhật 30/11/2026
 
+## Điều kiện giờ rảnh và nhu cầu gà rán — 30/11/2026
+
+Người dùng xác nhận Calling/PhoWhisper đã dùng ổn và yêu cầu sửa tự suy diễn chọn suất. `request_policy` phân biệt điều kiện giờ với lựa chọn/giao chọn rõ ràng; executor từ chối time hoặc nhảy ghế chưa chọn suất trong lượt chỉ nói giờ rảnh. Prompt yêu cầu gợi ý rồi chờ chọn; token có tool của các lượt này được giữ tới kiểm tool để không nói đã chọn trước. Local demo FE cũng kiểm điều kiện trước nhánh đọc giờ HH:mm, giữ lựa chọn đang có.
+
+Nhu cầu ăn gà rán/gà chiên được tách đồ ăn khỏi đồ uống; lượt rõ gà rán không mở Highlands và không tự hứa đặt Jollibee. Trạng thái MiMi hiện tại: Jollibee đang phát triển, chưa có menu/đặt món. LLM được cung cấp trạng thái này, executor chặn UI tool sai dịch vụ; không xây/thêm catalog Jollibee trong thay đổi này. Chat chữ generic gà rán chuyển tới LLM thay vì trả lời tắt theo regex; TTS/phiên Calling giữ nguyên. Highlands qua “muốn uống nước” vẫn mở menu như trước.
+
+Kiểm tra: npm run check đạt, 123 backend tests đạt, 22 FE voice/global/ai-voice và 8 ai-ui-actions đạt (4 fixture +4 DeepSeek thật). Ca browser thật mới mở Dune/Quốc Thanh ở bước suất, “rảnh sau20 giờ” giữ bước đó và không có action time, “chọn21:15” mới mở ghế. Bốn lượt DeepSeek riêng cũng kiểm giờ rảnh/chọn rõ/gà rán/uống nước; báo cáo private backend/artifacts/intent-policy-live.json. Không đổi STT, checkpoint, key hoặc layout. Đã áp dụng backend với PhoWhisper/cuda như trước.
+
+Kiểm voice WebSocket thật với câu gà rán đã có PCM d3 và không phát UI action/proposal. Sau QA, chỉnh thêm prompt để không mời Highlands/vé khác thay nhu cầu đồ ăn khi người dùng chưa hỏi; DeepSeek riêng trả lời ghi nhận gà rán và giới hạn Jollibee, không nhắc Highlands, backend123 tests chạy lại đạt. Không biến việc nhận ý định đồ ăn thành tuyên bố Jollibee đã có nghiệp vụ đặt món.
+
+## Bản thử PhoWhisper-small — 30/11/2026
+
+Người dùng chấp nhận trade-off và yêu cầu thay PhoWhisper để test. Đã tải checkpoint vinai/PhoWhisper-small chính thức pin a86b604c346caf7148c37512eafe783a16420adb, chuyển local CTranslate2 INT8, chạy GPU RTX2050 qua venv riêng. Không fine-tune trọng số hoặc upload audio. Factory chọn backend bằng MIMI_STT_BACKEND; code mặc định VietASR giữ rollback. Silero chốt lượt, input.end đến UI trước khi chép cả câu; PhoWhisper chưa có chữ tạm streaming. TTS/LLM và UI giữ nguyên.
+
+Đã đo bằng worker thật, giữ test chưa dùng. Dev12 cùng giọng: raw normalized WER25,86% (VietASR) so với23,28% (PhoWhisper bản cuối no-repeat-ngram3); mean thời gian từ endpoint đến transcript102,90ms so với291,31ms. Phép thử trước chống lặp có WER21,55% nhưng đầu ra lặp dấu câu, không phải bản đang chọn. Số liệu feed file nhanh, chưa phải latency micro/LLM/TTS hay bằng chứng thống kê. MiMi ở dev2/2 nhận được, Highlands ở dev vẫn sai, Jollibee ở train vẫn sai; chưa giải quyết dứt điểm tên riêng.
+
+104 backend tests đạt, gồm checksum/cách chọn worker riêng, giữ âm đầu, silence không decode, input.end một lần trước final và bỏ chunk đang trên đường khi đã endpoint. Chi tiết cài đặt/pin/rollback/giới hạn ở backend/README.md. Model/source/venv/report nằm ngoài Git; chưa thay base VietASR gốc.
+
+Đã bật localhost8765 với phowhisper/cuda; DeepSeek Flash thinking tắt và d3 giữ nguyên. WebSocket end-to-end thật dùng WAV train-contrast-01 feed đúng nhịp: transcript “mình đang ở nhà.”, LLM phản hồi và d3 phát PCM, không lỗi. Từ input.end đến final transcript khoảng379,5ms, đến audio đầu khoảng1782,4ms trong một lượt; đây là tín hiệu endpoint sau khoảng nghỉ, không phải thời điểm âm tiết cuối. Báo cáo private export/phowhisper-e2e.json. Backend health công bố sttBackend; người dùng cần tải lại FE sau đổi server. Chưa có kiểm thử micro người thật trực tiếp sau đổi model.
+
+Kiểm cuối: npm run check đạt; browser ai-voice/global-assistant/ai-ui-actions có18 đạt và3 live UI opt-in skip. Phép thử WAV end-to-end ở trên dùng DeepSeek/TTS thật riêng; không gộp nó thành ba live UI đã skip. Health xác nhận cả PhoWhisper và TTS đang loaded để người dùng test.
+
+## Thử decoder hotwords: chưa đạt cả ba tên — 30/11/2026
+
+Người dùng tiếp tục báo MiMi/Highlands/Jollibee không được STT nhận đúng. Đã kiểm thử cùng trọng số VietASR bằng Sherpa trong môi trường riêng, không đổi backend đang chạy. Tên MiMi cải thiện ở tập train/dev, nhưng Highlands/Jollibee vẫn không được phục hồi trong các bản thu được thử; ưu tiên quá mạnh gây lặp tên. Không triển khai decoder mới vào Calling và không báo đã sửa xong STT. Chi tiết cấu hình, cách chấm (raw và tương đương cách viết Mi Mi), số mẫu và giới hạn ở backend/training/README.md. Giữ test chưa dùng, không gửi audio lên cloud. 99 backend tests đạt sau thêm công cụ benchmark và kiểm đường token/chấm tên.
+
+## Hồi quy lời gọi “hello MiMi” — 30/11/2026
+
+Người dùng báo STT hiện “Hello nghe mày”. Gợi ý cũ chỉ phủ My/Mi trong lời chào tiếng Việt, chưa phủ trường hợp này; transcript hiển thị vẫn là raw nên không thể coi lớp context đã sửa chính STT. Bổ sung gợi ý MiMi cho đúng câu ngắn `hello nghe may` sau chuẩn hóa, dựa trên xác nhận của người dùng; không mở rộng sang “hello, nghe mày nói chuyện” hoặc thay từ mày/mình nói chung. Thêm ngữ cảnh chào hello/hi trước My/Mi. Không thay transcript, trọng số hay dataset train/dev/test.
+
+97 test backend đạt. DeepSeek thật với nguyên văn “Hello nghe mày” đáp “Chào bạn, MiMi đây…” và không mở tác vụ. Đây là kiểm cách hiểu lời chào từ text STT báo lỗi, chưa phải bằng chứng VietASR chép đúng audio tiếng Anh. UI sẽ tiếp tục hiện raw để giữ khả năng đối chiếu; giới hạn nhận giọng gốc vẫn còn.
+
+## Giữ VietASR, hỗ trợ tên riêng theo ngữ cảnh — 30/11/2026
+
+Người dùng thu xong 83 câu s01, bỏ train-cinema-06: 59 train/12 dev/12 test, 342,18 giây. Đã xuất và lưu snapshot manifest/hash; không upload audio hoặc đưa lên Git. Raw dev WER chuẩn hóa 25,86%, CER 20,32% (chưa quy đổi chữ số/cách đọc số); giữ test chưa đánh giá. Chưa fine-tune trọng số vì chưa xác minh được checkpoint trainable tương thích; người dùng chọn tiếp tục giữ VietASR.
+
+Lớp stt_context tạo gợi ý tên từ catalog, giữ nguyên user text/raw STT, truyền trong system context của lượt LLM hiện có. Gợi ý tên gần đúng hoặc mất âm cần xác nhận, executor chặn thao tác UI cho lượt chưa rõ; không đổi “mình” hoặc tự phục hồi từ bị mất hoàn toàn. Alias lỗi quan sát từ train được giới hạn theo ngữ cảnh/tên còn tồn tại. Catalog đổi phim/rạp không bị khóa theo 84 câu thu. Trên dev cùng người đọc: ứng viên phủ 7/13 mention catalog so với 3/13 khớp trực tiếp, không có ứng viên ngoài mention chuẩn trong phép đo nhỏ này. Đây không phải cải thiện raw WER hoặc tỷ lệ đặt vé thành công.
+
+96 backend tests và npm run check đạt. Ba lượt DeepSeek riêng đúng phản hồi gọi tên/hỏi lại/không nhầm số lần; 7 ca ai-ui-actions đạt gồm 3 lượt DeepSeek thật kiểm xe, rạp/phim/suất và khám phá phim. Backend localhost8765 đã khởi động lại với DeepSeek Flash, STT/TTS bật, quota local -1 như trước, áp dụng cả cache câu voice cố định. Chưa kiểm lại bằng micro người thật. Chi tiết/báo cáo riêng ở backend/training/README.md và backend/data/stt-training/export.
+
+Smoke TTS qua WebSocket thật, cùng câu cảm ơn public hai lượt: sau worker cold, audio đầu 8201,3 ms; cache hit 1,3 ms, cùng 18 chunk. Đây là một mẫu cold/cache, không phải benchmark trung bình hoặc độ trễ trả lời LLM. Báo cáo local `export/tts-cache-smoke.json`; không có upload audio hoặc gọi LLM ở phép thử này.
+
+## Chuẩn bị fine-tune STT — 30/11/2026
+
+Người dùng yêu cầu fine-tune trọng số STT và xác nhận chưa có audio người thật/transcript, chọn chuẩn bị bộ thu. Đã kiểm thư mục VietASR local: chỉ encoder/decoder/joiner INT8 ONNX + tokens/record pin, không có checkpoint trainable; nguồn Hugging Face đang công khai cùng dạng INT8. Chưa tìm thấy recipe/checkpoint train tương thích, không thay model hoặc cài training dependency vào venv inference. Máy có RTX 2050 4 GB; chưa xác nhận cấu hình huấn luyện khả thi và chưa thuê GPU.
+
+Đã dựng recorder localhost:8770 riêng khỏi UI sản phẩm: 84 câu (60 train/12 dev/12 test), có tên riêng và câu đối chứng “mình”. Micro chỉ mở khi bấm sau đồng ý lưu local; nghe lại + xác nhận transcript mới lưu WAV PCM16 mono16 kHz. Audio và manifest giữ ở backend/data/stt-training (ignore Git), không upload cloud. Retake giữ file cũ; exporter dùng lần mới nhất theo speaker/prompt, chặn trùng audio/nhãn giữa splits. Có lệnh đo raw baseline WER/CER bằng model hiện tại, không sửa catalog trước khi chấm; chưa có audio người thật nên chưa có baseline/delta huấn luyện.
+
+Kiểm tra collector/dataset bằng dữ liệu tổng hợp trong thư mục tạm riêng, không đưa vào dataset người dùng; 87 backend tests đạt, 2 bài browser recorder đạt (micro giả, kiểm consent/playback/review/save và mobile), JS syntax đã kiểm. Công cụ này là chuẩn bị dữ liệu, **chưa chạy fine-tune và chưa có model STT mới**. Hướng dẫn đầy đủ tại backend/training/README.md.
+
+## Hỏi danh sách phim trước khi chọn — 30/11/2026
+
+Câu “Có những bộ phim nào đang được chiếu” và các biến thể khám phá được tách khỏi đặt vé: đọc catalog cinema trước, giới thiệu phim rồi hỏi sở thích, không yêu cầu sẵn tên phim/rạp hoặc tự mở/đổi UI. Tool trong lượt khám phá chỉ gồm catalog/cinema_sessions; proposal/action không được yêu cầu bị chặn ở executor. Không áp dụng giới hạn này cho yêu cầu đặt/mua vé hoặc chọn ghế. Dữ liệu vẫn là danh mục sandbox, không được khẳng định lịch chiếu thực tế của đối tác.
+
+Backend 81 test đạt; npm run check đạt. Browser thử đúng câu trên Home với DeepSeek thật đã liệt kê Dune, Những mảnh ghép cảm xúc 2 và Deadpool, không phát proposal/action hoặc rời Home. Cả 7 ca ai-ui-actions đạt trong lượt chạy có opt-in: 4 fixture + 3 gọi thật, giữ các kiểm tra thao tác xe/cinema trước đó. Không thay model, trọng số STT hoặc key.
+
+## Hội thoại cập nhật UI theo context — 30/11/2026
+
+Calling có tool `update_ui`, không còn chỉ mở màn: xe đổi điểm đi/đến/ngày/số khách, tìm chuyến và chọn chuyến/chỗ/xem lại; cinema chọn rạp/phim/suất/ghế/số người và xem lại; Highlands cập nhật số lượng món/cách nhận/xem lại. Controller dùng chung state với thao tác bấm; UI context chỉ gửi các ID/lựa chọn và revision, không gửi profile/token/địa chỉ giao hàng. Client kiểm schema, catalog, chỗ và thứ tự bước; server chờ ack áp dụng trước khi LLM xác nhận. Context cũ, action sai, thao tác sau hủy hoặc lựa chọn hết chỗ không ghi đè trạng thái mới. Không thêm tool tạo đơn/thanh toán. FE vẫn localStorage, chưa nối API nghiệp vụ.
+
+Đối chiếu tên theo catalog bằng chuẩn hóa dấu, alias và khớp tên đặc trưng duy nhất; “Lạc Quốc Thanh”/“Cinetar Quốc Thanh” → Cinestar Quốc Thanh, Sài Gòn/TP HCM/Hồ Chí Minh → tên catalog. Nhiều ứng viên thì hỏi lại. Raw transcript được giữ nguyên: **chưa fine-tune hoặc đổi trọng số VAD/STT**, chưa benchmark cải thiện WER giọng người thật. Đây là cải thiện hiểu thực thể sau STT, không phải tuyên bố STT đã nghe đúng mọi từ. Tool tra chuyến dùng cùng bộ chuẩn hóa; chiều Đà Lạt → TP. Hồ Chí Minh cập nhật form nhưng hiển thị không có chuyến sandbox, không đổ lỗi ngày xa.
+
+Đã kiểm thử DeepSeek thật bằng nhập chữ trong browser: hai lượt điền Đà Lạt → Sài Gòn/ngày/số khách rồi đổi 2 → 3 khách mà giữ ngày; một lượt dùng “Lạc Quốc Thanh” chọn đúng Cinestar Quốc Thanh/Dune/20:30/hai người và mở sơ đồ ghế trống. Các lần này không thu mic, không tạo đơn và không đổi model/key. Bài cinema đầu phát hiện model chọn step=times dù đã chọn giờ; đã sửa quy tắc tiến bước và retest đạt. Ảnh QA: artifacts/ui/ai-live-bus-form.png, ai-live-cinema-selection.png.
+
+Kiểm tra: npm run check đạt; backend 71 bài đạt; nhóm FE session/action/voice/đa dịch vụ 32 bài fixture đạt, thêm 2 bài UI DeepSeek thật đạt (34 ca riêng biệt). File ai-ui-actions.spec.ts có 4 ca fixture và 2 ca gọi thật opt-in bằng MIMI_LIVE_UI=1. Giữ nghe theo lượt/half-duplex; chưa thêm tự ngắt lời bằng giọng khi TTS đang phát. Lời lập kế hoạch trước tool trong tác vụ UI được giữ lại, không phát như xác nhận; khi UI đã ack, phản hồi tiếp tục streaming. VAD/STT/d3 và DeepSeek Flash giữ nguyên.
+
 ## Calling đúng dịch vụ và bỏ quota local — 30/11/2026
 
 Calling nhận dịch vụ từ proposal AI đã validate, không phân loại lại transcript lúc handoff. Trước đây resolver FE ưu tiên từ khóa hành trình có thể ghi đè proposal cinema/highlands thành bus. Backend kiểm tra thêm các cụm đặt dịch vụ rõ ràng: đề xuất show_service trái yêu cầu bị trả SERVICE_INTENT_MISMATCH cho LLM sửa lại, không phát UI sai. Câu phủ định/đa dịch vụ chưa rõ không bị tự đoán hoặc ép đổi tuyến. Đây không phải sửa độ chính xác STT; cần đối chiếu transcript nếu người nói vẫn bị nhận sai.

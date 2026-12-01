@@ -47,8 +47,12 @@ export function ServiceDirectory() {
                 )}
               </span>
               <span className={styles.name}>{service.name}</span>
-              {!target && <span className={styles.status}>Đang phát triển</span>}
-              {target === 'jollibee' && <span className={styles.status}>Sắp có</span>}
+              {!target && <span className={styles.status}>Sắp ra mắt</span>}
+              {target === 'jollibee' && (
+                <span id="jollibee-availability" className={styles.status}>
+                  Sắp ra mắt
+                </span>
+              )}
             </>
           )
           return (
@@ -57,6 +61,7 @@ export function ServiceDirectory() {
                 <button
                   className={`${styles.card} glass`}
                   aria-label={service.name}
+                  aria-describedby={target === 'jollibee' ? 'jollibee-availability' : undefined}
                   onClick={() => go(target)}
                 >
                   {content}
