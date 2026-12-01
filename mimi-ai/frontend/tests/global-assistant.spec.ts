@@ -32,6 +32,19 @@ test('ordinary questions stay put; new services route, saved data and reminders 
     kind: 'answer',
     addReminder: true,
   })
+  for (const text of [
+    'đọc từ này "Jollibee"',
+    'MiMi phát âm Jollibee giúp mình',
+    'Đánh vần Highlands',
+    'Đọc tên phim Dune',
+  ])
+    expect(resolveRequest(text, context)).toMatchObject({ kind: 'answer', unrecognized: true })
+  expect(resolveRequest('Jollibee', context)).toMatchObject({
+    kind: 'answer',
+    text: expect.stringContaining('đang sắp mở'),
+  })
+  for (const text of ['Mình muốn ăn gà rán', 'Đặt gà chiên giúp mình', 'Mình không muốn ăn gà rán'])
+    expect(resolveRequest(text, context)).toMatchObject({ kind: 'answer', unrecognized: true })
 })
 
 for (const width of [1440, 1920]) {
@@ -81,7 +94,13 @@ test('new service uses Stinger and transfers the request once; reduced motion sk
   page,
 }) => {
   await page.goto('/#home')
-  await page.getByRole('button', { name: 'Hỏi MiMi tại màn này' }).click()
+  await page
+    .locator(
+      (page.viewportSize()?.width ?? 1440) <= 1050
+        ? '.bottom-nav .bottom-voice'
+        : '.companion-call',
+    )
+    .click()
   const assistant = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
   const request = 'Mình muốn đặt vé xe đi Vũng Tàu cho 2 người ngày mai'
   await assistant.getByLabel('Yêu cầu cho trợ lý').fill(request)
@@ -95,7 +114,13 @@ test('new service uses Stinger and transfers the request once; reduced motion sk
   await page.keyboard.press('Escape')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#home')
-  await page.getByRole('button', { name: 'Hỏi MiMi tại màn này' }).click()
+  await page
+    .locator(
+      (page.viewportSize()?.width ?? 1440) <= 1050
+        ? '.bottom-nav .bottom-voice'
+        : '.companion-call',
+    )
+    .click()
   await assistant.getByLabel('Yêu cầu cho trợ lý').fill('Mình muốn đặt Highlands')
   await assistant.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
   await expect(page).toHaveURL(/#voice$/)

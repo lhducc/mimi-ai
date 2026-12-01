@@ -93,7 +93,7 @@ test('addresses and account data survive logout and remain isolated across accou
   await page.getByRole('button', { name: 'Xác nhận đăng xuất' }).click()
   await expect(page).toHaveURL(/#landing$/)
   await expect(page.locator('main')).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Đăng nhập', exact: true })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Mở MiMi', exact: true }).first()).toBeVisible()
   await page.reload()
   await expect(page).toHaveURL(/#landing$/)
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('mimi.demo.signedIn')!))).toBe(
@@ -340,19 +340,19 @@ test('unknown/duplicate accounts and unavailable GPS show recoverable errors', a
 
 test('landing sign-in and incomplete onboarding can return to public landing', async ({ page }) => {
   await page.goto('/#landing')
-  await page.getByRole('link', { name: 'Đăng nhập', exact: true }).click()
+  await page.goto('/#login')
   await expect(page).toHaveURL(/#login$/)
   await page.getByRole('button', { name: 'Về trang giới thiệu' }).click()
-  await expect(page.getByRole('link', { name: 'Đăng nhập', exact: true })).toBeVisible()
-  await page.getByRole('link', { name: 'Đăng nhập', exact: true }).click()
+  await expect(page.getByRole('link', { name: 'Mở MiMi', exact: true }).first()).toBeVisible()
+  await page.goto('/#login')
   await register(page)
   await page.getByRole('button', { name: 'Về trang giới thiệu' }).click()
   await expect(page).toHaveURL(/#landing$/)
   await page.reload()
-  await expect(page.getByRole('link', { name: 'Thiết lập' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Mở MiMi', exact: true }).first()).toBeVisible()
   await page.setViewportSize({ width: 320, height: 640 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-  await page.getByRole('link', { name: 'Thiết lập' }).click()
+  await page.getByRole('link', { name: 'Mở MiMi', exact: true }).first().click()
   await expect(page.getByRole('heading', { name: 'Thông tin của bạn', exact: true })).toBeVisible()
 })
 

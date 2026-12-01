@@ -35,9 +35,11 @@ test('mobile form controls keep the iOS focus-zoom threshold and user zoom stays
   })
   for (const width of [390, 320, 1024]) {
     await page.setViewportSize({ width, height: 844 })
-    for (const route of ['voice', 'highlands', 'checkout', 'profile', 'login']) {
+    for (const route of ['voice', 'highlands', 'bus', 'profile', 'login']) {
       await page.goto('/#' + route)
       await page.evaluate(() => document.fonts.ready)
+      if (route === 'highlands')
+        await page.getByRole('button', { name: 'Giao hàng', exact: true }).click()
       if (route === 'voice')
         await page.getByRole('button', { name: 'Nhập yêu cầu', exact: true }).click()
       if (route === 'profile')

@@ -5,14 +5,13 @@ import { ServiceArtwork } from '@/shared/ui/ServiceArtwork'
 import { Icon } from '@/shared/ui/Icon'
 import { money } from '@/mocks/catalog'
 import { PageHeader } from '@/shared/ui/PageHeader'
-import type { OrderKind, Service } from '@/shared/types/services'
-import { serviceNames } from '@/shared/types/services'
+import type { OrderKind } from '@/shared/types/services'
 import { orderStatus } from '@/shared/lib/orderProgress'
 import { OrderDetail } from '@/features/orders/OrderDetail'
 import styles from './Wallet.module.css'
 
 export function TicketsPage() {
-  const { orders, go, signedIn, requireLogin, updateOrder } = useApp()
+  const { orders, signedIn, requireLogin, updateOrder } = useApp()
   const [filter, setFilter] = useState<OrderKind | 'all'>('all')
   const [expanded, setExpanded] = useState<string | null>(null)
   const filters = [
@@ -25,17 +24,6 @@ export function TicketsPage() {
   return (
     <div className="page-stack library-page">
       <PageHeader title="Ví tiện ích" icon="wallet" />
-      <p className={styles.intro}>
-        Vé, đơn và những kế hoạch bạn đã lưu cùng MiMi. Tất cả là dữ liệu demo trên thiết bị này.
-      </p>
-      <div className={styles.services} aria-label="Khám phá dịch vụ">
-        {(['cinema', 'bus', 'highlands'] as Service[]).map((service) => (
-          <button className="glass" key={service} onClick={() => go(service)}>
-            <ServiceArtwork service={service} />
-            <span>{serviceNames[service]}</span>
-          </button>
-        ))}
-      </div>
       <div className={styles.tabs} role="group" aria-label="Lọc vé và đơn">
         {filters.map((item) => (
           <button
@@ -104,7 +92,7 @@ export function TicketsPage() {
           </h2>
           <p>
             {signedIn
-              ? 'Chọn một dịch vụ phía trên để bắt đầu nhé.'
+              ? 'Các lựa chọn bạn lưu sẽ xuất hiện tại đây.'
               : 'Đăng nhập để lưu và xem lại vé, đơn của bạn.'}
           </p>
           {!signedIn && (

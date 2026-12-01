@@ -6,6 +6,12 @@
 - Người dùng yêu cầu tắt ponytail. Không tự áp dụng skill/workflow ponytail.
 - Khi thiết kế, sửa hoặc đánh giá UI/UX, sử dụng `design-taste-frontend` nếu skill có sẵn. Áp dụng theo brief ứng dụng MiMi; các quy tắc dành cho landing page không được thay thế nhận diện và bố cục ứng dụng đã duyệt.
 
+## Định hướng sản phẩm đã chốt
+
+Đọc [định hướng sản phẩm](docs/product-direction.md) khi tiếp tục hoàn thiện MiMi. **Ưu tiên mới nhất: hoàn thiện landing page → launch/demo Remotion tổng ≤3 phút vì gần hạn. Personal Assistant hiểu lịch trình/sở thích/ngữ cảnh phát triển sau**, xem [context gốc](docs/personal-assistant-vision.md); không tự triển khai từ tài liệu tầm nhìn. Landing cô đọng, hình ảnh/tương tác kể chuyện, giới thiệu MiMi rộng hơn ba dịch vụ; không khẳng định năng lực tương lai đã hoạt động. Sandbox đã được đội chuẩn bị; FE hiện chưa tự động được coi là đã tích hợp. Launch giới thiệu MiMi nhiều dịch vụ, UI ghi rõ dịch vụ đang phát triển; chiến thuật thi để người dùng trao đổi sau.
+
+**Landing — cập nhật 01/12/2026:** bỏ section gợi nhớ/lịch trình và FAQ liên quan. Không thêm nhãn demo/đang phát triển hoặc ghi chú tiến độ vào nội dung quảng bá.
+
 ## Chuẩn UI/UX cần đọc
 
 Trước khi đổi giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-standard.md) và [nhận diện thương hiệu](docs/design/brand-direction.md). Khi thêm hình, xem [danh mục asset](docs/design/assets.md). Tổ chức code theo [quy ước kiến trúc](docs/architecture.md).
@@ -15,6 +21,10 @@ Trước khi đổi giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-s
 - Viewport-fit là lựa chọn theo tác vụ và không gian, không phải yêu cầu ép toàn bộ nội dung của mọi màn vừa một màn hình. Nội dung dài phải cuộn và truy cập được đầy đủ. Không thu nhỏ toàn giao diện để đạt mục tiêu vừa khung.
 - Không đặt nút sticky đè lên biểu mẫu hay sơ đồ. Nút submit nằm sau thông tin cần kiểm tra. Nếu dùng thanh hành động cố định ở màn khác, phải dành chỗ và kiểm tra không che nội dung/focus.
 - Màn chọn ghế đã được người dùng duyệt là ví dụ chuẩn về bố cục và độ rõ: xem ảnh tham chiếu trong chuẩn UI/UX. Không coi đó là template bắt buộc cho màn khác.
+
+- Tự rà soát căn chỉnh, nhóm thông tin, thứ bậc và render trước khi bàn giao; không coi test/build đạt là UI đã đẹp. Áp dụng mục **Quy tắc tự rà soát UI và ngữ cảnh Việt Nam** trong chuẩn UI/UX: hành động chính ưu tiên bên phải, phụ bên trái trên desktop; mobile theo thứ tự tác vụ và vùng chạm. Thiết kế đúng nghiệp vụ Việt Nam và nhóm người dùng mục tiêu (sơ đồ xe, tiền tệ, ngày giờ, ngôn ngữ), không sao chép máy móc mẫu nước ngoài. Chủ động sửa lỗi quan sát được thay vì chờ người dùng chỉ từng điểm.
+
+- Không tự thêm mô tả UI để lấp khoảng trống hoặc nhắc lại tiêu đề. Mỗi câu phải giúp người dùng chọn, thao tác hoặc hiểu trạng thái quan trọng; nếu bỏ mà không mất thông tin cần thiết thì bỏ. Ví dụ đã bị người dùng yêu cầu xóa: dưới “Ví tiện ích” không thêm “Vé và đơn bạn đã lưu cùng MiMi. Dữ liệu demo trên thiết bị này.” Tự lọc nội dung thừa trước khi bàn giao, không đợi người dùng chỉ ra. Xem quy tắc **Nội dung UI phải có ích** trong chuẩn UI/UX.
 
 ## Hoàn tất thay đổi giao diện
 
@@ -29,3 +39,13 @@ Trước khi đổi giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-s
 - Xem ảnh sau khi asset/font tải xong; dùng reduced motion khi chụp để không đánh giá nhầm trạng thái giữa animation.
 - Ghi lại thay đổi đáng kể và kết quả kiểm tra trong `docs/design/ui-review.md`. Báo đúng phạm vi kiểm tra; không tuyên bố toàn bộ taste gate đạt khi chưa chạy hoặc còn lỗi.
 - Khi người dùng duyệt một hướng thiết kế mới, cập nhật tài liệu chuẩn nếu hướng đó thay đổi quy ước chung. Góp ý mới nhất của người dùng được ưu tiên.
+
+
+## Chốt UI final — 01/12/2026
+
+Người dùng đã chốt bản này: không tự redesign. Không đưa nhãn/câu chữ demo, mẫu hay ghi chú kỹ thuật tiến độ vào các luồng đã hỗ trợ. Giữ thông tin nghiệp vụ thật (lựa chọn chưa phát hành vé/gửi đơn/chưa bị tính phí). Dịch vụ chưa hỗ trợ vẫn có trạng thái Sắp ra mắt, không tạo CTA đặt dịch vụ giả. Namespace lưu trữ và hợp đồng API nội bộ giữ nguyên để tương thích; không xóa dữ liệu người dùng. Xóa ảnh QA tái tạo được khi final, giữ artwork nguồn/ảnh tham chiếu/exports bàn giao. Không dọn backend models, dataset, database hoặc secrets từ yêu cầu clean UI.
+
+
+## Landing → tính năng — 01/12/2026
+
+Mọi nút/link tính năng từ landing phải dùng LandingFeatureLink: chưa đăng nhập → login và lưu đích để quay lại sau đăng nhập/onboarding; đã đăng nhập → tính năng tương ứng. Giữ menu cuộn section, nghe thử và hướng dẫn cài ứng dụng là thao tác công khai trên landing. Không thêm link #home/#voice/#cinema/#bus/#food/#accessibility trực tiếp để bỏ qua luồng này.

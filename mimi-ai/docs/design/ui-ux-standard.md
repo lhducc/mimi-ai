@@ -1,8 +1,34 @@
 # Chuẩn UI/UX MiMi
 
+## Quy tắc tự rà soát UI và ngữ cảnh Việt Nam — 01/12/2026
+
+Trước khi bàn giao, tự review và sửa các điểm lệch/thừa/rối mà không chờ người dùng chỉ ra. Build/test đạt không thay thế việc nhìn render và thao tác thực tế.
+
+- **Căn chỉnh:** mỗi cụm có trục căn rõ (mép, tâm hoặc baseline); các thành phần liên quan dùng chung lưới và khoảng cách. Icon căn theo đối tượng nó biểu diễn: vô lăng theo cột giường tài xế, icon trường theo ô nhập, không theo toàn bộ nhãn và lỗi. Kiểm tra cả khi chữ dài/xuống dòng hoặc có thông báo lỗi.
+- **Nhóm và thứ bậc:** sắp nội dung theo thứ tự đọc, quyết định và hành động. Gom thông tin liên quan thay vì chia thành nhiều cụm rời; chữ, khoảng cách và độ nổi phải nhất quán. Ví dụ thanh chọn chỗ: số/mã chỗ ở dòng nhỏ, tổng tiền ngay dưới cùng cụm bên trái, CTA bên phải. Tránh mô tả lặp, chi tiết không giúp quyết định và hình minh họa không phù hợp.
+- **Nút thao tác:** trong cùng hàng hành động desktop, ưu tiên nút phụ/quay lại bên trái và nút chính/tiếp tục/tìm kiếm bên phải. Mỗi nhóm có một hành động chính nổi bật, nhãn nói rõ kết quả. Đây là quy ước cho nhóm hành động, không ép icon đổi chiều, nút trên sơ đồ hoặc điều hướng vào cạnh phải. Mobile đặt CTA sau thông tin cần kiểm tra, thường rộng toàn hàng; giữ thứ tự đọc/focus hợp lý, vùng chạm đủ lớn và không che nội dung.
+- **Ngữ cảnh Việt Nam:** phát triển theo nghiệp vụ thực tế và nhóm người dùng mục tiêu của MiMi; không bê nguyên mẫu nước ngoài. Ví dụ sơ đồ xe khách giữ tài xế/vô lăng trước bên trái, mã giường và thứ tự tầng theo dữ liệu đối tác/ảnh tham chiếu đã chốt. Ngày hiển thị theo quy ước Việt Nam, giờ 24h, nghiệp vụ dùng múi giờ Asia/Ho_Chi_Minh và giá VND rõ ràng. Nội dung tiếng Việt ngắn, tự nhiên, dấu đầy đủ; form điện thoại, họ tên và địa chỉ phải phù hợp dữ liệu Việt Nam. Giá trị lưu trữ/API giữ đúng hợp đồng dữ liệu, không đổi chỉ để khớp cách hiển thị.
+- **Theo nhóm người dùng:** xét người dùng đang làm gì, mức quen công nghệ, thiết bị và cách nhập/chạm trước khi chọn bố cục. Không coi mọi người Việt có cùng thói quen; ưu tiên bằng chứng từ nghiệp vụ, quan sát người dùng và ảnh đã duyệt. Chỉ học các mẫu quen thuộc từ sản phẩm trong nước khi phù hợp tác vụ, giữ nhận diện MiMi và không thêm tính năng/số liệu không có dữ liệu.
+- **Tự kiểm chứng:** xem web/mobile ở zoom 100% sau khi font/ảnh tải xong, reduced motion khi chụp. Kiểm tra nội dung ngắn/dài, có/không dữ liệu, đang chọn, bị khóa, lỗi/focus và CTA cuối màn; chọn viewport-fit theo tác vụ, không thu nhỏ toàn bộ UI. Đối chiếu hình tham chiếu của người dùng và báo đúng phạm vi kiểm tra. Thực hiện vòng sửa nội bộ trước khi đưa người dùng xem.
+
+
+## Nội dung UI phải có ích — 01/12/2026
+
+Không thêm mô tả chỉ vì một mẫu UI thường có subtitle, để lấp khoảng trống hoặc làm trang trông đầy hơn. Với từng câu, tự hỏi: bỏ câu này có khiến người dùng thiếu thông tin để chọn, thao tác hoặc hiểu trạng thái quan trọng không? Nếu không, bỏ câu đó trước khi bàn giao.
+
+- Không diễn giải lại tên trang, tên dịch vụ, nhãn ô hoặc nút bấm khi ý nghĩa đã rõ.
+- Không lặp lời giới thiệu demo/mô phỏng trên nhiều vùng của cùng màn. Giữ thông báo cần thiết ở đúng nơi người dùng đánh giá giao dịch/trạng thái, như “Chưa phát hành vé”; không dùng quy tắc tối giản để giấu giới hạn thực tế.
+- Chỉ thêm hướng dẫn khi có vướng mắc cụ thể; đặt cạnh đối tượng liên quan. Tránh lời chào, câu dẫn hoặc giải thích nghiệp vụ không giúp làm bước hiện tại.
+- Ví dụ người dùng đã yêu cầu xóa: tiêu đề **Ví tiện ích** kèm “Vé và đơn bạn đã lưu cùng MiMi. Dữ liệu demo trên thiết bị này.” Câu này không giúp lọc hoặc xem đơn, nên bộ lọc nằm ngay dưới tiêu đề, không thay bằng một câu khác tương tự.
+- Đây là trách nhiệm tự review của người phát triển: rà cả nội dung cùng căn chỉnh/hình ảnh, không chờ người dùng xóa từng câu thừa.
+
 ## Trạng thái áp dụng hiện tại — 30/11/2026
 
-Giữ giao diện MiMi đã duyệt. Không có thanh trợ lý dưới trang: hội thoại nằm trong card tím; Calling dùng UI tác vụ sẵn có. Khi gọi thật, vùng slogan/mô tả của card hiển thị trạng thái, transcript và phản hồi; khi thường vẫn giữ slogan. Ô nhắn nằm cuối card. Voice realtime và Stinger đã nối; điều khiển chi tiết rạp/phim/suất/ghế bằng AI và FE → API nghiệp vụ chưa hoàn tất. Các mục ghi theo ngày bên dưới là lịch sử hướng thiết kế, góp ý mới nhất được ưu tiên. Chi tiết runtime xem [tiến độ AI](../ai-build-status.md).
+MiMi phản hồi bằng giọng khi AI/TTS local sẵn sàng, kể cả câu trả lời có sẵn về dịch vụ, cảm ơn, hồ sơ và nhắc việc. Câu có sẵn đi thẳng qua turn.speak, không gọi LLM lại. Chờ hết audio đang phát rồi tiếp tục nghe nếu Calling đang bật; chat chữ ngoài Calling không tự mở micro. Khi chưa có TTS, vẫn giữ nội dung chữ và thông báo giọng chưa sẵn sàng.
+
+Card tím dùng chung trên các màn sử dụng bộ mascot Calling v3: chào khi nghỉ, nghe khi mở micro/thu âm, suy nghĩ khi xử lý, gợi ý khi nói/mở dịch vụ và chờ trong phiên còn lại. Artwork giữ tỷ lệ, co theo vòng tròn hiện có; không đổi khung card, slogan lúc nghỉ hoặc vị trí nút/ô nhắn.
+
+Giữ giao diện MiMi đã duyệt. Không có thanh trợ lý dưới trang: hội thoại nằm trong card tím; Calling dùng UI tác vụ sẵn có. Khi gọi thật, vùng slogan/mô tả của card hiển thị trạng thái, transcript và phản hồi; khi thường vẫn giữ slogan. Ô nhắn nằm cuối card. Voice realtime và Stinger đã nối; Calling có action AI cập nhật form/chọn lựa và phản hồi trạng thái UI theo revision. FE → API nghiệp vụ vẫn chưa nối. Các mục ghi theo ngày bên dưới là lịch sử hướng thiết kế, góp ý mới nhất được ưu tiên. Chi tiết runtime xem [tiến độ AI](../ai-build-status.md).
 
 ### Danh mục dịch vụ Plan 2 — 24/11/2026
 
@@ -213,3 +239,48 @@ Không dùng thanh trợ lý phía dưới. Giữ nguyên card tím: mascot, ti�
 Cập nhật theo yêu cầu mới nhất 29/11: lúc vào phiên gọi thật, dùng chung vùng slogan và mô tả để hiện trạng thái, lời nhận diện và câu trả lời. Bình thường vẫn giữ nguyên slogan. Vùng hội thoại có chiều cao cố định theo vùng ban đầu; chữ dài cuộn bằng chuột/bàn phím, không đẩy nút gọi hay ô chat. Lời bạn có nhãn riêng, lời MiMi nổi bật hơn; giữ câu trả lời khi micro mở lượt tiếp theo, thay khi nhận lời nói mới.
 
 Người dùng chỉ bật cuộc nói chuyện một lần; VAD tự nhận hết lời, MiMi trả lời rồi nghe tiếp, không bắt bấm Gửi. Khi LLM xác định ý định dịch vụ qua tool hợp lệ, chạy Stinger sang UI Gọi MiMi có sẵn, giữ phiên thoại và ngữ cảnh. Không đổi nút điều hướng Gọi MiMi thành mở trợ lý phụ.
+
+## 30/11/2026 — Phạm vi nút gọi nhanh
+
+“Mọi nơi” chỉ áp dụng cho các màn có nghiệp vụ MiMi đã triển khai: Home, Calling, phim, xe, chọn ghế, xem lại/thanh toán demo, Highlands, vé, lịch sử và hồ sơ. Danh sách được khai báo tập trung tại `frontend/src/app/assistantAccess.ts`; màn mới phải chủ động được đưa vào danh sách. Landing, đăng nhập/đăng ký, onboarding và trang dịch vụ chưa sẵn sàng không có mic gọi nhanh hoặc card trợ lý. Quy tắc này thay quy định landing/login/onboarding có lối gọi tại chỗ ở trên.
+
+Giữ nút điều hướng Gọi MiMi và CTA trải nghiệm có chủ đích. Khi điều hướng sang màn không hỗ trợ, hủy lượt đang chạy và giải phóng microphone; không tiếp tục thu âm ẩn. Khi bỏ card trợ lý khỏi trang dịch vụ chưa sẵn sàng, nội dung dùng phần chiều rộng còn lại, không để cột trống.
+
+Mic trên topbar là điều khiển bật/tắt cuộc nói chuyện thật, dùng cùng trạng thái và hành vi với mic Calling. Bật bắt đầu nghe tại màn hiện tại, tắt hủy lượt/phát âm đang chạy và giải phóng micro, không tự nghe lại. Biểu tượng mic/mic gạch và aria-pressed phản ánh trạng thái phiên; không dùng trạng thái thu từng lượt để làm nút nhấp nháy khi MiMi đang trả lời. Khi AI chưa sẵn sàng, khóa chiều bật; chiều tắt vẫn dùng được nếu phiên đang hoạt động. Nút này không còn chỉ mở/focus card trợ lý.
+
+## 30/11/2026 — Dịch vụ thủ công: header tối giản và giữ card MiMi
+
+Theo góp ý mới nhất, đầu màn phim/xe/Highlands chỉ có nút mũi tên trong vòng tròn và tiêu đề, lấy header Jollibee làm mẫu. Không thêm artwork, nhãn lặp tên dịch vụ hoặc đoạn mô tả vào header. Giữ nhãn truy cập rõ cho nút quay lại; trong luồng nhiều bước, quay về bước trước và giữ dữ liệu đã chọn.
+
+Giữ card tím MiMi ở cột phải desktop của màn chọn dịch vụ thủ công, gồm cả vé xe. Phần nghiệp vụ nằm ở cột trái; không bỏ card để nới form. Mobile tiếp tục dùng bố cục một cột đã có. Nội dung dài cuộn tự nhiên; trạng thái demo/chưa kết nối vẫn được nói tại vùng nghiệp vụ liên quan.
+
+
+## Vòng đời bản nháp, kết quả và hội thoại — 01/12/2026
+
+- Tách dữ liệu người dùng/đơn đã lưu khỏi bản nháp đang làm và ngữ cảnh hội thoại. Quay lại bước, chuyển thủ công ↔ Calling và đi đăng nhập được giữ bản nháp còn hợp lệ; thay đổi đầu vào phải vô hiệu hóa lựa chọn phụ thuộc như quy tắc nghiệp vụ sẵn có.
+- Sau lưu demo, màn kết quả được xem trong lượt hiện tại. Mở lại dịch vụ hoặc tải lại không khôi phục bước saved: bắt đầu lựa chọn mới; bản đã lưu xem trong Ví tiện ích. Bước payment không khôi phục thành lượt thanh toán sẵn sàng mà quay về review để kiểm tra và xác nhận lại.
+- Dừng phản hồi/tắt micro không đồng nghĩa xóa hội thoại. Kết thúc phiên gọi chủ động dừng audio/mic, đóng ngữ cảnh AI hiện hành, dọn service/request/task Calling và để phiên mới bắt đầu mà không tự mở mic. Giữ lịch sử hiển thị hiện có, đơn đã lưu và bản nháp nghiệp vụ đang dở. Kết thúc một tác vụ không tự kết thúc toàn bộ cuộc nói chuyện.
+- Không tự xóa bản nháp dở chỉ vì người dùng chuyển trang, cũng không coi lịch sử trao đổi là trạng thái màn cần khôi phục. Hiện bản nháp vẫn theo ngày hợp lệ; chưa có TTL thời gian riêng hoặc kho lưu trữ phiên hội thoại lâu dài.
+
+
+### Đồng bộ thủ công và Gọi MiMi
+
+Hai cách dùng chia sẻ surface và draft nghiệp vụ. Embedded vẫn phải có nút quay lại đúng bước, không chỉ hiển thị tiêu đề; đầu tác vụ trở về danh sách dịch vụ của Calling. Lưu lựa chọn xong giữ màn kết quả, chỉ đi Ví khi người dùng bấm xem. Lời dẫn demo phản ánh bước đang chọn, không tiếp tục hỏi hành trình khi người dùng đã đến ghế/đón trả. Tác vụ con như tùy chỉnh Highlands dùng modal/sheet theo cùng quy tắc với bản thủ công. Không dịch chuyển nút bằng hover khi sát mép vùng cuộn.
+
+
+### Accessibility Mode — hướng UI đã duyệt 01/12/2026
+
+Người dùng duyệt card hội thoại ngang: mascot MiMi/quỹ đạo bên trái, điều khiển bên phải; mobile một cột và giữ vùng chạm rõ. Không dùng generic form/hero thay cho thiết kế trải nghiệm. Bỏ Cùng MiMi/MiMi ở đây/Bạn muốn mình giúp gì hôm nay khỏi màn bắt đầu, chỉ giữ heading hỗ trợ trình đọc màn hình. Không đưa câu bản xem trước/chưa bật vào nội dung mặc định; xử lý lỗi đúng thời điểm thao tác. Nhập chữ mở khi cần. Nhận diện thể hiện qua artwork gốc, waveform, chi tiết quỹ đạo, bề mặt và sự căn chỉnh, không dựa vào copy trang trí. Tối giản không đồng nghĩa bỏ đường truy cập vé, nhãn trạng thái, focus hoặc phục hồi lỗi. Kiểm tra mobile nhỏ trước khi kết luận dễ dùng; tự mô phỏng không thay thế kiểm thử người dùng thật.
+
+Chỉnh hướng theo feedback tiếp theo: card hội thoại ngang luôn đặt mascot trái, nhóm nguồn đọc/trạng thái/nút phải, căn chung một mép. Không lật bitmap mascot vì sẽ đảo chữ M. Đây là bố cục trong card; khi đang có tác vụ, card tím vẫn nằm bên phải workspace như đã chốt. Mobile giữ một cột, thứ tự đọc và vị trí nút ổn định.
+
+
+### Trợ năng khi có tác vụ — cập nhật 01/12/2026
+
+Người dùng xác nhận giữ thiết kế card MiMi dọc bên phải; chỉnh cân chiều cao với tác vụ thay vì tự thay bằng card compact. Tên dịch vụ không tạo thêm một hàng tiêu đề lớn trên tiêu đề bước. Đặt Đổi dịch vụ vào cùng hàng ServiceHeader; giữ h1/h2 semantics và vùng chạm mobile. Nhập yêu cầu phải dùng nút/form cùng hệ MiMi, không để summary/details mặc định của trình duyệt lộ ra UI.
+
+
+## Phản hồi lựa chọn và phân vai artwork — 01/12/2026
+
+- Thành phần cho bấm phải cho thấy rõ đang chọn: nền/viền tương phản, dấu tích và phản hồi ngay trong vùng thao tác. Không chỉ đổi một dòng chữ cách xa hoặc underline mảnh. Chuyển dịch vụ phải đổi cả ngữ cảnh preview tương ứng.
+- Không lặp cùng pose mascot và cùng icon lớn ở nhiều section. Mỗi scene có artwork phù hợp riêng; khi thiếu, tạo thêm theo art direction MiMi và tự xem render trước khi gắn. Không thêm mascot để lấp khoảng trống, không thay thiết kế nhân vật gốc.

@@ -3,9 +3,21 @@ import asyncio
 import base64
 import hashlib
 import json
+from collections import OrderedDict
 from pathlib import Path
 from .config import ROOT, Settings
 from .worker import ModelWorker
+
+# Exact public copy only: never retain personal replies or arbitrary LLM output.
+CACHEABLE_PHRASES = frozenset({
+    'Jollibee đang sắp mở trên MiMi. Bạn có thể thử vé phim, vé xe hoặc Highlands trước nhé.',
+    'Dịch vụ này đang phát triển. MiMi hiện có vé phim, vé xe và Highlands demo nhé.',
+    'Có MiMi đây! Khi nào cần, bạn cứ gọi mình nhé.',
+    'Highlands Coffee là chuỗi cà phê. Trên MiMi, bạn có thể thử chọn món và lưu đơn demo; chưa gửi tới cửa hàng.',
+    'MiMi ở đây với bạn. Mình nghỉ một chút rồi cùng làm từng việc nhỏ nhé.',
+    'Đã lưu việc cần nhớ trên thiết bị. MiMi chưa gửi thông báo nền trong bản demo này nhé.',
+})
+CACHE_MAX_BYTES = 8 * 1024 * 1024
 
 
 class TtsUnavailable(Exception):
@@ -57,6 +69,8 @@ def verify_d3(settings: Settings):
 class SpeechSynthesizer:
     def __init__(self, settings: Settings):
         self.settings = settings
+        self.audio_cache = OrderedDict()
+        self.cache_bytes = 0
         self.lock = asyncio.Lock()
         self.worker = ModelWorker('mimi.tts_worker', {
             'model_dir': str(settings.model_dir.resolve()),
@@ -74,6 +88,8 @@ class SpeechSynthesizer:
         await self.worker.start()
 
     async def close(self):
+        self.audio_cache.clear()
+        self.cache_bytes = 0
         await self.worker.close()
 
     async def stream(self, text, emit):
@@ -82,6 +98,17 @@ class SpeechSynthesizer:
         if self.lock.locked():
             raise TtsUnavailable('TTS_BUSY')
         async with self.lock:
+            cached = self.audio_cache.get(text)
+            if cached:
+                self.audio_cache.move_to_end(text)
+                for count, data in enumerate(cached):
+                    await emit('audio.chunk', {'format': 'pcm_s16le', 'sampleRate': 48000,
+                                              'channels': 1, 'audioSequence': count, 'data': data})
+                    await asyncio.sleep(len(base64.b64decode(data)) / 96000)
+                await emit('audio.end', {})
+                return
+            pending = [] if text in CACHEABLE_PHRASES else None
+            pending_bytes = 0
             try:
                 await self.worker.start()
                 await self.worker.write({'text': text})
@@ -95,6 +122,12 @@ class SpeechSynthesizer:
                     raw = base64.b64decode(item['data'], validate=True)
                     if not raw or len(raw) % 2 or len(raw) > 96_000:
                         raise TtsUnavailable('TTS_INVALID_AUDIO')
+                    if pending is not None:
+                        pending_bytes += len(item['data'])
+                        if pending_bytes <= CACHE_MAX_BYTES:
+                            pending.append(item['data'])
+                        else:
+                            pending = None
                     await emit('audio.chunk', {'format': 'pcm_s16le', 'sampleRate': 48000,
                                               'channels': 1, 'audioSequence': count, 'data': item['data']})
                     count += 1
@@ -105,6 +138,13 @@ class SpeechSynthesizer:
                 if not count:
                     raise TtsUnavailable('TTS_FAILED')
                 await emit('audio.end', {})
+                # Commit only complete, validated output; cancellation cannot cache a fragment.
+                if pending:
+                    while self.cache_bytes + pending_bytes > CACHE_MAX_BYTES:
+                        _, removed = self.audio_cache.popitem(last=False)
+                        self.cache_bytes -= sum(map(len, removed))
+                    self.audio_cache[text] = tuple(pending)
+                    self.cache_bytes += pending_bytes
             except BaseException:
                 await self.worker.close()
                 raise

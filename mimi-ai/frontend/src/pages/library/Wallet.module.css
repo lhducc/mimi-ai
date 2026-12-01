@@ -1,34 +1,5 @@
-.services {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-.services button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 16px 12px;
-  border-radius: 20px;
-  color: #65327b;
-  min-width: 0;
-  font-weight: 650;
-}
-.services img,
 .art img {
   object-fit: contain;
-}
-.services img,
-.services :global(.product-art) {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-}
-.intro {
-  margin: 0;
-  color: #80638e;
-  font-size: 14px;
-  line-height: 1.6;
 }
 .tabs {
   display: flex;
@@ -126,15 +97,6 @@
   line-height: 1.7;
 }
 @media (max-width: 550px) {
-  .services {
-    gap: 8px;
-  }
-  .services button {
-    flex-direction: column;
-    gap: 6px;
-    padding: 10px 6px;
-    font-size: 11px;
-  }
   .summary {
     gap: 12px;
   }

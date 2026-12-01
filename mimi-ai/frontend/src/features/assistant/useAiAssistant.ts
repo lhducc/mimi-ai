@@ -1,7 +1,9 @@
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { AiSession, aiErrorCopy } from '@/shared/lib/aiSession'
 import type { AiCapabilities } from '@/shared/lib/aiSession'
 import type { Service } from '@/shared/types/services'
+import { parseUiAction } from '@/shared/lib/uiActions'
+import type { UiController, UiHandler, UiState } from '@/shared/lib/uiActions'
 
 type Callbacks = {
   onReply: (text: string) => void
@@ -16,11 +18,39 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
     (import.meta.env.DEV && new URLSearchParams(location.search).get('ai') === 'local')
   const latest = useRef(callbacks)
   const session = useRef<AiSession | null>(null)
+  const speechOutput = useRef(true)
+  const setSpeechOutputEnabled = useCallback((enabled: boolean) => {
+    speechOutput.current = enabled
+    session.current?.setSpeechOutputEnabled(enabled)
+  }, [])
   const request = useRef('')
   const answer = useRef('')
+  const localSpeech = useRef<string[]>([])
   const microphoneAttempt = useRef(0)
   const voiceActive = useRef(false)
   const intentHandled = useRef(false)
+  const uiHandlers = useRef(new Map<Service, UiHandler>())
+  const uiContext = useRef<{ service: Service | null; revision: number; state: UiState }>({
+    service: null,
+    revision: 0,
+    state: {},
+  })
+  const register = useCallback<UiController['register']>((service, handler) => {
+    uiHandlers.current.set(service, handler)
+    return () => {
+      if (uiHandlers.current.get(service) === handler) uiHandlers.current.delete(service)
+    }
+  }, [])
+  const publish = useCallback<UiController['publish']>((service, state) => {
+    if (
+      uiContext.current.service === service &&
+      JSON.stringify(uiContext.current.state) === JSON.stringify(state)
+    )
+      return
+    uiContext.current = { service, revision: uiContext.current.revision + 1, state }
+    session.current?.setUiContext(uiContext.current)
+  }, [])
+  const [sessionGeneration, setSessionGeneration] = useState(0)
   const [conversationActive, setConversationActive] = useState(false)
   const [capabilities, setCapabilities] = useState(noCapabilities)
   const [connected, setConnected] = useState(false)
@@ -48,6 +78,7 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
       },
       onNotice: (message) => {
         if (!active) return
+        localSpeech.current = []
         setError(message)
         setBusy(false)
         setPhase('idle')
@@ -58,10 +89,12 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
         if (!active) return
         setCapabilities(value)
         setConnected(true)
+        if (uiContext.current.service) client.setUiContext(uiContext.current)
         setConversationActive(false)
       },
       onError: (message) => {
         if (!active) return
+        localSpeech.current = []
         setError(message)
         setBusy(false)
         setConnected(false)
@@ -71,6 +104,56 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
       },
       onEvent: (event) => {
         if (!active) return
+        if (event.type === 'ui.action') {
+          const action = parseUiAction(event)
+          if (!action || typeof event.turnId !== 'string') {
+            if (
+              typeof event.turnId === 'string' &&
+              typeof event.actionId === 'string' &&
+              /^[a-zA-Z0-9_-]{1,64}$/.test(event.actionId)
+            )
+              client.acknowledgeUi(event.turnId, event.actionId, false, 'INVALID_UI_ACTION')
+            return
+          }
+          const turnId = event.turnId
+          void (async () => {
+            // A proposal may arrive while Stinger is mounting the target surface.
+            for (
+              let attempt = 0;
+              attempt < 30 &&
+              (!uiHandlers.current.has(action.service) ||
+                uiContext.current.service !== action.service);
+              attempt++
+            ) {
+              if (!client.isCurrentTurn(turnId)) return
+              await new Promise((resolve) => setTimeout(resolve, 50))
+            }
+            if (!client.isCurrentTurn(turnId)) return
+            if (
+              action.expectedRevision !== null &&
+              action.expectedRevision !== uiContext.current.revision
+            ) {
+              client.setUiContext(uiContext.current)
+              client.acknowledgeUi(turnId, action.actionId, false, 'STALE_UI_CONTEXT')
+              return
+            }
+            const handler = uiHandlers.current.get(action.service)
+            if (!handler || uiContext.current.service !== action.service) {
+              client.acknowledgeUi(turnId, action.actionId, false, 'UI_NOT_ACTIVE')
+              return
+            }
+            try {
+              const result = await handler(action.patch)
+              if (!client.isCurrentTurn(turnId)) return
+              if (result.ok && result.state) publish(action.service, result.state)
+              await new Promise((resolve) => setTimeout(resolve, 0))
+              client.acknowledgeUi(turnId, action.actionId, result.ok, result.error)
+            } catch {
+              client.acknowledgeUi(turnId, action.actionId, false, 'UI_ACTION_FAILED')
+            }
+          })()
+          return
+        }
         if (event.type === 'input.end') setPhase('transcribing')
         if (event.type === 'conversation.end') {
           voiceActive.current = false
@@ -128,31 +211,41 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
         }
         if (event.type === 'error') {
           if (event.code === 'STT_NO_SPEECH' && voiceActive.current) return
+          localSpeech.current = []
           voiceActive.current = false
           setConversationActive(false)
           setBusy(false)
           setError(aiErrorCopy(event.code))
         }
         if (event.type === 'turn.end') {
+          const next = localSpeech.current.shift()
+          if (next && client.speak(next)) return
+          if (next) {
+            localSpeech.current = []
+            setError('Chưa đọc hết câu trả lời. Bạn thử lại nhé.')
+          }
           setBusy(false)
           setPhase('idle')
         }
       },
     })
+    client.setSpeechOutputEnabled(speechOutput.current)
     session.current = client
     const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
     client.connect(`${protocol}//${location.host}/api/session`)
     return () => {
       active = false
       voiceActive.current = false
+      localSpeech.current = []
       client.close()
       session.current = null
       request.current = ''
       answer.current = ''
     }
-  }, [enabled, accountKey])
+  }, [enabled, accountKey, publish, sessionGeneration])
 
   function cancel() {
+    localSpeech.current = []
     voiceActive.current = false
     setConversationActive(false)
     microphoneAttempt.current++
@@ -161,6 +254,23 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
     if (busy) latest.current.onReply('Đã dừng phản hồi.')
     setBusy(false)
     setPhase('idle')
+  }
+
+  function endConversation() {
+    cancel()
+    session.current?.close()
+    session.current = null
+    request.current = ''
+    answer.current = ''
+    intentHandled.current = false
+    setConnected(false)
+    setCapabilities(noCapabilities)
+    setHeard('')
+    setResponse('')
+    setError('')
+    latest.current.onReply('Đã kết thúc cuộc nói chuyện. Bạn có thể bắt đầu phiên mới.')
+    // A new socket gets a fresh server context; this does not delete visible history.
+    setSessionGeneration((generation) => generation + 1)
   }
 
   async function startRecording() {
@@ -199,12 +309,60 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
     void startRecording()
   }
 
+  function pauseMicrophone() {
+    voiceActive.current = false
+    setConversationActive(false)
+    if (recording || startingMic) {
+      microphoneAttempt.current++
+      session.current?.cancel()
+      setStartingMic(false)
+      setBusy(false)
+      setPhase('idle')
+    }
+  }
+
   function interrupt() {
+    localSpeech.current = []
     microphoneAttempt.current++
     session.current?.cancel()
     setStartingMic(false)
     setBusy(false)
     setPhase('idle')
+  }
+
+  function replyLocally(text: string, reply: string) {
+    // Replace only the current turn; an ongoing hands-free session keeps listening.
+    interrupt()
+    request.current = text
+    answer.current = reply
+    setHeard(text)
+    setResponse(reply)
+    setError('')
+    latest.current.onReply(reply)
+    latest.current.onExchange(text, reply)
+    if (!enabled) return
+    if (!connected || !capabilities.tts) {
+      const fallback = `${reply}\nGiọng MiMi chưa sẵn sàng.`
+      setResponse(fallback)
+      latest.current.onReply(fallback)
+      return
+    }
+    let remaining = reply.trim()
+    while (remaining) {
+      const boundary = remaining.length > 500 ? remaining.lastIndexOf(' ', 500) : remaining.length
+      const end = boundary > 0 ? boundary : 500
+      localSpeech.current.push(remaining.slice(0, end))
+      remaining = remaining.slice(end).trimStart()
+    }
+    session.current?.enableAudio()
+    const first = localSpeech.current.shift()
+    if (first && session.current?.speak(first)) {
+      setBusy(true)
+      setPhase('speaking')
+    } else {
+      localSpeech.current = []
+      setError('Chưa phát được giọng MiMi. Bạn thử lại nhé.')
+    }
   }
 
   const continueListening = useEffectEvent(() => {
@@ -221,11 +379,12 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
       setError(
         connected
           ? 'AI chưa được bật. Bạn vẫn có thể dùng các tác vụ hiện có.'
-          : 'Chưa kết nối được AI local. Bạn thử lại khi backend sẵn sàng nhé.',
+          : 'Chưa kết nối được MiMi. Bạn thử lại sau nhé.',
       )
       return false
     }
     request.current = text
+    localSpeech.current = []
     setHeard(text)
     setResponse('')
     intentHandled.current = false
@@ -241,6 +400,7 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
   }
 
   return {
+    setSpeechOutputEnabled,
     enabled,
     connected,
     capabilities,
@@ -251,10 +411,14 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
     recording,
     conversationActive,
     startConversation,
+    pauseMicrophone,
     interrupt,
+    replyLocally,
     startingMic,
+    ui: { register, publish } satisfies UiController,
     heard,
     response,
+    endConversation,
     toggleRecording: () => (conversationActive ? cancel() : startConversation()),
     phase,
   }

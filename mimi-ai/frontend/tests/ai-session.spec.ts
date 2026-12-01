@@ -44,9 +44,15 @@ for (const width of [1440, 1920]) {
     })
     await page.goto('/?ai=local#login')
     await registerAndOnboard(page)
-    await page.getByRole('button', { name: 'Hỏi MiMi tại màn này' }).click()
+    await page
+      .locator(
+        (page.viewportSize()?.width ?? 1440) <= 1050
+          ? '.bottom-nav .bottom-voice'
+          : '.companion-call',
+      )
+      .click()
     const assistant = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
-    await expect(assistant).toContainText('AI local · Nhập chữ')
+    await expect(assistant).toContainText('Nhập yêu cầu')
     const send = async (text: string) => {
       await assistant.getByLabel('Yêu cầu cho trợ lý').fill(text)
       await assistant.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
@@ -93,7 +99,13 @@ test('AI disabled reports the limitation and does not invent a response', async 
   })
   await page.goto('/?ai=local#login')
   await registerAndOnboard(page)
-  await page.getByRole('button', { name: 'Hỏi MiMi tại màn này' }).click()
+  await page
+    .locator(
+      (page.viewportSize()?.width ?? 1440) <= 1050
+        ? '.bottom-nav .bottom-voice'
+        : '.companion-call',
+    )
+    .click()
   const assistant = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
   await expect(assistant).toContainText('AI chưa bật · Chưa thu âm')
   await assistant.getByLabel('Yêu cầu cho trợ lý').fill('Kể mình một câu chuyện')
@@ -134,17 +146,23 @@ test('a validated intent runs the Stinger and opens Calling before the old turn 
   })
   await page.goto('/?ai=local#login')
   await registerAndOnboard(page)
-  await page.getByRole('button', { name: 'Hỏi MiMi tại màn này' }).click()
+  await page
+    .locator(
+      (page.viewportSize()?.width ?? 1440) <= 1050
+        ? '.bottom-nav .bottom-voice'
+        : '.companion-call',
+    )
+    .click()
   const assistant = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
-  await expect(assistant).toContainText('AI local · Nhập chữ')
+  await expect(assistant).toContainText('Nhập yêu cầu')
   await assistant.getByLabel('Yêu cầu cho trợ lý').fill('Mình muốn xem phim Dune')
   await assistant.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
   await expect(page).toHaveURL(/#voice$/)
-  await expect(page.locator('[data-surface="cinema.theaters"]')).toBeVisible()
+  await expect(page.locator('[data-film-step="branch"]')).toBeVisible()
 })
 
 for (const [service, surface, text, expected] of [
-  ['cinema', 'theaters', 'Mình muốn đi Đà Lạt xem phim Dune', '[data-surface="cinema.theaters"]'],
+  ['cinema', 'theaters', 'Mình muốn đi Đà Lạt xem phim Dune', '[data-film-step="branch"]'],
   ['bus', 'search', 'Đặt vé xe tới rạp xem phim Dune', '[data-surface="bus.search"]'],
   [
     'highlands',
@@ -190,9 +208,7 @@ for (const [service, surface, text, expected] of [
     if (service === 'bus')
       await expect(page.getByRole('combobox', { name: 'Điểm đi', exact: true })).toBeVisible()
     else if (service === 'highlands')
-      await expect(
-        page.getByRole('button', { name: 'Thêm Phin sữa đá', exact: true }),
-      ).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Nhận tại quán', exact: true })).toBeVisible()
     else await expect(page.locator(expected!)).toBeVisible()
     if (service === 'cinema')
       await expect(page.getByLabel('Điểm đi', { exact: true })).toHaveCount(0)
@@ -229,9 +245,15 @@ test('transport rejects invalid sessions and closes without replaying requests',
   })
   await page.goto('/?ai=local#login')
   await registerAndOnboard(page)
-  await page.getByRole('button', { name: 'Hỏi MiMi tại màn này' }).click()
+  await page
+    .locator(
+      (page.viewportSize()?.width ?? 1440) <= 1050
+        ? '.bottom-nav .bottom-voice'
+        : '.companion-call',
+    )
+    .click()
   const assistant = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
-  await expect(assistant).toContainText('AI local · Nhập chữ')
+  await expect(assistant).toContainText('Nhập yêu cầu')
   await assistant.getByLabel('Yêu cầu cho trợ lý').fill('Kể mình một câu chuyện')
   await assistant.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
   await expect(assistant.getByRole('status')).toContainText('dữ liệu không hợp lệ')
@@ -278,9 +300,15 @@ test('PCM playback accepts a separate audio sequence and ignores audio after can
   })
   await page.goto('/?ai=local#login')
   await registerAndOnboard(page)
-  await page.getByRole('button', { name: 'Hỏi MiMi tại màn này' }).click()
+  await page
+    .locator(
+      (page.viewportSize()?.width ?? 1440) <= 1050
+        ? '.bottom-nav .bottom-voice'
+        : '.companion-call',
+    )
+    .click()
   const assistant = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
-  await expect(assistant).toContainText('AI local · Nhập chữ')
+  await expect(assistant).toContainText('Nhập yêu cầu')
   await assistant.getByLabel('Yêu cầu cho trợ lý').fill('Đọc giúp mình một câu mới')
   await assistant.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
   await expect(assistant.getByRole('status')).toHaveText('MiMi đang nói với bạn.')

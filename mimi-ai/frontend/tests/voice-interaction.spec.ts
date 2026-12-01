@@ -1,5 +1,23 @@
 import { captureUi } from './helpers/captureUi'
 import { test, expect, type Page } from '@playwright/test'
+import { isTimePreferenceOnly } from '../src/shared/lib/requestIntent'
+
+test('time constraints stay suggestions until a selection or delegation', () => {
+  for (const text of [
+    'Mình rảnh sau 20 giờ',
+    'Chỉ xem sau 20h',
+    'Mình bận trước tám giờ',
+    'Rảnh sau 20 giờ, gợi ý suất phù hợp nhé',
+  ])
+    expect(isTimePreferenceOnly(text)).toBe(true)
+  for (const text of [
+    'Bạn chọn suất 21:15',
+    'Đặt suất 20:30 sau đó chọn ghế',
+    'Rảnh sau 20 giờ, chọn suất 21:15, chưa chọn ghế',
+    'Rảnh sau 20 giờ, bạn tự chọn suất giúp mình',
+  ])
+    expect(isTimePreferenceOnly(text)).toBe(false)
+})
 
 async function send(page: Page, text: string) {
   await page.getByRole('button', { name: 'Nhập yêu cầu', exact: true }).click()
@@ -23,6 +41,24 @@ async function start(page: Page) {
   await page.getByRole('button', { name: /Quốc Thanh/ }).click()
   await page.getByRole('button', { name: 'Chọn phim Dune: Phần Hai', exact: true }).click()
 }
+
+test('availability with a clock time never auto-selects the local demo showtime', async ({
+  page,
+}) => {
+  await page.goto('/#voice')
+  await start(page)
+  await send(page, 'Mình rảnh sau 20:30, gợi ý suất phù hợp nhé')
+  await expect(
+    page.getByRole('complementary', { name: 'Trạng thái MiMi' }).getByRole('status'),
+  ).toContainText('Mình giữ lựa chọn hiện có')
+  await expect(page.locator('[data-surface="cinema.times"]')).toBeVisible()
+  await expect(page.locator('[data-surface="cinema.seats"]')).toHaveCount(0)
+  await send(page, 'Chọn suất 21:15')
+  await expect(page.locator('[data-surface="cinema.seats"]')).toBeVisible()
+  expect(
+    await page.evaluate(() => JSON.parse(localStorage.getItem('mimi.demo.booking')!).time),
+  ).toBe('21:15')
+})
 
 test('theater-first task remembers a named movie, compares real fixtures and invalidates seats on changes', async ({
   page,
@@ -105,7 +141,7 @@ test('input and history are accessible optional layers, voice demo does not requ
   await page.keyboard.press('Escape')
   await expect(page.getByRole('button', { name: 'Xem nội dung trao đổi (0)' })).toBeFocused()
   await page.getByRole('button', { name: 'Bật chế độ giọng nói' }).click()
-  await expect(page.getByText('Voice demo · Chưa thu âm')).toBeVisible()
+  await expect(page.getByText('Chưa thu âm')).toBeVisible()
   await page.getByRole('button', { name: 'Nhập yêu cầu', exact: true }).click()
   await expect(page.getByLabel('Nhắn cho MiMi')).toBeFocused()
   await expect(page.getByRole('dialog')).toHaveCount(0)

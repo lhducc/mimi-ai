@@ -25,6 +25,8 @@
     "voice:smoke-vad": "node backend/run.mjs smoke-vad",
     "voice:smoke-tts": "node backend/run.mjs smoke-tts",
     "ai:benchmark": "node backend/run.mjs benchmark",
-    "format": "npm run format --workspace @mimi/frontend"
+    "format": "npm run format --workspace @mimi/frontend",
+    "stt:collect": "node backend/run.mjs collect-stt",
+    "stt:dataset": "node backend/run.mjs stt-dataset"
   }
 }

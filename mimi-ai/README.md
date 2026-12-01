@@ -1,7 +1,7 @@
 # MiMi
 
 Ứng dụng AI voice first cho bài dự thi MoMo TechContest.
-Frontend React/Vite có Calling nối STT → DeepSeek → giọng MiMi, chuyển dịch vụ qua Stinger và các luồng UI demo. Backend local FastAPI có điều phối voice cùng API tài khoản, hồ sơ, reminder và đơn sandbox. FE chưa nối API nghiệp vụ này; thao tác dữ liệu cá nhân/đơn trên FE vẫn dùng localStorage. Chưa tích hợp đối tác hoặc thanh toán thật.
+Frontend React/Vite có Calling nối STT → DeepSeek → giọng MiMi, chuyển dịch vụ qua Stinger và các luồng chọn dịch vụ. Backend local FastAPI có điều phối voice cùng API tài khoản, hồ sơ, reminder và đơn sandbox. FE chưa nối API nghiệp vụ này; thao tác dữ liệu cá nhân/đơn trên FE vẫn dùng localStorage. Chưa tích hợp đối tác hoặc thanh toán thật.
 
 ## Chạy dự án
 
@@ -22,7 +22,7 @@ Chạy các lệnh từ thư mục `mimi-ai/` (từ gốc repo: `cd mimi-ai`). F
 | `npm run build` | Kiểm tra kiểu và xuất bản build vào `frontend/dist` |
 | `npm run preview` | Xem bản build sau khi build |
 | `npm run check` | Chạy typecheck, lint và build |
-| `npm run test` | Kiểm tra luồng demo và responsive bằng Chrome headless |
+| `npm run test` | Kiểm tra luồng sử dụng và responsive bằng Chrome headless |
 | `npm run test:pwa` | Build và kiểm tra manifest, chế độ standalone và mở lại offline |
 | `npm run format` | Định dạng code bằng Prettier |
 | `npm run backend` | Chạy backend local tại cổng 8765 |
@@ -36,14 +36,13 @@ mimi-ai/
 ├── frontend/                   # React + TypeScript + Vite, chung cho web/PWA
 │   ├── public/                 # File tĩnh giữ nguyên tên/đường dẫn
 │   ├── src/
-│   │   ├── app/                # State demo, điều hướng, layout và hệ styles theo khu vực
+│   │   ├── app/                # State ứng dụng, điều hướng, layout và hệ styles theo khu vực
 │   │   ├── pages/              # Các màn hình, ghép tính năng thành trang
 │   │   │   ├── landing/
 │   │   │   ├── home/
 │   │   │   ├── account/
 │   │   │   ├── cinema/
 │   │   │   ├── voice/
-│   │   │   ├── checkout/
 │   │   │   ├── food/
 │   │   │   └── library/
 │   │   ├── features/           # Chia theo chức năng sản phẩm
@@ -58,7 +57,7 @@ mimi-ai/
 │   │   │       ├── brand/
 │   │   │       ├── mascot/
 │   │   │       └── partners/
-│   │   ├── mocks/             # Dữ liệu và kịch bản demo cho giai đoạn UI
+│   │   ├── mocks/             # Catalog và dữ liệu local cho giao diện
 │   │   ├── pwa/               # Đăng ký/cập nhật PWA và hướng dẫn cài đặt
 │   │   └── main.tsx
 │   └── .env.example
@@ -76,7 +75,7 @@ Deploy frontend lên Vercel: xem [hướng dẫn deployment](docs/deployment.md)
 
 Xem [hướng dẫn backend](backend/README.md) để tạo Python venv, chuẩn bị model đã khóa revision và bật voice local. Key giữ trong `backend/.env.local`; model, cache, database và file audio không đưa vào Git. Dùng `/?ai=local#home` trên FE để bật kết nối AI local khi backend sẵn sàng. DeepSeek cần key và opt-in gọi thật; OpenAI đã bị loại khỏi runtime.
 
-[Voice architecture](docs/voice-architecture.md) phân biệt triển khai hiện tại với định hướng; [tiến độ AI](docs/ai-build-status.md) ghi số đo và giới hạn. [Backend nghiệp vụ](docs/backend-business.md) mô tả API đã có và phần FE còn cần nối. AI mới mở dịch vụ và khởi tạo UI; chưa điều khiển đầy đủ chọn rạp/phim/suất/ghế ở các lượt hội thoại tiếp theo.
+[Voice architecture](docs/voice-architecture.md) phân biệt triển khai hiện tại với định hướng; [tiến độ AI](docs/ai-build-status.md) ghi số đo và giới hạn. [Backend nghiệp vụ](docs/backend-business.md) mô tả API đã có và phần FE còn cần nối. Trong Calling, AI có công cụ cập nhật bản nháp xe, rạp/phim/suất/ghế và giỏ Highlands qua nhiều lượt; thao tác bấm cập nhật lại ngữ cảnh. UI xác nhận áp dụng hoặc từ chối trước khi AI xác nhận kết quả. Đây vẫn là lựa chọn demo, chưa tạo đơn qua API nghiệp vụ hoặc đối tác thật.
 
 Khi làm giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-standard.md) và [nhận diện thương hiệu](docs/design/brand-direction.md). Hướng dẫn cho agent nằm ở [AGENTS.md](AGENTS.md). Màn chọn ghế đã được duyệt là ví dụ về bố cục theo tác vụ; viewport-fit áp dụng có chọn lọc, nội dung dài vẫn được cuộn.
 
@@ -109,3 +108,10 @@ Landing page giới thiệu MiMi tại `/` hoặc `/#landing`; nút “Bắt đ�
 `npm run test` dùng Google Chrome đã cài qua Playwright; nếu môi trường chưa có Chrome, cài Chrome trước. Test thường không lưu screenshot. Khi cần rà giao diện, bật `MIMI_CAPTURE_UI=1`; ảnh được ghi vào `artifacts/ui/` ở thư mục gốc, có thể giữ trong quá trình chỉnh sửa để so sánh. Dọn ảnh QA khi người dùng chốt final để deploy; giữ riêng asset ứng dụng, ảnh tham chiếu đã duyệt và ảnh bàn giao cần thiết.
 
 Ảnh tham chiếu và nguồn asset: [danh mục asset](docs/design/assets.md). Kết quả đánh giá UI: [báo cáo thiết kế](docs/design/ui-review.md).
+
+
+## Bản UI final — 01/12/2026
+
+Đã dọn nhãn thử nghiệm trên UI, công cụ tự chuyển trạng thái đơn và nút thử thất bại/hết hạn. Ba luồng phim/xe/Highlands vẫn dùng dữ liệu local; lưu lựa chọn không tạo giao dịch hoặc phát hành vé. Trạng thái này nằm ở bước lưu và Ví tiện ích. Phần backend và kế hoạch nối API được mô tả ở docs/backend-business.md, không thay bằng tuyên bố đã tích hợp.
+
+Giữ namespace localStorage `mimi.demo.*` để tương thích dữ liệu cũ; đây là tên nội bộ, không phải nội dung giao diện. Không xóa dữ liệu trình duyệt khi dọn source. Artwork gốc/ảnh tham chiếu được giữ; chỉ bỏ screenshot runtime cũ, audio đã thay và ảnh QA có thể tạo lại. Ảnh QA chỉ xuất khi đặt `MIMI_CAPTURE_UI=1`.

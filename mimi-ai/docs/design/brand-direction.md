@@ -28,3 +28,12 @@
 4. Có giữ được khả năng đọc, thao tác và hiểu trạng thái trên mobile lẫn desktop không?
 
 Xem [danh mục asset](assets.md) và [quy ước frontend](../architecture.md).
+
+
+## Mascot và lời chào landing — 01/12/2026
+
+- Lời nghe thử hiện hành chọn ngẫu nhiên mỗi lần bấm giữa “Xin chào! Hôm nay MiMi có thể giúp gì cho bạn?” và “Bạn cứ nói, MiMi lo!”. Xin chào đọc bình thường, không kéo dài chàooo. Phần chữ và audio phải khớp nhau; bấm khi đang phát là dừng, không phát chồng.
+- Wallpaper desktop/mobile tránh lặp mascot dang tay. Dùng nguyên artwork bán thân suy nghĩ/lắng nghe; không tự thêm chân, dáng ngồi hoặc body mới. Các ảnh toàn thân sinh thử đã bị người dùng loại và không được dùng làm reference cho những lần sau.
+- Nền, quỹ đạo và chi tiết sao có thể dàn bằng CSS quanh artwork gốc; không bóp/lật hoặc biến đổi thiết kế nhân vật. Hero đã được duyệt giữ artwork hiện hành trừ khi có yêu cầu mới.
+
+- Bố cục wallpaper hiện hành: cả desktop và mobile căn giữa theo trục dọc, mascot phía trên, logo phía dưới. Giữ khoảng thở quanh cả cụm; không dùng lại bố cục logo trái/mascot phải đang bị nhận xét lệch.

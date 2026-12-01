@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { movies, theaters } from '@/mocks/catalog'
 import { cinemaSessions, adjacentSeatsForSession } from '@/mocks/cinemaSessions'
+import { isTimePreferenceOnly } from '@/shared/lib/requestIntent'
 
 export type VoiceStep = 'welcome' | 'theaters' | 'movies' | 'times' | 'seats' | 'review'
 export type VoiceTaskState = {
@@ -176,7 +177,7 @@ export function useVoiceTask(context: TaskContext) {
       if (/may bay|khach san/.test(value)) {
         update(
           {},
-          'MiMi hiện có vé phim, vé xe và Highlands demo. Vé máy bay và khách sạn đang phát triển nhé.',
+          'Bạn có thể chọn vé phim, vé xe hoặc Highlands trên MiMi. Vé máy bay và khách sạn sắp ra mắt nhé.',
           text,
         )
       } else if (/dung|ngat/.test(value)) {
@@ -202,7 +203,7 @@ export function useVoiceTask(context: TaskContext) {
             timeChosen: false,
             count: requested,
           },
-          'Mình nhớ Trại Giam Hạnh Phúc rồi. Phim này chưa có trong danh mục demo; bạn có thể chọn một phim mẫu để trải nghiệm tiếp.',
+          'Phim Trại Giam Hạnh Phúc chưa có trong danh sách. Bạn chọn một phim khác nhé.',
           text,
           { ...booking, seats: [] },
         )
@@ -251,6 +252,12 @@ export function useVoiceTask(context: TaskContext) {
           'Mình giữ phim và số người. Bạn chọn suất mới rồi mình chọn lại ghế nhé.',
           text,
         )
+      } else if (isTimePreferenceOnly(text) && voiceTask.theaterChosen && voiceTask.movieChosen) {
+        update(
+          { step: 'times' },
+          'Mình giữ lựa chọn hiện có. Bạn xem các suất rồi chọn giờ phù hợp nhé.',
+          text,
+        )
       } else if (
         /\b\d{1,2}[:h]\d{2}\b/.test(value) &&
         voiceTask.theaterChosen &&
@@ -267,7 +274,7 @@ export function useVoiceTask(context: TaskContext) {
         else
           update(
             { step: 'times' },
-            'Giờ này chưa có suất còn chỗ trong dữ liệu demo. Bạn chọn một suất bên dưới nhé.',
+            'Giờ này chưa có suất còn chỗ. Bạn chọn một suất bên dưới nhé.',
             text,
           )
       } else if (/chon giup|lien nhau/.test(value) && step === 'seats') {

@@ -120,22 +120,6 @@
 .mobile-payment {
   display: none;
 }
-.demo-scenarios {
-  max-width: 370px;
-  margin: 30px auto 0;
-}
-.demo-scenarios > .primary-button {
-  margin-top: 15px;
-}
-.demo-scenarios > div {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
-.demo-scenarios > div > button {
-  flex: 1;
-  font-size: 10px;
-}
 .state-success .state-icon {
   background: #ddf4e8;
   color: #3b9c74;

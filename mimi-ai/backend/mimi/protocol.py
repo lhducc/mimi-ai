@@ -1,5 +1,5 @@
 from typing import Annotated, Literal
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, TypeAdapter
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, TypeAdapter, JsonValue
 
 TurnId = Annotated[str, Field(pattern=r'^[a-zA-Z0-9_-]{1,64}$')]
 
@@ -46,6 +46,21 @@ class AudioEnd(Message):
     turnId: TurnId
 
 
-ClientMessage = Annotated[TextTurn | CancelTurn | SpeechTurn | AudioStart | AudioChunk | AudioEnd,
+class UiContext(Message):
+    type: Literal['ui.context']
+    service: Literal['cinema', 'bus', 'highlands'] | None
+    revision: Annotated[StrictInt, Field(ge=0)]
+    state: Annotated[dict[str, JsonValue], Field(max_length=20)]
+
+
+class UiResult(Message):
+    type: Literal['ui.result']
+    turnId: TurnId
+    actionId: TurnId
+    ok: bool
+    error: Annotated[str, Field(max_length=100)] | None = None
+
+
+ClientMessage = Annotated[TextTurn | CancelTurn | SpeechTurn | AudioStart | AudioChunk | AudioEnd | UiContext | UiResult,
                           Field(discriminator='type')]
 parse_message = TypeAdapter(ClientMessage)

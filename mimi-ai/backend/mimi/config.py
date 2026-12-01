@@ -33,7 +33,11 @@ class Settings:
     max_calls: int = 0
     tts_enabled: bool = False
     stt_enabled: bool = False
+    stt_backend: str = 'vietasr'
     stt_model_dir: Path = ROOT / 'models' / 'vietasr'
+    phowhisper_model_dir: Path = ROOT / 'models' / 'phowhisper-small-ct2'
+    phowhisper_python: Path = ROOT / 'artifacts/phowhisper-env' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+    phowhisper_device: str = 'cpu'
     origins: tuple[str, ...] = ('http://localhost:5173', 'http://127.0.0.1:5173')
     max_sessions: int = 4
     turn_timeout: float = 60.0
@@ -49,6 +53,12 @@ class Settings:
         model = env.get('MIMI_LLM_MODEL') or 'deepseek-flash'
         if model not in DEEPSEEK_MODELS:
             raise ValueError('MIMI_LLM_MODEL must be deepseek-flash or deepseek-v4-pro')
+        stt_backend = env.get('MIMI_STT_BACKEND', 'vietasr')
+        if stt_backend not in ('vietasr', 'phowhisper'):
+            raise ValueError('MIMI_STT_BACKEND must be vietasr or phowhisper')
+        phowhisper_device = env.get('MIMI_PHOWHISPER_DEVICE', 'cpu')
+        if phowhisper_device not in ('cpu', 'cuda'):
+            raise ValueError('MIMI_PHOWHISPER_DEVICE must be cpu or cuda')
         return cls(
             provider=provider, model=model,
             api_key=env.get('DEEPSEEK_API_KEY', ''),
@@ -56,7 +66,11 @@ class Settings:
             max_calls=max(-1, int(env.get('MIMI_LLM_MAX_CALLS', '0'))),
             tts_enabled=env.get('MIMI_TTS_ENABLED') == '1',
             stt_enabled=env.get('MIMI_STT_ENABLED') == '1',
+            stt_backend=stt_backend,
             stt_model_dir=Path(env.get('MIMI_STT_MODEL_DIR', str(cls.stt_model_dir))),
+            phowhisper_model_dir=Path(env.get('MIMI_PHOWHISPER_MODEL_DIR', str(cls.phowhisper_model_dir))),
+            phowhisper_python=Path(env.get('MIMI_PHOWHISPER_PYTHON', str(cls.phowhisper_python))),
+            phowhisper_device=phowhisper_device,
             model_dir=Path(env.get('MIMI_TTS_MODEL_DIR', str(cls.model_dir))),
             reference=Path(env.get('MIMI_REFERENCE_AUDIO', str(cls.reference))),
         )

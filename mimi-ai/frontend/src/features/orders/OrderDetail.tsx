@@ -12,7 +12,6 @@ export function OrderDetail({
 }) {
   const stages = orderStages(order)
   const current = stages.findIndex((stage) => stage === (order.status ?? 'saved'))
-  const next = current >= 0 ? stages[current + 1] : undefined
   return (
     <div className={styles.detail}>
       <dl>
@@ -38,7 +37,7 @@ export function OrderDetail({
           <div>
             <dt>
               {order.kind === 'bus'
-                ? 'Điểm đón mẫu'
+                ? 'Điểm đón'
                 : order.fulfillment === 'delivery'
                   ? 'Giao đến'
                   : 'Nhận tại'}
@@ -53,7 +52,7 @@ export function OrderDetail({
           </div>
         )}
       </dl>
-      <h3>Tiến trình mô phỏng</h3>
+      <h3>Trạng thái lựa chọn</h3>
       {order.status === 'cancelled' ? (
         <p>Đã hủy lựa chọn trên thiết bị. Không có giao dịch hoàn tiền.</p>
       ) : (
@@ -70,22 +69,13 @@ export function OrderDetail({
           ))}
         </ol>
       )}
-      <p className="data-note">
-        Bạn tự chuyển bước để trải nghiệm demo. Chưa gửi đơn, giữ chỗ, phát hành vé hoặc thanh toán
-        thật.
-      </p>
       <div className={styles.actions}>
-        {next && (
-          <button className="soft-button" onClick={() => onUpdate({ ...order, status: next })}>
-            Thử bước: {orderStatus({ ...order, status: next })}
-          </button>
-        )}
-        {next && (
+        {(order.status ?? 'saved') === 'saved' && (
           <button
             className="text-button"
             onClick={() => onUpdate({ ...order, status: 'cancelled' })}
           >
-            Hủy lựa chọn demo
+            Hủy lựa chọn
           </button>
         )}
       </div>

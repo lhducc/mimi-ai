@@ -1170,16 +1170,8 @@
   }
 }
 
-.assistantEntry {
-  position: absolute;
-  top: 12px;
-  right: 24px;
-}
 .setupHeaderActions {
   display: flex;
   align-items: center;
   gap: 6px;
-}
-.setupHeaderActions > :global(.icon-button) {
-  flex-shrink: 0;
 }

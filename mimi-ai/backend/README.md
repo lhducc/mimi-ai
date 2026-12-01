@@ -1,5 +1,9 @@
 # MiMi local backend
 
+## Chuẩn bị dữ liệu fine-tune STT
+
+`npm run stt:collect` mở công cụ thu giọng local tại `http://127.0.0.1:8770`, có 84 câu tách train/dev/test. Chỉ lưu khi người đọc đồng ý, nghe lại và xác nhận transcript. Audio/manifest ở `backend/data/stt-training/` được ignore, không gửi cloud hoặc Git. `npm run stt:dataset -- prompts` xuất CSV; `-- export` kiểm split và trùng audio/nhãn; `-- evaluate --split dev` đo raw VietASR baseline. Xem [hướng dẫn thu và điều kiện fine-tune](training/README.md). Hiện chưa có dữ liệu người thật hoặc checkpoint huấn luyện tương thích được xác minh; chuẩn bị bộ thu không đồng nghĩa STT đã fine-tune.
+
 ## Backend nghiệp vụ
 
 Đã có API `/api/v1` theo ba tầng Controller → Service → Repository, entity riêng và SQLite có migration: tài khoản/hồ sơ, địa chỉ, consent, reminder, tạo/xem/hủy đơn sandbox. Catalog đối tác chỉ đọc; không có API sửa/xóa vé hoặc tự cập nhật thanh toán. Frontend hiện vẫn dùng dữ liệu demo local, chưa nối API nghiệp vụ.
@@ -36,6 +40,24 @@ npm run ai:doctor
 ```
 
 `requirements.txt` khóa dependency trực tiếp; `requirements.lock.txt` ghi toàn bộ phiên bản đã cài trên Windows/Python 3.13. Máy khác cần kiểm tra wheel tương thích. Venv/cache/models/output ở trong backend và bị Git bỏ qua.
+
+### Thử PhoWhisper-small cho Calling — 30/11/2026
+
+Chọn bằng `MIMI_STT_BACKEND=phowhisper`, `MIMI_PHOWHISPER_DEVICE=cuda` (CPU dùng `cpu`). Mặc định code vẫn `vietasr` để rollback. Không đổi model DeepSeek/d3 hoặc UI. PhoWhisper-small chính thức pin tại model-manifest.json → sttCandidates.phowhisper, chuyển local thành CTranslate2 INT8; worker GPU dùng int8_float16. Source/checkpoint và bản chuyển đều ở models/ (ignore Git), hash kiểm trước load. Đây là thay model inference để thử, không fine-tune bằng audio người dùng.
+
+Môi trường riêng `artifacts/phowhisper-env`, không cài PyTorch/faster-whisper vào venv server. Tạo venv với Python 3.13; cài `torch==2.9.1` từ index CPU chính thức `https://download.pytorch.org/whl/cpu`, sau đó cài `requirements-phowhisper.lock.txt` trong venv này. `requirements-phowhisper.txt` ghi các dependency trực tiếp; lock chứa bản Windows đã kiểm. Thư viện CUDA/cuDNN nằm trong venv, PATH/DLL chỉ bổ sung cho tiến trình worker, không cập nhật driver/hệ thống. RTX 2050 4 GB/driver551.76 đã chạy thật. CPU chạy được nhưng chậm hơn (mẫu thử khoảng 2–3 giây/câu).
+
+Từ backend, dùng Python venv server chạy `scripts/prepare_phowhisper.py`: tải source chính thức đã pin nếu thiếu, kiểm SHA, gọi converter từ venv riêng nếu chưa có output, rồi kiểm hash và ghi verified.json. Không tự ghi đè output/checkpoint khác hash. Không upload audio, không gọi OpenAI/cloud STT. Chuẩn bị này đã chạy lại idempotent thành công.
+
+Luồng Calling: model giữ trong worker → Silero160ms speech/650ms silence → phát input.end để UI ngừng micro/chuyển xử lý → chép cả câu bằng PhoWhisper → LLM/TTS như trước → tiếp tục nghe. Chưa có transcript partial của PhoWhisper; không gọi đây là native streaming STT. Cancel vẫn hard-kill worker, lượt sau cần nạp lại. Không dùng hotword prompt trong bản thử vì phép thử train làm sai thêm câu thường. Beam5, temperature0, không dùng text lượt trước và no-repeat-ngram3 để hạn chế lặp.
+
+Đo lại bằng `python -m training.phowhisper_eval` trong venv server, hoặc `--backend vietasr --split dev` để đối chứng. Không đọc test. Bản cuối trên 12 dev cùng s01: WER chuẩn hóa VietASR25,86% → PhoWhisper23,28%; mean sau endpoint102,90 →291,31ms. Không gồm thời gian người dùng nghỉ lấy hơi, LLM/TTS; WAV được feed nhanh hơn realtime, số liệu chỉ là kiểm local nhỏ. PhoWhisper nhận đúng 2/2 mention MiMi ở dev nhưng vẫn sai 1/1 Highlands; dev không có Jollibee, mẫu train Jollibee vẫn sai. Không hứa đã giải quyết ba tên riêng. Giữ audio gốc và test để đánh giá sau.
+
+### Cache âm thanh câu cố định
+
+`mimi/tts.py` chỉ cache sáu câu public trùng khớp allowlist (dịch vụ sắp mở, cảm ơn, đồng hành, xác nhận lưu nhắc việc). Câu local đi thẳng `turn.speak`, không gọi LLM. Lần đầu TTS thành công lưu PCM dạng base64 trong RAM; lần sau phát cùng chunk và nhịp phát, không gọi worker tổng hợp lại. Cache LRU giới hạn 8 MiB dữ liệu base64, không ghi đĩa, chỉ lưu khi tạo/phát đủ câu; hủy hoặc lỗi không lưu đoạn dở. Không cache tên, hồ sơ, đơn, thời gian hay câu trả lời LLM bất kỳ. Không prewarm các câu bằng việc gọi LLM/TTS nền.
+
+Cache thuộc instance TTS, bị xóa khi đóng/khởi động lại backend; thay model/giọng/copy cần khởi động lại. Cache voice conditioning/model warm trước đó vẫn là cơ chế riêng. Kiểm tra `tests/test_tts_cache.py` dùng worker giả; chưa có số đo cải thiện độ trễ trên giọng thật cho cache câu hoàn chỉnh.
 
 Giữ key trong `backend/.env.local`. Tham khảo tên biến tại `config.example.env`; chép từng cấu hình cần dùng, không ghi đè file chứa key hiện có. Biến môi trường tiến trình được ưu tiên. Không đặt bí mật trong biến `VITE_*`.
 
@@ -137,6 +159,12 @@ node backend/run.mjs benchmark --live --compare --limit 1
 Bộ tác vụ nằm ở `benchmarks/tasks.json`. `--compare` chạy cùng tác vụ với phiên mới cho mỗi model; quota HTTP dùng chung cả hai, tính cả vòng tool. Report ghi model thực tế, usage, lỗi, độ trễ và hash task/fixture. Đây là so sánh text trong cùng provider, chưa có STT/TTS, chưa tự chấm chất lượng hoặc suy ra giá tiền. Một lần chạy không đủ kết luận p95 hoặc chất lượng tương đương.
 
 ## Giao thức
+
+Calling có thêm `update_ui` để cập nhật bản nháp dịch vụ và mở bước tìm/chọn/xem lại, không tạo đơn hoặc thanh toán. Client gửi `ui.context` gồm service/revision/state lựa chọn sau cả thao tác nói và bấm. Server phát `ui.action` với actionId, patch đã canonical theo catalog và expectedRevision; client kiểm runtime/revision/turn, áp dụng state rồi trả `ui.result` ok/error. Server đợi tối đa 8 giây, đưa kết quả áp dụng vào vòng tool trước khi xác nhận. Context cũ, ghế đã có người, ID lạ hoặc bước sai bị từ chối. Có tối đa 5 vòng LLM/lượt để mở dịch vụ, tra catalog, cập nhật UI và trả lời.
+
+Tên rạp có thể được đối chiếu từ “Lạc Quốc Thanh”, “Cinetar Quốc Thanh” hoặc “Quốc Thanh” về Cinestar Quốc Thanh nếu chỉ có một ứng viên. Sài Gòn/TP HCM/Hồ Chí Minh được canonical theo catalog. Nhiều ứng viên thì hỏi lại; không thay đại trà chữ “mình”. Chưa huấn luyện/fine-tune trọng số VAD/STT; transcript gốc có thể vẫn sai. Chiều Đà Lạt → TP. Hồ Chí Minh điền được form nhưng sandbox chưa có chuyến, UI phải hiển thị empty state đúng tuyến.
+
+Kiểm tra `frontend/tests/ai-ui-actions.spec.ts` dùng fixture theo mặc định. Bật `MIMI_LIVE_UI=1` để chạy thêm bài DeepSeek thật trên backend đang chạy, không thu micro hoặc tự tạo đơn. Khi bật `MIMI_CAPTURE_UI=1`, ảnh QA lưu riêng trong artifacts/ui.
 
 WebSocket `/api/session`, JSON tối đa 20 KB/frame. Client gửi `version: 1`, `type`, `turnId` duy nhất trong cửa sổ chống lặp của phiên.
 

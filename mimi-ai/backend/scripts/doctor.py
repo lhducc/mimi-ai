@@ -9,13 +9,16 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from mimi.config import Settings, local_environment
 from mimi.tts import SpeechSynthesizer
-from mimi.stt import VietAsr
+from mimi.stt import create_transcriber
 
 
 def main():
     settings = Settings.load()
     env = local_environment()
     manifest = json.loads((ROOT / 'model-manifest.json').read_text())
+    stt = create_transcriber(settings)
+    stt_spec = manifest['sttCandidates']['phowhisper'] if settings.stt_backend == 'phowhisper' else manifest['stt']
+    stt_directory = settings.phowhisper_model_dir if settings.stt_backend == 'phowhisper' else settings.stt_model_dir
     report = {
         'python': platform.python_version(), 'platform': platform.system(),
         'packages': {name: importlib.metadata.version(name) for name in
@@ -32,10 +35,10 @@ def main():
                     (ROOT / 'models' / 'codec' / 'verified.json').is_file()),
                 'verifiedRecordPresent': (settings.model_dir / 'verified.json').is_file()},
         'vad': {'modelPresent': (ROOT / 'models' / 'silero' / 'silero_vad.onnx').is_file()},
-        'stt': {'ready': VietAsr(settings).ready, 'enabled': settings.stt_enabled,
-                'repo': manifest['stt']['repo'], 'revision': manifest['stt']['revision'],
-                'verifiedRecordPresent': (settings.stt_model_dir / 'verified.json').is_file(),
-                'streamingMode': manifest['stt']['streamingMode']},
+        'stt': {'ready': stt.ready, 'enabled': settings.stt_enabled, 'backend': settings.stt_backend,
+                'repo': stt_spec['repo'], 'revision': stt_spec['revision'],
+                'verifiedRecordPresent': (stt_directory / 'verified.json').is_file(),
+                'streamingMode': stt_spec.get('streamingMode', 'Silero endpoint then whole-utterance decode; no ASR partials')},
         'derivedReferencePresent': settings.reference.is_file(),
         'freeDiskGiB': round(shutil.disk_usage(ROOT).free / 2**30, 2),
         'networkChecked': False,

@@ -48,13 +48,13 @@ export function PrivacyPolicy({ close }: { close: () => void }) {
         <p className={styles.note}>Phiên bản 23/11/2026</p>
         <p>
           MiMi hiện lưu tài khoản trên thiết bị. Số điện thoại chưa được xác minh quyền sở hữu qua
-          SMS. Tính năng thanh toán và gửi đơn đến cửa hàng đang phát triển.
+          SMS. Lưu lựa chọn không tạo giao dịch thanh toán hoặc gửi đơn đến cửa hàng.
         </p>
         <h3>Thông tin và mục đích sử dụng</h3>
         <p>
           Số điện thoại làm tên đăng nhập, mật khẩu được lưu dạng băm trên thiết bị để kiểm tra
-          trong bản demo FE. Tài khoản demo cũ dùng mật khẩu 123456. Không dùng mật khẩu thật của
-          dịch vụ khác. Tên, email và địa chỉ giúp quản lý hồ sơ, điền sẵn thông tin khi trải nghiệm
+          khi đăng nhập. Không dùng mật khẩu của
+          dịch vụ khác. Tên, email và địa chỉ giúp quản lý hồ sơ, điền sẵn thông tin khi
           đặt vé hoặc đồ uống. Các lựa chọn đã lưu giúp bạn tiếp tục tác vụ, xem lại lịch sử. Danh
           sách việc cần nhớ và thời gian bạn chọn giúp quản lý kế hoạch cá nhân ngay trên thiết bị;
           chưa gửi thông báo nền. Không sử dụng để quảng cáo.

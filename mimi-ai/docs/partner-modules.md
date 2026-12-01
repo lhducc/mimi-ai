@@ -1,6 +1,10 @@
 
 # Phạm vi các module đối tác trong bản demo
 
+## Trạng thái FE mới nhất — 01/12/2026
+
+Phim, FUTA và Highlands có luồng FE local preview. Highlands dùng v2 như mô tả trong [nghiên cứu order đồ uống](highlands-ordering-research.md), chưa nối API nghiệp vụ/đối tác/thanh toán. Jollibee vẫn chưa hỗ trợ đặt món. Các đoạn Plan 2 và quyết định cũ bên dưới là lịch sử, không phản ánh số luồng FE đã có hiện tại. Không suy ra trạng thái sandbox đối tác từ các fixture FE.
+
 ## Plan 2 — cập nhật 24/11/2026
 
 Người dùng chốt thứ tự ưu tiên dựng sandbox: **vé xem phim → vé xe khách → Highlands Coffee → Jollibee**. BTC không cung cấp API/SDK/sandbox; đội tự chuẩn bị dữ liệu mô phỏng và khai báo nguồn, phạm vi, quyền sử dụng trong README. Đây là kế hoạch triển khai, chưa phải bốn sandbox đã hoạt động. Tác vụ hiện tại chỉ cập nhật FE; chưa xây backend hoặc thư viện Dynamic UI mới.

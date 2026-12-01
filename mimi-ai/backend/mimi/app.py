@@ -7,7 +7,7 @@ from .config import Settings
 from .providers import ChatProvider
 from .session import Session
 from .tts import SpeechSynthesizer
-from .stt import VietAsr
+from .stt import create_transcriber
 from .business.api import install_business
 from .config import ROOT, local_environment
 
@@ -17,7 +17,7 @@ def create_app(settings=None, provider=None, tts=None, transcriber=None, databas
     provider = provider or ChatProvider(settings)
     tts = tts or SpeechSynthesizer(settings)
     if transcriber is None:
-        candidate = VietAsr(settings)
+        candidate = create_transcriber(settings)
         transcriber = candidate if candidate.ready else None
     engines = [engine for engine in (tts, transcriber) if engine is not None and getattr(engine, 'ready', False) and hasattr(engine, 'warmup')]
     @asynccontextmanager
@@ -47,7 +47,7 @@ def create_app(settings=None, provider=None, tts=None, transcriber=None, databas
 
     @app.get('/api/health')
     async def health():
-        return {'status': 'ok', 'protocolVersion': 1, 'mode': 'local',
+        return {'status': 'ok', 'protocolVersion': 1, 'mode': 'local', 'sttBackend': settings.stt_backend,
                 'modelsLoaded': {name: getattr(getattr(engine, 'worker', None), 'loaded', False)
                                  for name, engine in [('tts', tts), ('stt', transcriber)]},
                 'capabilities': {'llm': settings.llm_ready, 'tts': tts.ready,

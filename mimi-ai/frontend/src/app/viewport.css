@@ -321,9 +321,6 @@ body,
   .sidebar-caption {
     margin-bottom: 22px;
   }
-  .sidebar-help {
-    padding-block: 12px;
-  }
 }
 @media (max-width: 760px) {
   .workspace,
