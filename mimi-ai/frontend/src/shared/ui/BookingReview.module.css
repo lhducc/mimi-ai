@@ -1,0 +1,257 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #fff;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fffdfef0, #fbf3ffbd);
+}
+.card h2 {
+  font-size: 17px;
+  line-height: 1.4;
+  margin: 0 0 16px;
+  color: #4c2a60;
+}
+.identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+}
+.identity img {
+  width: 44px;
+  height: 64px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+.identity > div {
+  min-width: 0;
+}
+.identity strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.identity p {
+  font-size: 12px;
+  color: #735582;
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+.identity small {
+  display: block;
+  color: #80638e;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.section {
+  padding: 10px 0;
+  border-top: 1px solid #e6d4ed;
+}
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+.sectionHeader h3 {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #795588;
+  margin: 0;
+  font-weight: 550;
+}
+.edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  min-height: 34px;
+  padding: 5px 8px;
+  margin-right: -8px;
+  border: 0;
+  border-radius: 8px;
+  color: #8a329d;
+  background: transparent;
+  font-size: 11px;
+}
+.edit:hover {
+  background: #edddf6;
+}
+.item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.item > span {
+  min-width: 0;
+}
+.item > strong {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.amounts {
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid #e6d4ed;
+}
+.amounts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.amounts dt {
+  color: #795588;
+}
+.amounts dd {
+  margin: 0;
+  white-space: nowrap;
+}
+.amounts .total {
+  align-items: center;
+  padding-top: 12px;
+}
+.total dt {
+  color: #4c2a60;
+  font-weight: 650;
+}
+.total dd {
+  color: #bd249f;
+  font-size: 22px;
+  font-weight: 650;
+}
+.contact h2 {
+  margin-bottom: 20px;
+}
+.fields {
+  display: grid;
+  gap: 16px;
+}
+.fields label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+}
+.fields input {
+  font-size: 16px;
+  min-height: 48px;
+}
+.submit {
+  width: 100%;
+  margin-top: 22px;
+}
+.auth p {
+  color: #795588;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+.disclaimer {
+  grid-column: 1 / -1;
+  margin: -4px 0 0;
+  color: #80638e;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.stop {
+  padding: 7px 0;
+}
+.stop strong {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.stop p {
+  margin: 3px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #795588;
+}
+.stop small {
+  display: block;
+  margin-bottom: 3px;
+  color: #795588;
+  font-size: 11px;
+}
+@media (min-width: 761px) and (max-height: 800px) {
+  .card {
+    padding: 16px;
+  }
+  .card h2 {
+    margin-bottom: 12px;
+  }
+  .identity {
+    padding-bottom: 10px;
+  }
+  .section {
+    padding-block: 6px;
+  }
+  .submit {
+    margin-top: 18px;
+  }
+  .item {
+    padding-block: 4px;
+  }
+  .stop {
+    padding-block: 4px;
+  }
+  .amounts {
+    padding-top: 8px;
+  }
+  .amounts .total {
+    padding-top: 8px;
+  }
+}
+@media (max-width: 1050px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .layout {
+    gap: 14px;
+  }
+  .card {
+    padding: 18px;
+  }
+  .edit {
+    min-height: 44px;
+  }
+  .total dd {
+    font-size: 21px;
+  }
+}
+
+@media (min-width: 1051px) {
+  .stops {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.readback {
+  margin-top: 16px;
+}
+@media (max-width: 760px) {
+  .readback {
+    width: 100%;
+  }
+}

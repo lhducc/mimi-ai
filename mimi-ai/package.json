@@ -1,0 +1,32 @@
+{
+  "name": "mimi",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": ["frontend"],
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "npm run dev --workspace @mimi/frontend",
+    "build": "npm run build --workspace @mimi/frontend",
+    "preview": "npm run preview --workspace @mimi/frontend",
+    "typecheck": "npm run typecheck --workspace @mimi/frontend",
+    "lint": "npm run lint --workspace @mimi/frontend",
+    "check": "npm run typecheck && npm run lint && npm run build",
+    "test": "npm run test --workspace @mimi/frontend",
+    "test:pwa": "npm run build && npm run test:pwa --workspace @mimi/frontend",
+    "backend": "node backend/run.mjs serve",
+    "test:backend": "node backend/run.mjs test",
+    "test:backend-server": "node backend/run.mjs smoke-server",
+    "ai:doctor": "node backend/run.mjs doctor",
+    "models:vad": "node backend/run.mjs vad",
+    "models:tts": "node backend/run.mjs tts",
+    "models:codec": "node backend/run.mjs codec",
+    "models:stt": "node backend/run.mjs stt",
+    "voice:smoke-stt": "node backend/run.mjs smoke-stt",
+    "voice:smoke-vad": "node backend/run.mjs smoke-vad",
+    "voice:smoke-tts": "node backend/run.mjs smoke-tts",
+    "ai:benchmark": "node backend/run.mjs benchmark",
+    "format": "npm run format --workspace @mimi/frontend",
+    "stt:collect": "node backend/run.mjs collect-stt",
+    "stt:dataset": "node backend/run.mjs stt-dataset"
+  }
+}

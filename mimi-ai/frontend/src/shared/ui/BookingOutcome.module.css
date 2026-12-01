@@ -1,0 +1,198 @@
+.card {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid white;
+  border-radius: 24px;
+  background: linear-gradient(130deg, #fffdfef5, #f7eafbd9);
+  color: #4c2a60;
+}
+.content {
+  display: grid;
+  grid-template-columns: 138px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 138px;
+  height: 150px;
+  isolation: isolate;
+}
+.art::before {
+  content: '';
+  position: absolute;
+  inset: 10px 0;
+  border: 1px solid #dfc2ec;
+  border-radius: 50%;
+  transform: rotate(-24deg);
+  background: radial-gradient(ellipse, #f2dcfa88, transparent 70%);
+  z-index: -1;
+}
+.art::after {
+  content: '✦';
+  position: absolute;
+  top: 4px;
+  right: 10px;
+  color: #c94cbe;
+  font-size: 24px;
+}
+.art :global(.product-art) {
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+}
+.badge {
+  position: absolute;
+  right: 4px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: white;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #cb329e, #8736b2);
+  box-shadow: 0 4px 12px #8b3eac26;
+}
+.body {
+  min-width: 0;
+}
+.eyebrow {
+  font-size: 11px;
+  color: #9561a5;
+}
+.body h2 {
+  margin: 7px 0 8px;
+  font-size: 22px;
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+}
+.description {
+  margin: 0;
+  color: #795588;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.receipt {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 0;
+  margin-top: 6px;
+}
+.receipt img {
+  flex-shrink: 0;
+  width: 54px;
+  height: 62px;
+  object-fit: contain;
+  border-radius: 7px;
+}
+.receipt > div {
+  min-width: 0;
+}
+.receipt strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.receipt p {
+  margin: 4px 0 0;
+  color: #795588;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px dashed #d7b8e5;
+}
+.total > span {
+  font-size: 12px;
+}
+.total > strong {
+  font-size: 24px;
+  color: #af2598;
+  white-space: nowrap;
+}
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e5d0ed;
+}
+.actions > :only-child {
+  margin-left: auto;
+}
+@media (min-width: 761px) and (max-height: 760px) {
+  .card {
+    padding: 22px;
+  }
+  .content {
+    gap: 18px;
+  }
+  .actions {
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .card {
+    padding: 20px;
+  }
+  .content {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .art {
+    width: 104px;
+    height: 100px;
+    margin-inline: auto;
+  }
+  .art :global(.product-art) {
+    width: 86px;
+    height: 86px;
+  }
+  .art::before {
+    inset: 4px;
+  }
+  .badge {
+    right: -2px;
+    bottom: 0;
+    width: 32px;
+    height: 32px;
+  }
+  .art::after {
+    top: -6px;
+    right: 0;
+    font-size: 20px;
+  }
+  .body h2 {
+    font-size: 20px;
+  }
+  .total {
+    flex-wrap: wrap;
+  }
+  .total > strong {
+    font-size: 23px;
+  }
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+  .actions > button {
+    width: 100%;
+  }
+}

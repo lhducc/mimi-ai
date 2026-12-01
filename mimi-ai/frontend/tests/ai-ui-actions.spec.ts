@@ -1,0 +1,348 @@
+import { test, expect, type Page } from '@playwright/test'
+import { captureUi } from './helpers/captureUi'
+
+type Patch = Record<string, unknown>
+async function fixture(page: Page, service: string, actions: Patch[]) {
+  const contexts: { service: string; revision: number; state: Record<string, unknown> }[] = []
+  const results: { ok: boolean; error?: string }[] = []
+  let requests = 0
+  let stale = false
+  await page.routeWebSocket('**/api/session', (socket) => {
+    let sequence = 0
+    const emit = (type: string, turnId: string | null, payload = {}) =>
+      socket.send(
+        JSON.stringify({
+          ...payload,
+          version: 1,
+          sessionId: 'ui-fixture',
+          sequence: ++sequence,
+          type,
+          turnId,
+        }),
+      )
+    emit('session.ready', null, {
+      capabilities: { llm: true, tts: false, stt: false, demoTools: true },
+    })
+    socket.onMessage((raw) => {
+      const packet = JSON.parse(String(raw))
+      if (packet.type === 'ui.context') contexts.push(packet)
+      if (packet.type === 'turn.text') {
+        const initial = requests === 0
+        const patch = actions[requests++]!
+        if (initial)
+          emit('ui.proposal', packet.turnId, {
+            catalogVersion: 'mimi-sandbox-v1',
+            service,
+            surface: service === 'bus' ? 'search' : service === 'cinema' ? 'theaters' : 'menu',
+          })
+        emit('ui.action', packet.turnId, {
+          catalogVersion: 'mimi-sandbox-v1',
+          service,
+          actionId: `action${requests}`,
+          patch,
+          expectedRevision: initial ? null : contexts.at(-1)!.revision - (stale ? 1 : 0),
+        })
+      }
+      if (packet.type === 'ui.result') {
+        results.push(packet)
+        emit('assistant.final', packet.turnId, {
+          text: packet.ok
+            ? 'Đã cập nhật lựa chọn trên giao diện.'
+            : 'Mình chưa đổi được lựa chọn này.',
+        })
+        emit('turn.end', packet.turnId)
+      }
+    })
+  })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?ai=local#home')
+  const card = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
+  await expect(card).toHaveAttribute('data-ai-connected', 'true')
+  return {
+    contexts,
+    results,
+    stale: () => {
+      stale = true
+    },
+    async start(text: string) {
+      await card.getByLabel('Yêu cầu cho trợ lý').fill(text)
+      await card.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
+      await expect(page).toHaveURL(/#voice$/)
+      await expect.poll(() => results.length).toBe(1)
+    },
+    async send(text: string) {
+      const before = results.length
+      await page.getByRole('button', { name: 'Nhập yêu cầu', exact: true }).click()
+      await page.getByRole('textbox', { name: 'Nhắn cho MiMi' }).fill(text)
+      await page.getByRole('button', { name: 'Gửi yêu cầu', exact: true }).click()
+      await expect.poll(() => results.length).toBe(before + 1)
+    },
+  }
+}
+function futureDay(offset: number) {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+test('bus voice actions change the form, preserve manual dates and show the actual reverse-route empty state', async ({
+  page,
+}) => {
+  const date = futureDay(5),
+    manual = futureDay(6)
+  const ai = await fixture(page, 'bus', [
+    { origin: 'Đà Lạt', destination: 'TP. Hồ Chí Minh', date, count: 2, step: 'search' },
+    { count: 3 },
+    { step: 'trips' },
+    { origin: 'TP. Hồ Chí Minh', destination: 'Đà Lạt', step: 'trips' },
+  ])
+  await ai.start('Đặt vé xe, đổi chiều Đà Lạt đi Sài Gòn ngày 5 tháng 12 cho hai người')
+  await expect(page.getByRole('combobox', { name: 'Điểm đi', exact: true })).toHaveValue('Đà Lạt')
+  await expect(page.getByRole('combobox', { name: 'Điểm đến', exact: true })).toHaveValue(
+    'TP. Hồ Chí Minh',
+  )
+  await expect(page.locator('input[name=date]')).toHaveValue(date)
+  await page.locator('input[name=date]').fill(manual)
+  await expect.poll(() => ai.contexts.at(-1)?.state.date).toBe(manual)
+  await ai.send('Đổi thành ba người')
+  await expect(page.locator('select[name=count]')).toHaveValue('3')
+  await expect(page.locator('input[name=date]')).toHaveValue(manual)
+  await ai.send('Tìm chuyến nhé')
+  await expect(page.getByRole('heading', { name: 'Chưa có chuyến phù hợp' })).toBeVisible()
+  expect(ai.contexts.at(-1)?.state.availableTripIds).toEqual([])
+  await ai.send('Đổi lại chiều Sài Gòn đi Đà Lạt rồi tìm chuyến')
+  await expect(page.getByRole('button', { name: 'Chọn chuyến', exact: true })).toHaveCount(3)
+  expect(ai.results.every((r) => r.ok)).toBe(true)
+  await captureUi(page, { path: '../artifacts/ui/ai-bus-context.png' })
+})
+
+test('cinema actions select theater/movie/time/seats and manual choices become model context', async ({
+  page,
+}) => {
+  const ai = await fixture(page, 'cinema', [
+    { theater: 'Cinestar Quốc Thanh', movieId: 'dune', time: '20:30', count: 2, step: 'times' },
+    { seats: ['E1', 'E2'] },
+    { theater: 'Cinestar Hai Bà Trưng' },
+    { seats: ['E3', 'E4'], step: 'review' },
+  ])
+  await ai.start('Đặt vé xem phim Dune ở rạp Quốc Thanh')
+  await expect(page.locator('[data-surface="cinema.seats"]')).toBeVisible()
+  await ai.send('Chọn hai ghế E1 và E2')
+  expect(ai.contexts.at(-1)?.state.seats).toEqual(['E1', 'E2'])
+  await ai.send('Đổi sang rạp Hai Bà Trưng')
+  await expect(page.locator('[data-surface="cinema.times"]')).toBeVisible()
+  expect(ai.contexts.at(-1)?.state.seats).toEqual([])
+  await page.getByRole('button', { name: 'Chọn suất 20:30', exact: true }).click()
+  await expect.poll(() => ai.contexts.at(-1)?.state.time).toBe('20:30')
+  await ai.send('Chọn ghế E3 E4 rồi xem lại')
+  await expect(page.locator('[data-surface="cinema.review"]')).toBeVisible()
+  expect(ai.results.every((r) => r.ok)).toBe(true)
+  await captureUi(page, { path: '../artifacts/ui/ai-cinema-context.png' })
+})
+
+test('Highlands validates receiving context and ambiguous variants before applying AI actions', async ({
+  page,
+}) => {
+  const ai = await fixture(page, 'highlands', [
+    { productId: 'coffee', quantity: 2 },
+    { productId: 'coffee', quantity: 2 },
+    { productId: 'coffee', quantity: 4 },
+    { step: 'review' },
+  ])
+  await ai.start('Đặt Highlands hai ly phin sữa đá')
+  expect(ai.results.at(-1)).toMatchObject({ ok: false, error: 'RECEIPT_REQUIRED' })
+  await page.getByRole('button', { name: /Nguyễn Huệ/ }).click()
+  await page.getByRole('button', { name: 'Chọn món', exact: true }).click()
+  await ai.send('Thêm hai ly phin sữa đá')
+  await expect
+    .poll(() => (ai.contexts.at(-1)?.state.cart as Record<string, number>)?.coffee)
+    .toBe(2)
+  await page.getByRole('button', { name: 'Chọn Phin sữa đá', exact: true }).click()
+  await page.locator('input[name=size][value=L]').check()
+  await page.getByRole('button', { name: 'Thêm vào giỏ', exact: true }).click()
+  await ai.send('Đổi thành bốn ly phin sữa đá')
+  expect(ai.results.at(-1)).toMatchObject({ ok: false, error: 'AMBIGUOUS_ITEM_VARIANT' })
+  await expect
+    .poll(() => (ai.contexts.at(-1)?.state.cart as Record<string, number>)?.coffee)
+    .toBe(3)
+  await ai.send('Cho mình kiểm tra đơn')
+  await expect(
+    page.getByRole('button', { name: 'Đăng nhập để tiếp tục', exact: true }),
+  ).toBeVisible()
+  expect(ai.results.at(-1)).toMatchObject({ ok: true })
+})
+
+test('stale context and invalid actions never overwrite newer manual choices', async ({ page }) => {
+  const ai = await fixture(page, 'bus', [{ count: 2 }, { count: 4 }, { step: 'payment' }])
+  await ai.start('Đặt vé xe cho hai người')
+  await page.locator('select[name=count]').selectOption('3')
+  await expect.poll(() => ai.contexts.at(-1)?.state.count).toBe(3)
+  ai.stale()
+  await ai.send('Đổi thành bốn người')
+  expect(ai.results.at(-1)).toMatchObject({ ok: false, error: 'STALE_UI_CONTEXT' })
+  await expect(page.locator('select[name=count]')).toHaveValue('3')
+  await ai.send('Thử thao tác không được hỗ trợ')
+  expect(ai.results.at(-1)).toMatchObject({ ok: false, error: 'INVALID_UI_ACTION' })
+  await expect(page.locator('select[name=count]')).toHaveValue('3')
+})
+
+test('live DeepSeek updates the actual Calling bus form across two turns', async ({ page }) => {
+  test.skip(process.env.MIMI_LIVE_UI !== '1', 'Opt-in: calls the running local DeepSeek backend')
+  test.setTimeout(90000)
+  let currentTurn = ''
+  const completed = new Set<string>()
+  page.on('websocket', (socket) => {
+    socket.on('framesent', (frame) => {
+      const packet = JSON.parse(String(frame.payload))
+      if (packet.type === 'turn.text') currentTurn = packet.turnId
+    })
+    socket.on('framereceived', (frame) => {
+      const packet = JSON.parse(String(frame.payload))
+      if (packet.type === 'assistant.final') completed.add(packet.turnId)
+    })
+  })
+  const date = futureDay(5)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?ai=local#home')
+  const card = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
+  await expect(card).toHaveAttribute('data-ai-connected', 'true')
+  await card
+    .getByLabel('Yêu cầu cho trợ lý')
+    .fill(
+      `Đặt vé xe. Điền ngay trên giao diện điểm đi Đà Lạt, điểm đến Sài Gòn, ngày ${date}, hai người. Chỉ điền form, chưa tìm chuyến.`,
+    )
+  await card.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
+  await expect(page).toHaveURL(/#voice$/, { timeout: 30000 })
+  await expect(page.getByRole('combobox', { name: 'Điểm đi', exact: true })).toHaveValue('Đà Lạt', {
+    timeout: 30000,
+  })
+  await expect(page.locator('input[name=date]')).toHaveValue(date)
+  await expect(page.locator('select[name=count]')).toHaveValue('2')
+  await page.getByRole('button', { name: 'Nhập yêu cầu', exact: true }).click()
+  await page
+    .getByRole('textbox', { name: 'Nhắn cho MiMi' })
+    .fill('Đổi thành ba người, giữ nguyên ngày và hành trình, cập nhật form giúp mình.')
+  await page.getByRole('button', { name: 'Gửi yêu cầu', exact: true }).click()
+  await expect(page.locator('select[name=count]')).toHaveValue('3', { timeout: 30000 })
+  await expect.poll(() => completed.has(currentTurn), { timeout: 30000 }).toBe(true)
+  await expect(page.locator('input[name=date]')).toHaveValue(date)
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    await Promise.all(
+      [...document.images].map(async (image) => {
+        image.loading = 'eager'
+        await image.decode().catch(() => {})
+      }),
+    )
+  })
+  await captureUi(page, { path: '../artifacts/ui/ai-live-bus-form.png' })
+})
+
+test('live DeepSeek resolves the misheard theater name and selects the cinema UI', async ({
+  page,
+}) => {
+  test.skip(process.env.MIMI_LIVE_UI !== '1', 'Opt-in: calls the running local DeepSeek backend')
+  test.setTimeout(90000)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?ai=local#home')
+  const card = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
+  await expect(card).toHaveAttribute('data-ai-connected', 'true')
+  await card
+    .getByLabel('Yêu cầu cho trợ lý')
+    .fill(
+      'Mình muốn đặt vé xem phim Dune ở Lạc Quốc Thanh, suất 20:30 cho hai người. Chọn rạp, phim và suất trên giao diện giúp mình, chưa chọn ghế.',
+    )
+  await card.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
+  await expect(page.locator('[data-surface="cinema.seats"]')).toBeVisible({ timeout: 40000 })
+  const booking = await page.evaluate(() => JSON.parse(localStorage.getItem('mimi.demo.booking')!))
+  expect(booking).toMatchObject({
+    theater: 'Cinestar Quốc Thanh',
+    movieId: 'dune',
+    time: '20:30',
+    seats: [],
+  })
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    await Promise.all(
+      [...document.images].map(async (image) => {
+        image.loading = 'eager'
+        await image.decode().catch(() => {})
+      }),
+    )
+  })
+  await captureUi(page, { path: '../artifacts/ui/ai-live-cinema-selection.png' })
+})
+
+test('live movie discovery lists available titles on Home without requiring a movie or theater', async ({
+  page,
+}) => {
+  test.skip(process.env.MIMI_LIVE_UI !== '1', 'Opt-in: calls the running local DeepSeek backend')
+  test.setTimeout(60000)
+  let reply = '',
+    proposals = 0
+  page.on('websocket', (socket) =>
+    socket.on('framereceived', (frame) => {
+      const event = JSON.parse(String(frame.payload))
+      if (event.type === 'assistant.final') reply = event.text
+      if (event.type === 'ui.proposal' || event.type === 'ui.action') proposals++
+    }),
+  )
+  await page.goto('/?ai=local#home')
+  const card = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
+  await expect(card).toHaveAttribute('data-ai-connected', 'true')
+  await card.getByLabel('Yêu cầu cho trợ lý').fill('Có những bộ phim nào đang được chiếu')
+  await card.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
+  await expect.poll(() => reply, { timeout: 30000 }).toMatch(/Dune/i)
+  expect(reply).toMatch(/mảnh ghép cảm xúc/i)
+  expect(reply).toMatch(/Deadpool/i)
+  expect(reply).not.toMatch(/chưa rõ bạn muốn xem phim ở rạp nào|cần biết bạn đang tìm phim gì/i)
+  expect(proposals).toBe(0)
+  await expect(page).toHaveURL(/#home$/)
+})
+
+test('live availability stays on showtimes until the user chooses a specific time', async ({
+  page,
+}) => {
+  test.skip(process.env.MIMI_LIVE_UI !== '1', 'Opt-in: calls the running local DeepSeek backend')
+  test.setTimeout(120000)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  let latestReply = ''
+  let cinemaSelections = 0
+  page.on('websocket', (socket) =>
+    socket.on('framereceived', (frame) => {
+      const event = JSON.parse(String(frame.payload))
+      if (event.type === 'assistant.final') latestReply = event.text
+      if (event.type === 'ui.action' && event.service === 'cinema' && event.patch?.time)
+        cinemaSelections++
+    }),
+  )
+  await page.goto('/?ai=local#home')
+  const card = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
+  await expect(card).toHaveAttribute('data-ai-connected', 'true')
+  await card
+    .getByLabel('Yêu cầu cho trợ lý')
+    .fill(
+      'Mình muốn đặt vé phim Dune ở Cinestar Quốc Thanh. Mở chọn suất giúp mình, chưa chọn giờ hoặc ghế.',
+    )
+  await card.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
+  await expect(page.locator('[data-surface="cinema.times"]')).toBeVisible({ timeout: 40000 })
+  const send = async (text: string) => {
+    latestReply = ''
+    await page.getByRole('button', { name: 'Nhập yêu cầu', exact: true }).click()
+    await page.getByLabel('Nhắn cho MiMi').fill(text)
+    await page.getByRole('button', { name: 'Gửi yêu cầu', exact: true }).click()
+    await expect.poll(() => latestReply, { timeout: 30000 }).not.toBe('')
+  }
+  const before = cinemaSelections
+  await send('Mình rảnh sau 20 giờ, gợi ý suất phù hợp nhé.')
+  expect(cinemaSelections).toBe(before)
+  await expect(page.locator('[data-surface="cinema.times"]')).toBeVisible()
+  await expect(page.locator('[data-surface="cinema.seats"]')).toHaveCount(0)
+  expect(latestReply).toMatch(/20[:h]30|20 giờ 30/)
+  expect(latestReply).toMatch(/21[:h]15|21 giờ 15/)
+  await send('Chọn suất 21:15.')
+  await expect(page.locator('[data-surface="cinema.seats"]')).toBeVisible({ timeout: 30000 })
+  expect(
+    await page.evaluate(() => JSON.parse(localStorage.getItem('mimi.demo.booking')!).time),
+  ).toBe('21:15')
+})

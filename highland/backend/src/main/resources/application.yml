@@ -1,0 +1,101 @@
+spring:
+  application:
+    name: bamboobean-sandbox
+  profiles:
+    default: local
+  datasource:
+    # Mặc định dùng H2 in-memory (chế độ PostgreSQL) để chạy ngay không cần cài DB.
+    # Shared Sandbox: đặt DB_URL=jdbc:postgresql://host:5432/highlands
+    url: ${DB_URL:jdbc:h2:mem:highlands;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+server:
+  port: ${PORT:8080}
+  servlet:
+    encoding:
+      # Luôn ghi charset=UTF-8 trong Content-Type để client cũ (VD PowerShell 5) đọc đúng tiếng Việt.
+      charset: UTF-8
+      force: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  # /actuator/health chỉ báo UP sau khi app sẵn sàng nhận request, tức là sau khi seed dữ liệu demo
+  # (ApplicationRunner) chạy xong. Không có dòng này, health báo UP vài giây trước khi DB có dữ liệu.
+  health:
+    readinessstate:
+      enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  pattern:
+    level: "%5p [rid=%X{request_id:-} sid=%X{session_id:-}]"
+
+sandbox:
+  # Khóa cho endpoint quản trị (reset, bật/tắt sản phẩm...). Để trống = tắt endpoint quản trị.
+  admin-key: ${SANDBOX_ADMIN_KEY:}
+  cors-allowed-origins: ${SANDBOX_CORS_ORIGINS:http://localhost:5173,http://localhost:5174,http://localhost:5175}
+  # Dùng để tạo checkout_url trỏ tới trang thanh toán giả lập trên frontend.
+  frontend-base-url: ${SANDBOX_FRONTEND_URL:http://localhost:5173}
+  timezone: Asia/Ho_Chi_Minh
+  seed-on-startup: true
+  # Thu muc luu anh upload (tuong doi so voi thu muc chay). Phuc vu tai /uploads/**.
+  uploads-dir: ${SANDBOX_UPLOADS_DIR:uploads}
+  ordering:
+    enforce-opening-hours: ${SANDBOX_ENFORCE_OPENING_HOURS:true}
+    payment-window-minutes: 15
+    # Don hen gio: vao man hinh quan va duoc tu day truoc scheduled_at chung nay phut (thoi gian pha).
+    scheduled-lead-minutes: ${SANDBOX_SCHEDULED_LEAD_MINUTES:10}
+  payment:
+    simulation-enabled: ${SANDBOX_PAYMENT_SIMULATION:true}
+    expiry-minutes: 10
+  delivery:
+    base-fee: 15000
+    base-distance-km: 3
+    fee-per-extra-km: 5000
+    max-distance-km: 10
+  progress:
+    # Tự chuyển trạng thái đơn đã thanh toán: CONFIRMED -> PREPARING -> READY/DELIVERING -> COMPLETED
+    auto-advance: ${SANDBOX_AUTO_ADVANCE:true}
+    step-seconds: ${SANDBOX_PROGRESS_STEP_SECONDS:30}
+  routing:
+    # OSRM cong khai; loi/qua cham/tat thi dung du phong haversine x 1.3 (route_source=FALLBACK).
+    url: ${SANDBOX_ROUTING_URL:https://router.project-osrm.org/route/v1/driving}
+    enabled: ${SANDBOX_ROUTING_ENABLED:true}
+    timeout-ms: ${SANDBOX_ROUTING_TIMEOUT_MS:3000}
+  partner:
+    # Webhook goi ra MiMi (muc 11.8). Khong cau hinh url thi bo qua, chi ghi log.
+    webhook-url: ${SANDBOX_PARTNER_WEBHOOK_URL:}
+    webhook-secret: ${SANDBOX_PARTNER_WEBHOOK_SECRET:}
+    webhook-retries: ${SANDBOX_PARTNER_WEBHOOK_RETRIES:3}
+    webhook-retry-delay-ms: ${SANDBOX_PARTNER_WEBHOOK_RETRY_DELAY_MS:2000}
+  jobs:
+    interval-ms: 5000

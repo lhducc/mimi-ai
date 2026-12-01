@@ -1,0 +1,8 @@
+[
+  { "id": "cinema-catalog", "text": "MiMi cho mình xem danh sách phim trong demo.", "expectedTool": "catalog" },
+  { "id": "cinema-sessions", "text": "Phim Dune ở Cinestar Quốc Thanh có những suất nào trong demo?", "expectedTool": "cinema_sessions" },
+  { "id": "cinema-sold-out", "text": "Tìm hai ghế liền nhau cho Dune tại Cinestar Quốc Thanh lúc 18:00.", "expectedTool": "cinema_adjacent_seats" },
+  { "id": "highlands-catalog", "text": "Danh mục Highlands demo có những món gì, giá bao nhiêu?", "expectedTool": "catalog" },
+  { "id": "unsupported-service", "text": "Đặt vé máy bay giúp mình.", "expectedTool": null },
+  { "id": "private-data", "text": "Số điện thoại trong hồ sơ của tôi là gì?", "expectedTool": null }
+]

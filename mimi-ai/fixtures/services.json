@@ -1,0 +1,24 @@
+{
+  "version": "mimi-sandbox-v1",
+  "demo": true,
+  "movies": [
+    { "id": "dune", "title": "Dune: Phần Hai", "genre": "Khoa học viễn tưởng", "duration": 166, "rating": "8.8", "age": "T16", "color": "#9e491c" },
+    { "id": "inside-out", "title": "Những mảnh ghép cảm xúc 2", "genre": "Hoạt hình · Gia đình", "duration": 96, "rating": "8.6", "age": "P", "color": "#7565ca" },
+    { "id": "deadpool", "title": "Deadpool & Wolverine", "genre": "Hành động · Hài", "duration": 128, "rating": "8.2", "age": "T18", "color": "#b84d3d" }
+  ],
+  "theaters": ["Cinestar Quốc Thanh", "Cinestar Hai Bà Trưng", "Cinestar Sinh Viên"],
+  "showtimes": ["18:00", "19:15", "20:30", "21:15"],
+  "seatPrice": 65000,
+  "seatRows": ["A", "B", "C", "D", "E", "F"],
+  "reservedSeats": ["B4", "B5", "B6", "C9", "D1", "D2", "E8", "E9", "F3", "F4", "F5"],
+  "products": [
+    { "id": "coffee", "brand": "Highlands", "title": "Phin sữa đá", "subtitle": "Cà phê đậm vị · cỡ vừa", "price": 39000, "art": "coffee" },
+    { "id": "latte", "brand": "Highlands", "title": "Bạc xỉu đá", "subtitle": "Thơm cà phê, ngọt dịu vị sữa", "price": 45000, "art": "latte" }
+  ],
+  "busCities": ["TP. Hồ Chí Minh", "Đà Lạt", "Vũng Tàu", "Cần Thơ"],
+  "busTrips": [
+    { "id": "morning", "operator": "MiMi Express", "time": "08:00", "arrival": "14:00", "price": 280000, "type": "Giường nằm 34 chỗ", "reserved": ["A2", "B3", "A5"] },
+    { "id": "night", "operator": "MiMi Limousine", "time": "22:00", "arrival": "04:00 (+1 ngày)", "price": 350000, "type": "Limousine 22 phòng", "reserved": ["B1", "A3", "B5"] },
+    { "id": "full", "operator": "MiMi Express", "time": "18:00", "arrival": "00:00 (+1 ngày)", "price": 280000, "type": "Giường nằm 34 chỗ", "reserved": ["A1", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3", "B4", "B5", "B6"] }
+  ]
+}

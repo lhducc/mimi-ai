@@ -1,102 +1,40 @@
-# MiMi
+# MiMi — repository chung
 
-Ứng dụng AI voice first cho bài dự thi MoMo TechContest.
-Giai đoạn hiện tại tập trung UI/UX; backend được để trống.
+Mỗi service nằm trong một thư mục độc lập, tự quản lý dependencies, cấu hình và tài liệu.
 
-## Chạy dự án
+```text
+repo/
+├── mimi-ai/       # MiMi: frontend, backend voice/nghiệp vụ local và catalog sandbox
+├── highland/      # Sandbox đặt đồ uống Highlands (Beverage Ordering, P0)
+├── futa-bus/      # Sandbox đặt vé xe Phương Trang (Bus Booking, P1)
+└── vercel.json    # Cầu nối deployment frontend hiện tại từ gốc repo
+```
+
+## Sandbox đối tác
+
+Mỗi sandbox cấp dữ liệu và API cho MiMi, không chứa AI.
+
+| Thư mục | Nghiệp vụ | Cổng | Tài liệu cho MiMi |
+|---|---|---|---|
+| `highland/` | Đặt đồ uống Highlands | API 8080, web 5173 | `highland/docs/mimi-integration.md` |
+| `futa-bus/` | Đặt vé xe Phương Trang | API 8081, web 5174 | `futa-bus/docs/MIMI-API.md` |
+
+Hai sandbox dùng cổng khác nhau nên chạy song song được. Cách chạy `futa-bus` ở
+[futa-bus/RUN.md](futa-bus/RUN.md).
+
+## Chạy MiMi
 
 Yêu cầu Node.js 22.12+ và npm 10+.
 
 ```sh
-npm install
+cd mimi-ai
+npm ci
 npm run dev
 ```
 
-Chạy các lệnh từ thư mục gốc. Frontend mặc định tại http://localhost:5173.
+Chạy kiểm tra bằng `npm run check`, test bằng `npm test` trong `mimi-ai/`.
+Xem [README MiMi](mimi-ai/README.md), [kiến trúc](mimi-ai/docs/architecture.md) và [định hướng voice](mimi-ai/docs/voice-architecture.md).
 
-| Lệnh | Công dụng |
-| --- | --- |
-| `npm run dev` | Chạy frontend với hot reload |
-| `npm run typecheck` | Kiểm tra TypeScript |
-| `npm run lint` | Kiểm tra quy tắc code |
-| `npm run build` | Kiểm tra kiểu và xuất bản build vào `frontend/dist` |
-| `npm run preview` | Xem bản build sau khi build |
-| `npm run check` | Chạy typecheck, lint và build |
-| `npm run test` | Kiểm tra luồng demo và responsive bằng Chrome headless |
-| `npm run test:pwa` | Build và kiểm tra manifest, chế độ standalone và mở lại offline |
-| `npm run format` | Định dạng code bằng Prettier |
+Catalog/adapter sandbox hiện nằm trong MiMi; chưa triển khai service đối tác độc lập. Các service của nhóm sau này sẽ được thêm cùng cấp với `mimi-ai/`. Git được quản lý tại gốc repo. Mỗi service tự sở hữu dependencies/lockfile; không có npm workspace chung cho toàn repo. Hướng dẫn Python, voice và API local nằm trong [README backend](mimi-ai/backend/README.md).
 
-## Cấu trúc
-
-```text
-mimi-agent/
-├── frontend/                   # React + TypeScript + Vite, chung cho web/PWA
-│   ├── public/                 # File tĩnh giữ nguyên tên/đường dẫn
-│   ├── src/
-│   │   ├── app/                # State demo, điều hướng, layout và hệ styles theo khu vực
-│   │   ├── pages/              # Các màn hình, ghép tính năng thành trang
-│   │   │   ├── home/
-│   │   │   ├── account/
-│   │   │   ├── cinema/
-│   │   │   ├── voice/
-│   │   │   ├── checkout/
-│   │   │   ├── food/
-│   │   │   └── library/
-│   │   ├── features/           # Chia theo chức năng sản phẩm
-│   │   │   ├── voice/
-│   │   │   ├── conversation/
-│   │   │   ├── cinema/
-│   │   │   └── checkout/
-│   │   ├── shared/             # Thành phần dùng chung, không phụ thuộc nghiệp vụ
-│   │   │   ├── ui/
-│   │   │   ├── hooks/
-│   │   │   ├── lib/
-│   │   │   ├── styles/         # Design tokens và CSS toàn cục
-│   │   │   └── assets/
-│   │   │       ├── brand/
-│   │   │       ├── mascot/
-│   │   │       └── fonts/
-│   │   ├── mocks/             # Dữ liệu và kịch bản demo cho giai đoạn UI
-│   │   ├── pwa/               # Chỗ đặt phần đăng ký/cập nhật PWA khi triển khai
-│   │   └── main.tsx
-│   └── .env.example
-├── backend/                    # Trống, chỉ có .gitkeep
-├── docs/
-│   ├── architecture.md
-│   └── design/references/      # Ảnh mẫu thiết kế, không bundle vào ứng dụng
-└── package.json                # npm workspace và lệnh chung
-```
-
-Xem [quy ước kiến trúc](docs/architecture.md) trước khi thêm tính năng.
-
-Deploy frontend lên Vercel: xem [hướng dẫn deployment](docs/deployment.md). Giữ Root Directory ở gốc repo; `vercel.json` đã cấu hình build npm workspace và output `frontend/dist`.
-
-Khi làm giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-standard.md) và [nhận diện thương hiệu](docs/design/brand-direction.md). Hướng dẫn cho agent nằm ở [AGENTS.md](AGENTS.md). Màn chọn ghế đã được duyệt là ví dụ về bố cục theo tác vụ; viewport-fit áp dụng có chọn lọc, nội dung dài vẫn được cuộn.
-
-## Phạm vi hiện tại
-
-- UI responsive theo nhận diện riêng MiMi: logo/mascot gốc, hình 3D, lavender/hồng, kính mờ, desktop sidebar và mobile bottom navigation.
-- App shell giữ điều hướng/header trong khung ở zoom 100%; nội dung cuộn theo nhu cầu từng màn. Voice và màn chờ thanh toán ưu tiên vừa khung khi đủ không gian; biểu mẫu và danh sách không bị ép vừa một màn. Desktop home sắp banner và phim cạnh nhau; transcript cuộn riêng. Không dùng CSS zoom hay scale toàn giao diện.
-- Trang chủ mở được để xem trước. Chọn ghế hoặc lưu đơn cần đăng nhập demo, không có mật khẩu hay OAuth thật.
-- Onboarding và hồ sơ: tên, email, số điện thoại, khu vực, thể loại yêu thích. Thông tin hồ sơ điền sẵn vào đơn; sửa đơn không đổi hồ sơ.
-- Cinema: lọc thể loại, chọn phim/rạp/suất, chọn ghế trực tiếp hoặc tìm cụm ghế liền nhau gần giữa rạp cho 1–10 người.
-- Voice: có trạng thái mic, waveform, tiến trình và hội thoại mô phỏng bằng nhập văn bản/câu gợi ý. Không bật microphone, không gọi OpenAI, không thực hiện nhận dạng giọng nói.
-- Food: menu minh họa Jollibee/Highlands, lọc thương hiệu, số lượng, ghi chú, tính tổng và lưu đơn trải nghiệm. Menu, hình sản phẩm và giá không phải danh mục chính thức của đối tác.
-- Thanh toán: xem lại đơn, sửa thông tin, trạng thái chờ/thành công/thất bại/hết hạn. Mobile minh họa việc chuyển app, desktop dành chỗ cho QR. Không có QR thanh toán thật, không tạo đơn Cinestar, không trừ tiền.
-- Tiện ích hiển thị vé/đơn demo; lịch sử mở lại hội thoại trong phiên. Vé demo không có giá trị vào rạp.
-- Hồ sơ, lựa chọn đặt vé, giỏ món và đơn demo lưu bằng localStorage trên máy; chỉ nhập dữ liệu thử nghiệm. Đăng xuất xóa dữ liệu demo. Hội thoại chỉ giữ trong bộ nhớ và mất khi tải lại.
-- Có manifest, service worker và metadata iPhone để cài vào màn hình chính; bản cài mở thẳng app. App shell có thể mở lại offline sau lần tải đầu, hình được cache khi xem. Worker mới chờ cửa sổ cũ đóng để tránh reload giữa thao tác. Xem [cài PWA trên iPhone và chính sách cache](docs/pwa.md).
-- Điều hướng dùng URL hash, hỗ trợ nút back/forward và tải lại; app state dùng React Context. Backend vẫn trống.
-- `VITE_*` là thông tin công khai được đưa vào bundle. API key và payment secret chỉ đặt ở backend khi triển khai.
-
-## Thử luồng chính
-
-Mở trang chủ → Vé xem phim → chọn phim/rạp/suất → Chọn ghế → Đăng nhập demo → điền onboarding → tăng lên 5 người → MiMi chọn giúp → Tiếp tục thanh toán → điền thông tin nhận vé → thử trạng thái thanh toán → Xem vé trải nghiệm.
-
-Các màn có thể mở trực tiếp bằng `/#home`, `/#cinema`, `/#food`, `/#voice`, `/#tickets`, `/#history`, `/#profile`, `/#login`. Màn chọn ghế/thanh toán yêu cầu phiên demo.
-
-Landing page giới thiệu MiMi tại `/` hoặc `/#landing`; nút “Khám phá bản demo” mở `/#home`. Trang có ví dụ tìm ghế tương tác (dùng dữ liệu/thuật toán demo của app), các lối vào menu và hồ sơ, cùng FAQ giải thích phạm vi hiện tại. Trong app desktop, nút “Giới thiệu MiMi” ở footer quay lại landing. Landing cuộn độc lập, không dùng app shell. Kế hoạch nội dung ở [landing-plan.md](docs/design/landing-plan.md).
-
-`npm run test` dùng Google Chrome đã cài qua Playwright; nếu môi trường chưa có Chrome, cài Chrome trước. Kết quả screenshot nằm trong `artifacts/ui/` tại thư mục gốc.
-
-Ảnh tham chiếu và nguồn asset: [danh mục asset](docs/design/assets.md). Kết quả đánh giá UI: [báo cáo thiết kế](docs/design/ui-review.md).
+Vercel hiện vẫn có thể build từ gốc repo qua `vercel.json`, cài và build riêng `mimi-ai/`. Khi cấu hình project mới với Root Directory `mimi-ai`, dùng cấu hình Vercel trong service. Xem [deployment](mimi-ai/docs/deployment.md).

@@ -1,0 +1,88 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-family-body);
+  color: var(--color-text);
+  background:
+    radial-gradient(ellipse at 75% 0, #fde8f9c4, transparent 55%),
+    linear-gradient(120deg, #f6ebfc, #f6e4fc 55%, #efddfa);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+  touch-action: manipulation;
+  transition:
+    transform 0.16s ease,
+    background 0.16s ease,
+    box-shadow 0.16s ease,
+    filter 0.16s ease;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 3px solid #8b2ac2;
+  outline-offset: 4px;
+}
+img,
+svg {
+  max-width: 100%;
+}
+svg {
+  flex-shrink: 0;
+}
+a {
+  color: inherit;
+}
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  z-index: 200;
+  padding: 13px 20px;
+  background: white;
+  border-radius: 15px;
+  color: #7932a1;
+}
+.skip-link:focus {
+  top: 15px;
+}
+::selection {
+  background: #d9a7ed;
+  color: #40154f;
+}
+/* iOS zooms focused form controls below 16px. Keep touch inputs readable;
+   this must win over compact component/breakpoint rules without locking pinch zoom. */
+@media (max-width: 800px), (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='hidden']),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}

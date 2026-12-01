@@ -1,0 +1,33 @@
+{
+  "tool": "built-in imagegen",
+  "date": "2026-11-24",
+  "reference": "frontend/src/shared/assets/mascot/mimi-companion.png",
+  "transparent_background": true,
+  "assets": [
+    {
+      "source": "frontend/src/shared/assets/decorations/orbit/popcorn.png",
+      "runtime": "frontend/src/shared/assets/decorations/orbit/popcorn.webp",
+      "prompt": "Use case: stylized-concept. Asset type: floating orbit object for MiMi app hero, used at 32–64px. Subject: one red-and-cream striped cinema popcorn tub filled with golden fluffy popcorn, soft lavender rim lighting, no lettering. Reference image: MiMi mascot, style/material reference only; do not include the mascot. Match the mascot's soft premium glossy 3D toy material, smooth rounded geometry, lavender–pink–purple palette with tiny cyan highlights; food retains appetizing warm natural colors. Consistent three-quarter camera, warm diffuse studio light from upper left, restrained lavender rim, clear bold silhouette with a few readable details. Exactly one isolated compact icon centered in a square, fills 78% of frame with safe transparent margins. Genuine transparent alpha background. No badge, no card, no orbit line, no floor or ground plane, no cast shadow outside object, no UI, no text, no watermark. Do not add unrelated objects."
+    },
+    {
+      "source": "frontend/src/shared/assets/decorations/orbit/coffee.png",
+      "runtime": "frontend/src/shared/assets/decorations/orbit/coffee.webp",
+      "prompt": "Use case: stylized-concept. Asset type: floating orbit object for MiMi app hero, used at 32–64px. Subject: one clear iced Vietnamese milk coffee takeaway cup with brown coffee and cream layers, clear lid, pastel lavender sleeve, pink straw, no logo or lettering. Reference image: MiMi mascot, style/material reference only; do not include the mascot. Match the mascot's soft premium glossy 3D toy material, smooth rounded geometry, lavender–pink–purple palette with tiny cyan highlights; food retains appetizing warm natural colors. Consistent three-quarter camera, warm diffuse studio light from upper left, restrained lavender rim, clear bold silhouette with a few readable details. Exactly one isolated compact icon centered in a square, fills 78% of frame with safe transparent margins. Genuine transparent alpha background. No badge, no card, no orbit line, no floor or ground plane, no cast shadow outside object, no UI, no text, no watermark. Do not add unrelated objects."
+    },
+    {
+      "source": "frontend/src/shared/assets/decorations/orbit/food.png",
+      "runtime": "frontend/src/shared/assets/decorations/orbit/food.webp",
+      "prompt": "Use case: stylized-concept. Asset type: floating orbit object for MiMi app hero, used at 32–64px. Subject: one small golden fried chicken drumstick beside a tiny red-and-lavender carton of french fries, one compact balanced fast-food icon, no lettering. Reference image: MiMi mascot, style/material reference only; do not include the mascot. Match the mascot's soft premium glossy 3D toy material, smooth rounded geometry, lavender–pink–purple palette with tiny cyan highlights; food retains appetizing warm natural colors. Consistent three-quarter camera, warm diffuse studio light from upper left, restrained lavender rim, clear bold silhouette with a few readable details. Exactly one isolated compact icon centered in a square, fills 78% of frame with safe transparent margins. Genuine transparent alpha background. No badge, no card, no orbit line, no floor or ground plane, no cast shadow outside object, no UI, no text, no watermark. Do not add unrelated objects."
+    },
+    {
+      "source": "frontend/src/shared/assets/decorations/orbit/ticket.png",
+      "runtime": "frontend/src/shared/assets/decorations/orbit/ticket.webp",
+      "prompt": "Use case: stylized-concept. Asset type: floating orbit object for MiMi app hero, used at 32–64px. Subject: two overlapping lavender and blush-pink cinema admission tickets, rounded notched edges and tiny embossed star details, no letters or numbers. Reference image: MiMi mascot, style/material reference only; do not include the mascot. Match the mascot's soft premium glossy 3D toy material, smooth rounded geometry, lavender–pink–purple palette with tiny cyan highlights; food retains appetizing warm natural colors. Consistent three-quarter camera, warm diffuse studio light from upper left, restrained lavender rim, clear bold silhouette with a few readable details. Exactly one isolated compact icon centered in a square, fills 78% of frame with safe transparent margins. Genuine transparent alpha background. No badge, no card, no orbit line, no floor or ground plane, no cast shadow outside object, no UI, no text, no watermark. Do not add unrelated objects."
+    },
+    {
+      "source": "frontend/src/shared/assets/decorations/orbit/mic.png",
+      "runtime": "frontend/src/shared/assets/decorations/orbit/mic.webp",
+      "prompt": "Use case: stylized-concept. Asset type: floating orbit object for MiMi app hero, used at 32–64px. Subject: one compact handheld microphone, a rounded silver-lavender mesh capsule, glossy magenta handle, tiny cyan ring, angled slightly to the right. Reference image: MiMi mascot, style/material reference only; do not include the mascot. Match the mascot's soft premium glossy 3D toy material, smooth rounded geometry, lavender–pink–purple palette with tiny cyan highlights; food retains appetizing warm natural colors. Consistent three-quarter camera, warm diffuse studio light from upper left, restrained lavender rim, clear bold silhouette with a few readable details. Exactly one isolated compact icon centered in a square, fills 78% of frame with safe transparent margins. Genuine transparent alpha background. No badge, no card, no orbit line, no floor or ground plane, no cast shadow outside object, no UI, no text, no watermark. Do not add unrelated objects."
+    }
+  ]
+}

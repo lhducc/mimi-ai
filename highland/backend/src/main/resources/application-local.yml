@@ -1,0 +1,4 @@
+# Profile mặc định khi chạy trên máy lập trình viên.
+# Khóa quản trị dưới đây CHỈ dùng cho local. Shared Sandbox phải đặt SANDBOX_ADMIN_KEY qua biến môi trường.
+sandbox:
+  admin-key: ${SANDBOX_ADMIN_KEY:local-dev-admin-key}

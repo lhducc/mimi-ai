@@ -1,0 +1,40 @@
+.stinger {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: radial-gradient(ellipse at 40% 30%, #efb4ec, #9d4bc0 65%, #542274);
+  color: white;
+  animation: sweep 700ms both;
+}
+.stinger img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+}
+.stinger strong {
+  font-size: 22px;
+}
+.stinger span {
+  font-size: 13px;
+}
+@keyframes sweep {
+  0% {
+    clip-path: ellipse(0% 100% at -10% 50%);
+  }
+  45%,
+  65% {
+    clip-path: ellipse(150% 150% at 50% 50%);
+  }
+  100% {
+    clip-path: ellipse(0% 100% at 110% 50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stinger {
+    animation: none;
+  }
+}

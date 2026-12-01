@@ -1,0 +1,32 @@
+.quay { font-size: 18px; min-height: 100vh; }
+.q-head { display: flex; justify-content: space-between; align-items: center; background: var(--navy); color: #fff; padding: .8rem 1.2rem; flex-wrap: wrap; gap: .5rem; }
+.q-head .muted { color: #b8cde6; }
+.q-head .brand { color: var(--orange); font-size: 1.4rem; }
+.q-trip { display: flex; gap: 1rem; align-items: flex-end; margin: .8rem 1.2rem; flex-wrap: wrap; }
+.q-trip select { font-size: 1.1rem; padding: .8rem; }
+.q-tabs { display: flex; gap: .5rem; padding: 0 1.2rem; flex-wrap: wrap; }
+.q-tab { flex: 1; min-width: 150px; min-height: 64px; font: inherit; font-weight: 700; font-size: 1.1rem; border: 2px solid var(--line); background: #fff; border-radius: var(--radius); cursor: pointer; }
+.q-tab.on { background: var(--orange); border-color: var(--orange-dark); color: #fff; }
+.q-main { padding: 1rem 1.2rem 3rem; }
+.big-input { font-size: 1.8rem; padding: 1.1rem 1.2rem; border: 3px solid var(--navy); border-radius: var(--radius); text-align: center; letter-spacing: .05em; }
+.btn.huge { width: 100%; min-height: 72px; font-size: 1.3rem; margin-top: .8rem; }
+.btn.big { min-height: 60px; font-size: 1.05rem; padding: .6rem 1.1rem; }
+.result { margin-top: 1.2rem; padding: 2rem 1.5rem; border-radius: var(--radius); text-align: center; color: #fff; }
+.result.good { background: var(--ok); }
+.result.bad { background: var(--danger); }
+.result-title { font-size: 2rem; font-weight: 800; }
+.result-line { font-size: 1.6rem; margin-top: .5rem; }
+.trip-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.trip-card { display: flex; flex-direction: column; gap: .5rem; }
+.trip-card.sel { outline: 3px solid var(--orange); }
+.trip-card .time { font-size: 2rem; color: var(--navy); }
+.trip-card .route { font-weight: 700; font-size: 1.15rem; }
+.seats { font-size: 1.05rem; }
+.big-table td, .big-table th { padding: .8rem .6rem; font-size: 1.05rem; }
+.sale { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.sale .seat { width: 72px; height: 54px; font-size: .95rem; }
+.sale .seat-grid { grid-template-columns: repeat(var(--c, 4), 72px); }
+.total { margin: 1rem 0; }
+.total .grand { font-size: 1.5rem; border-top: 2px solid var(--line); padding-top: .5rem; margin-top: .4rem; }
+.quay .seat { width: 72px; height: 54px; font-size: .95rem; }
+@media (max-width: 900px) { .sale { grid-template-columns: 1fr; } }

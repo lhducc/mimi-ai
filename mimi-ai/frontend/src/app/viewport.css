@@ -1,0 +1,376 @@
+/* The document is an app frame. Long content scrolls only in named content regions. */
+.page-voice[data-keyboard-open='true'] {
+  position: fixed;
+  top: var(--voice-viewport-top, 0px);
+  left: 0;
+  right: 0;
+  height: var(--voice-viewport-height, 100dvh);
+}
+.page-voice[data-keyboard-open='true'] .workspace {
+  grid-template-rows: 52px minmax(0, 1fr) 0px;
+  padding-bottom: 0;
+}
+.page-voice[data-keyboard-open='true'] .bottom-nav,
+.page-voice[data-keyboard-open='true'] .desktop-footer {
+  display: none;
+}
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.app-shell {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.workspace {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 76px minmax(0, 1fr) 36px;
+}
+.topbar {
+  height: auto;
+  position: relative;
+  z-index: 30;
+}
+.workspace-columns {
+  min-height: 0;
+  height: 100%;
+  align-items: stretch;
+}
+.main-content {
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cfaddd transparent;
+  padding: 4px 7px 12px 3px;
+  scroll-padding-block: 12px 95px;
+}
+.main-content:focus {
+  /* Dialogs can restore focus to this scroll region on touch browsers. */
+  outline: none;
+}
+.main-content[data-skip-focus]:focus {
+  outline: 3px solid #8b2ac2;
+  outline-offset: -3px;
+}
+.desktop-footer {
+  min-height: 0;
+  padding: 11px 0 9px;
+  align-items: center;
+}
+.sidebar {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.sidebar-bottom {
+  padding-top: 18px;
+}
+.companion {
+  position: relative;
+  top: auto;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #eac2fa transparent;
+  padding-block: 20px;
+}
+.companion-orb {
+  width: clamp(145px, 20dvh, 210px);
+  height: clamp(145px, 20dvh, 210px);
+  margin: 24px auto 18px;
+}
+.companion-orb .mascot {
+  width: calc(100% + 25px);
+}
+.companion h2 {
+  font-size: clamp(24px, 3.2dvh, 30px);
+}
+.companion-divider {
+  margin: 20px 0 15px;
+}
+.companion-footer {
+  margin-top: 18px;
+}
+.page-stack {
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+.checkout-summary {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: linear-gradient(135deg, #fff9fffa, #f7e8fffa);
+  box-shadow:
+    0 -8px 25px #9956b518,
+    inset 0 1px 0 white;
+}
+.profile-form > .primary-button,
+.cart-summary > .primary-button {
+  position: sticky;
+  bottom: 8px;
+  z-index: 4;
+  box-shadow:
+    0 0 0 6px #fcf3fff0,
+    0 5px 18px #a644b333;
+}
+
+/* Home is a dashboard: film suggestions share the lower row with the cinema banner. */
+@media (min-width: 761px) and (min-height: 650px) {
+  .page-home .main-content {
+    overflow-y: auto;
+  }
+  .home-page {
+    height: auto;
+    min-height: 100%;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    grid-template-rows: auto 52px auto minmax(185px, auto) auto;
+    gap: 12px 16px;
+  }
+  .home-hero,
+  .ask-bar,
+  .little-prompt {
+    grid-column: 1 / -1;
+  }
+  .home-hero {
+    min-height: 0;
+    height: 100%;
+    grid-template-columns: 1.15fr 1fr;
+  }
+  .ask-bar {
+    min-height: 0;
+    height: 52px;
+    padding: 5px 7px;
+  }
+  .ask-mic,
+  .ask-spark {
+    width: 40px;
+    height: 40px;
+  }
+  .cinema-banner {
+    grid-column: 1;
+    grid-row: 4;
+    min-height: 0;
+    padding: 20px;
+    align-items: flex-start;
+  }
+  .cinema-banner h2 {
+    font-size: 17px;
+    max-width: 210px;
+    margin-top: 8px;
+  }
+  .cinema-banner > .product-art {
+    width: clamp(100px, 14dvh, 145px);
+    height: clamp(100px, 14dvh, 145px);
+    right: 0;
+    bottom: 0;
+  }
+  .cinema-banner .primary-button {
+    position: relative;
+    z-index: 2;
+    font-size: 10px;
+    padding-inline: 12px;
+  }
+  .banner-star {
+    right: 108px;
+    bottom: 18px;
+    font-size: 22px;
+  }
+  .home-movies {
+    grid-column: 2;
+    grid-row: 4;
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .home-movies .section-heading {
+    margin-bottom: 9px;
+    min-height: 37px;
+    flex-shrink: 0;
+  }
+  .home-movies .section-heading .small-label {
+    display: none;
+  }
+  .home-movies h2 {
+    font-size: 17px;
+    margin: 0;
+  }
+  .home-movies .text-button {
+    font-size: 10px;
+    min-height: 30px;
+  }
+  .home-movies .movie-grid {
+    min-height: 0;
+    flex: 1;
+    gap: 8px;
+  }
+  .home-movies .movie-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 15px;
+    padding: 4px;
+  }
+  .home-movies .poster-wrap {
+    flex: 1;
+    min-height: 60px;
+    aspect-ratio: auto;
+    border-radius: 10px;
+  }
+  .home-movies .poster-wrap img {
+    object-fit: contain;
+  }
+  .home-movies .movie-card-copy {
+    padding: 7px 3px 4px;
+    flex-shrink: 0;
+  }
+  .home-movies .movie-card h3 {
+    font-size: 10px;
+    min-height: 30px;
+    margin-bottom: 4px;
+  }
+  .home-movies .movie-card p {
+    font-size: 8px;
+    flex-wrap: wrap;
+  }
+  .home-movies .movie-card small {
+    display: none;
+  }
+  .home-movies .poster-action {
+    width: 24px;
+    height: 24px;
+    bottom: 5px;
+    right: 5px;
+  }
+  .home-movies .age-badge {
+    font-size: 7px;
+    top: 5px;
+    left: 5px;
+  }
+  .little-prompt {
+    margin: 0;
+    min-height: 0;
+    padding: 7px 15px;
+  }
+  .little-prompt strong {
+    font-size: 10px;
+  }
+  .little-prompt p {
+    font-size: 9px;
+    margin-top: 2px;
+  }
+}
+
+/* Both sides of a call keep their own bounds; only the transcript scrolls. */
+.page-voice .main-content {
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+@media (max-height: 800px) and (min-width: 761px) {
+  .home-page {
+    grid-template-rows: auto 48px auto minmax(160px, auto) auto;
+    gap: 10px 14px;
+  }
+  .page-home .ask-bar {
+    height: 48px;
+  }
+  .workspace {
+    grid-template-rows: 64px minmax(0, 1fr) 30px;
+  }
+  .companion {
+    padding-block: 16px;
+  }
+  .companion-orb {
+    margin-block: 18px 10px;
+  }
+  .companion h2 {
+    margin-block: 10px;
+    font-size: 25px;
+  }
+  .companion > p {
+    margin-bottom: 16px;
+    font-size: 10px;
+  }
+  .companion-call {
+    min-height: 49px;
+  }
+  .companion-divider {
+    margin-block: 15px 10px;
+  }
+  .suggestion-bubble {
+    margin-top: 8px;
+    padding-block: 10px;
+  }
+  .companion-footer {
+    margin-top: 15px;
+  }
+  .sidebar-caption {
+    margin-bottom: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .workspace,
+  .voice-layout .workspace {
+    height: 100%;
+    padding: 0 18px;
+    grid-template-rows: calc(76px + env(safe-area-inset-top, 0px)) minmax(0, 1fr) calc(
+        100px + env(safe-area-inset-bottom, 0px)
+      );
+  }
+  .workspace-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .main-content {
+    padding: 3px 4px 16px;
+    scrollbar-width: none;
+  }
+  .topbar {
+    height: auto;
+  }
+  .bottom-nav {
+    height: 77px;
+  }
+  .home-page {
+    height: auto;
+    display: block;
+  }
+  .home-hero {
+    min-height: 200px;
+  }
+  .cinema-banner {
+    min-height: 165px;
+  }
+  .checkout-summary {
+    bottom: 0;
+    padding: 15px;
+    gap: 12px;
+    border-radius: 20px;
+  }
+  .checkout-summary .primary-button {
+    min-height: 45px;
+  }
+  .toast {
+    bottom: calc(105px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 370px) {
+  .workspace,
+  .voice-layout .workspace {
+    padding-inline: 12px;
+  }
+}

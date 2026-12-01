@@ -1,0 +1,153 @@
+/* Readability adjustments from the visual and responsive review. */
+.poster-fallback {
+  font-size: 15px;
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+.sidebar-caption,
+.account-button small,
+.desktop-location,
+.movie-card p,
+.movie-card small,
+.little-prompt p,
+.data-note,
+.muted,
+.theater-list small,
+.selected-movie p,
+.assistant-seat p,
+.seat-legend,
+.checkout-summary small,
+.page-heading p,
+.privacy-note,
+legend small,
+.empty-state p,
+.food-card > p,
+.receipt-row > span,
+.ticket-card p,
+.ticket-card small,
+.history-card p,
+.history-card small,
+.desktop-footer {
+  color: #795688;
+}
+.eyebrow,
+.small-label,
+.cinema-banner .small-label {
+  color: #88519d;
+}
+.ask-bar {
+  color: #79508c;
+}
+.primary-button {
+  background: linear-gradient(110deg, #ca279c, #af28bc 58%, #8022b5);
+}
+.primary-button.small {
+  font-size: 11px;
+}
+.movie-card h3 {
+  font-size: 12px;
+}
+.movie-card p,
+.movie-card small {
+  font-size: 10px;
+}
+.product-art {
+  pointer-events: none;
+}
+.orb-star,
+.banner-star {
+  pointer-events: none;
+}
+.companion > p {
+  font-size: 11px;
+}
+.companion-footer {
+  font-size: 9px;
+}
+.seat-note {
+  color: #795688;
+  font-size: 9px;
+}
+.seat-map {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.seat {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  input,
+  select,
+  textarea,
+  .profile-form input {
+    font-size: 16px;
+  }
+  .home-hero {
+    min-height: 225px;
+  }
+  .bottom-nav > button {
+    color: #755284;
+  }
+  .bottom-nav > button.active {
+    color: #ba258d;
+  }
+  .cinema-banner h2 {
+    max-width: 220px;
+  }
+  .cinema-banner .primary-button {
+    font-size: 10px;
+  }
+  .movie-card h3 {
+    font-size: 11px;
+  }
+  .movie-card p,
+  .movie-card small {
+    font-size: 9px;
+  }
+  .poster-fallback {
+    font-size: 11px;
+  }
+  .little-prompt strong {
+    font-size: 11px;
+  }
+  .little-prompt p {
+    font-size: 10px;
+  }
+  .page-heading p,
+  .assistant-message p {
+    font-size: 12px;
+  }
+  .food-card > p,
+  .ticket-card p {
+    font-size: 10px;
+  }
+  .food-card .small-label {
+    font-size: 9px;
+  }
+  .selected-movie p {
+    font-size: 10px;
+  }
+  .seat {
+    min-height: 27px;
+  }
+  .seat-row {
+    gap: 4px;
+    grid-template-columns: 10px repeat(10, minmax(0, 1fr)) 10px;
+  }
+  .seat-panel {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 370px) {
+  .cinema-banner .primary-button {
+    font-size: 9px;
+    padding-inline: 10px;
+  }
+  .cinema-banner h2 {
+    font-size: 15px;
+  }
+  .seat-row {
+    min-width: 280px;
+    gap: 3px;
+  }
+}
