@@ -1,0 +1,7 @@
+# Runs real PostgreSQL binaries in-process (no Docker needed). Data persists in ./.lotte-pgdata
+app:
+  demo-payments:
+    enabled: ${LOTTE_DEMO_PAYMENTS:true}
+  embedded:
+    data-dir: ${EMBEDDED_PG_DIR:.lotte-pgdata}
+    port: ${EMBEDDED_PG_PORT:54330}

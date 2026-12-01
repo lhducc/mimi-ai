@@ -1,0 +1,15 @@
+{
+  "cookies": [
+    {
+      "name": "CINESTAR_SESSION",
+      "value": "EFADEA368340474299F61D7C1A55FF5F",
+      "domain": "localhost",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict"
+    }
+  ],
+  "origins": []
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+target/
+.lotte-pgdata/
+test-results/
+playwright-report/
+.env
+e2e/.auth/
+*.log
+frontend/test-results/

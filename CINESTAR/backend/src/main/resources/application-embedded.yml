@@ -1,0 +1,11 @@
+# Runs real PostgreSQL binaries in-process (no Docker needed). Data persists in ./.cinestar-pgdata
+app:
+  demo-payments:
+    enabled: ${CINESTAR_DEMO_PAYMENTS:true}
+  embedded:
+    data-dir: ${EMBEDDED_PG_DIR:.cinestar-pgdata}
+    port: ${EMBEDDED_PG_PORT:54329}
+# Tests and the in-process database use only the versioned fixtures (no public catalogue).
+spring:
+  flyway:
+    locations: classpath:db/migration

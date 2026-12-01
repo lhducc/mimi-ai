@@ -1,0 +1,15 @@
+{
+  "cookies": [
+    {
+      "name": "LOTTE_SANDBOX_SESSION",
+      "value": "4ED1979D18C8CCA9EE28E526551EFA9D",
+      "domain": "localhost",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict"
+    }
+  ],
+  "origins": []
+}

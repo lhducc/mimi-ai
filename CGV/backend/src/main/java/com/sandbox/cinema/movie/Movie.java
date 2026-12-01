@@ -1,0 +1,56 @@
+package com.sandbox.cinema.movie;
+
+import jakarta.persistence.*;
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "movies")
+public class Movie {
+    public enum Status { NOW_SHOWING, COMING_SOON, SPECIAL, ARCHIVED }
+
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
+    @Column(nullable = false) private String title;
+    @Column(name = "original_title") private String originalTitle;
+    private String synopsis;
+    @Column(name = "duration_minutes") private Integer durationMinutes;
+    @Column(name = "release_date") private LocalDate releaseDate;
+    @Column(name = "age_rating", nullable = false) private String ageRating;
+    private String language;
+    private String country;
+    private String genres;
+    @Column(nullable = false) private String format = "2D";
+    @Column(name = "poster_hue", nullable = false) private int posterHue = 260;
+    @Column(name = "trailer_url") private String trailerUrl;
+    @Column(name = "poster_url", insertable = false, updatable = false) private String posterUrl;
+    @Enumerated(EnumType.STRING) @Column(nullable = false) private Status status;
+    @Version private long version;
+
+    public Long getId() { return id; }
+    public String getTitle() { return title; }
+    public void setTitle(String v) { title = v; }
+    public String getOriginalTitle() { return originalTitle; }
+    public void setOriginalTitle(String v) { originalTitle = v; }
+    public String getSynopsis() { return synopsis; }
+    public void setSynopsis(String v) { synopsis = v; }
+    public Integer getDurationMinutes() { return durationMinutes; }
+    public void setDurationMinutes(Integer v) { durationMinutes = v; }
+    public LocalDate getReleaseDate() { return releaseDate; }
+    public void setReleaseDate(LocalDate v) { releaseDate = v; }
+    public String getAgeRating() { return ageRating; }
+    public void setAgeRating(String v) { ageRating = v; }
+    public String getLanguage() { return language; }
+    public void setLanguage(String v) { language = v; }
+    public String getCountry() { return country; }
+    public void setCountry(String v) { country = v; }
+    public String getGenres() { return genres; }
+    public void setGenres(String v) { genres = v; }
+    public String getFormat() { return format; }
+    public void setFormat(String v) { format = v; }
+    public int getPosterHue() { return posterHue; }
+    public void setPosterHue(int v) { posterHue = v; }
+    public String getTrailerUrl() { return trailerUrl; }
+    public String getPosterUrl() { return posterUrl; }
+    public void setTrailerUrl(String v) { trailerUrl = v; }
+    public Status getStatus() { return status; }
+    public void setStatus(Status v) { status = v; }
+}

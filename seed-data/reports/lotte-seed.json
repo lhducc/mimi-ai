@@ -1,0 +1,38 @@
+{
+ "cinemas": 43,
+ "movies": 16,
+ "now_showing": 13,
+ "halls": 230,
+ "seats": 26316,
+ "showtimes": 19158,
+ "ticket_prices": 57474,
+ "users": 12000,
+ "bookings": 50797,
+ "booking_seats": 104761,
+ "payments": 50445,
+ "tickets": 97690,
+ "booking_concessions": 28656,
+ "voucher_redemptions": 3216,
+ "balances": 11105,
+ "holds": 59,
+ "showtimes_by_source": {
+  "SIMULATED": 1485,
+  "PROJECTED": 17673
+ },
+ "stats": {
+  "bookings_EXPIRED": 2344,
+  "tickets_VALID": 56873,
+  "bookings_CONFIRMED": 46806,
+  "revenue": 11118527000,
+  "seats_sold": 96493,
+  "bookings_CANCELLED": 1074,
+  "tickets_CANCELLED": 1197,
+  "bookings_REFUNDED": 573,
+  "tickets_USED": 39620
+ },
+ "issues": {
+  "movies_without_release_or_runtime_skipped": 27,
+  "movies_unrated_skipped(schema requires a rating)": 2
+ },
+ "seeded_at": "2026-11-30T23:30:36+07:00"
+}

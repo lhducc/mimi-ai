@@ -1,0 +1,12 @@
+@layer base {
+:root { color-scheme: light; }
+html { background: var(--color-paper); }
+body { background: var(--color-paper); color: var(--color-body); font-family: var(--font-sans); font-size: 14px; min-height: 100dvh; overflow-x: hidden; }
+h1, h2, h3, .display { color: var(--color-fg); }
+.display { font-family: var(--font-display); font-weight: 700; line-height: 1.15; }
+.focus-ring:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--color-signal); outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+}

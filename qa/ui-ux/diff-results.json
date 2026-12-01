@@ -1,0 +1,1003 @@
+[
+  {
+    "file": "lotte_admin-audit_1440x900.png",
+    "beforeSize": "1440x1135",
+    "afterSize": "1440x1135",
+    "diffPixels": 11210,
+    "diffPct": 0.686
+  },
+  {
+    "file": "lotte_admin-audit_390x844.png",
+    "beforeSize": "390x1047",
+    "afterSize": "390x1047",
+    "diffPixels": 636,
+    "diffPct": 0.156
+  },
+  {
+    "file": "lotte_admin-bookings_1440x900.png",
+    "beforeSize": "1440x6711",
+    "afterSize": "1440x6711",
+    "diffPixels": 41296,
+    "diffPct": 0.427
+  },
+  {
+    "file": "lotte_admin-bookings_390x844.png",
+    "beforeSize": "390x9946",
+    "afterSize": "390x9946",
+    "diffPixels": 29716,
+    "diffPct": 0.766
+  },
+  {
+    "file": "lotte_admin-cinemas_1440x900.png",
+    "beforeSize": "1440x3987",
+    "afterSize": "1440x3987",
+    "diffPixels": 50159,
+    "diffPct": 0.874
+  },
+  {
+    "file": "lotte_admin-cinemas_390x844.png",
+    "beforeSize": "390x7702",
+    "afterSize": "390x7702",
+    "diffPixels": 40926,
+    "diffPct": 1.362
+  },
+  {
+    "file": "lotte_admin-concessions_1440x900.png",
+    "beforeSize": "1440x1378",
+    "afterSize": "1440x1378",
+    "diffPixels": 17122,
+    "diffPct": 0.863
+  },
+  {
+    "file": "lotte_admin-concessions_390x844.png",
+    "beforeSize": "390x1637",
+    "afterSize": "390x1637",
+    "diffPixels": 5629,
+    "diffPct": 0.882
+  },
+  {
+    "file": "lotte_admin-dashboard_1440x900.png",
+    "beforeSize": "1440x1496",
+    "afterSize": "1440x1496",
+    "diffPixels": 32859,
+    "diffPct": 1.525
+  },
+  {
+    "file": "lotte_admin-dashboard_390x844.png",
+    "beforeSize": "794x2322",
+    "afterSize": "793x2322",
+    "diffPixels": 32284,
+    "diffPct": 1.753
+  },
+  {
+    "file": "lotte_admin-halls_1440x900.png",
+    "beforeSize": "1440x8953",
+    "afterSize": "1440x8953",
+    "diffPixels": 50713,
+    "diffPct": 0.393
+  },
+  {
+    "file": "lotte_admin-halls_390x844.png",
+    "beforeSize": "390x9382",
+    "afterSize": "390x9382",
+    "diffPixels": 43529,
+    "diffPct": 1.19
+  },
+  {
+    "file": "lotte_admin-movies_1440x900.png",
+    "beforeSize": "1440x3718",
+    "afterSize": "1440x3718",
+    "diffPixels": 18497,
+    "diffPct": 0.345
+  },
+  {
+    "file": "lotte_admin-movies_390x844.png",
+    "beforeSize": "390x4017",
+    "afterSize": "390x4017",
+    "diffPixels": 6258,
+    "diffPct": 0.399
+  },
+  {
+    "file": "lotte_admin-payments_1440x900.png",
+    "beforeSize": "1440x7997",
+    "afterSize": "1440x7997",
+    "diffPixels": 11140,
+    "diffPct": 0.097
+  },
+  {
+    "file": "lotte_admin-payments_390x844.png",
+    "beforeSize": "390x12256",
+    "afterSize": "390x12256",
+    "diffPixels": 636,
+    "diffPct": 0.013
+  },
+  {
+    "file": "lotte_admin-promotions_1440x900.png",
+    "beforeSize": "1440x1135",
+    "afterSize": "1440x1135",
+    "diffPixels": 11294,
+    "diffPct": 0.691
+  },
+  {
+    "file": "lotte_admin-promotions_390x844.png",
+    "beforeSize": "390x967",
+    "afterSize": "390x967",
+    "diffPixels": 636,
+    "diffPct": 0.169
+  },
+  {
+    "file": "lotte_admin-reports_1440x900.png",
+    "beforeSize": "1440x1135",
+    "afterSize": "1440x1135",
+    "diffPixels": 11251,
+    "diffPct": 0.688
+  },
+  {
+    "file": "lotte_admin-reports_390x844.png",
+    "beforeSize": "390x1184",
+    "afterSize": "390x1184",
+    "diffPixels": 636,
+    "diffPct": 0.138
+  },
+  {
+    "file": "lotte_admin-tickets_1440x900.png",
+    "beforeSize": "1440x7997",
+    "afterSize": "1440x7997",
+    "diffPixels": 11432,
+    "diffPct": 0.099
+  },
+  {
+    "file": "lotte_admin-tickets_390x844.png",
+    "beforeSize": "390x16456",
+    "afterSize": "390x16456",
+    "diffPixels": 636,
+    "diffPct": 0.01
+  },
+  {
+    "file": "lotte_admin-users_1440x900.png",
+    "beforeSize": "1440x2225",
+    "afterSize": "1440x2225",
+    "diffPixels": 10800,
+    "diffPct": 0.337
+  },
+  {
+    "file": "lotte_admin-users_390x844.png",
+    "beforeSize": "390x2516",
+    "afterSize": "390x2516",
+    "diffPixels": 636,
+    "diffPct": 0.065
+  },
+  {
+    "file": "lotte_admin-vouchers_1440x900.png",
+    "beforeSize": "1440x1135",
+    "afterSize": "1440x1135",
+    "diffPixels": 11253,
+    "diffPct": 0.689
+  },
+  {
+    "file": "lotte_admin-vouchers_390x844.png",
+    "beforeSize": "390x1047",
+    "afterSize": "390x1047",
+    "diffPixels": 636,
+    "diffPct": 0.156
+  },
+  {
+    "file": "lotte_booking-start_1440x900.png",
+    "beforeSize": "1440x900",
+    "afterSize": "1440x900",
+    "diffPixels": 6247,
+    "diffPct": 0.482
+  },
+  {
+    "file": "lotte_booking-start_390x844.png",
+    "beforeSize": "390x1052",
+    "afterSize": "390x1052",
+    "diffPixels": 2002,
+    "diffPct": 0.488
+  },
+  {
+    "file": "lotte_cinema-detail_1440x900.png",
+    "beforeSize": "1440x2591",
+    "afterSize": "1440x2607",
+    "diffPixels": 537467,
+    "diffPct": 14.405
+  },
+  {
+    "file": "lotte_cinema-detail_390x844.png",
+    "beforeSize": "390x3609",
+    "afterSize": "390x3625",
+    "diffPixels": 216267,
+    "diffPct": 15.365
+  },
+  {
+    "file": "lotte_cinemas_1440x900.png",
+    "beforeSize": "1440x1263",
+    "afterSize": "1440x1263",
+    "diffPixels": 27397,
+    "diffPct": 1.506
+  },
+  {
+    "file": "lotte_cinemas_390x844.png",
+    "beforeSize": "390x9888",
+    "afterSize": "390x9888",
+    "diffPixels": 255740,
+    "diffPct": 6.632
+  },
+  {
+    "file": "lotte_concessions_1440x900.png",
+    "beforeSize": "1440x1356",
+    "afterSize": "1440x1356",
+    "diffPixels": 15266,
+    "diffPct": 0.782
+  },
+  {
+    "file": "lotte_concessions_390x844.png",
+    "beforeSize": "390x2805",
+    "afterSize": "390x2805",
+    "diffPixels": 11366,
+    "diffPct": 1.039
+  },
+  {
+    "file": "lotte_home_1440x900.png",
+    "beforeSize": "1440x3230",
+    "afterSize": "1440x3230",
+    "diffPixels": 71325,
+    "diffPct": 1.533
+  },
+  {
+    "file": "lotte_home_390x844.png",
+    "beforeSize": "390x5988",
+    "afterSize": "390x5988",
+    "diffPixels": 74109,
+    "diffPct": 3.173
+  },
+  {
+    "file": "lotte_login_1440x900.png",
+    "beforeSize": "1440x900",
+    "afterSize": "1440x900",
+    "diffPixels": 17217,
+    "diffPct": 1.328
+  },
+  {
+    "file": "lotte_login_390x844.png",
+    "beforeSize": "390x1088",
+    "afterSize": "390x1088",
+    "diffPixels": 11504,
+    "diffPct": 2.711
+  },
+  {
+    "file": "lotte_membership_1440x900.png",
+    "beforeSize": "1440x900",
+    "afterSize": "1440x900",
+    "diffPixels": 5916,
+    "diffPct": 0.456
+  },
+  {
+    "file": "lotte_membership_390x844.png",
+    "beforeSize": "390x1178",
+    "afterSize": "390x1178",
+    "diffPixels": 2061,
+    "diffPct": 0.449
+  },
+  {
+    "file": "lotte_movie-detail_1440x900.png",
+    "beforeSize": "1440x1136",
+    "afterSize": "1440x1136",
+    "diffPixels": 7048,
+    "diffPct": 0.431
+  },
+  {
+    "file": "lotte_movie-detail_390x844.png",
+    "beforeSize": "390x1672",
+    "afterSize": "390x1672",
+    "diffPixels": 3473,
+    "diffPct": 0.533
+  },
+  {
+    "file": "lotte_movies-now_1440x900.png",
+    "beforeSize": "1440x1630",
+    "afterSize": "1440x1630",
+    "diffPixels": 9041,
+    "diffPct": 0.385
+  },
+  {
+    "file": "lotte_movies-now_390x844.png",
+    "beforeSize": "390x2349",
+    "afterSize": "390x2349",
+    "diffPixels": 5380,
+    "diffPct": 0.587
+  },
+  {
+    "file": "lotte_movies-soon_1440x900.png",
+    "beforeSize": "1440x5502",
+    "afterSize": "1440x5502",
+    "diffPixels": 180873,
+    "diffPct": 2.283
+  },
+  {
+    "file": "lotte_movies-soon_390x844.png",
+    "beforeSize": "390x7742",
+    "afterSize": "390x7742",
+    "diffPixels": 92622,
+    "diffPct": 3.068
+  },
+  {
+    "file": "lotte_movies_1440x900.png",
+    "beforeSize": "1440x6470",
+    "afterSize": "1440x6470",
+    "diffPixels": 307309,
+    "diffPct": 3.298
+  },
+  {
+    "file": "lotte_movies_390x844.png",
+    "beforeSize": "390x9180",
+    "afterSize": "390x9180",
+    "diffPixels": 299643,
+    "diffPct": 8.369
+  },
+  {
+    "file": "lotte_my-tickets_1440x900.png",
+    "beforeSize": "1440x15963",
+    "afterSize": "1440x15971",
+    "diffPixels": 2248675,
+    "diffPct": 9.782
+  },
+  {
+    "file": "lotte_my-tickets_390x844.png",
+    "beforeSize": "390x29511",
+    "afterSize": "390x29519",
+    "diffPixels": 1556575,
+    "diffPct": 13.525
+  },
+  {
+    "file": "lotte_not-found_1440x900.png",
+    "beforeSize": "1440x900",
+    "afterSize": "1440x900",
+    "diffPixels": 9195,
+    "diffPct": 0.709
+  },
+  {
+    "file": "lotte_not-found_390x844.png",
+    "beforeSize": "390x979",
+    "afterSize": "390x979",
+    "diffPixels": 5569,
+    "diffPct": 1.459
+  },
+  {
+    "file": "lotte_profile_1440x900.png",
+    "beforeSize": "1440x908",
+    "afterSize": "1440x908",
+    "diffPixels": 6622,
+    "diffPct": 0.506
+  },
+  {
+    "file": "lotte_profile_390x844.png",
+    "beforeSize": "390x1103",
+    "afterSize": "390x1103",
+    "diffPixels": 2996,
+    "diffPct": 0.696
+  },
+  {
+    "file": "lotte_promotion-detail_1440x900.png",
+    "beforeSize": "1440x994",
+    "afterSize": "1440x994",
+    "diffPixels": 7451,
+    "diffPct": 0.521
+  },
+  {
+    "file": "lotte_promotion-detail_390x844.png",
+    "beforeSize": "390x1083",
+    "afterSize": "390x1083",
+    "diffPixels": 3680,
+    "diffPct": 0.871
+  },
+  {
+    "file": "lotte_promotions_1440x900.png",
+    "beforeSize": "1440x900",
+    "afterSize": "1440x900",
+    "diffPixels": 5641,
+    "diffPct": 0.435
+  },
+  {
+    "file": "lotte_promotions_390x844.png",
+    "beforeSize": "390x1671",
+    "afterSize": "390x1671",
+    "diffPixels": 1956,
+    "diffPct": 0.3
+  },
+  {
+    "file": "lotte_register_1440x900.png",
+    "beforeSize": "1440x1005",
+    "afterSize": "1440x1005",
+    "diffPixels": 16860,
+    "diffPct": 1.165
+  },
+  {
+    "file": "lotte_register_390x844.png",
+    "beforeSize": "390x1200",
+    "afterSize": "390x1200",
+    "diffPixels": 11146,
+    "diffPct": 2.382
+  },
+  {
+    "file": "lotte_staff-tickets_1440x900.png",
+    "beforeSize": "1440x49982",
+    "afterSize": "1440x49982",
+    "diffPixels": 188961,
+    "diffPct": 0.263
+  },
+  {
+    "file": "lotte_staff-tickets_390x844.png",
+    "beforeSize": "390x50883",
+    "afterSize": "390x50883",
+    "diffPixels": 184861,
+    "diffPct": 0.932
+  },
+  {
+    "file": "lumio_admin-bookings_1440x900.png",
+    "beforeSize": "1440x7654",
+    "afterSize": "1440x7654",
+    "diffPixels": 9827,
+    "diffPct": 0.089
+  },
+  {
+    "file": "lumio_admin-bookings_390x844.png",
+    "beforeSize": "390x10325",
+    "afterSize": "390x10325",
+    "diffPixels": 1560,
+    "diffPct": 0.039
+  },
+  {
+    "file": "lumio_admin-cinemas_1440x900.png",
+    "beforeSize": "1440x7873",
+    "afterSize": "1440x7873",
+    "diffPixels": 15914,
+    "diffPct": 0.14
+  },
+  {
+    "file": "lumio_admin-cinemas_390x844.png",
+    "beforeSize": "390x16487",
+    "afterSize": "390x16487",
+    "diffPixels": 7840,
+    "diffPct": 0.122
+  },
+  {
+    "file": "lumio_admin-concessions_1440x900.png",
+    "beforeSize": "1440x1363",
+    "afterSize": "1440x1363",
+    "diffPixels": 15228,
+    "diffPct": 0.776
+  },
+  {
+    "file": "lumio_admin-concessions_390x844.png",
+    "beforeSize": "390x1584",
+    "afterSize": "390x1584",
+    "diffPixels": 6304,
+    "diffPct": 1.02
+  },
+  {
+    "file": "lumio_admin-dashboard_1440x900.png",
+    "beforeSize": "1440x1836",
+    "afterSize": "1440x1836",
+    "diffPixels": 26977,
+    "diffPct": 1.02
+  },
+  {
+    "file": "lumio_admin-dashboard_390x844.png",
+    "beforeSize": "799x2791",
+    "afterSize": "799x2791",
+    "diffPixels": 29656,
+    "diffPct": 1.33
+  },
+  {
+    "file": "lumio_admin-halls_1440x900.png",
+    "beforeSize": "1440x19078",
+    "afterSize": "1440x19078",
+    "diffPixels": 13923,
+    "diffPct": 0.051
+  },
+  {
+    "file": "lumio_admin-halls_390x844.png",
+    "beforeSize": "390x19469",
+    "afterSize": "390x19469",
+    "diffPixels": 5856,
+    "diffPct": 0.077
+  },
+  {
+    "file": "lumio_admin-movies_1440x900.png",
+    "beforeSize": "1440x4288",
+    "afterSize": "1440x4288",
+    "diffPixels": 16463,
+    "diffPct": 0.267
+  },
+  {
+    "file": "lumio_admin-movies_390x844.png",
+    "beforeSize": "390x4529",
+    "afterSize": "390x4529",
+    "diffPixels": 5423,
+    "diffPct": 0.307
+  },
+  {
+    "file": "lumio_admin-vouchers_1440x900.png",
+    "beforeSize": "1440x900",
+    "afterSize": "1440x900",
+    "diffPixels": 14215,
+    "diffPct": 1.097
+  },
+  {
+    "file": "lumio_admin-vouchers_390x844.png",
+    "beforeSize": "390x1044",
+    "afterSize": "390x1044",
+    "diffPixels": 6005,
+    "diffPct": 1.475
+  },
+  {
+    "file": "lumio_cinema-detail_1440x900.png",
+    "beforeSize": "1440x3591",
+    "afterSize": "1440x3591",
+    "diffPixels": 25194,
+    "diffPct": 0.487
+  },
+  {
+    "file": "lumio_cinema-detail_390x844.png",
+    "beforeSize": "390x4167",
+    "afterSize": "390x4189",
+    "diffPixels": 247338,
+    "diffPct": 15.22
+  },
+  {
+    "file": "lumio_cinemas_1440x900.png",
+    "beforeSize": "1440x1242",
+    "afterSize": "1440x1242",
+    "diffPixels": 33672,
+    "diffPct": 1.883
+  },
+  {
+    "file": "lumio_cinemas_390x844.png",
+    "beforeSize": "390x18215",
+    "afterSize": "390x18215",
+    "diffPixels": 435449,
+    "diffPct": 6.13
+  },
+  {
+    "file": "lumio_concessions_1440x900.png",
+    "beforeSize": "1440x1368",
+    "afterSize": "1440x1368",
+    "diffPixels": 18957,
+    "diffPct": 0.962
+  },
+  {
+    "file": "lumio_concessions_390x844.png",
+    "beforeSize": "390x2844",
+    "afterSize": "390x2844",
+    "diffPixels": 10846,
+    "diffPct": 0.978
+  },
+  {
+    "file": "lumio_home_1440x900.png",
+    "beforeSize": "1440x2766",
+    "afterSize": "1440x2766",
+    "diffPixels": 103003,
+    "diffPct": 2.586
+  },
+  {
+    "file": "lumio_home_390x844.png",
+    "beforeSize": "390x4952",
+    "afterSize": "390x4974",
+    "diffPixels": 613282,
+    "diffPct": 31.755
+  },
+  {
+    "file": "lumio_login_1440x900.png",
+    "beforeSize": "1440x900",
+    "afterSize": "1440x900",
+    "diffPixels": 22318,
+    "diffPct": 1.722
+  },
+  {
+    "file": "lumio_login_390x844.png",
+    "beforeSize": "390x1032",
+    "afterSize": "390x1032",
+    "diffPixels": 12157,
+    "diffPct": 3.021
+  },
+  {
+    "file": "lumio_membership_1440x900.png",
+    "beforeSize": "1440x1430",
+    "afterSize": "1440x1430",
+    "diffPixels": 11364,
+    "diffPct": 0.552
+  },
+  {
+    "file": "lumio_membership_390x844.png",
+    "beforeSize": "390x1981",
+    "afterSize": "390x1981",
+    "diffPixels": 3193,
+    "diffPct": 0.413
+  },
+  {
+    "file": "lumio_movie-detail_1440x900.png",
+    "beforeSize": "1440x1158",
+    "afterSize": "1440x1158",
+    "diffPixels": 14536,
+    "diffPct": 0.872
+  },
+  {
+    "file": "lumio_movie-detail_390x844.png",
+    "beforeSize": "390x1533",
+    "afterSize": "390x1533",
+    "diffPixels": 6442,
+    "diffPct": 1.077
+  },
+  {
+    "file": "lumio_movies_1440x900.png",
+    "beforeSize": "1440x9146",
+    "afterSize": "1440x9146",
+    "diffPixels": 54919,
+    "diffPct": 0.417
+  },
+  {
+    "file": "lumio_movies_390x844.png",
+    "beforeSize": "390x13721",
+    "afterSize": "390x13729",
+    "diffPixels": 1151565,
+    "diffPct": 21.52
+  },
+  {
+    "file": "lumio_my-tickets_1440x900.png",
+    "beforeSize": "1440x16981",
+    "afterSize": "1440x16981",
+    "diffPixels": 33705,
+    "diffPct": 0.138
+  },
+  {
+    "file": "lumio_my-tickets_390x844.png",
+    "beforeSize": "390x29601",
+    "afterSize": "390x29601",
+    "diffPixels": 25460,
+    "diffPct": 0.221
+  },
+  {
+    "file": "lumio_not-found_1440x900.png",
+    "beforeSize": "1440x900",
+    "afterSize": "1440x900",
+    "diffPixels": 14439,
+    "diffPct": 1.114
+  },
+  {
+    "file": "lumio_not-found_390x844.png",
+    "beforeSize": "390x934",
+    "afterSize": "390x934",
+    "diffPixels": 6365,
+    "diffPct": 1.747
+  },
+  {
+    "file": "lumio_profile_1440x900.png",
+    "beforeSize": "1440x900",
+    "afterSize": "1440x900",
+    "diffPixels": 11578,
+    "diffPct": 0.893
+  },
+  {
+    "file": "lumio_profile_390x844.png",
+    "beforeSize": "390x1050",
+    "afterSize": "390x1050",
+    "diffPixels": 3392,
+    "diffPct": 0.828
+  },
+  {
+    "file": "lumio_promotions_1440x900.png",
+    "beforeSize": "1440x900",
+    "afterSize": "1440x900",
+    "diffPixels": 9946,
+    "diffPct": 0.767
+  },
+  {
+    "file": "lumio_promotions_390x844.png",
+    "beforeSize": "390x1496",
+    "afterSize": "390x1496",
+    "diffPixels": 1807,
+    "diffPct": 0.31
+  },
+  {
+    "file": "lumio_register_1440x900.png",
+    "beforeSize": "1440x990",
+    "afterSize": "1440x990",
+    "diffPixels": 22140,
+    "diffPct": 1.553
+  },
+  {
+    "file": "lumio_register_390x844.png",
+    "beforeSize": "390x1144",
+    "afterSize": "390x1144",
+    "diffPixels": 11978,
+    "diffPct": 2.685
+  },
+  {
+    "file": "lumio_showtimes_1440x900.png",
+    "beforeSize": "1440x2141",
+    "afterSize": "1440x2141",
+    "diffPixels": 14125,
+    "diffPct": 0.458
+  },
+  {
+    "file": "lumio_showtimes_390x844.png",
+    "beforeSize": "390x3213",
+    "afterSize": "390x3213",
+    "diffPixels": 5841,
+    "diffPct": 0.466
+  },
+  {
+    "file": "lumio_staff-tickets_390x844.png",
+    "beforeSize": "390x119736",
+    "afterSize": "390x119736",
+    "diffPixels": 168330,
+    "diffPct": 0.36
+  },
+  {
+    "file": "nema_admin-bookings_1440x900.png",
+    "beforeSize": "1440x6516",
+    "afterSize": "1440x6516",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_admin-bookings_390x844.png",
+    "beforeSize": "390x8201",
+    "afterSize": "390x8201",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_admin-cinemas_1440x900.png",
+    "beforeSize": "1440x1819",
+    "afterSize": "1440x1819",
+    "diffPixels": 724,
+    "diffPct": 0.028
+  },
+  {
+    "file": "nema_admin-cinemas_390x844.png",
+    "beforeSize": "390x3570",
+    "afterSize": "390x3570",
+    "diffPixels": 640,
+    "diffPct": 0.046
+  },
+  {
+    "file": "nema_admin-concessions_1440x900.png",
+    "beforeSize": "1440x1311",
+    "afterSize": "1440x1311",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_admin-concessions_390x844.png",
+    "beforeSize": "390x1531",
+    "afterSize": "390x1531",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_admin-dashboard_1440x900.png",
+    "beforeSize": "1440x1784",
+    "afterSize": "1440x1784",
+    "diffPixels": 23930,
+    "diffPct": 0.932
+  },
+  {
+    "file": "nema_admin-dashboard_390x844.png",
+    "beforeSize": "900x2738",
+    "afterSize": "818x2738",
+    "diffPixels": 35433,
+    "diffPct": 1.582
+  },
+  {
+    "file": "nema_admin-halls_1440x900.png",
+    "beforeSize": "1440x4206",
+    "afterSize": "1440x4206",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_admin-halls_390x844.png",
+    "beforeSize": "390x4596",
+    "afterSize": "390x4596",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_admin-movies_1440x900.png",
+    "beforeSize": "1440x5316",
+    "afterSize": "1440x5316",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_admin-movies_390x844.png",
+    "beforeSize": "390x5596",
+    "afterSize": "390x5596",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_admin-pricing_1440x900.png",
+    "beforeSize": "1440x1056",
+    "afterSize": "1440x1056",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_admin-pricing_390x844.png",
+    "beforeSize": "390x1362",
+    "afterSize": "390x1362",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_cinema-detail_1440x900.png",
+    "beforeSize": "1440x3988",
+    "afterSize": "1440x4004",
+    "diffPixels": 856590,
+    "diffPct": 14.916
+  },
+  {
+    "file": "nema_cinema-detail_390x844.png",
+    "beforeSize": "390x4654",
+    "afterSize": "390x4670",
+    "diffPixels": 378144,
+    "diffPct": 20.834
+  },
+  {
+    "file": "nema_cinemas_1440x900.png",
+    "beforeSize": "1440x1194",
+    "afterSize": "1440x1194",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_cinemas_390x844.png",
+    "beforeSize": "390x3133",
+    "afterSize": "390x3133",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_concessions_1440x900.png",
+    "beforeSize": "1440x1314",
+    "afterSize": "1440x1314",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_concessions_390x844.png",
+    "beforeSize": "390x2790",
+    "afterSize": "390x2790",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_home_1440x900.png",
+    "beforeSize": "1440x3988",
+    "afterSize": "1440x4004",
+    "diffPixels": 894046,
+    "diffPct": 15.568
+  },
+  {
+    "file": "nema_home_390x844.png",
+    "beforeSize": "390x4654",
+    "afterSize": "390x4670",
+    "diffPixels": 378144,
+    "diffPct": 20.834
+  },
+  {
+    "file": "nema_login_1440x900.png",
+    "beforeSize": "1440x900",
+    "afterSize": "1440x900",
+    "diffPixels": 40,
+    "diffPct": 0.003
+  },
+  {
+    "file": "nema_login_390x844.png",
+    "beforeSize": "390x978",
+    "afterSize": "390x978",
+    "diffPixels": 39,
+    "diffPct": 0.01
+  },
+  {
+    "file": "nema_movie-detail_1440x900.png",
+    "beforeSize": "1440x1074",
+    "afterSize": "1440x1074",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_movie-detail_390x844.png",
+    "beforeSize": "390x1753",
+    "afterSize": "390x1753",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_movies_1440x900.png",
+    "beforeSize": "1440x6437",
+    "afterSize": "1440x6437",
+    "diffPixels": 59297,
+    "diffPct": 0.64
+  },
+  {
+    "file": "nema_movies_390x844.png",
+    "beforeSize": "390x12343",
+    "afterSize": "390x12351",
+    "diffPixels": 1138552,
+    "diffPct": 23.652
+  },
+  {
+    "file": "nema_my-tickets_1440x900.png",
+    "beforeSize": "1440x7705",
+    "afterSize": "1440x7705",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_my-tickets_390x844.png",
+    "beforeSize": "390x12521",
+    "afterSize": "390x12521",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_not-found_1440x900.png",
+    "beforeSize": "1440x900",
+    "afterSize": "1440x900",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_not-found_390x844.png",
+    "beforeSize": "390x879",
+    "afterSize": "390x879",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_profile_1440x900.png",
+    "beforeSize": "1440x900",
+    "afterSize": "1440x900",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_profile_390x844.png",
+    "beforeSize": "390x996",
+    "afterSize": "390x996",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_register_1440x900.png",
+    "beforeSize": "1440x936",
+    "afterSize": "1440x936",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_register_390x844.png",
+    "beforeSize": "390x1090",
+    "afterSize": "390x1090",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_staff-tickets_1440x900.png",
+    "beforeSize": "1440x21215",
+    "afterSize": "1440x21215",
+    "diffPixels": 0,
+    "diffPct": 0
+  },
+  {
+    "file": "nema_staff-tickets_390x844.png",
+    "beforeSize": "390x21825",
+    "afterSize": "390x21825",
+    "diffPixels": 0,
+    "diffPct": 0
+  }
+]

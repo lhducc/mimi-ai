@@ -1,0 +1,19 @@
+# Local infrastructure for the LOTTE Research Sandbox (separate DB, user, volume and port from NEMA).
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: lotte-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-lotte}
+      POSTGRES_USER: ${DB_USERNAME:-lotte}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-lotte_local_only}
+    ports:
+      - "${DB_PORT:-5434}:5432"   # 5434: NEMA uses 5433, a local PostgreSQL uses 5432
+    volumes:
+      - lotte-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-lotte} -d ${DB_NAME:-lotte}"]
+      interval: 5s
+      retries: 10
+volumes:
+  lotte-pgdata:

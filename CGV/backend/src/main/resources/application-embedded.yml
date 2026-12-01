@@ -1,0 +1,11 @@
+# Runs real PostgreSQL binaries in-process (no Docker needed). Data persists in ./.cgv-pgdata
+app:
+  demo-payments:
+    enabled: ${CGV_DEMO_PAYMENTS:true}
+  embedded:
+    data-dir: ${EMBEDDED_PG_DIR:.cgv-pgdata}
+    port: ${EMBEDDED_PG_PORT:54329}
+# Tests and the in-process database use only the versioned fixtures (no public catalogue).
+spring:
+  flyway:
+    locations: classpath:db/migration
