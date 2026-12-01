@@ -1,0 +1,29 @@
+# Build
+backend/target/
+**/dist/
+**/node_modules/
+*.tsbuildinfo
+
+# Test
+**/test-results/
+**/playwright-report/
+
+# Môi trường và log (không commit)
+.env
+**/.env
+**/.env.local
+*.log
+
+# Ảnh người dùng upload
+**/uploads/*
+!backend/uploads/.gitignore
+
+# Thư mục tạm / cache trên ổ D (ổ C đầy)
+.tmp/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

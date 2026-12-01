@@ -1,0 +1,29 @@
+# Build
+target/
+dist/
+node_modules/
+*.tsbuildinfo
+
+# Nháp, log
+.tmp/
+*.log
+logs/
+
+# Môi trường
+.env
+.env.local
+
+# Ảnh người dùng tải lên
+backend/uploads/
+uploads/
+
+# IDE, hệ điều hành
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Playwright
+playwright-report/
+test-results/

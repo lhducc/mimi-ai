@@ -1,0 +1,109 @@
+# Image credits
+
+> Ngày 2026-12-01: đã xóa 11 ảnh không dùng — 8 ảnh của Thành Bưởi và Kumho Samco (chốt chỉ một nhà xe là Phương Trang) và 3 ảnh `seats/` (bảng Thông tin xe dùng dải ảnh của nhà xe). Các dòng tương ứng đã bỏ khỏi bảng dưới.
+
+All files are from Wikimedia Commons (freely licensed). Resized to max 1600 px, JPEG quality <=80, mostly <300 KB, using Pillow 12.2.0 (Python). **Exact** = shows the named place or city. **Approximate** = similar Vietnamese scene or a nearby place; do not caption it as the real place.
+
+Author attribution is on each source page. CC0 / public domain need none; CC BY and CC BY-SA require credit to the author listed there.
+
+| Path | Shows | Source | Licence | Match | Author |
+|---|---|---|---|---|---|
+| buses/bt-limousine-34.jpg | Vietnamese coach (limousine type) (file: Bus overtaking on highway to Hue, Vietnam - Flickr - David McKelvey.jpg) | https://commons.wikimedia.org/wiki/File:Bus_overtaking_on_highway_to_Hue,_Vietnam_-_Flickr_-_David_McKelvey.jpg | CC BY 2.0 | approximate | David McKelvey from Brisbane, Australia |
+| buses/bt-limousine-9.jpg | Minibus / van (file: 2006-2012 Ford Transit (VM) LX van (2015-12-23) 02.jpg) | https://commons.wikimedia.org/wiki/File:2006-2012_Ford_Transit_(VM)_LX_van_(2015-12-23)_02.jpg | CC BY-SA 4.0 | approximate | User:EurovisionNim |
+| buses/bt-seat-45.jpg | Vietnamese 45-seat intercity coach (file: HYUNDAI AERO EXPRESS HI CLASS COACH MUNE VIETNAM JAN 2012 (6864376894).jpg) | https://commons.wikimedia.org/wiki/File:HYUNDAI_AERO_EXPRESS_HI_CLASS_COACH_MUNE_VIETNAM_JAN_2012_(6864376894).jpg | CC BY-SA 2.0 | approximate | calflier001 |
+| buses/bt-sleeper-40.jpg | Vietnamese long-distance coach (sleeper type) (file: Phuong Trang bus 01.JPG) | https://commons.wikimedia.org/wiki/File:Phuong_Trang_bus_01.JPG | CC BY-SA 3.0 | approximate | Dragfyre |
+| hero-1.jpg | Ha Long Bay (file: Halong Bay in Vietnam.jpg) | https://commons.wikimedia.org/wiki/File:Halong_Bay_in_Vietnam.jpg | CC BY-SA 3.0 | approximate | Thomas Hirsch / User:Ravn |
+| hero-2.jpg | Rice terraces, Mu Cang Chai (file: Terraces in Che Cu Nha commune, Mu Cang Chai (Unsplash).jpg) | https://commons.wikimedia.org/wiki/File:Terraces_in_Che_Cu_Nha_commune,_Mu_Cang_Chai_(Unsplash).jpg | CC0 | approximate | khong can ghi (CC0) |
+| hero-3.jpg | Ho Chi Minh City skyline (file: Río Saigón, Ciudad Ho Chi Minh, Vietnam, 2013-08-14, DD 29.JPG) | https://commons.wikimedia.org/wiki/File:R%C3%ADo_Saig%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_29.JPG | CC BY-SA 3.0 | approximate | Diego Delso |
+| promos/DALAT20.jpg | Da Lat landscape (file: Đà Lạt năm 2013-Đường về-Tạm biệt thành phố ngàn thông.jpg) | https://commons.wikimedia.org/wiki/File:%C4%90%C3%A0_L%E1%BA%A1t_n%C4%83m_2013-%C4%90%C6%B0%E1%BB%9Dng_v%E1%BB%81-T%E1%BA%A1m_bi%E1%BB%87t_th%C3%A0nh_ph%E1%BB%91_ng%C3%A0n_th%C3%B4ng.jpg | CC BY-SA 4.0 | approximate | Phương Huy |
+| promos/FLASH50.jpg | Hanoi street scene (file: Hàng Dầu Street, Hanoi, 20240204 1340 5780.jpg) | https://commons.wikimedia.org/wiki/File:H%C3%A0ng_D%E1%BA%A7u_Street,_Hanoi,_20240204_1340_5780.jpg | CC BY 4.0 | approximate | Jakub Hałun |
+| promos/FUTA10.jpg | Vietnam coastal road landscape (file: Vietnam 08 - 39 - Cat Ba picturesque shallow harbour (3170483922).jpg) | https://commons.wikimedia.org/wiki/File:Vietnam_08_-_39_-_Cat_Ba_picturesque_shallow_harbour_(3170483922).jpg | CC BY 2.0 | approximate | McKay Savage from London, UK |
+| promos/GIAM50K.jpg | Vietnamese market scene (file: Vietnam, Phong Dien, Floating market, Boats.jpg) | https://commons.wikimedia.org/wiki/File:Vietnam,_Phong_Dien,_Floating_market,_Boats.jpg | CC BY 4.0 | approximate | Vyacheslav Argenberg |
+| promos/GOLDONLY.jpg | Golden Bridge, Ba Na Hills, Da Nang (file: Golden Bridge Da-Nang.jpg) | https://commons.wikimedia.org/wiki/File:Golden_Bridge_Da-Nang.jpg | CC BY 2.0 | approximate | xiquinhosilva from Cacau |
+| promos/HE2026.jpg | Vietnam beach in summer (file: Bai Chay beach, Ha Long, Vietnam, 20240129 0915 3958.jpg) | https://commons.wikimedia.org/wiki/File:Bai_Chay_beach,_Ha_Long,_Vietnam,_20240129_0915_3958.jpg | CC BY 4.0 | approximate | Jakub Hałun |
+| promos/NEWUSER.jpg | Hanoi Old Quarter street (file: Street seller of fingered citrons in Old Town of Hanoi, 20240204 1335 5772.jpg) | https://commons.wikimedia.org/wiki/File:Street_seller_of_fingered_citrons_in_Old_Town_of_Hanoi,_20240204_1335_5772.jpg | CC BY 4.0 | approximate | Jakub Hałun |
+| promos/NIGHTBUS.jpg | Ho Chi Minh City at night (file: Vista de Ciudad Ho Chi Minh desde Bitexco Financial Tower, Vietnam, 2013-08-14, DD 13.JPG) | https://commons.wikimedia.org/wiki/File:Vista_de_Ciudad_Ho_Chi_Minh_desde_Bitexco_Financial_Tower,_Vietnam,_2013-08-14,_DD_13.JPG | CC BY-SA 3.0 | approximate | Diego Delso |
+| promos/ROUNDTRIP.jpg | Mekong delta rice fields (file: Vietnam, Phong Dien, Mekong Delta, River.jpg) | https://commons.wikimedia.org/wiki/File:Vietnam,_Phong_Dien,_Mekong_Delta,_River.jpg | CC BY 4.0 | approximate | Vyacheslav Argenberg |
+| promos/SLEEPER15.jpg | Vietnam evening road / night scene (file: Han River Bridge in Vietnam Night View.jpg) | https://commons.wikimedia.org/wiki/File:Han_River_Bridge_in_Vietnam_Night_View.jpg | CC BY 2.0 | approximate | kizamaya |
+| promos/TETFUTA.jpg | Tet (Lunar New Year) flower street (file: Colorful Tet Decoration.jpg) | https://commons.wikimedia.org/wiki/File:Colorful_Tet_Decoration.jpg | CC BY 2.0 | approximate | alex.ch |
+| routes/rt-dalat-nhatrang.jpg | Nha Trang city/landscape (destination) (file: 04052023 Ponagar Hindu temples complex, Nha Trang Vietnam - 240.jpg) | https://commons.wikimedia.org/wiki/File:04052023_Ponagar_Hindu_temples_complex,_Nha_Trang_Vietnam_-_240.jpg | CC0 | exact | Ms Sarah Welch |
+| routes/rt-dn-hoian.jpg | Hoi An city/landscape (destination) (file: Hội An, Ancient Town, 2020-01 CN-10.jpg) | https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-10.jpg | CC BY-SA 4.0 | exact | Steffen Schmitz ( more photos ) |
+| routes/rt-dn-hue.jpg | Hue city/landscape (destination) - 1932 aerial sepia photo of the Imperial City (historic) (file: Hué, 1932 – La Ville Impériale – Vue aérienne.jpg) | https://commons.wikimedia.org/wiki/File:Hu%C3%A9,_1932_%E2%80%93_La_Ville_Imp%C3%A9riale_%E2%80%93_Vue_a%C3%A9rienne.jpg | Public domain | exact | Unknown author Unknown author |
+| routes/rt-hn-danang.jpg | Da Nang city/landscape (destination) - Da Nang seen from Son Tra (file: Da Nang view from top of Son Tra.jpg) | https://commons.wikimedia.org/wiki/File:Da_Nang_view_from_top_of_Son_Tra.jpg | CC BY 3.0 | exact | Fa2f |
+| routes/rt-hn-haiphong.jpg | Hai Phong city/landscape (destination) (file: Skyline sông Cấm Hải Phòng.jpg) | https://commons.wikimedia.org/wiki/File:Skyline_s%C3%B4ng_C%E1%BA%A5m_H%E1%BA%A3i_Ph%C3%B2ng.jpg | CC BY-SA 4.0 | exact | HP1992 |
+| routes/rt-hn-sapa.jpg | Sa Pa city/landscape (destination) (file: Road and paddy fields in Sa Pa, Vietnam, 20240126 1202 3586.jpg) | https://commons.wikimedia.org/wiki/File:Road_and_paddy_fields_in_Sa_Pa,_Vietnam,_20240126_1202_3586.jpg | CC BY 4.0 | exact | Jakub Hałun |
+| routes/rt-sg-bentre.jpg | Ben Tre city/landscape (destination) (file: Thạnh Phú, Bến Tre năm 2020.jpg) | https://commons.wikimedia.org/wiki/File:Th%E1%BA%A1nh_Ph%C3%BA,_B%E1%BA%BFn_Tre_n%C4%83m_2020.jpg | CC BY-SA 4.0 | exact | Trantuonglam |
+| routes/rt-sg-buonmathuot.jpg | Buon Ma Thuot city/landscape (destination) (file: Buôn Ma Thuột - buildings at Exile House former prison Apr 2024 06.jpg) | https://commons.wikimedia.org/wiki/File:Bu%C3%B4n_Ma_Thu%E1%BB%99t_-_buildings_at_Exile_House_former_prison_Apr_2024_06.jpg | CC BY-SA 4.0 | exact | Dominic Nelson |
+| routes/rt-sg-camau.jpg | Ca Mau city/landscape (destination) (file: Cà Mau city center.jpg) | https://commons.wikimedia.org/wiki/File:C%C3%A0_Mau_city_center.jpg | CC BY-SA 3.0 | exact | [Tycho] talk , http://shansov.net |
+| routes/rt-sg-cantho.jpg | Can Tho city/landscape (destination) (file: Can Tho, Vietnam, Floating Market, Sale.jpg) | https://commons.wikimedia.org/wiki/File:Can_Tho,_Vietnam,_Floating_Market,_Sale.jpg | CC BY 4.0 | exact | Vyacheslav Argenberg |
+| routes/rt-sg-dalat.jpg | Da Lat city/landscape (destination) (file: Da Lat Jpg (160914399).jpeg) | https://commons.wikimedia.org/wiki/File:Da_Lat_Jpg_(160914399).jpeg | CC0 | exact | khong can ghi (CC0) |
+| routes/rt-sg-danang.jpg | Da Nang city/landscape (destination) (file: 2024-12-01 Da Nang, Tho Quang Beach.jpg) | https://commons.wikimedia.org/wiki/File:2024-12-01_Da_Nang,_Tho_Quang_Beach.jpg | CC BY 4.0 | exact | Alexkom000 |
+| routes/rt-sg-nhatrang.jpg | Nha Trang city/landscape (destination) (file: Arriving in Nha Trang - Vietnam.jpg) | https://commons.wikimedia.org/wiki/File:Arriving_in_Nha_Trang_-_Vietnam.jpg | CC BY 2.0 | exact | bvi4092 |
+| routes/rt-sg-phanthiet.jpg | Phan Thiet city/landscape (destination) (file: Tháp nước và cầu Lê Hồng Phong - Phan Thiết (52420398993).jpg) | https://commons.wikimedia.org/wiki/File:Th%C3%A1p_n%C6%B0%E1%BB%9Bc_v%C3%A0_c%E1%BA%A7u_L%C3%AA_H%E1%BB%93ng_Phong_-_Phan_Thi%E1%BA%BFt_(52420398993).jpg | CC BY 2.0 | exact | Gurval LB |
+| routes/rt-sg-quynhon.jpg | Quy Nhon city/landscape (destination) (file: Ky Co beach, Quy Nhon city, Binh Dinh province, Vietnam.jpg) | https://commons.wikimedia.org/wiki/File:Ky_Co_beach,_Quy_Nhon_city,_Binh_Dinh_province,_Vietnam.jpg | CC BY-SA 4.0 | exact | Lê Hồ Bắc |
+| routes/rt-sg-rachgia.jpg | Rach Gia city/landscape (destination) (file: Rach Gia.JPG) | https://commons.wikimedia.org/wiki/File:Rach_Gia.JPG | CC BY-SA 4.0 | exact | Daniel Berthold |
+| routes/rt-sg-tayninh.jpg | Tay Ninh city/landscape (destination) (file: Cao Dai Holy See, Tay Ninh.jpg) | https://commons.wikimedia.org/wiki/File:Cao_Dai_Holy_See,_Tay_Ninh.jpg | Public domain | exact | Mussi Katz |
+| routes/rt-sg-vungtau.jpg | Vung Tau city/landscape (destination) (file: Beach at Vung Tau used by military personnel.jpg) | https://commons.wikimedia.org/wiki/File:Beach_at_Vung_Tau_used_by_military_personnel.jpg | Public domain | exact | SP4 Stanton R. Pratt |
+| stations/st-bmt-buon-ma-thuot.jpg | Buon Ma Thuot (file: Buôn Ma Thuột - buildings at Exile House former prison Apr 2024 02.jpg) | https://commons.wikimedia.org/wiki/File:Bu%C3%B4n_Ma_Thu%E1%BB%99t_-_buildings_at_Exile_House_former_prison_Apr_2024_02.jpg | CC BY-SA 4.0 | approximate | Dominic Nelson |
+| stations/st-bt-ben-tre.jpg | Ben Tre (file: Ben Tre River.jpg) | https://commons.wikimedia.org/wiki/File:Ben_Tre_River.jpg | CC BY-SA 4.0 | approximate | Magicknight94 |
+| stations/st-cm-ca-mau.jpg | Ca Mau (file: Temple of Ho Chi Minh, Ca Mau province 20190710.jpg) | https://commons.wikimedia.org/wiki/File:Temple_of_Ho_Chi_Minh,_Ca_Mau_province_20190710.jpg | CC BY-SA 4.0 | approximate | NKSRDJ |
+| stations/st-ct-can-tho.jpg | Can Tho bus station (file: Vung Tau Can Tho bus.JPG) | https://commons.wikimedia.org/wiki/File:Vung_Tau_Can_Tho_bus.JPG | CC BY-SA 3.0 | approximate | Dragfyre |
+| stations/st-ct-ninh-kieu.jpg | Ninh Kieu wharf, Can Tho (file: Ninh Kieu Quay.jpg) | https://commons.wikimedia.org/wiki/File:Ninh_Kieu_Quay.jpg | CC BY-SA 4.0 | approximate | Christophe95 |
+| stations/st-dl-da-lat.jpg | Da Lat bus station (file: Da Lat Bus Station 02.jpg) | https://commons.wikimedia.org/wiki/File:Da_Lat_Bus_Station_02.jpg | Public domain | exact | Diane Selwyn |
+| stations/st-dl-trung-tam.jpg | Da Lat centre, Xuan Huong lake (file: Da Lat - Xuan Huong Lake.jpg) | https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg | CC BY 4.0 | approximate | P. Hughes |
+| stations/st-dn-da-nang.jpg | Da Nang bus station (file: DA NANG BUS STATION VIETNAM OCT 2010 (6098992185).jpg) | https://commons.wikimedia.org/wiki/File:DA_NANG_BUS_STATION_VIETNAM_OCT_2010_(6098992185).jpg | CC BY-SA 2.0 | exact | calflier001 |
+| stations/st-dn-trung-tam.jpg | Da Nang centre, Han river (file: Standing by Han River Da Nang.jpg) | https://commons.wikimedia.org/wiki/File:Standing_by_Han_River_Da_Nang.jpg | CC BY 2.0 | approximate | Lam Nguyen |
+| stations/st-ha-hoi-an.jpg | Hoi An (file: Hội An, Ancient Town, 2020-01 CN-06.jpg) | https://commons.wikimedia.org/wiki/File:H%E1%BB%99i_An,_Ancient_Town,_2020-01_CN-06.jpg | CC BY-SA 4.0 | approximate | Steffen Schmitz ( more photos ) |
+| stations/st-hn-gia-lam.jpg | Gia Lam bus station, Hanoi (file: A Daewoo BC095 parking at Gia Lam St.jpg) | https://commons.wikimedia.org/wiki/File:A_Daewoo_BC095_parking_at_Gia_Lam_St.jpg | CC BY 4.0 | approximate | TheNetheriteGuy |
+| stations/st-hn-giap-bat.jpg | Giap Bat bus station, Hanoi (file: Khu đô thị Bắc Linh Đàm, Hoàng Mai, Hà Nội 04.jpg) | https://commons.wikimedia.org/wiki/File:Khu_%C4%91%C3%B4_th%E1%BB%8B_B%E1%BA%AFc_Linh_%C4%90%C3%A0m,_Ho%C3%A0ng_Mai,_H%C3%A0_N%E1%BB%99i_04.jpg | CC BY-SA 4.0 | approximate | Ltn12345 |
+| stations/st-hn-my-dinh.jpg | My Dinh bus station, Hanoi (file: Ben trong ben xe khach My Dinh.jpg) | https://commons.wikimedia.org/wiki/File:Ben_trong_ben_xe_khach_My_Dinh.jpg | CC BY-SA 3.0 | exact | Hoangvantoanajc |
+| stations/st-hn-nuoc-ngam.jpg | Nuoc Ngam bus station, Hanoi (file: Cầu vượt gần Bến xe Nước Ngầm, Hoàng Mai, Hà Nội.jpeg) | https://commons.wikimedia.org/wiki/File:C%E1%BA%A7u_v%C6%B0%E1%BB%A3t_g%E1%BA%A7n_B%E1%BA%BFn_xe_N%C6%B0%E1%BB%9Bc_Ng%E1%BA%A7m,_Ho%C3%A0ng_Mai,_H%C3%A0_N%E1%BB%99i.jpeg | CC BY-SA 3.0 | exact | Linhcandng ( thảo luận ) |
+| stations/st-hp-niem-nghia.jpg | Hai Phong bus station (file: Mopeds in Haiphong, Vietnam (Unsplash).jpg) | https://commons.wikimedia.org/wiki/File:Mopeds_in_Haiphong,_Vietnam_(Unsplash).jpg | CC0 | approximate | khong can ghi (CC0) |
+| stations/st-hp-trung-tam.jpg | Hai Phong city centre (file: Sông Cấm Hải Phòng Về Đêm năm 2025.jpg) | https://commons.wikimedia.org/wiki/File:S%C3%B4ng_C%E1%BA%A5m_H%E1%BA%A3i_Ph%C3%B2ng_V%E1%BB%81_%C4%90%C3%AAm_n%C4%83m_2025.jpg | CC BY-SA 4.0 | approximate | HP1992 |
+| stations/st-hue-phia-nam.jpg | Hue bus station (file: HUE BUS STATION VIETNAM OCT 2010 (5131082834).jpg) | https://commons.wikimedia.org/wiki/File:HUE_BUS_STATION_VIETNAM_OCT_2010_(5131082834).jpg | CC BY-SA 2.0 | exact | calflier001 |
+| stations/st-hue-trung-tam.jpg | Hue centre, Perfume river (file: Hue Vietnam Perfume-River-01.jpg) | https://commons.wikimedia.org/wiki/File:Hue_Vietnam_Perfume-River-01.jpg | CC BY-SA 3.0 | approximate | CEphoto, Uwe Aranas |
+| stations/st-nt-nha-trang.jpg | Nha Trang bus station (file: Nha Trang skyline.jpg) | https://commons.wikimedia.org/wiki/File:Nha_Trang_skyline.jpg | CC BY 2.0 | approximate | kenner116 |
+| stations/st-nt-trung-tam.jpg | Nha Trang city centre (file: View of Nha Trang city.jpg) | https://commons.wikimedia.org/wiki/File:View_of_Nha_Trang_city.jpg | CC BY-SA 4.0 | approximate | Baoothersks |
+| stations/st-pt-phan-thiet.jpg | Phan Thiet (file: Sunrise in Phan Thiet, Vietnam.jpg) | https://commons.wikimedia.org/wiki/File:Sunrise_in_Phan_Thiet,_Vietnam.jpg | CC BY-SA 4.0 | approximate | MinhVN123 |
+| stations/st-pt-trung-tam.jpg | Phan Thiet centre / Mui Ne (file: Phan Thiet Harbour - panoramio.jpg) | https://commons.wikimedia.org/wiki/File:Phan_Thiet_Harbour_-_panoramio.jpg | CC BY 3.0 | approximate | zabaluev |
+| stations/st-qn-quy-nhon.jpg | Quy Nhon bus station (file: Quy Nhon Fish Market.JPG) | https://commons.wikimedia.org/wiki/File:Quy_Nhon_Fish_Market.JPG | CC BY-SA 3.0 | approximate | Dragfyre |
+| stations/st-qn-trung-tam.jpg | Quy Nhon centre/beach (file: Biển Quy nhơn.jpg) | https://commons.wikimedia.org/wiki/File:Bi%E1%BB%83n_Quy_nh%C6%A1n.jpg | CC0 | approximate | Liv Doan |
+| stations/st-rg-rach-gia.jpg | Rach Gia (file: Rach Gia 2018 Kenno.jpg) | https://commons.wikimedia.org/wiki/File:Rach_Gia_2018_Kenno.jpg | Public domain | approximate | KennoKenno |
+| stations/st-sg-an-suong.jpg | An Suong bus station, HCMC (file: Bến xe An Sương 2026-07-11 101243.jpg) | https://commons.wikimedia.org/wiki/File:B%E1%BA%BFn_xe_An_S%C6%B0%C6%A1ng_2026-07-11_101243.jpg | CC BY 4.0 | exact | Tkin VN014 |
+| stations/st-sg-de-tham.jpg | De Tham street, District 1, HCMC (file: De Tham Street, Saigon (8214525949).jpg) | https://commons.wikimedia.org/wiki/File:De_Tham_Street,_Saigon_(8214525949).jpg | CC BY-SA 2.0 | approximate | Alessandro Loss |
+| stations/st-sg-mien-dong.jpg | Mien Dong bus station, Ho Chi Minh City (file: Nhà ga bến xe miền Đông.JPG) | https://commons.wikimedia.org/wiki/File:Nh%C3%A0_ga_b%E1%BA%BFn_xe_mi%E1%BB%81n_%C4%90%C3%B4ng.JPG | CC BY-SA 3.0 | exact | ASM~viwiki |
+| stations/st-sg-mien-tay.jpg | Mien Tay bus station, HCMC (file: Ben Thanh, Ciudad Ho Chi Minh, Vietnam, 2013-08-14, DD 01.JPG) | https://commons.wikimedia.org/wiki/File:Ben_Thanh,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_01.JPG | CC BY-SA 3.0 | approximate | Diego Delso |
+| stations/st-sg-tan-son-nhat.jpg | Tan Son Nhat airport, HCMC (file: Tan Son Nhat International Airport at night (12088245464).jpg) | https://commons.wikimedia.org/wiki/File:Tan_Son_Nhat_International_Airport_at_night_(12088245464).jpg | CC BY 2.0 | approximate | Bem photography: |
+| stations/st-sg-thu-duc.jpg | Thu Duc, HCMC (file: Thao Dien Station (MRT 1), Quốc Hương, Thảo Điền, Hồ Chí Minh - 54690900645.jpg) | https://commons.wikimedia.org/wiki/File:Thao_Dien_Station_(MRT_1),_Qu%E1%BB%91c_H%C6%B0%C6%A1ng,_Th%E1%BA%A3o_%C4%90i%E1%BB%81n,_H%E1%BB%93_Ch%C3%AD_Minh_-_54690900645.jpg | CC BY-SA 4.0 | approximate | ekkun |
+| stations/st-sg-trung-chuyen-q1.jpg | HCMC city centre (transfer point) (file: Saigon Notre-Dame Cathedral.jpg) | https://commons.wikimedia.org/wiki/File:Saigon_Notre-Dame_Cathedral.jpg | CC BY 2.0 | approximate | Allan Henderson |
+| stations/st-sp-sa-pa.jpg | Sa Pa town (file: Road and paddy fields in Sa Pa, Vietnam, 20240126 1203 3590.jpg) | https://commons.wikimedia.org/wiki/File:Road_and_paddy_fields_in_Sa_Pa,_Vietnam,_20240126_1203_3590.jpg | CC BY 4.0 | approximate | Jakub Hałun |
+| stations/st-tn-tay-ninh.jpg | Tay Ninh (file: Trang Bang, Tay Ninh.jpg) | https://commons.wikimedia.org/wiki/File:Trang_Bang,_Tay_Ninh.jpg | CC BY-SA 4.0 | approximate | Trantuonglam |
+| stations/st-vt-bai-sau.jpg | Bai Sau (Back Beach), Vung Tau (file: Khach san o bai sau vung tau - panoramio.jpg) | https://commons.wikimedia.org/wiki/File:Khach_san_o_bai_sau_vung_tau_-_panoramio.jpg | CC BY 3.0 | approximate | trungydang |
+| stations/st-vt-vung-tau.jpg | Vung Tau bus station (file: Vung Tau, Viet Nam.jpg) | https://commons.wikimedia.org/wiki/File:Vung_Tau,_Viet_Nam.jpg | CC BY-SA 4.0 | approximate | Tuong Lam Photos |
+
+## Route ids used (18)
+
+`rt-dalat-nhatrang`, `rt-dn-hoian`, `rt-dn-hue`, `rt-hn-danang`, `rt-hn-haiphong`, `rt-hn-sapa`, `rt-sg-bentre`, `rt-sg-buonmathuot`, `rt-sg-camau`, `rt-sg-cantho`, `rt-sg-dalat`, `rt-sg-danang`, `rt-sg-nhatrang`, `rt-sg-phanthiet`, `rt-sg-quynhon`, `rt-sg-rachgia`, `rt-sg-tayninh`, `rt-sg-vungtau`
+
+The contract names 17 routes explicitly; the 18th (`rt-hn-danang`) is a guess. Rename the file if the seed uses another id.
+
+## Station ids used (36)
+
+`st-bmt-buon-ma-thuot`, `st-bt-ben-tre`, `st-cm-ca-mau`, `st-ct-can-tho`, `st-ct-ninh-kieu`, `st-dl-da-lat`, `st-dl-trung-tam`, `st-dn-da-nang`, `st-dn-trung-tam`, `st-ha-hoi-an`, `st-hn-gia-lam`, `st-hn-giap-bat`, `st-hn-my-dinh`, `st-hn-nuoc-ngam`, `st-hp-niem-nghia`, `st-hp-trung-tam`, `st-hue-phia-nam`, `st-hue-trung-tam`, `st-nt-nha-trang`, `st-nt-trung-tam`, `st-pt-phan-thiet`, `st-pt-trung-tam`, `st-qn-quy-nhon`, `st-qn-trung-tam`, `st-rg-rach-gia`, `st-sg-an-suong`, `st-sg-de-tham`, `st-sg-mien-dong`, `st-sg-mien-tay`, `st-sg-tan-son-nhat`, `st-sg-thu-duc`, `st-sg-trung-chuyen-q1`, `st-sp-sa-pa`, `st-tn-tay-ninh`, `st-vt-bai-sau`, `st-vt-vung-tau`
+
+Station photos marked approximate show the city, a nearby landmark or a street, not the station itself.
+
+## Operator and banner images (added for the MoMo-style screens)
+
+**The three logos (`operators/op-*-logo.png`) are self-drawn placeholders made with Pillow (rounded square, rough brand colour, white initials). They are NOT the real company logos**, which are trademarks and were not downloaded. They are original work, no attribution needed.
+
+All photos below are from Wikimedia Commons, resized to max 1600 px, JPEG quality <=80. **Exact** = shows that company's vehicle or station. **Approximate** = a similar coach or interior; do not caption it as the company's own vehicle.
+
+| Path | Shows | Source | Licence | Match | Author |
+|---|---|---|---|---|---|
+| operators/op-futa-logo.png | Self-drawn placeholder, white "FUTA" on orange | self-drawn (Pillow) | own work, not the real logo | placeholder | self-drawn |
+| operators/op-futa-1.jpg | Phuong Trang coach exterior (file: Phuong Trang bus 01.JPG) | https://commons.wikimedia.org/wiki/File:Phuong_Trang_bus_01.JPG | CC BY-SA 3.0 | exact | Dragfyre |
+| operators/op-futa-2.jpg | Sleeper-bus interior, Thaco Mobihome (file: Thaco Mobihome sleeper bus interior.jpg) | https://commons.wikimedia.org/wiki/File:Thaco_Mobihome_sleeper_bus_interior.jpg | CC BY-SA 4.0 | approximate | Ilya Plekhanov |
+| operators/op-futa-3.jpg | Sleeper bus cabin in Vietnam (file: Sleeper bus in Vietnam.JPG) | https://commons.wikimedia.org/wiki/File:Sleeper_bus_in_Vietnam.JPG | CC0 | approximate | Ecow (CC0, no credit needed) |
+| operators/op-futa-4.jpg | Coach cocoon seat with interior lighting, Japan (file: Willer Express Kanto Selega HD Cocoon Seat.jpg) | https://commons.wikimedia.org/wiki/File:Willer_Express_Kanto_Selega_HD_Cocoon_Seat.jpg | CC BY-SA 4.0 | approximate | Comyu |
+| banners/promo-tet.jpg | Star-shaped Tet lanterns, cropped to 3:1 (file: Star-shaped lanterns.jpg) | https://commons.wikimedia.org/wiki/File:Star-shaped_lanterns.jpg | CC BY-SA 3.0 | approximate (decorative) | Violetbonmua |

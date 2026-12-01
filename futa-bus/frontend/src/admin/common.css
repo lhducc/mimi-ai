@@ -1,0 +1,29 @@
+/* Dùng chung cho admin, quầy vé, tài xế. */
+.modal-bg { position: fixed; inset: 0; background: rgba(0, 20, 45, .5); display: grid; place-items: center; z-index: 1000; padding: 1rem; }
+.modal { background: #fff; border-radius: var(--radius); padding: 1.1rem; width: min(520px, 100%); max-height: 92vh; overflow: auto; box-shadow: var(--shadow-lg); }
+.modal.wide { width: min(900px, 100%); }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .7rem; margin: .6rem 0; }
+.form-grid .full { grid-column: 1 / -1; }
+.field.check { flex-direction: row; align-items: center; gap: .5rem; }
+.field.check input { width: auto; }
+.actions { display: flex; gap: .5rem; justify-content: flex-end; flex-wrap: wrap; margin-top: .8rem; }
+.table-wrap { overflow-x: auto; }
+.toolbar { display: flex; gap: .6rem; flex-wrap: wrap; align-items: flex-end; margin-bottom: .8rem; }
+.toolbar .field { min-width: 150px; }
+.pager { margin-top: .7rem; }
+.kv { display: grid; grid-template-columns: 150px 1fr; gap: .25rem .8rem; font-size: .92rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.mono { font-family: Consolas, monospace; }
+
+/* Sơ đồ chỗ */
+.seatmap { display: flex; flex-direction: column; gap: .7rem; }
+.seat-grid { display: grid; gap: 6px; width: max-content; max-width: 100%; overflow-x: auto; padding: .4rem; background: var(--navy-soft); border-radius: var(--radius); }
+.seat { width: 64px; height: 44px; border-radius: 9px; border: 2px solid var(--line); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; padding: 0; }
+.seat.available { background: #fff; border-color: #9bb4d1; color: var(--navy); }
+.seat.available.picked, .seat.picked { background: var(--orange); border-color: var(--orange-dark); color: #fff; }
+.seat.sold { background: #c9ced6; color: #6b7684; border-color: #c9ced6; cursor: not-allowed; }
+.seat.held { background: #ffe9a8; border-color: #e6c15a; color: #7a5b00; cursor: not-allowed; }
+.seat.blocked { background: #3a3f47; color: #fff; border-color: #3a3f47; cursor: not-allowed; }
+.legend { display: flex; flex-wrap: wrap; gap: .9rem; align-items: center; }
+.legend .seat { display: inline-block; width: 22px; height: 16px; vertical-align: middle; border-width: 1px; border-radius: 4px; }
