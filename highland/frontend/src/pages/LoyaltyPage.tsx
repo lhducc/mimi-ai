@@ -1,4 +1,6 @@
-﻿import { useEffect, useState } from 'react';
+import PageSkeleton from '../components/PageSkeleton';
+import EmptyState from '../components/EmptyState';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, errorMessage } from '../api/client';
 import type { Loyalty } from '../api/types';
@@ -21,7 +23,7 @@ export default function LoyaltyPage() {
   }, []);
 
   if (error) return <div className="alert error">{error}</div>;
-  if (!data) return <p>Đang tải…</p>;
+  if (!data) return <PageSkeleton />;
 
   const curMin = TIER_MIN_POINTS[data.tier] ?? 0;
   const nextMin = data.next_tier ? TIER_MIN_POINTS[data.next_tier] : null;
@@ -29,7 +31,7 @@ export default function LoyaltyPage() {
 
   return (
     <div className="page-narrow">
-      <h1>Hạng thành viên</h1>
+      <h1 className="page-title">Hạng thành viên</h1>
       <section className={`panel loyalty-card tier-${data.tier.toLowerCase()}`}>
         <div className="loyalty-top">
           <div>
@@ -63,7 +65,7 @@ export default function LoyaltyPage() {
       <section className="panel">
         <h2>Lịch sử điểm</h2>
         {data.history.length === 0 ? (
-          <p className="empty">Chưa có giao dịch điểm. <Link to="/">Đặt món ngay</Link></p>
+          <EmptyState icon="star" title="Chưa có giao dịch điểm" hint="Mỗi đơn hoàn tất sẽ được cộng điểm." action={<Link className="btn primary" to="/">Đặt món ngay</Link>} />
         ) : (
           <ul className="points-history">
             {data.history.map((h) => (

@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import type { Loyalty } from '../api/types';
@@ -18,7 +18,7 @@ export default function ProfilePage() {
   if (!user) return null;
   return (
     <div className="page-narrow">
-      <h1>Tài khoản</h1>
+      <h1 className="page-title">Tài khoản</h1>
       <section className="panel profile-head">
         <div className="avatar avatar-lg">
           <Img srcs={[user.avatar_url]} alt={user.name} fallbackLabel={user.name} />

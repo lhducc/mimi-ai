@@ -1,4 +1,5 @@
-﻿import { useCallback, useEffect, useState } from 'react';
+import EmptyState from '../components/EmptyState';
+import { useCallback, useEffect, useState } from 'react';
 import { api, errorMessage } from '../api/client';
 import type { Address, AddressInput } from '../api/types';
 import { useAuth } from '../auth/AuthContext';
@@ -43,7 +44,7 @@ export default function AddressesPage() {
 
   return (
     <div className="page-narrow">
-      <h1>Sổ địa chỉ</h1>
+      <h1 className="page-title">Sổ địa chỉ</h1>
       {error && <div className="alert error">{error}</div>}
       {editing ? (
         <AddressForm
@@ -56,7 +57,7 @@ export default function AddressesPage() {
         <>
           <button className="btn primary" onClick={() => setEditing('new')}>+ Thêm địa chỉ</button>
           {list.length === 0 ? (
-            <p className="empty">Bạn chưa lưu địa chỉ nào.</p>
+            <EmptyState icon="pin" title="Bạn chưa lưu địa chỉ nào" hint="Lưu địa chỉ để đặt giao hàng nhanh hơn." />
           ) : (
             <ul className="address-list">
               {list.map((a) => (

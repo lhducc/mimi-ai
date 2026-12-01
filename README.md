@@ -5,8 +5,22 @@ Mỗi service nằm trong một thư mục độc lập, tự quản lý depende
 ```text
 repo/
 ├── mimi-ai/       # MiMi: frontend, backend voice/nghiệp vụ local và catalog sandbox
+├── highland/      # Sandbox đặt đồ uống Highlands (Beverage Ordering, P0)
+├── futa-bus/      # Sandbox đặt vé xe Phương Trang (Bus Booking, P1)
 └── vercel.json    # Cầu nối deployment frontend hiện tại từ gốc repo
 ```
+
+## Sandbox đối tác
+
+Mỗi sandbox cấp dữ liệu và API cho MiMi, không chứa AI.
+
+| Thư mục | Nghiệp vụ | Cổng | Tài liệu cho MiMi |
+|---|---|---|---|
+| `highland/` | Đặt đồ uống Highlands | API 8080, web 5173 | `highland/docs/mimi-integration.md` |
+| `futa-bus/` | Đặt vé xe Phương Trang | API 8081, web 5174 | `futa-bus/docs/MIMI-API.md` |
+
+Hai sandbox dùng cổng khác nhau nên chạy song song được. Cách chạy `futa-bus` ở
+[futa-bus/RUN.md](futa-bus/RUN.md).
 
 ## Chạy MiMi
 

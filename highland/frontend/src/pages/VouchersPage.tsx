@@ -1,9 +1,10 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api, errorMessage } from '../api/client';
 import type { Promotion, Voucher } from '../api/types';
 import { useAuth } from '../auth/AuthContext';
 import { useCart } from '../cart/CartContext';
+import EmptyState from '../components/EmptyState';
 import PromoCard from '../components/PromoCard';
 import { PROMO_STATUS_LABEL } from '../format';
 
@@ -57,7 +58,7 @@ export default function VouchersPage() {
 
   return (
     <div className="page-narrow">
-      <h1>Ưu đãi</h1>
+      <h1 className="page-title">Ưu đãi</h1>
       <div className="tabs" role="tablist">
         <Link role="tab" aria-selected={tab === 'promos'} className={tab === 'promos' ? 'active' : ''} to="/khuyen-mai">
           Khuyến mãi
@@ -77,7 +78,7 @@ export default function VouchersPage() {
             ))}
           </div>
           {sorted.length === 0 ? (
-            <p className="empty">Chưa có khuyến mãi nào.</p>
+            <EmptyState icon="ticket" title="Chưa có khuyến mãi nào" hint="Các mã giảm giá mới sẽ xuất hiện ở đây." />
           ) : (
             <div className="voucher-grid">
               {sorted.map((p) => (
@@ -90,12 +91,9 @@ export default function VouchersPage() {
 
       {tab === 'wallet' &&
         (!user ? (
-          <div className="panel">
-            <p>Đăng nhập để xem ví voucher của bạn.</p>
-            <Link className="btn primary" to="/dang-nhap?next=/vi-voucher">Đăng nhập</Link>
-          </div>
+          <EmptyState icon="ticket" title="Đăng nhập để xem ví voucher" hint="Voucher bạn đã nhận sẽ được lưu tại đây." action={<Link className="btn primary" to="/dang-nhap?next=/vi-voucher">Đăng nhập</Link>} />
         ) : wallet.length === 0 ? (
-          <p className="empty">Ví voucher đang trống. Xem <Link to="/khuyen-mai">khuyến mãi</Link> để lấy mã.</p>
+          <EmptyState icon="ticket" title="Ví voucher đang trống" hint="Xem trang khuyến mãi để lấy mã giảm giá." action={<Link className="btn primary" to="/khuyen-mai">Xem khuyến mãi</Link>} />
         ) : (
           <div className="voucher-grid">
             {wallet.map((v) => (

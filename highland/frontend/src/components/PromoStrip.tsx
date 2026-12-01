@@ -1,8 +1,8 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import type { Promotion } from '../api/types';
-import { conditionText } from './PromoCard';
+import { conditionDetail } from './PromoCard';
 
 /** Dải thẻ ưu đãi "NHẬP MÃ: ..." kèm điều kiện, giống phần đầu trang đặt hàng. */
 export default function PromoStrip() {
@@ -35,7 +35,7 @@ export default function PromoStrip() {
             <div className="promo-main">
               <div className="promo-code">NHẬP MÃ: {p.code}</div>
               <div className="promo-title">{p.title}</div>
-              <div className="promo-cond">{conditionText(p)}</div>
+              {conditionDetail(p) && <div className="promo-cond">{conditionDetail(p)}</div>}
             </div>
             <button className="promo-copy" onClick={() => copy(p.code)}>
               {copied === p.code ? 'Đã sao chép' : 'Sao chép mã'}

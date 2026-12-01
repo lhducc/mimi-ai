@@ -1,4 +1,5 @@
-﻿import type { ReactNode } from 'react';
+import PageSkeleton from './PageSkeleton';
+import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 
@@ -6,7 +7,7 @@ import { useAuth } from '../auth/AuthContext';
 export default function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
   const { pathname } = useLocation();
-  if (loading) return <p>Đang tải…</p>;
+  if (loading) return <PageSkeleton />;
   if (!user)
     return (
       <section className="panel auth-card">

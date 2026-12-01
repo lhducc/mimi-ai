@@ -1,4 +1,5 @@
-﻿import { useEffect, useState, type FormEvent } from 'react';
+import EmptyState from '../components/EmptyState';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { api, errorMessage } from '../api/client';
 import type { Order } from '../api/types';
@@ -44,7 +45,7 @@ export default function OrdersPage() {
       {error && <div className="alert error">{error}</div>}
       {message && <div className="alert error">{message}</div>}
       {orders.length === 0 ? (
-        <p className="empty">Chưa có đơn hàng nào.</p>
+        <EmptyState icon="receipt" title="Chưa có đơn hàng nào" hint="Đơn bạn đặt sẽ hiện ở đây để theo dõi và đặt lại." action={<Link className="btn primary" to="/">Đặt món ngay</Link>} />
       ) : (
         <div className="table-wrap">
           <table className="table">

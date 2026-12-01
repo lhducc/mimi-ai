@@ -101,7 +101,7 @@ public class AdminCatalogService {
 
     public void deleteCategory(String id) {
         requireCategory(id);
-        if (products.countByCategory_Id(id) > 0 || count("SELECT COUNT(*) FROM promotion WHERE category_id = ?", id) > 0) {
+        if (products.countByCategory_Id(id) > 0 || count("SELECT COUNT(*) FROM promotion WHERE category_id = ? OR excluded_category_id = ?", id, id) > 0) {
             throw inUse("Danh muc dang co mon hoac khuyen mai tham chieu");
         }
         categories.deleteById(id);
@@ -720,7 +720,7 @@ public class AdminCatalogService {
                 .orElseThrow(() -> ApiException.notFound("PROMO_NOT_FOUND", "Khong tim thay ma '" + code + "'."));
     }
 
-    private int count(String sql, Object arg) {
+    private int count(String sql, Object... arg) {
         Integer n = jdbc.queryForObject(sql, Integer.class, arg);
         return n == null ? 0 : n;
     }

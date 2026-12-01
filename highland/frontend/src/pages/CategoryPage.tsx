@@ -1,9 +1,12 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api/client';
 import type { Category, ProductSummary } from '../api/types';
 import CategoryArt from '../components/CategoryArt';
+import CategoryBar from '../components/CategoryBar';
+import EmptyState from '../components/EmptyState';
 import ProductGrid from '../components/ProductGrid';
+import ProductGridSkeleton from '../components/ProductGridSkeleton';
 import { groupByLine } from '../menu/productLines';
 
 /** Trang danh mục: banner, các dòng sản phẩm, rồi "Dòng sản phẩm khác". */
@@ -12,14 +15,17 @@ export default function CategoryPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<ProductSummary[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [catsLoading, setCatsLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.categories().then(setCategories).catch((e) => setError(e.message));
+    api.categories().then(setCategories).catch((e) => setError(e.message)).finally(() => setCatsLoading(false));
   }, []);
 
   useEffect(() => {
     setProducts([]);
-    api.products({ categoryId }).then(setProducts).catch((e) => setError(e.message));
+    setLoading(true);
+    api.products({ categoryId }).then(setProducts).catch((e) => setError(e.message)).finally(() => setLoading(false));
     window.scrollTo(0, 0);
   }, [categoryId]);
 
@@ -29,14 +35,13 @@ export default function CategoryPage() {
 
   if (categories.length && !category) {
     return (
-      <p className="empty">
-        Không có danh mục này. <Link to="/">Về thực đơn</Link>
-      </p>
+      <EmptyState icon="search" title="Không có danh mục này" action={<Link className="btn primary" to="/">Về thực đơn</Link>} />
     );
   }
 
   return (
     <>
+      <CategoryBar categories={categories} activeId={categoryId} loading={catsLoading} />
       <nav className="breadcrumb">
         <Link to="/">Thực đơn</Link> / <span>{category?.name}</span>
       </nav>
@@ -46,6 +51,11 @@ export default function CategoryPage() {
       </section>
 
       {error && <div className="alert error">{error}</div>}
+
+      {loading && <ProductGridSkeleton />}
+      {!loading && !error && products.length === 0 && (
+        <EmptyState icon="cup" title="Danh mục này chưa có món" hint="Hãy xem các danh mục khác bên dưới." />
+      )}
 
       {lines.map((line) => (
         <section key={line.title} className="product-line">

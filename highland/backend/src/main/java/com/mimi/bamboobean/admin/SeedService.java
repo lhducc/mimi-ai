@@ -56,127 +56,237 @@ public class SeedService {
         seedStores();
 
         OptionGroup ice = group("ice", "Lượng đá", OptionGroup.SelectionType.SINGLE, true, 1, 1, 1,
-                opt("ice-none", "Không đá", 0), opt("ice-less", "Ít đá", 0),
-                def("ice-normal", "Đá bình thường"), opt("ice-more", "Nhiều đá", 0));
+                opt("ice-none", "Không đá", 0), opt("ice-less", "Ít đá", 0), def("ice-normal", "Đá bình thường"));
+        OptionGroup heat = group("heat", "Độ nóng", OptionGroup.SelectionType.SINGLE, true, 1, 1, 1,
+                def("heat-warm", "Nóng vừa"), opt("heat-hot", "Nóng", 0));
         OptionGroup sugar = group("sugar", "Lượng đường", OptionGroup.SelectionType.SINGLE, true, 1, 1, 2,
-                opt("sugar-0", "Không đường", 0), opt("sugar-30", "30% đường", 0), opt("sugar-50", "50% đường", 0),
+                opt("sugar-0", "Không đường (0%)", 0), opt("sugar-30", "30% đường", 0), opt("sugar-50", "50% đường", 0),
                 opt("sugar-70", "70% đường", 0), def("sugar-100", "100% đường (bình thường)"));
-        OptionGroup toppingCoffee = group("topping-coffee", "Topping cà phê", OptionGroup.SelectionType.MULTI, false,
-                0, 2, 3,
-                opt("topping-espresso-shot", "Thêm shot espresso", 10000),
-                opt("topping-kem-sua", "Kem sữa", 10000),
-                opt("topping-thach-ca-phe", "Thạch cà phê", 10000));
-        OptionGroup toppingTea = group("topping-tea", "Topping trà", OptionGroup.SelectionType.MULTI, false, 0, 3, 3,
-                opt("topping-thach-dao", "Thạch đào", 10000),
-                opt("topping-thach-vai", "Thạch vải", 10000),
+        OptionGroup topping = group("topping", "Topping", OptionGroup.SelectionType.MULTI, false, 0, 3, 3,
                 opt("topping-tran-chau-trang", "Trân châu trắng", 10000),
-                opt("topping-cu-nang", "Củ năng", 10000));
+                opt("topping-thach-dua", "Thạch dừa", 10000),
+                opt("topping-thach-trai-cay", "Thạch trái cây", 10000),
+                opt("topping-kem-pho-mai", "Kem phô mai", 15000),
+                opt("topping-shot-ca-phe", "Shot cà phê thêm", 15000),
+                opt("topping-kem-tuoi", "Kem tươi", 12000));
 
-        List<OptionGroup> icedCoffee = List.of(ice, sugar, toppingCoffee);
-        List<OptionGroup> hotCoffee = List.of(sugar, toppingCoffee);
-        List<OptionGroup> tea = List.of(ice, sugar, toppingTea);
-        List<OptionGroup> iceSugar = List.of(ice, sugar);
-        List<OptionGroup> sugarOnly = List.of(sugar);
+        List<OptionGroup> iced = List.of(ice, sugar, topping);
+        List<OptionGroup> hot = List.of(heat, sugar, topping);
+        List<OptionGroup> blended = List.of(sugar, topping);
+        List<OptionGroup> juice = List.of(ice, sugar);
+        List<OptionGroup> none = List.of();
 
-        Category caPhe = category("ca-phe", "Cà Phê", 1,
-                "Cà phê phin truyền thống, cà phê kem và cà phê espresso.");
-        Category tra = category("tra", "Trà", 2, "Trà Việt phong cách hiện đại, kết hợp trái cây và thạch.");
-        Category daXay = category("da-xay", "Đá Xay", 3, "Thức uống đá xay mát lạnh.");
-        Category khac = category("khac", "Bánh & Khác", 4, "Bánh ngọt, bánh mì dùng kèm đồ uống.");
-        Category matcha = category("matcha", "Matcha & Cacao", 5, "Matcha, cacao nóng và lạnh.");
-        Category nuocEp = category("nuoc-ep", "Nước Ép & Sinh Tố", 6, "Nước ép và sinh tố trái cây tươi.");
+        Category caPhe = category("ca-phe", "Cà Phê", 1, "Phin truyền thống và cà phê máy");
+        Category caPheKem = category("ca-phe-kem", "Cà Phê Kem", 2, "Cà phê phủ lớp kem sữa mịn");
+        Category traTraiCay = category("tra-trai-cay", "Trà Trái Cây", 3, "Trà ủ lạnh cùng trái cây và thạch");
+        Category traSua = category("tra-sua", "Trà Sữa", 4, "Trà sữa và trân châu");
+        Category daXay = category("da-xay", "Đá Xay", 5, "Đá xay mát lạnh, phủ kem tươi");
+        Category matchaChoco = category("matcha-choco", "Matcha & Chocolate", 6, "Matcha Nhật và cacao nguyên chất");
+        Category nuocEp = category("nuoc-ep", "Nước Ép & Soda", 7, "Nước ép tươi và soda trái cây");
+        Category banh = category("banh", "Bánh Ngọt", 8, "Bánh ngọt dùng kèm đồ uống");
+        Category doAn = category("do-an", "Bánh Mì & Đồ Ăn", 9, "Bánh mì, món mặn ăn nhanh");
+        Category dongGoi = category("dong-goi", "Cà Phê Đóng Gói & Quà Tặng", 10,
+                "Cà phê rang xay, bình giữ nhiệt, hộp quà");
 
-        product(caPhe, "ca-phe-sua-da", "Cà Phê Sữa Đá", "Cà phê phin đậm đà pha cùng sữa đặc, uống với đá.",
-                new long[] { 29000, 39000, 45000 }, true, icedCoffee, "best-seller,ca-phe-phin");
-        product(caPhe, "ca-phe-den-da", "Cà Phê Đen Đá", "Cà phê phin nguyên chất, đậm vị, uống với đá.",
-                new long[] { 29000, 35000, 39000 }, true, icedCoffee, "ca-phe-phin");
-        product(caPhe, "bac-xiu-da", "Bạc Xỉu Đá", "Nhiều sữa, ít cà phê, vị ngọt béo nhẹ nhàng.",
-                new long[] { 29000, 39000, 45000 }, true, icedCoffee, "ca-phe-phin");
-        product(caPhe, "ca-phe-sua-nong", "Cà Phê Sữa Nóng", "Cà phê phin sữa đặc, dùng nóng.",
-                new long[] { 29000, 39000 }, true, hotCoffee, "ca-phe-phin,nong");
-        product(caPhe, "ca-phe-den-nong", "Cà Phê Đen Nóng", "Cà phê phin đen, dùng nóng.",
-                new long[] { 29000, 35000 }, true, hotCoffee, "ca-phe-phin,nong");
-        product(caPhe, "ca-phe-kem-hanh-nhan", "Cà Phê Kem Hạnh Nhân", "Cà phê phin êm vị kết hợp sữa hạnh nhân.",
-                new long[] { 45000, 49000, 55000 }, true, icedCoffee, "ca-phe-kem");
-        product(caPhe, "ca-phe-kem-sua", "Cà Phê Kem Sữa", "Cà phê phin êm vị phủ lớp kem sữa béo mịn.",
-                new long[] { 45000, 49000, 55000 }, true, icedCoffee, "ca-phe-kem,best-seller");
-        product(caPhe, "ca-phe-kem-socola", "Cà Phê Kem Sô-cô-la", "Cà phê phin êm vị hòa quyện sô-cô-la.",
-                new long[] { 45000, 49000, 55000 }, true, icedCoffee, "ca-phe-kem");
-        product(caPhe, "americano-da", "Americano Đá", "Espresso pha loãng với nước, uống với đá.",
-                new long[] { 45000, 55000, 59000 }, true, icedCoffee, "espresso");
-        product(caPhe, "latte-da", "Latte Đá", "Espresso và sữa tươi, uống với đá.",
-                new long[] { 55000, 65000, 69000 }, true, icedCoffee, "espresso");
-        product(caPhe, "cappuccino-nong", "Cappuccino Nóng", "Espresso, sữa nóng và lớp bọt sữa dày.",
-                new long[] { 55000, 65000, 69000 }, true, hotCoffee, "espresso,nong");
-        product(caPhe, "caramel-macchiato-da", "Caramel Macchiato Đá", "Sữa tươi, espresso và sốt caramel.",
-                new long[] { 65000, 69000, 75000 }, true, icedCoffee, "espresso");
-        product(caPhe, "ca-phe-muoi-da", "Cà Phê Muối Đá", "Cà phê phin phủ lớp kem muối béo mặn nhẹ.",
-                new long[] { 39000, 49000, 55000 }, true, icedCoffee, "ca-phe-phin,best-seller");
-        product(caPhe, "espresso-nong", "Espresso Nóng", "Espresso nguyên chất, đậm và thơm.",
-                new long[] { 45000, 55000 }, true, hotCoffee, "espresso,nong");
-        product(caPhe, "mocha-da", "Mocha Đá", "Espresso, sô-cô-la và sữa tươi, uống với đá.",
-                new long[] { 55000, 65000, 69000 }, true, icedCoffee, "espresso");
+        // ---- Cà Phê (9) ----
+        product(caPhe, "ca-phe-sua-da", "Cà Phê Sữa Đá",
+                "Cà phê phin rang đậm nhỏ giọt chậm, hòa với sữa đặc cho vị đắng dịu, hậu ngọt béo. Dùng với đá viên.",
+                new long[] { 29000, 39000, 45000 }, true, iced, "best-seller,ca-phe-phin");
+        product(caPhe, "ca-phe-den-da", "Cà Phê Đen Đá",
+                "Cà phê phin nguyên chất không đường sữa, vị đắng rõ, hương rang đậm và hậu chua nhẹ. Dành cho người thích cà phê mạnh.",
+                new long[] { 29000, 35000, 39000 }, true, iced, "ca-phe-phin");
+        product(caPhe, "bac-xiu-da", "Bạc Xỉu Đá",
+                "Sữa tươi và sữa đặc là chính, thêm một chút cà phê phin để lấy hương. Vị ngọt béo, êm, ít đắng.",
+                new long[] { 29000, 39000, 45000 }, true, iced, "ca-phe-phin");
+        product(caPhe, "ca-phe-sua-nong", "Cà Phê Sữa Nóng",
+                "Cà phê phin pha cùng sữa đặc, dùng nóng. Hương rang thơm rõ, vị đậm vừa và ngọt béo.",
+                new long[] { 29000, 39000 }, true, hot, "ca-phe-phin,nong");
+        product(caPhe, "ca-phe-muoi-da", "Cà Phê Muối Đá",
+                "Cà phê phin phủ lớp kem sữa có một chút muối biển. Vị mặn nhẹ cân lại vị đắng, béo mịn và dễ uống.",
+                new long[] { 39000, 49000, 55000 }, true, iced, "ca-phe-phin,best-seller");
+        product(caPhe, "americano-da", "Americano Đá",
+                "Hai shot espresso pha với nước lạnh và đá. Vị đắng thanh, sạch, hương hạt rang rõ và không có sữa.",
+                new long[] { 45000, 55000, 59000 }, true, iced, "espresso");
+        product(caPhe, "latte-da", "Latte Đá",
+                "Espresso đậm hòa cùng sữa tươi lạnh, uống với đá. Vị cà phê dịu, nhiều sữa, béo nhẹ.",
+                new long[] { 55000, 65000, 69000 }, true, iced, "espresso");
+        product(caPhe, "cappuccino-nong", "Cappuccino Nóng",
+                "Espresso, sữa nóng và lớp bọt sữa dày mịn. Hương cà phê rõ hơn latte, vị béo và ấm.",
+                new long[] { 55000, 65000 }, true, hot, "espresso,nong");
+        product(caPhe, "caramel-macchiato-da", "Caramel Macchiato Đá",
+                "Sữa tươi lạnh, một shot espresso rót lên trên và sốt caramel rưới mặt. Vị ngọt bơ, đắng nhẹ ở cuối.",
+                new long[] { 65000, 69000, 75000 }, true, iced, "espresso");
 
-        product(tra, "tra-sen-hat-sen", "Trà Sen Hạt Sen", "Trà Oolong, hạt sen và lớp kem sữa.",
-                new long[] { 45000, 55000, 65000 }, true, tea, "best-seller");
-        product(tra, "tra-dao-thach", "Trà Đào Thạch", "Trà đen, đào miếng và thạch đào.",
-                new long[] { 45000, 55000, 65000 }, true, tea, "best-seller,trai-cay");
-        product(tra, "tra-xanh-dao", "Trà Xanh Đào", "Trà xanh thanh mát với đào.",
-                new long[] { 45000, 55000, 65000 }, true, tea, "trai-cay");
-        product(tra, "tra-vai-thach", "Trà Vải Thạch", "Trà đen, vải và thạch vải.",
-                new long[] { 45000, 55000, 65000 }, true, tea, "trai-cay");
-        product(tra, "tra-xanh-dau-do", "Trà Xanh Đậu Đỏ", "Trà xanh sữa với đậu đỏ.",
-                new long[] { 45000, 55000, 65000 }, false, tea, "");
-        product(tra, "tra-chanh-day", "Trà Chanh Dây", "Trà xanh, chanh dây tươi và hạt chia.",
-                new long[] { 45000, 55000, 65000 }, true, tea, "chanh-day");
-        product(tra, "tra-xoai-nhiet-doi", "Trà Xoài Nhiệt Đới", "Trà ô long, xoài chín và thạch trái cây.",
-                new long[] { 49000, 59000, 69000 }, true, tea, "xoai");
+        // ---- Cà Phê Kem (5) ----
+        product(caPheKem, "ca-phe-kem-sua", "Cà Phê Kem Sữa",
+                "Cà phê phin êm vị, phủ lớp kem sữa béo mịn. Uống từng ngụm sẽ thấy vị đắng chuyển dần sang béo ngọt.",
+                new long[] { 45000, 49000, 55000 }, true, iced, "ca-phe-kem,best-seller");
+        product(caPheKem, "ca-phe-kem-hanh-nhan", "Cà Phê Kem Hạnh Nhân",
+                "Cà phê phin phủ kem sữa và hạnh nhân lát rang. Hương hạt bùi thơm, vị béo ngọt dịu.",
+                new long[] { 45000, 49000, 55000 }, true, iced, "ca-phe-kem");
+        product(caPheKem, "ca-phe-kem-socola", "Cà Phê Kem Sô-cô-la",
+                "Cà phê phin hòa sô-cô-la đen, phủ kem sữa bên trên. Vị đắng của cà phê và cacao đi cùng lớp kem béo.",
+                new long[] { 45000, 49000, 55000 }, true, iced, "ca-phe-kem");
+        product(caPheKem, "ca-phe-kem-dua", "Cà Phê Kem Dừa",
+                "Cà phê phin kết hợp nước cốt dừa, phủ kem dừa béo. Thơm mùi dừa, vị ngọt mát, hậu đắng nhẹ.",
+                new long[] { 45000, 49000, 55000 }, true, iced, "ca-phe-kem");
+        product(caPheKem, "ca-phe-kem-caramel", "Cà Phê Kem Caramel",
+                "Cà phê phin, sốt caramel và lớp kem sữa mịn. Vị ngọt cháy của caramel làm dịu vị đắng của cà phê.",
+                new long[] { 49000, 55000, 59000 }, true, iced, "ca-phe-kem");
 
-        product(daXay, "da-xay-tra-xanh", "Đá Xay Trà Xanh", "Trà xanh đá xay, thạch và kem.",
-                new long[] { 55000, 65000, 69000 }, true, List.of(sugar, toppingTea), "best-seller");
-        product(daXay, "da-xay-ca-phe-caramel", "Đá Xay Cà Phê Caramel", "Cà phê phin đá xay với sốt caramel.",
-                new long[] { 55000, 65000, 69000 }, true, List.of(sugar, toppingCoffee), "ca-phe");
-        product(daXay, "da-xay-ca-phe", "Đá Xay Cà Phê", "Cà phê phin đá xay vị truyền thống.",
-                new long[] { 55000, 65000, 69000 }, true, List.of(sugar, toppingCoffee), "ca-phe");
-        product(daXay, "da-xay-cookies-cream", "Đá Xay Cookies & Cream", "Bánh quy sô-cô-la đá xay cùng kem.",
-                new long[] { 55000, 65000, 69000 }, true, List.of(sugar), "");
-        product(daXay, "da-xay-socola", "Đá Xay Sô-cô-la", "Sô-cô-la đá xay đậm vị.",
-                new long[] { 55000, 65000, 69000 }, true, List.of(sugar), "");
+        // ---- Trà Trái Cây (8) ----
+        product(traTraiCay, "tra-dao-thach", "Trà Đào Thạch",
+                "Trà đen ủ lạnh, đào ngâm cắt miếng và thạch đào dai giòn. Vị chua ngọt, thơm mùi đào, uống mát.",
+                new long[] { 45000, 55000, 65000 }, true, iced, "best-seller,trai-cay");
+        product(traTraiCay, "tra-dao-cam-sa", "Trà Đào Cam Sả",
+                "Trà đen, đào miếng, cam tươi và sả đập. Vị chua thanh của cam, hương sả ấm và thơm.",
+                new long[] { 49000, 59000, 65000 }, true, iced, "trai-cay,best-seller");
+        product(traTraiCay, "tra-xanh-dao", "Trà Xanh Đào",
+                "Trà xanh ủ lạnh thêm đào miếng. Vị chát nhẹ của trà, hậu ngọt thơm mùi đào.",
+                new long[] { 45000, 55000, 65000 }, true, iced, "trai-cay");
+        product(traTraiCay, "tra-vai-thach", "Trà Vải Thạch",
+                "Trà đen ủ lạnh, quả vải ngâm và thạch vải. Vị ngọt thanh, hương vải thơm, thạch giòn mát.",
+                new long[] { 45000, 55000, 65000 }, true, iced, "trai-cay");
+        product(traTraiCay, "tra-chanh-day", "Trà Chanh Dây",
+                "Trà xanh, nước cốt chanh dây tươi và hạt chia. Vị chua rõ, thơm mùi chanh dây, hậu ngọt.",
+                new long[] { 45000, 55000, 65000 }, true, iced, "chanh-day");
+        product(traTraiCay, "tra-xoai-nhiet-doi", "Trà Xoài Nhiệt Đới",
+                "Trà ô long ủ lạnh, xoài chín xay nhuyễn và thạch trái cây. Vị ngọt thơm, béo nhẹ của xoài.",
+                new long[] { 49000, 59000, 69000 }, true, iced, "xoai");
+        product(traTraiCay, "tra-sen-hat-sen", "Trà Ô Long Hạt Sen",
+                "Trà ô long ủ lạnh, hạt sen hầm mềm và lớp kem sữa. Hương trà thanh, hạt sen bùi, vị béo vừa.",
+                new long[] { 45000, 55000, 65000 }, true, iced, "best-seller");
+        product(traTraiCay, "tra-oi-hong", "Trà Ổi Hồng",
+                "Trà xanh với nước ép ổi hồng và một chút muối. Vị ngọt thơm của ổi, chua nhẹ, hậu trà chát dịu.",
+                new long[] { 49000, 59000, 65000 }, true, iced, "trai-cay");
 
-        product(matcha, "matcha-latte-da", "Matcha Latte Đá", "Bột matcha Nhật pha sữa tươi, uống với đá.",
-                new long[] { 55000, 65000, 69000 }, true, iceSugar, "matcha,best-seller");
-        product(matcha, "matcha-latte-nong", "Matcha Latte Nóng", "Matcha pha sữa tươi nóng.",
-                new long[] { 55000, 65000 }, true, sugarOnly, "matcha,nong");
-        product(matcha, "da-xay-matcha", "Đá Xay Matcha", "Matcha đá xay phủ kem tươi.",
-                new long[] { 59000, 69000, 75000 }, true, sugarOnly, "matcha");
-        product(matcha, "cacao-da", "Cacao Đá", "Cacao đậm vị pha sữa, uống với đá.",
-                new long[] { 49000, 59000, 65000 }, true, iceSugar, "cacao");
-        product(matcha, "cacao-nong", "Cacao Nóng", "Cacao nóng béo ngậy.",
-                new long[] { 49000, 59000 }, true, sugarOnly, "cacao,nong");
+        // ---- Trà Sữa (5) ----
+        product(traSua, "tra-sua-tran-chau-duong-den", "Trà Sữa Trân Châu Đường Đen",
+                "Trà đen pha sữa tươi, trân châu nấu mật đường đen còn ấm. Vị ngọt đậm kiểu caramel, trân châu dẻo dai.",
+                new long[] { 45000, 55000, 65000 }, true, iced, "tra-sua,best-seller");
+        product(traSua, "tra-sua-o-long", "Trà Sữa Ô Long",
+                "Trà ô long rang đậm đà pha sữa tươi. Hương trà thơm khói nhẹ, vị béo vừa phải, hậu chát dịu.",
+                new long[] { 45000, 55000, 65000 }, true, iced, "tra-sua");
+        product(traSua, "tra-sua-hoa-nhai", "Trà Sữa Hoa Nhài",
+                "Trà xanh ướp hoa nhài pha sữa tươi. Hương hoa nhài thoang thoảng, vị béo nhẹ và thanh.",
+                new long[] { 45000, 55000, 65000 }, true, iced, "tra-sua");
+        product(traSua, "tra-sua-khoai-mon", "Trà Sữa Khoai Môn",
+                "Trà sữa trộn khoai môn nghiền, vị bùi ngọt kiểu khoai và béo mịn. Màu tím nhạt, rất dễ uống.",
+                new long[] { 49000, 59000, 65000 }, true, iced, "tra-sua");
+        product(traSua, "tra-xanh-dau-do", "Trà Xanh Sữa Đậu Đỏ",
+                "Trà xanh pha sữa tươi cùng đậu đỏ ninh mềm. Vị trà chát nhẹ, đậu bùi ngọt, béo vừa.",
+                new long[] { 45000, 55000, 65000 }, false, iced, "tra-sua");
 
-        product(nuocEp, "nuoc-ep-cam", "Nước Ép Cam", "Cam tươi vắt nguyên chất.",
-                new long[] { 39000, 49000 }, true, iceSugar, "trai-cay");
-        product(nuocEp, "nuoc-ep-dua-hau", "Nước Ép Dưa Hấu", "Dưa hấu tươi ép mát lạnh.",
-                new long[] { 35000, 45000 }, true, iceSugar, "trai-cay");
-        product(nuocEp, "sinh-to-bo", "Sinh Tố Bơ", "Bơ sáp xay cùng sữa, béo mịn.",
-                new long[] { 49000, 59000 }, true, sugarOnly, "trai-cay");
-        product(nuocEp, "sinh-to-xoai", "Sinh Tố Xoài", "Xoài chín xay cùng sữa chua.",
-                new long[] { 45000, 55000 }, true, sugarOnly, "trai-cay");
+        // ---- Đá Xay (6) ----
+        product(daXay, "da-xay-tra-xanh", "Đá Xay Trà Xanh",
+                "Trà xanh xay cùng đá và sữa, phủ kem tươi. Vị trà đậm, ngọt béo, mát lạnh.",
+                new long[] { 55000, 65000, 69000 }, true, blended, "best-seller");
+        product(daXay, "da-xay-ca-phe", "Đá Xay Cà Phê",
+                "Cà phê phin xay đá mịn cùng sữa, phủ kem tươi. Vị đắng dịu, lạnh buốt, uống như kem tan.",
+                new long[] { 55000, 65000, 69000 }, true, blended, "ca-phe");
+        product(daXay, "da-xay-ca-phe-caramel", "Đá Xay Cà Phê Caramel",
+                "Cà phê phin xay đá cùng sốt caramel, rưới caramel lên lớp kem tươi. Vị ngọt cháy và đắng nhẹ.",
+                new long[] { 59000, 69000, 75000 }, true, blended, "ca-phe");
+        product(daXay, "da-xay-cookies-cream", "Đá Xay Bánh Quy Kem",
+                "Bánh quy sô-cô-la nghiền xay cùng sữa và đá, phủ kem tươi. Vị ngọt béo, có vụn bánh giòn trong ly.",
+                new long[] { 55000, 65000, 69000 }, true, blended, "");
+        product(daXay, "da-xay-socola", "Đá Xay Sô-cô-la",
+                "Sô-cô-la đậm xay cùng sữa và đá, phủ kem tươi. Vị cacao đắng nhẹ, ngọt béo.",
+                new long[] { 55000, 65000, 69000 }, true, blended, "");
+        product(daXay, "da-xay-dau-sua-chua", "Đá Xay Dâu Sữa Chua",
+                "Dâu tây xay cùng sữa chua và đá. Vị chua ngọt, thơm mùi dâu, mát và nhẹ bụng.",
+                new long[] { 59000, 69000, 75000 }, true, blended, "trai-cay");
 
-        product(khac, "banh-mi-thit-nuong", "Bánh Mì Thịt Nướng", "Bánh mì giòn với thịt nướng.",
-                new long[] { 25000 }, true, List.of(), "an-nhe");
-        product(khac, "banh-chuoi", "Bánh Chuối", "Bánh chuối nướng mềm thơm.",
-                new long[] { 29000 }, true, List.of(), "banh-ngot");
-        product(khac, "tiramisu", "Bánh Tiramisu", "Tiramisu vị cà phê.",
-                new long[] { 35000 }, true, List.of(), "banh-ngot");
-        product(khac, "mousse-dao", "Bánh Mousse Đào", "Mousse đào mát lạnh.",
-                new long[] { 35000 }, true, List.of(), "banh-ngot");
-        product(khac, "banh-pho-mai-chanh-day", "Bánh Phô Mai Chanh Dây", "Bánh phô mai vị chanh dây.",
-                new long[] { 35000 }, true, List.of(), "banh-ngot");
-        product(khac, "banh-croissant", "Bánh Croissant Bơ", "Bánh sừng bò bơ giòn xốp.",
-                new long[] { 32000 }, true, List.of(), "an-nhe,banh-ngot");
-        product(khac, "banh-mi-ga-xe", "Bánh Mì Gà Xé", "Bánh mì giòn với gà xé và rau.",
-                new long[] { 29000 }, true, List.of(), "an-nhe");
+        // ---- Matcha & Chocolate (5) ----
+        product(matchaChoco, "matcha-latte-da", "Matcha Latte Đá",
+                "Bột matcha Nhật đánh mịn với sữa tươi lạnh, uống với đá. Vị trà xanh đậm, đắng nhẹ và béo.",
+                new long[] { 55000, 65000, 69000 }, true, iced, "matcha,best-seller");
+        product(matchaChoco, "matcha-latte-nong", "Matcha Latte Nóng",
+                "Bột matcha Nhật đánh mịn với sữa tươi nóng. Hương trà xanh thơm, vị béo ấm.",
+                new long[] { 55000, 65000 }, true, hot, "matcha,nong");
+        product(matchaChoco, "da-xay-matcha", "Đá Xay Matcha",
+                "Matcha xay cùng sữa và đá, phủ kem tươi. Vị trà xanh đậm, ngọt béo, mát lạnh.",
+                new long[] { 59000, 69000, 75000 }, true, blended, "matcha");
+        product(matchaChoco, "cacao-da", "Sô-cô-la Đá",
+                "Cacao nguyên chất hòa với sữa tươi, uống với đá. Vị đắng nhẹ, béo, đậm hương cacao.",
+                new long[] { 49000, 59000, 65000 }, true, iced, "cacao");
+        product(matchaChoco, "cacao-nong", "Sô-cô-la Nóng",
+                "Cacao nguyên chất nấu cùng sữa tươi nóng. Vị béo ngậy, đắng nhẹ và ấm.",
+                new long[] { 49000, 59000 }, true, hot, "cacao,nong");
+
+        // ---- Nước Ép & Soda (5) ----
+        product(nuocEp, "nuoc-ep-cam", "Nước Ép Cam",
+                "Cam tươi vắt nguyên chất, không thêm nước. Vị chua ngọt tự nhiên, nhiều vitamin C.",
+                new long[] { 39000, 49000, 55000 }, true, juice, "trai-cay");
+        product(nuocEp, "nuoc-ep-dua-hau", "Nước Ép Dưa Hấu",
+                "Dưa hấu đỏ tươi ép lạnh. Vị ngọt thanh, nhiều nước, uống giải nhiệt.",
+                new long[] { 35000, 45000, 49000 }, true, juice, "trai-cay");
+        product(nuocEp, "nuoc-ep-dua", "Nước Ép Dứa",
+                "Dứa chín ép tươi cùng một chút chanh. Vị chua ngọt, thơm, hơi sánh.",
+                new long[] { 35000, 45000, 49000 }, true, juice, "trai-cay");
+        product(nuocEp, "soda-chanh-bac-ha", "Soda Chanh Bạc Hà",
+                "Nước cốt chanh, lá bạc hà tươi và nước soda có ga. Vị chua sảng khoái, mát the.",
+                new long[] { 39000, 45000, 49000 }, true, juice, "soda");
+        product(nuocEp, "soda-viet-quat", "Soda Việt Quất",
+                "Mứt việt quất pha nước soda và đá. Vị chua ngọt, màu tím đậm, có ga.",
+                new long[] { 45000, 49000, 55000 }, true, juice, "soda");
+
+        // ---- Bánh Ngọt (6) ----
+        product(banh, "banh-chuoi", "Bánh Chuối",
+                "Bánh chuối nướng mềm ẩm, thơm mùi chuối chín và chút quế. Vị ngọt vừa, phù hợp dùng với cà phê.",
+                new long[] { 29000 }, true, none, "banh-ngot");
+        product(banh, "tiramisu", "Bánh Tiramisu",
+                "Bánh bông lan thấm cà phê, xếp lớp kem phô mai mascarpone, rắc bột cacao. Vị béo mịn và đắng nhẹ.",
+                new long[] { 35000 }, true, none, "banh-ngot");
+        product(banh, "mousse-dao", "Bánh Mousse Đào",
+                "Mousse kem tươi vị đào, phủ gel đào, đế bánh bông lan mềm. Vị ngọt thanh, mát và tan nhanh.",
+                new long[] { 35000 }, true, none, "banh-ngot");
+        product(banh, "banh-pho-mai-chanh-day", "Bánh Phô Mai Chanh Dây",
+                "Bánh phô mai nướng nhẹ, đế bánh quy bơ, phủ sốt chanh dây. Vị béo mịn cân bằng với vị chua.",
+                new long[] { 39000 }, false, none, "banh-ngot");
+        product(banh, "banh-croissant", "Bánh Croissant Bơ",
+                "Bánh sừng bò làm từ bột cán nhiều lớp bơ, nướng vàng. Vỏ giòn, ruột xốp, thơm mùi bơ.",
+                new long[] { 32000 }, true, none, "an-nhe,banh-ngot");
+        product(banh, "banh-brownie", "Bánh Brownie Sô-cô-la",
+                "Bánh sô-cô-la đen nướng đặc, ruột dẻo, mặt bánh hơi giòn, rắc hạt óc chó. Vị đậm và ngọt.",
+                new long[] { 35000 }, true, none, "banh-ngot");
+
+        // ---- Bánh Mì & Đồ Ăn (5) ----
+        product(doAn, "banh-mi-thit-nuong", "Bánh Mì Thịt Nướng",
+                "Bánh mì giòn nhân thịt heo nướng sả ướp mật ong, dưa leo, đồ chua và rau mùi. Vị mặn ngọt, thơm khói.",
+                new long[] { 39000 }, true, none, "an-nhe");
+        product(doAn, "banh-mi-ga-xe", "Bánh Mì Gà Xé",
+                "Bánh mì giòn với ức gà xé trộn sốt mayonnaise, dưa leo và rau thơm. Vị béo, thịt mềm.",
+                new long[] { 39000 }, true, none, "an-nhe");
+        product(doAn, "banh-mi-xiu-mai", "Bánh Mì Xíu Mại",
+                "Bánh mì giòn ăn cùng xíu mại viên heo xay sốt cà chua. Vị đậm đà, sốt sánh thấm vào ruột bánh.",
+                new long[] { 35000 }, true, none, "an-nhe");
+        product(doAn, "banh-mi-op-la", "Bánh Mì Ốp La",
+                "Bánh mì giòn với hai trứng ốp la lòng đào, pate, hành phi và tiêu. Vị béo, thơm, ăn sáng no vừa.",
+                new long[] { 35000 }, true, none, "an-nhe");
+        product(doAn, "sandwich-trung-pho-mai", "Sandwich Trứng Phô Mai",
+                "Bánh sandwich nướng kẹp trứng chiên mềm và phô mai tan chảy. Vị béo mặn, vỏ bánh giòn nhẹ.",
+                new long[] { 49000 }, true, none, "an-nhe");
+
+        // ---- Cà Phê Đóng Gói & Quà Tặng (6): không size, không topping, không giảm giá ----
+        product(dongGoi, "ca-phe-rang-xay-phin", "Cà Phê Rang Xay Phin Đậm Vị 500g",
+                "Hỗn hợp Robusta và Arabica rang đậm, xay vừa cho phin. Pha ra vị đắng mạnh, hương cacao và hậu ngọt.",
+                new long[] { 145000 }, true, none, "dong-goi");
+        product(dongGoi, "ca-phe-hat-arabica", "Cà Phê Hạt Arabica Đà Lạt 250g",
+                "Arabica trồng ở Đà Lạt, rang vừa, giữ nguyên hạt. Vị chua thanh, hương trái cây chín và hoa nhẹ.",
+                new long[] { 135000 }, true, none, "dong-goi");
+        product(dongGoi, "ca-phe-hoa-tan-sua", "Cà Phê Sữa Hòa Tan (Hộp 18 Gói)",
+                "Cà phê rang xay hòa tan trộn sẵn đường và sữa, mỗi gói 18g. Pha nhanh với nước nóng hoặc nước lạnh.",
+                new long[] { 90000 }, true, none, "dong-goi");
+        product(dongGoi, "ly-giu-nhiet-350ml", "Ly Giữ Nhiệt Bamboo Bean 350ml",
+                "Ly thép không gỉ hai lớp, nắp kín, giữ nóng khoảng 6 giờ và giữ lạnh khoảng 12 giờ. Vừa tay cầm, dễ mang đi.",
+                new long[] { 220000 }, true, none, "dong-goi");
+        product(dongGoi, "binh-giu-nhiet-500ml", "Bình Giữ Nhiệt Bamboo Bean 500ml",
+                "Bình thép không gỉ hai lớp dung tích 500ml, nắp xoay chống tràn, giữ nóng khoảng 8 giờ và giữ lạnh khoảng 16 giờ.",
+                new long[] { 290000 }, true, none, "dong-goi");
+        product(dongGoi, "hop-qua-ca-phe", "Hộp Quà Cà Phê Bamboo Bean",
+                "Hộp quà gồm cà phê rang xay 250g, cà phê hạt Arabica 250g và một ly sứ in logo. Đóng gói sẵn để tặng.",
+                new long[] { 350000 }, true, none, "dong-goi");
 
         seedPromotions();
         people.seed();
@@ -205,33 +315,56 @@ public class SeedService {
                 "Quận Bình Thạnh", 10.7951, 106.7218, "08:00", "23:00", Store.Status.OPEN, true, "028 0000 0010");
     }
 
-    /** 13 mã: đủ loại điều kiện và trạng thái (ACTIVE, UPCOMING, EXPIRED, EXHAUSTED). */
+    /** 13 mã, ba nhóm: bậc thang theo hóa đơn, mã dùng được, mã cố ý hỏng để thử câu báo lỗi. */
     private void seedPromotions() {
         Instant now = Instant.now();
-        promo("BBSANDBOX5", "Giảm 5% cho đơn từ 100.000đ", "PERCENT", 5, 0, 100_000, null, 1).image("promo-sandbox");
-        promo("BBSANDBOX10", "Giảm 10% cho đơn từ 250.000đ", "PERCENT", 10, 0, 250_000, null, 2)
-                .image("promo-sandbox");
-        promo("BBSANDBOX15", "Giảm 15% cho đơn từ 500.000đ", "PERCENT", 15, 0, 500_000, null, 3)
-                .image("promo-sandbox");
-        promo("BBSANDBOX20", "Giảm 20% cho đơn từ 800.000đ", "PERCENT", 20, 0, 800_000, null, 4)
-                .image("promo-sandbox");
-        promo("FREESHIP", "Miễn phí giao hàng (tối đa 30.000đ)", "FREE_SHIP", 0, 30_000, 60_000, null, 5)
+        String exclude = "dong-goi";
+        String packaged = " Không áp dụng cho Cà Phê Đóng Gói & Quà Tặng (cà phê rang xay, bình và ly giữ nhiệt, hộp quà).";
+
+        // Nhóm 1: bậc thang theo giá trị hóa đơn, loại trừ danh mục đóng gói.
+        promo("BBORDER5", "Giảm 5% cho đơn từ 200.000đ", "PERCENT", 5, 0, 200_000, null, 1,
+                "Ưu đãi bậc 1 cho đơn đồ uống và bánh, tính trên tạm tính." + packaged)
+                .image("promo-sandbox").excluding(exclude);
+        promo("BBORDER10", "Giảm 10% cho đơn từ 400.000đ", "PERCENT", 10, 0, 400_000, null, 2,
+                "Ưu đãi bậc 2 cho đơn lớn, thích hợp đặt cho cả nhóm." + packaged)
+                .image("promo-sandbox").excluding(exclude);
+        promo("BBORDER15", "Giảm 15% cho đơn từ 700.000đ", "PERCENT", 15, 0, 700_000, null, 3,
+                "Ưu đãi bậc 3 cho đơn tiệc và đơn văn phòng." + packaged)
+                .image("promo-sandbox").excluding(exclude);
+
+        // Nhóm 2: mã dùng được.
+        promo("BBSANDBOX5", "Giảm 5% cho đơn từ 100.000đ", "PERCENT", 5, 0, 100_000, null, 4,
+                "Mã dùng thử cho mọi đơn từ 100.000đ." + packaged)
+                .image("promo-sandbox").excluding(exclude);
+        promo("GIAM20K", "Giảm 20.000đ cho đơn từ 99.000đ", "FIXED", 0, 20_000, 99_000, null, 5,
+                "Giảm thẳng 20.000đ cho đơn từ 99.000đ, áp dụng cho cả đơn lấy tại quầy và giao hàng.")
+                .image("promo-giam20k").limits(1000, null).excluding(exclude);
+        promo("FREESHIP", "Miễn phí giao hàng (tối đa 30.000đ)", "FREE_SHIP", 0, 30_000, 60_000, null, 6,
+                "Giảm phí giao hàng đến 30.000đ cho đơn giao tận nơi từ 60.000đ. Mỗi tài khoản dùng tối đa 5 lần.")
                 .image("promo-freeship").fulfillment("DELIVERY").limits(500, 5);
-        promo("GIAM20K", "Giảm 20.000đ cho đơn từ 99.000đ", "FIXED", 0, 20_000, 99_000, null, 6)
-                .image("promo-giam20k").limits(1000, null);
-        promo("NEWUSER", "Khách mới giảm 30% (tối đa 40.000đ)", "PERCENT", 30, 0, 0, 40_000L, 7)
-                .image("promo-newuser").firstOrder().limits(1000, 1);
-        promo("TRAME", "Giảm 15% các món Trà", "PERCENT", 15, 0, 0, null, 8).image("promo-tra").category("tra");
-        promo("GOLDONLY", "Đặc quyền hạng Vàng: giảm 10% (tối đa 50.000đ)", "PERCENT", 10, 0, 0, 50_000L, 9)
-                .image("promo-gold").tier("GOLD");
-        promo("HAPPYHOUR", "Happy Hour 14h-17h giảm 20% (tối đa 30.000đ)", "PERCENT", 20, 0, 0, 30_000L, 10)
+        promo("NEWUSER", "Khách mới giảm 30% (tối đa 40.000đ)", "PERCENT", 30, 0, 0, 40_000L, 7,
+                "Quà chào mừng cho đơn hàng đầu tiên của tài khoản mới, dùng một lần." + packaged)
+                .image("promo-newuser").firstOrder().limits(1000, 1).excluding(exclude);
+        promo("TRAME", "Giảm 15% các món Trà Trái Cây", "PERCENT", 15, 0, 0, null, 8,
+                "Giảm 15% trên các món thuộc danh mục Trà Trái Cây trong giỏ, món khác giữ nguyên giá.")
+                .image("promo-tra").category("tra-trai-cay");
+        promo("GOLDONLY", "Đặc quyền hạng Vàng: giảm 10% (tối đa 50.000đ)", "PERCENT", 10, 0, 0, 50_000L, 9,
+                "Dành cho thành viên từ hạng Vàng trở lên." + packaged)
+                .image("promo-gold").tier("GOLD").excluding(exclude);
+        promo("HAPPYHOUR", "Happy Hour 14h-17h giảm 20% (tối đa 30.000đ)", "PERCENT", 20, 0, 0, 30_000L, 10,
+                "Áp dụng khi đặt trong khung giờ 14:00 đến 17:00 mỗi ngày." + packaged)
                 .image("promo-happyhour").daily(LocalTime.of(14, 0), LocalTime.of(17, 0))
-                .window(now.minus(30, ChronoUnit.DAYS), now.plus(90, ChronoUnit.DAYS));
-        promo("CHAOHE", "Chào hè giảm 25% (sắp diễn ra)", "PERCENT", 25, 0, 150_000, 50_000L, 11)
+                .window(now.minus(30, ChronoUnit.DAYS), now.plus(90, ChronoUnit.DAYS)).excluding(exclude);
+
+        // Nhóm 3: mã cố ý hỏng, để thử câu báo lỗi (chưa tới ngày, hết hạn, hết lượt).
+        promo("CHAOHE", "Chào hè giảm 25% (sắp diễn ra)", "PERCENT", 25, 0, 150_000, 50_000L, 11,
+                "Chương trình chưa bắt đầu, dùng để thử báo lỗi PROMO_NOT_STARTED.")
                 .image("promo-sandbox").window(now.plus(7, ChronoUnit.DAYS), now.plus(60, ChronoUnit.DAYS));
-        promo("TETSALE", "Ưu đãi Tết giảm 20.000đ (đã hết hạn)", "FIXED", 0, 20_000, 80_000, null, 12)
+        promo("TETSALE", "Ưu đãi Tết giảm 20.000đ (đã hết hạn)", "FIXED", 0, 20_000, 80_000, null, 12,
+                "Chương trình đã kết thúc, dùng để thử báo lỗi PROMO_EXPIRED.")
                 .image("promo-sandbox").window(now.minus(60, ChronoUnit.DAYS), now.minus(3, ChronoUnit.DAYS));
-        promo("FLASH50", "Flash sale giảm 50% (đã hết lượt)", "PERCENT", 50, 0, 0, 30_000L, 13)
+        promo("FLASH50", "Flash sale giảm 50% (đã hết lượt)", "PERCENT", 50, 0, 0, 30_000L, 13,
+                "Đã dùng hết lượt phát hành, dùng để thử báo lỗi PROMO_EXHAUSTED.")
                 .image("promo-sandbox").limits(100, null).used(100);
     }
 
@@ -269,6 +402,11 @@ public class SeedService {
             return this;
         }
 
+        PromoSpec excluding(String categoryId) {
+            p.setExcludedCategoryId(categoryId);
+            return this;
+        }
+
         PromoSpec category(String id) {
             p.setCategoryId(id);
             return this;
@@ -293,11 +431,11 @@ public class SeedService {
     }
 
     private PromoSpec promo(String code, String title, String type, int percent, long amount, long min,
-            Long maxDiscount, int sort) {
+            Long maxDiscount, int sort, String description) {
         Promotion p = new Promotion();
         p.setCode(code);
         p.setTitle(title);
-        p.setDescription("Mã demo, chỉ dùng trong sandbox. Bamboo Bean Coffee là thương hiệu hư cấu dùng cho demo MoMo Tech Contest 2026.");
+        p.setDescription(description);
         p.setType(type);
         p.setDiscountPercent(percent);
         p.setDiscountAmount(amount);

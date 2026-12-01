@@ -38,6 +38,8 @@ public class Promotion {
     /** null = ca hai | PICKUP | DELIVERY. */
     private String fulfillmentType;
     private String categoryId;
+    /** Danh muc bi loai khoi phan giam gia (null = khong loai tru). */
+    private String excludedCategoryId;
     private String minTier;
     private String imageUrl;
     private java.time.LocalTime dailyFrom;

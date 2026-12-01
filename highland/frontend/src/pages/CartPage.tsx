@@ -1,3 +1,5 @@
+import PageSkeleton from '../components/PageSkeleton';
+import EmptyState from '../components/EmptyState';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api, ApiError, errorMessage, newIdempotencyKey } from '../api/client';
@@ -99,7 +101,7 @@ export default function CartPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [needsAddress, addresses]);
 
-  if (loading || !cart) return <p>Đang tải giỏ hàng…</p>;
+  if (loading || !cart) return <PageSkeleton label="Đang tải giỏ hàng" />;
 
   async function run(action: () => Promise<unknown>): Promise<boolean> {
     setError(null);
@@ -242,7 +244,7 @@ export default function CartPage() {
   const currentAddr = cart.delivery_address;
 
   return (
-    <div className="checkout">
+    <div className={'checkout' + (cart.items.length === 0 ? ' checkout-empty' : '')}>
       <section className="panel">
         <h1>Giỏ hàng</h1>
         {reorderIssues.length > 0 && (
@@ -257,9 +259,7 @@ export default function CartPage() {
           </div>
         )}
         {cart.items.length === 0 ? (
-          <p className="empty">
-            Giỏ hàng trống. <Link to="/">Xem thực đơn</Link>
-          </p>
+          <EmptyState icon="cart" title="Giỏ hàng đang trống" hint="Chọn vài món yêu thích để bắt đầu đơn hàng." action={<Link className="btn primary" to="/">Xem thực đơn</Link>} />
         ) : (
           <ul className="cart-list">
             {cart.items.map((item) => (

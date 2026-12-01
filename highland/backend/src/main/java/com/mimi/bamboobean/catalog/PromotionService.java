@@ -129,12 +129,12 @@ public class PromotionService {
                 if (!"PROMO_MIN_SUBTOTAL".equals(e.getCode())) {
                     continue;
                 }
-                long addMore = p.getMinSubtotal() - ctx.subtotal();
+                long addMore = p.getMinSubtotal() - minBase(p, ctx);
                 Map<String, Long> cats = new java.util.HashMap<>(ctx.categoryTotals());
                 if (p.getCategoryId() != null) {
                     cats.merge(p.getCategoryId(), addMore, Long::sum);
                 }
-                PromoContext reached = new PromoContext(true, p.getMinSubtotal(), ctx.deliveryFee(),
+                PromoContext reached = new PromoContext(true, ctx.subtotal() + addMore, ctx.deliveryFee(),
                         ctx.fulfillment(), cats, ctx.userId(), ctx.sessionId());
                 long d = discount(p, reached);
                 if (d > 0) {
@@ -179,7 +179,7 @@ public class PromotionService {
 
     public long discount(Promotion p, PromoContext ctx) {
         long d = switch (p.getType()) {
-            case "FIXED" -> Math.min(p.getDiscountAmount(), ctx.subtotal());
+            case "FIXED" -> Math.min(p.getDiscountAmount(), minBase(p, ctx));
             case "FREE_SHIP" -> p.getDiscountAmount() > 0 ? Math.min(p.getDiscountAmount(), ctx.deliveryFee())
                     : ctx.deliveryFee();
             default -> eligibleSubtotal(p, ctx) * p.getDiscountPercent() / 100;
@@ -191,7 +191,18 @@ public class PromotionService {
     }
 
     private static long eligibleSubtotal(Promotion p, PromoContext ctx) {
-        return p.getCategoryId() == null ? ctx.subtotal() : ctx.categoryTotals().getOrDefault(p.getCategoryId(), 0L);
+        if (p.getCategoryId() != null) {
+            return ctx.categoryTotals().getOrDefault(p.getCategoryId(), 0L);
+        }
+        return minBase(p, ctx);
+    }
+
+    /** Tam tinh tinh cho dieu kien toi thieu: tru phan thuoc danh muc bi loai tru (neu co). */
+    private static long minBase(Promotion p, PromoContext ctx) {
+        if (p.getExcludedCategoryId() == null) {
+            return ctx.subtotal();
+        }
+        return Math.max(0, ctx.subtotal() - ctx.categoryTotals().getOrDefault(p.getExcludedCategoryId(), 0L));
     }
 
     /** Kiem tra tat ca dieu kien theo thu tu; nem 422 voi ma loi cu the. */
@@ -240,10 +251,16 @@ public class PromotionService {
                 throw fail("PROMO_NO_ELIGIBLE_ITEMS", "Giỏ hàng chưa có món thuộc danh mục áp dụng của mã "
                         + p.getCode() + ".");
             }
-            if (ctx.subtotal() < p.getMinSubtotal()) {
+            if (p.getExcludedCategoryId() != null && ctx.subtotal() > 0 && minBase(p, ctx) <= 0) {
+                throw fail("PROMO_ONLY_EXCLUDED_ITEMS", "Mã " + p.getCode() + " không áp dụng cho "
+                        + categoryName(p.getExcludedCategoryId()) + ". Giỏ hàng của bạn chỉ có món thuộc danh mục này.");
+            }
+            if (minBase(p, ctx) < p.getMinSubtotal()) {
+                String scope = p.getExcludedCategoryId() == null ? "tạm tính"
+                        : "tạm tính (chưa gồm " + categoryName(p.getExcludedCategoryId()) + ")";
                 throw new ApiException(org.springframework.http.HttpStatus.UNPROCESSABLE_ENTITY, "PROMO_MIN_SUBTOTAL",
-                        "Mã " + p.getCode() + " áp dụng cho đơn có tạm tính từ " + money(p.getMinSubtotal()) + ".",
-                        Map.of("code", p.getCode(), "min_subtotal", p.getMinSubtotal(), "subtotal", ctx.subtotal()));
+                        "Mã " + p.getCode() + " áp dụng cho đơn có " + scope + " từ " + money(p.getMinSubtotal()) + ".",
+                        Map.of("code", p.getCode(), "min_subtotal", p.getMinSubtotal(), "subtotal", minBase(p, ctx)));
             }
         }
     }
@@ -327,6 +344,9 @@ public class PromotionService {
                     .stream().findFirst().orElse(p.getCategoryId());
             parts.add("chỉ tính trên món thuộc danh mục " + name);
         }
+        if (p.getExcludedCategoryId() != null) {
+            parts.add("áp dụng cho tất cả sản phẩm trừ " + categoryName(p.getExcludedCategoryId()));
+        }
         if (p.getMinTier() != null) {
             parts.add("hạng " + Tier.valueOf(p.getMinTier()).label() + " trở lên");
         }
@@ -342,6 +362,11 @@ public class PromotionService {
         }
         String s = String.join(", ", parts);
         return s.substring(0, 1).toUpperCase(Locale.ROOT) + s.substring(1) + ".";
+    }
+
+    private String categoryName(String id) {
+        return jdbc.queryForList("SELECT name FROM category WHERE id = ?", String.class, id).stream().findFirst()
+                .orElse(id);
     }
 
     private static String money(long v) {

@@ -1,3 +1,4 @@
+import PageSkeleton from '../components/PageSkeleton';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, errorMessage, newIdempotencyKey } from '../api/client';
@@ -130,7 +131,7 @@ export default function OrderPage() {
 
   // ETA luôn lấy từ API (tracking.eta_minutes, rồi delivery.eta_minutes), không tự tính ở client.
   const etaMinutes = tracking?.eta_minutes ?? delivery?.eta_minutes ?? null;
-  if (!order) return error ? <div className="alert error">{error}</div> : <p>Đang tải đơn hàng…</p>;
+  if (!order) return error ? <div className="alert error">{error}</div> : <PageSkeleton label="Đang tải đơn hàng" />;
 
   const steps = isDelivery ? DELIVERY_STEPS : PICKUP_STEPS;
   const currentIndex = steps.indexOf(order.status);
