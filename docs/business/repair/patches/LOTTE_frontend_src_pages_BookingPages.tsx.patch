@@ -1,0 +1,35 @@
+--- a/LOTTE/frontend/src/pages/BookingPages.tsx
++++ b/LOTTE/frontend/src/pages/BookingPages.tsx
+@@ -213,10 +213,11 @@
+       method: 'PUT', json: { items: Object.entries(items).filter(([, q]) => q > 0).map(([k, q]) => ({ concessionId: Number(k), quantity: q })) },
+     }),
+     onSuccess: (b) => qc.setQueryData(['booking', id], b),
++    onError: () => { if (booking.data) setQty(Object.fromEntries(booking.data.concessions.map((c) => [c.concessionId, c.quantity]))); },
+   });
+   const pay = useMutation({
+     mutationFn: (outcome: 'SUCCESS' | 'FAILED' | 'TIMEOUT' | 'CANCELLED') => (outcome === 'CANCELLED' ? api<Booking>(`/api/bookings/${id}/cancel`, { method: 'POST' }) : api<Booking>(`/api/demo-payments/${id}/simulate`, {
+-      method: 'POST', json: { outcome }, headers: { 'Idempotency-Key': `${idemKey}-${outcome}-${Date.now()}` },
++      method: 'POST', json: { outcome }, headers: { 'Idempotency-Key': `${idemKey}-${outcome}` },
+     })),
+     onSuccess: (b) => {
+       qc.setQueryData(['booking', id], b);
+@@ -224,6 +225,10 @@
+       if (b.status === 'CONFIRMED') nav(`/booking/success?booking=${b.id}`);
+     },
+   });
++  const free = useMutation({
++    mutationFn: () => api<Booking>(`/api/bookings/${id}/confirm-free`, { method: 'POST' }),
++    onSuccess: (b) => { qc.setQueryData(['booking', id], b); nav(`/booking/success?booking=${b.id}`); },
++  });
+ 
+   if (!id) return <div className={wrap}><Empty title="Chưa có đơn để thanh toán"><Link className="text-signal" to="/movies">Chọn phim</Link></Empty></div>;
+   if (booking.isLoading) return <div className={wrap}><Loading /></div>;
+@@ -312,6 +317,8 @@
+           <div className="mt-5 space-y-2">
+             <MomoReturnNotice bookingId={b.id} />
+             <MomoPayButton b={b} disabled={b.status !== 'PENDING_PAYMENT' || expired || pay.isPending || saveItems.isPending} />
++            {b.total === 0 && b.status === 'PENDING_PAYMENT' && <button className="btn-signal w-full" disabled={expired || free.isPending} onClick={() => free.mutate()}>Xác nhận đơn 0đ</button>}
++            {free.error && <p className="text-sm text-bad" role="alert">{(free.error as Error).message}</p>}
+             {demo && <>
+             <p className="pt-2 text-center text-xs text-mute">hoặc</p>
+             <DemoNotice>Cổng thanh toán mô phỏng. Không nhập và không lưu thông tin thẻ; không có tiền thật được chuyển.</DemoNotice>

@@ -1,0 +1,11 @@
+--- a/NEMA/frontend/src/pages/admin/AdminPages.tsx
++++ b/NEMA/frontend/src/pages/admin/AdminPages.tsx
+@@ -7,7 +7,7 @@
+ 
+ const NAV: [string, string][] = [
+   ['/admin', 'Tổng quan'], ['/admin/movies', 'Phim'], ['/admin/cinemas', 'Rạp'], ['/admin/halls', 'Phòng & ghế'],
+-  ['/admin/showtimes', 'Suất chiếu'], ['/admin/pricing', 'Giá vé'], ['/admin/concessions', 'Bắp nước'], ['/admin/bookings', 'Đơn đặt vé'],
++  ['/admin/showtimes', 'Suất chiếu'], ['/admin/pricing', 'Giá vé'], ['/admin/concessions', 'Bắp nước'], ['/admin/bookings', 'Đơn đặt vé'], ['/admin/reconciliation', 'Đối soát'],
+ ];
+ 
+ export function AdminLayout() {

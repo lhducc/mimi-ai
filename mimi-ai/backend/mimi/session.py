@@ -17,6 +17,7 @@ from .speech import SpeechStream
 from .protocol import UiContext, UiResult
 from .ui_actions import UI_TOOL, validate_action
 from .catalog_entities import EntityError
+from .partner_cinema import live_cinema_summary, parse_partner_id
 from .stt_context import entity_hints
 from .request_policy import time_preference_only, fried_chicken_request
 from datetime import datetime, timezone, timedelta
@@ -158,7 +159,7 @@ class Session:
             await self.emit('error', {'code': 'INVALID_MESSAGE'})
             return
         if isinstance(message, UiContext):
-            if len(raw) <= 5000 and message.revision >= self.ui_context['revision']:
+            if len(raw) <= 32000 and message.revision >= self.ui_context['revision']:
                 self.ui_context = message.model_dump(exclude={'version', 'type'})
                 self.ui_context_changed.set()
             return
@@ -323,7 +324,10 @@ class Session:
                 else:
                     await emit('state', {'state': 'thinking'})
                     date = datetime.now(timezone(timedelta(hours=7))).date().isoformat()
-                    catalog = {'theaters': CATALOG['theaters'], 'movies': [{'id': m['id'], 'title': m['title']} for m in CATALOG['movies']],
+                    parsed_branch = parse_partner_id(self.ui_context.get('state', {}).get('branchId'))
+                    live_cinema = live_cinema_summary(parsed_branch[0] if parsed_branch else None)
+                    catalog = {'theaters': live_cinema['theaters'] if live_cinema else CATALOG['theaters'],
+                               'movies': live_cinema['movies'] if live_cinema else [{'id': m['id'], 'title': m['title']} for m in CATALOG['movies']],
                                'busCities': CATALOG['busCities'], 'trips': [{'id': t['id'], 'time': t['time']} for t in CATALOG['busTrips']],
                                'products': [{'id': p['id'], 'title': p['title']} for p in CATALOG['products']], 'showtimes': CATALOG['showtimes']}
                     messages = [{'role': 'system', 'content': SYSTEM + '\nNgày Việt Nam: ' + date + '\nCatalog ID/tên hợp lệ: ' + json.dumps(catalog, ensure_ascii=False)}, *self.history,
@@ -417,7 +421,7 @@ class Session:
                                     await emit('tool.result', {'name': fn['name'], 'ok': False, 'demo': True})
                                     continue
                                 if fn['name'] == 'update_ui':
-                                    service, patch = validate_action(fn['arguments'])
+                                    service, patch = validate_action(fn['arguments'], self.ui_context)
                                     if preference_only and service == 'cinema' and ('time' in patch or
                                         (not self.ui_context['state'].get('time') and
                                          (patch.get('step') in ('seats', 'review') or 'seats' in patch))):

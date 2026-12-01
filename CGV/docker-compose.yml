@@ -1,0 +1,19 @@
+# Local infrastructure for CGV Cinema Sandbox. PostgreSQL only (Redis is intentionally not used, see docs/SEAT_CONCURRENCY.md).
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: cgv-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-cgv}
+      POSTGRES_USER: ${DB_USERNAME:-cgv}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cgv_local_only}
+    ports:
+      - "${DB_PORT:-5434}:5432"   # 5434 avoids clashing with a locally installed PostgreSQL on 5432
+    volumes:
+      - cgv-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-cgv} -d ${DB_NAME:-cgv}"]
+      interval: 5s
+      retries: 10
+volumes:
+  cgv-pgdata:

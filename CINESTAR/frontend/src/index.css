@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* CINESTAR design tokens: dark navy base, violet→indigo cinema gradient, signal yellow for showtimes/CTA. */
+@theme {
+  --color-ink-950: #0b0d1f;
+  --color-ink-900: #11142b;
+  --color-ink-850: #161a36;
+  --color-ink-800: #1d2245;
+  --color-ink-700: #2a3060;
+  --color-line: #343b70;
+  --color-violet: #6b3fd4;
+  --color-indigo: #3b52d6;
+  --color-signal: #f6e04b;
+  --color-signal-ink: #1a1500;
+  --color-mute: #a7acd0;
+  --color-ok: #34d399;
+  --color-bad: #f87171;
+  --color-warn: #fbbf24;
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-sans: "Josefin Sans", system-ui, sans-serif;
+}
+
+:root { color-scheme: dark; }
+html { background: var(--color-ink-950); }
+body { background: radial-gradient(90% 60% at 50% 100%, #3a1f8a55 0%, transparent 70%) fixed, var(--color-ink-950); color: #eef0ff; font-family: var(--font-sans); }
+body { min-height: 100dvh; overflow-x: hidden; }
+
+.display { font-family: var(--font-display); letter-spacing: 0.01em; text-transform: uppercase; line-height: 1.05; }
+.hero-gradient { background: linear-gradient(100deg, #4a1fa8 0%, #6b3fd4 35%, #3b52d6 75%, #2a7be0 100%); }
+.focus-ring:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--color-signal); outline-offset: 2px;
+}
+@utility field { @apply w-full rounded-md border border-line bg-ink-900 px-3 py-2 text-sm text-white placeholder:text-mute/70; }
+@utility label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-mute; }
+@utility btn-signal { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 bg-signal text-signal-ink hover:brightness-95; }
+@utility btn-violet { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 bg-violet text-white hover:brightness-110; }
+@utility btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 border border-line text-white hover:bg-ink-800; }
+@utility card { @apply rounded-xl border border-line/60 bg-ink-850; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Cinema selector popover + cinema content entrance (subtle; disabled for reduced motion). */
+@keyframes cinema-pop { from { opacity: 0; transform: translateY(-4px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.cinema-pop { animation: cinema-pop .16s ease-out; transform-origin: top left; }
+.rise-in { animation: rise-in .28s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .cinema-pop, .rise-in { animation: none; } }
+
+/* ---------- Map (Leaflet) ---------- */
+.cinestar-pin { position: relative; display: block; width: 100%; height: 100%; }
+.cinestar-pin > span { position: absolute; inset: 0 0 auto 0; aspect-ratio: 1; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  border: 2px solid #fff; box-shadow: 0 4px 10px rgb(0 0 0 / .45); }
+.cinestar-pin > span::after { content: ''; position: absolute; inset: 30%; border-radius: 50%; background: #fff; }
+.cinestar-pin--open > span { background: #7c4dff; }
+.cinestar-pin--empty > span { background: #6b6f86; border-color: #c9cbe0; }
+.cinestar-pin--selected > span { background: #f6e04b; border-color: #1a1446; }
+.cinestar-pin--selected > span::after { background: #1a1446; }
+.cinestar-user { display: block; width: 20px; height: 20px; border-radius: 50%; background: #5b8cff; border: 3px solid #fff;
+  box-shadow: 0 0 0 6px rgb(91 140 255 / .3); }
+.leaflet-container.leaflet-container { font: inherit; }
+.leaflet-container .leaflet-popup-content a { color: #f6e04b; }
+.leaflet-container .leaflet-popup-content-wrapper, .leaflet-container .leaflet-popup-tip { background: #161338; color: #fff; border: 1px solid rgb(255 255 255 / .15); }
+.leaflet-container .leaflet-popup-content { margin: 12px 14px; min-width: 200px; }
+.leaflet-container a.leaflet-popup-close-button { color: #fff; }
+.leaflet-container .leaflet-control-attribution { display: none !important; }
+.leaflet-container .leaflet-bar a { background: #161338; color: #fff; border-color: rgb(255 255 255 / .15); }
+.leaflet-container .leaflet-bar a:hover { background: #2a2470; color: #f6e04b; }
+.cinestar-cluster { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #7c4dff; color: #fff;
+  font-weight: 700; font-size: 15px; border: 3px solid #fff; box-shadow: 0 0 0 6px rgb(124 77 255 / .35), 0 4px 10px rgb(0 0 0 / .4); cursor: pointer; }
+.cinestar-pin-wrap { cursor: pointer; }
+.leaflet-marker-icon:focus-visible { outline: 3px solid #f6e04b; outline-offset: 2px; border-radius: 6px; }
+.cinestar-user--manual { background: #ff7ab6; }
+.cinestar-picking, .cinestar-picking .leaflet-interactive { cursor: crosshair !important; }
+.leaflet-cluster-spider-leg { stroke: #f6e04b; }

@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* CGV Cinemas design tokens: warm cream base, white cards, deep charcoal ink, CGV crimson red for CTA/showtimes (WCAG AA). */
+@theme {
+  --color-ink-950: #fdfcf0;
+  --color-ink-900: #ffffff;
+  --color-ink-850: #ffffff;
+  --color-ink-800: #f6f3e4;
+  --color-ink-700: #ece6d2;
+  --color-line: #e2dac4;
+  --color-fg: #1c1c1c;
+  --color-violet: #242424;
+  --color-indigo: #a81212;
+  --color-signal: #c81018;
+  --color-signal-ink: #ffffff;
+  --color-paper: #ffffff;
+  --color-mute: #59554d;
+  --color-ok: #0f8a5f;
+  --color-bad: #c82830;
+  --color-warn: #925c0e;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+}
+
+:root { color-scheme: light; }
+html { background: var(--color-ink-950); }
+body { background: var(--color-ink-950); color: var(--color-fg); font-family: var(--font-sans); }
+body { min-height: 100dvh; overflow-x: hidden; }
+
+.display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; line-height: 1.1; }
+.hero-gradient { background: linear-gradient(115deg, #1a0b0b 0%, #6e1010 55%, #b81818 100%); color: #fff; --color-fg: #ffffff; --color-mute: #f0cfcf; --color-line: #ffffff33; }
+.on-dark { color: #fff; --color-fg: #ffffff; --color-mute: #f0cfcf; --color-line: #ffffff33; }
+.focus-ring:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--color-signal); outline-offset: 2px;
+}
+@utility field { @apply w-full rounded-md border border-line bg-ink-900 px-3 py-2 text-sm text-fg placeholder:text-mute; }
+@utility label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-mute; }
+@utility btn-signal { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 bg-signal text-signal-ink hover:brightness-95; }
+@utility btn-violet { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 bg-violet text-white hover:brightness-110; }
+@utility btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 border border-line text-fg hover:bg-ink-800; }
+@utility card { @apply rounded-xl border border-line bg-ink-850 shadow-[0_1px_2px_rgb(16_39_42/.06)]; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Cinema selector popover + cinema content entrance (subtle; disabled for reduced motion). */
+@keyframes cinema-pop { from { opacity: 0; transform: translateY(-4px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.cinema-pop { animation: cinema-pop .16s ease-out; transform-origin: top left; }
+.rise-in { animation: rise-in .28s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .cinema-pop, .rise-in { animation: none; } }
+
+/* ---------- Map (Leaflet) ---------- */
+.cgv-pin { position: relative; display: block; width: 100%; height: 100%; }
+.cgv-pin > span { position: absolute; inset: 0 0 auto 0; aspect-ratio: 1; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  border: 2px solid #fff; box-shadow: 0 4px 10px rgb(0 0 0 / .45); }
+.cgv-pin > span::after { content: ''; position: absolute; inset: 30%; border-radius: 50%; background: #fff; }
+.cgv-pin--open > span { background: #c81018; }
+.cgv-pin--empty > span { background: #6b6f86; border-color: #c9cbe0; }
+.cgv-pin--selected > span { background: #f6e04b; border-color: #1a1446; }
+.cgv-pin--selected > span::after { background: #1a1446; }
+.cgv-user { display: block; width: 20px; height: 20px; border-radius: 50%; background: #5b8cff; border: 3px solid #fff;
+  box-shadow: 0 0 0 6px rgb(91 140 255 / .3); }
+.leaflet-container.leaflet-container { font: inherit; }
+.leaflet-container .leaflet-popup-content a { color: #f6e04b; }
+.leaflet-container .leaflet-popup-content-wrapper, .leaflet-container .leaflet-popup-tip { background: #161338; color: #fff; border: 1px solid rgb(255 255 255 / .15); }
+.leaflet-container .leaflet-popup-content { margin: 12px 14px; min-width: 200px; }
+.leaflet-container a.leaflet-popup-close-button { color: #fff; }
+.leaflet-container .leaflet-control-attribution { display: none !important; }
+.leaflet-container .leaflet-bar a { background: #161338; color: #fff; border-color: rgb(255 255 255 / .15); }
+.leaflet-container .leaflet-bar a:hover { background: #2a2470; color: #f6e04b; }
+
+/* Banner progress (rail item) and outlined rank numbers. */
+@keyframes banner-progress { from { width: 0; } to { width: 100%; } }
+.banner-progress { animation: banner-progress 6s linear both; }
+.rank-num { color: transparent; -webkit-text-stroke: 2px #c9d3d0; }
+@media (prefers-reduced-motion: reduce) { .banner-progress { animation: none; width: 100%; } }

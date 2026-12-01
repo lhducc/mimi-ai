@@ -1,0 +1,28 @@
+/* LOTTE sandbox design tokens. Values measured on the public reference site on 2026-11-25
+   (docs/research-raw/design-facts.md → docs/reverse-engineering/DESIGN_TOKENS.md). */
+@theme {
+  --color-signal: #c81018;      /* brand red: primary CTA ("Mua vé ngay"), >= 5.6:1 contrast on white */
+  --color-signal-ink: #ffffff;  /* text on red */
+  --color-fg: #1a1917;          /* near-black: headings, dark panels */
+  --color-body: #555555;        /* body text */
+  --color-mute: #595959;        /* secondary text, >= 7:1 contrast on white */
+  --color-gold: #6f6247;        /* event/box-office accent */
+  --color-cream: #efebdb;
+  --color-paper: #ffffff;       /* page background */
+  --color-ink-950: #ffffff;
+  --color-ink-900: #ffffff;     /* form fields */
+  --color-ink-850: #ffffff;     /* cards */
+  --color-ink-800: #f3f3f3;     /* hover rows */
+  --color-ink-700: #e6e6e6;
+  --color-line: #dddddd;
+  --color-violet: #231f20;      /* legacy alias → dark secondary button */
+  --color-indigo: #444644;
+  --color-ok: #138a43;
+  --color-bad: #c4161c;
+  --color-warn: #a15c00;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-display: Arial, Helvetica, sans-serif;
+  --radius-ref: 0px;            /* reference buttons/cards are square */
+  --container: 980px;           /* reference content width */
+  --header-h: 120px;
+}
