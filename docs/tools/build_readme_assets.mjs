@@ -31,15 +31,17 @@ const cover = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w
   </defs>
   <g clip-path="url(#card)">
     <rect width="1280" height="460" fill="url(#ground)"/>
+    <g transform="translate(-744 0)">
     <ellipse cx="1020" cy="245" rx="290" ry="270" fill="url(#halo)"/>
     <ellipse cx="1013" cy="253" rx="213" ry="145" fill="none" stroke="url(#orbit)" stroke-width="1.5" transform="rotate(-22 1013 253)"/>
     <ellipse cx="1013" cy="253" rx="264" ry="183" fill="none" stroke="#b378d0" stroke-opacity=".15" transform="rotate(-22 1013 253)"/>
     <path d="M737 410 Q979 324 1238 84" fill="none" stroke="white" stroke-opacity=".5" stroke-width="1.4"/>
-    <svg x="50" y="20" width="220" height="104" viewBox="0 0 ${logo.width} ${Math.round(logo.height * .55)}" overflow="hidden">
+    </g>
+    <svg x="554" y="20" width="220" height="104" viewBox="0 0 ${logo.width} ${Math.round(logo.height * .55)}" overflow="hidden">
       <defs><clipPath id="wordmark"><rect width="${logo.width}" height="${Math.round(logo.height * .52)}"/></clipPath></defs>
       <image clip-path="url(#wordmark)" width="${logo.width}" height="${logo.height}" xlink:href="${logo.uri}"/>
     </svg>
-    <g font-family="Arial, Helvetica, sans-serif">
+    <g transform="translate(504 0)" font-family="Arial, Helvetica, sans-serif">
       <text x="64" y="190" fill="#432050" font-size="60" font-weight="700" letter-spacing="-1.4">Bạn cứ nói,</text>
       <text x="64" y="263" fill="url(#accent)" font-size="68" font-weight="700" letter-spacing="-1.8">MiMi lo!</text>
       <text x="67" y="315" fill="#755683" font-size="24">Trợ lý AI cho những nhu cầu mỗi ngày.</text>
@@ -49,13 +51,15 @@ const cover = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w
       <circle cx="414" cy="389" r="2.5" fill="#b078c6"/>
       <text x="434" y="395" fill="#704d82" font-size="15" font-weight="700" letter-spacing="2">VOICE + TOUCH</text>
     </g>
+    <g transform="translate(-744 0)">
     <image x="840" y="72" width="350" height="350" xlink:href="${images.mascot.uri}"/>
     <path d="M1179 63 Q1182 76 1195 79 Q1182 82 1179 95 Q1176 82 1163 79 Q1176 76 1179 63" fill="#ca74d6" opacity=".8"/>
     <path d="M800 323 Q802 331 810 333 Q802 335 800 343 Q798 335 790 333 Q798 331 800 323" fill="#ac6bc8" opacity=".65"/>
     <g class="motion" fill="#c945be">
       <circle r="3.5" opacity=".7"><animateMotion dur="16s" repeatCount="indefinite" path="M816 308 A213 145 -22 1 1 1210 198 A213 145 -22 1 1 816 308"/></circle>
     </g>
-    <g transform="translate(644 381)" stroke="url(#accent)" stroke-width="3" stroke-linecap="round" opacity=".5">
+    </g>
+    <g transform="translate(1148 381)" stroke="url(#accent)" stroke-width="3" stroke-linecap="round" opacity=".5">
       <path d="M0 3v12 M9 0v18 M18 5v8 M27 -4v26 M36 1v16 M45 5v8 M54 0v18"/>
       <path class="motion" d="M0 3v12 M9 0v18 M18 5v8 M27 -4v26 M36 1v16 M45 5v8 M54 0v18"><animate attributeName="opacity" values=".2;1;.2" dur="3.8s" repeatCount="indefinite"/></path>
     </g>
