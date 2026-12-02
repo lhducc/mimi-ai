@@ -25,7 +25,9 @@ export function resolveRequest(raw: string, context: Context): RequestResult {
       unrecognized: true,
       text: 'Bạn bật giọng MiMi để nghe nội dung nhé.',
     }
-  const service: Service | undefined = /ve xe|xe khach|di da lat|di vung tau|di can tho/.test(text)
+  const service: Service | undefined = /\b(ve xe|xe khach|di da lat|di vung tau|di can tho)\b/.test(
+    text,
+  )
     ? 'bus'
     : /highland|ca phe|bac xiu|do uong|phin sua/.test(text)
       ? 'highlands'
@@ -135,8 +137,7 @@ export function resolveRequest(raw: string, context: Context): RequestResult {
       )
     return answer(
       lines.length
-        ? lines.join('\n') +
-            '\nCác lựa chọn đã lưu chưa phải vé hoặc đơn đã xác nhận.'
+        ? lines.join('\n') + '\nCác lựa chọn đã lưu chưa phải vé hoặc đơn đã xác nhận.'
         : 'Chưa có lựa chọn phù hợp được lưu. Bạn có thể đặt thử dịch vụ hoặc xem toàn bộ ở Ví tiện ích nhé.',
     )
   }

@@ -166,7 +166,11 @@ def test_wrong_service_proposal_is_rejected_and_llm_can_correct_it():
                     return Completion('', [{'id': f'call{len(histories)}', 'function': {
                         'name': 'show_service', 'arguments': json.dumps({'service': service, 'surface': surface})}}], 'fixture', {})
                 return Completion('Bạn chọn rạp nhé.', [], 'fixture', {})
-        async def send(event): events.append(event)
+        async def send(event):
+            events.append(event)
+            if event['type'] == 'ui.proposal':
+                await session.receive(json.dumps({'version': 1, 'type': 'ui.context',
+                    'service': event['service'], 'revision': 1, 'state': {'step': 'branch'}}))
         session = Session(send, Provider(), SilentTts(), Settings())
         await session.receive(json.dumps({'version': 1, 'type': 'turn.text', 'turnId': 'movie', 'text': 'Mình muốn đặt vé xem phim'}))
         await session.task
@@ -334,6 +338,20 @@ def test_session_capacity_is_released_after_disconnect():
                     pass
         with client.websocket_connect('/api/session', headers={'origin': 'http://localhost:5173'}) as next_session:
             assert next_session.receive_json()['type'] == 'session.ready'
+
+
+def test_idle_socket_survives_recording_deadline(monkeypatch, tmp_path):
+    import time
+    import mimi.app as app_module
+    monkeypatch.setattr(app_module, 'RECORDING_PACKET_TIMEOUT', 0.02)
+    with TestClient(create_app(Settings(), database_path=tmp_path / 'idle.sqlite')) as client:
+        with client.websocket_connect('/api/session', headers={'origin': 'http://localhost:5173'}) as socket:
+            socket.receive_json()
+            time.sleep(0.07)
+            socket.send_json({'version': 1, 'type': 'turn.text', 'turnId': 'still-open', 'text': 'Chào'})
+            assert socket.receive_json()['type'] == 'state'
+            assert socket.receive_json()['code'] == 'LLM_DISABLED'
+            assert socket.receive_json()['type'] == 'turn.end'
 
 
 def test_endpoint_hysteresis_and_reset():

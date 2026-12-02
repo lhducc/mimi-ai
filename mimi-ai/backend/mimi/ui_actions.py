@@ -8,7 +8,15 @@ from .partner_cinema import live_cinemas, live_movies, parse_partner_id
 
 
 class UpdateUiArgs(Arguments):
+    comparisonScope: Literal['day', 'week'] | None = Field(default=None, description='Cinema comparison range: week compares all seven available calendar days and highlights ALL tied best dates/showtimes. Use for trong tuần/cả tuần; omit focusDate/focusTime for week. day uses focusDate. Never changes selected booking.')
     service: Literal['cinema', 'bus', 'highlands']
+    contextView: Literal['schedule', 'price', 'availability', 'adjacent', 'endTime', 'seats', 'clear'] | None = Field(default=None, description='Cinema presentation only: highlight matching dates/showtimes and expose trusted inline facts. Does not select a date/time/seat. seats creates up to three numbered adjacent-seat options from active inventory. clear removes presentation.')
+    afterTime: Annotated[str, Field(pattern=r'^(?:[01]\d|2[0-3]):[0-5]\d$')] | None = None
+    endBefore: Annotated[str, Field(pattern=r'^(?:[01]\d|2[0-3]):[0-5]\d$')] | None = Field(default=None, description='Movie must END by this time on the same day. Not arrival home; travel time is unknown.')
+    focusDate: Annotated[str, Field(pattern=r'^\d{4}-\d{2}-\d{2}$')] | None = Field(default=None, description='Highlight/restrict comparison to this day without changing the selected date. Use for tomorrow availability questions.')
+    focusTime: Annotated[str, Field(pattern=r'^(?:[01]\d|2[0-3]):[0-5]\d$')] | None = Field(default=None, description='Visually refer to this currently visible showtime without selecting it.')
+    partySize: Annotated[int, Field(ge=1, le=8)] | None = None
+    optionIndex: Annotated[int, Field(ge=1, le=3)] | None = Field(default=None, description='Select one of the current cinemaContext.options only after the user explicitly chooses that numbered option. Never infer selection from a recommendation question.')
     origin: str | None = None
     destination: str | None = None
     date: Annotated[str, Field(pattern=r'^\d{4}-\d{2}-\d{2}$', description='The date explicitly requested, including relative dates resolved using current Vietnam date. Include it when user specifies a day; do not preserve default UI today for a tomorrow request.')] | None = None
@@ -43,10 +51,14 @@ def validate_action(raw, ui_context=None):
     service = patch.pop('service')
     allowed = {
         'bus': {'origin', 'destination', 'date', 'count', 'tripId', 'seats', 'step'},
-        'cinema': {'theater', 'movieId', 'date', 'time', 'count', 'seats', 'suggestedSeats', 'suggestionReason', 'step'},
+        'cinema': {'theater', 'movieId', 'date', 'time', 'count', 'seats', 'suggestedSeats', 'suggestionReason', 'step', 'contextView', 'comparisonScope', 'afterTime', 'endBefore', 'focusDate', 'focusTime', 'partySize', 'optionIndex'},
         'highlands': {'productId', 'quantity', 'fulfillment', 'storeId', 'size', 'ice', 'sugar', 'step'},
     }
     if not patch or set(patch) - allowed[service]: raise ValueError('INVALID_UI_FIELDS')
+    if any(key in patch for key in ('comparisonScope', 'afterTime', 'endBefore', 'focusDate', 'focusTime', 'partySize')) and 'contextView' not in patch:
+        raise ValueError('CONTEXT_VIEW_REQUIRED')
+    if 'optionIndex' in patch and any(key in patch for key in ('seats', 'suggestedSeats', 'contextView', 'theater', 'movieId', 'date', 'time')):
+        raise ValueError('OPTION_SELECTION_ONLY')
     steps = {'bus': {'search', 'trips', 'seats', 'review'},
              'cinema': {'theaters', 'movies', 'times', 'seats', 'review'},
              'highlands': {'menu', 'review'}}

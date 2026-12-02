@@ -1,5 +1,33 @@
 GATE: OPEN 41 — đã dùng đủ 3 vòng taste checker. Không có waiver.
 
+## Context-aware cinema — 02/12/2026
+
+Thêm CinemaHoldPanel ở bước sau review, chỉ Cinestar local khi config bật; giữ/huỷ/kiểm trạng thái qua backend gateway riêng. Hiện reference và countdown, nói rõ chưa thanh toán/phát hành vé. QA live hai browser: HELD từ UI được endpoint seatmap độc lập xác nhận, browser2 bị409, huỷ nhả và chờ thật5 phút tự EXPIRED. Backend152 tests đạt (gồm budget guard); reconnect FE test đạt; npm run check đạt. Chưa kiểm đầy đủ visual/mobile/a11y của panel mới; không tuyên bố taste gate đạt. Báo cáo benchmark giữ nguyên source manifest108 file, không trộn các sửa sau phép đo; kết quả/các giới hạn nằm trong PDF riêng.
+
+QA chốt lỗi welcome/cinema: DeepSeek thật qua hai lần bấm bắt đầu, có quay về chọn dịch vụ giữa hai lượt, đạt trong9,8 giây; context chuyển cinema → null → cinema, surface có mặt trước reply cuối. Khi model bỏ qua tool, bộ điều phối mở đúng surface được yêu cầu rõ ràng và chờ context xác nhận thay vì lặp yêu cầu model vô hạn. Evidence attachment của test `live cinema reopens from service welcome after its old context is cleared`. Backend145 đạt; nhóm AI UI16 đạt/5 opt-in bỏ qua ở lượt fixture trước khi thêm ca live này; build/lint/typecheck đạt. Người dùng cần refresh để nhận controller mới và kết nối backend vừa khởi động lại.
+
+Sửa MiMi nói “đặt vé phim đã mở sẵn” trong khi UI còn ở chọn dịch vụ: unregister surface xoá context đang sở hữu, giữ draft; backend không công bố câu trả lời cho yêu cầu mở dịch vụ trước khi surface có mặt. Test đóng/mở lại cùng cinema và loại lời khẳng định trước mount đã đạt; backend145 tests đạt, AI UI16 đạt/5 opt-in skip (trước khi thêm ca live reopen). Không thay bố cục.
+
+### Danh mục phim có phân trang — 02/12/2026
+
+Lượt chốt: test đọc API catalog/poster thật đạt, xem render lưới mới ở Calling1440/390; `npm run check` đạt. Ảnh local: `artifacts/ui/cinema-public-catalog-{1440,390}.png`, `cinema-movie-pagination-{1440,1280,390}.png`. Giữ các ảnh QA có thể tái tạo tới khi người dùng chốt final. Không đổi backend giao dịch.
+
+Theo phản hồi mới của người dùng, thay danh sách phim dài bằng CinemaMoviePicker dùng chung thủ công/Calling: lưới poster, phân trang Trước/Sau, số trang/khoảng mục và phim đã chọn + CTA ngay sau trang hiện hành. Desktop 2–5 phim mỗi trang tùy chiều rộng, poster theo khoảng trống; mobile hai cột/bốn phim mỗi trang. Không zoom/thu nhỏ chữ. Giữ ưu tiên phim có suất tại rạp. Phân trang không đổi draft; AI chọn phim trang khác tự hiện đúng trang/tab, Sắp chiếu không có CTA đặt vé.
+
+Đã xem render1440×900,1280×720,390×844 ở zoom100%; kiểm nút tiếp tục thấy trọn tại hai màn desktop với tên dài. Rà thêm catalog API thật với Mẹ Mìn/poster đúng. 37 ca FE hồi quy đạt ở lượt rộng; sáu lỗi phát hiện gồm viewport laptop và starter local phân loại nhầm “vé xem phim” thành “vé xe” đã sửa; chạy lại tám ca liên quan đều đạt. Bốn live LLM cũ và một ca API opt-in không chạy trong lượt fixture. Backend144 đã đạt trong thay đổi catalog trước đó; không chạy lại backend cho thay đổi chỉ UI. Không tuyên bố toàn bộ taste/accessibility gate đạt.
+
+Đổi dữ liệu local từ profile embedded fixture sang SQL dump của nhóm (8088/8089/8091). Bỏ số người ẩn ở starter cinema và mặc định partySize=2, context chưa chọn chain không gửi phim mẫu cho AI. Không redesign. Backend 144 tests đạt; AI UI fixture 12 đạt/4 live cũ skip ở lượt trước khi thêm ca đọc public catalog. Discovery với DeepSeek/catalog mới đạt; luồng chọn Mẹ Mìn và so sánh tuần qua API/model/UI thật đạt, không tự gán số người. Giữ lịch sử evidence cũ nhưng ghi rõ đó là dữ liệu fixture, xem [báo cáo QA](../voice-cinema-qa-2026-12-02.md).
+
+QA live sửa focus tuần với DeepSeek/Cinestar: cùng làm nổi bật 04/12 10:00 và 08/12 14:25 giá 75.000đ; suất 03/12 18:00 giữ nguyên. Đã kiểm marker trên cả thẻ ngày và thẻ suất; evidence `backend/artifacts/cinema-voice-qa/1796200061004-cinestar-text/evidence.json`.
+
+Sửa lỗi so sánh cả tuần nhưng focus một ngày: thêm phạm vi week/day, giữ mọi giá bằng nhau ở mức thấp nhất, đánh dấu đủ các ngày và hiện thẻ suất có ngày. Chọn thẻ dùng ngày thật của suất, không lấy ngày đang chọn làm ngày của gợi ý. Fixture desktop/mobile đã kiểm hai suất đồng giá ở hai ngày, bỏ focus ngày sai trong phạm vi tuần, giữ booking và quay lại so sánh một ngày. Đã xem ảnh `artifacts/ui/cinema-context-week-{1440,390}.png`; không thay nhận diện. `npm run check` đạt; backend 142 đạt; AI UI 11 đạt, 4 live opt-in cũ skip.
+
+Giữ nhận diện và layout đã duyệt; thêm thông tin ngay trên thẻ ngày/suất theo câu hỏi, trạng thái tham chiếu/gợi ý tách khỏi lựa chọn, tối đa ba thẻ ghế đánh số và số tương ứng trên sơ đồ. Chọn bằng chạm và voice action dùng cùng dữ liệu. So sánh ngày khác hiển thị đúng lịch ngày đang xem, giữ booking tới khi chủ động chọn suất. FUTA/Highlands không mở rộng.
+
+Đã xem render 1440×1000 và 390×1000 cho góc nhìn giờ kết thúc/chọn ghế; sửa tương phản chữ trên ngày được chọn và viền ghế đã chọn. Ảnh QA local: `artifacts/ui/cinema-context-{end,seats}-{1440,390}.png`. Fixture kiểm tương tác desktop/mobile, dữ liệu thiếu, suất qua đêm, ghế không liền, lựa chọn hết hiệu lực và khác ngày. `npm run check` đạt; backend 142 đạt; AI UI 11 đạt/4 live opt-in cũ skip; booking/Calling 28 đạt. Live model + API Cinestar qua năm lượt text đạt. Không tuyên bố đã chạy đầy đủ taste gate, accessibility audit hoặc production benchmark. Xem [chi tiết](../cinema-context-aware.md).
+
+Live thoại tổng hợp context-aware cũng đạt năm lượt qua micro ảo/PhoWhisper/DeepSeek/d3, chọn đúng phương án 2 E6/E7. Không có lỗi, tất cả action được UI xác nhận. Chưa thử lại mic người thật với phần mở rộng này.
+
 ## Bổ sung cho demo voice-first — 02/12/2026
 
 Giữ layout đã duyệt. Thêm panel gợi ý ghế và viền đứt cho suggestedSeats; không tô như đã chọn, có nút nhận gợi ý dùng primary-button của MiMi. Panel nằm cột sơ đồ trên desktop Calling, chuyển cột trên mobile. Đổi phiên/chạm chọn xóa gợi ý. Highlands chuyển từ bước nơi nhận sang menu sau khi AI điền món hợp lệ để kết quả thực sự nhìn thấy; không chỉ cập nhật draft sau màn hình.
@@ -1076,3 +1104,8 @@ Kiểm tra guest/signed-in tại1440/390 với6 đích đến và CTA footer; re
 - `npm run check` đạt. Backend 137 tests đạt. Nhóm AI UI 6 đạt, 4 live DeepSeek opt-in bỏ qua. Booking v2 + Calling 28 ca đạt ở desktop/mobile; Highlands v2 10 ca đã chạy đạt. Một số test AI cũ được sửa selector và giả định theo UI v2 (ngày khởi hành, chọn chỗ xe, tên chi nhánh).
 - Smoke trên Cinestar thật, profile embedded/DB QA riêng: đọc 7 rạp/25 phim; kiểm ID phim và một suất, sơ đồ 95 ghế, gợi ý E5/E6 thuộc inventory trống. Đây là fixture embedded, không phải kiểm toán toàn bộ SQL dump hoặc toàn bộ ba rạp.
 - Chưa chạy lại micro người thật, model thật qua browser hoặc benchmark production. Tài khoản/đơn/thanh toán MiMi vẫn local; giữ ghế, phát hành vé và thanh toán sandbox chưa tích hợp. Không tuyên bố UI taste gate/accessibility audit toàn ứng dụng.
+
+
+## QA thoại cinema — 02/12/2026
+
+Không redesign. Handler đợi catalog/suất/ghế đúng chain, áp dụng nguyên tử và công bố cùng snapshot cho ack; thay lựa chọn trong lúc tải không bị ghi đè. Backend chờ surface mount trước action đầu tiên. Giữ gợi ý ghế tách khỏi chọn ghế, không tạo giao dịch. `npm run check` đạt; 139 backend và 53 FE tests đạt (4 live opt-in cũ skip); đã chạy Cinestar audio/micro ảo thật, CGV đổi ngày bằng text và LOTTE chọn suất bằng text. Người dùng đã thử mic thật và xác nhận UI chạy đúng; sửa text TTS của CINESTAR viết hoa thành Cinestar để tránh đánh vần, chờ nghe duyệt. Không tuyên bố full visual/accessibility gate. Chi tiết: [voice-cinema-qa-2026-12-02.md](../voice-cinema-qa-2026-12-02.md).

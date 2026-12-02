@@ -6,7 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   server: {
     proxy: {
-      '/api': { target: 'http://127.0.0.1:8765', ws: true },
+      '/api': { target: process.env.MIMI_DEV_BACKEND_URL || 'http://127.0.0.1:8765', ws: true },
       '/partner-cinema/cinestar': {
         target: 'http://127.0.0.1:8088',
         rewrite: (path) => path.replace(/^\/partner-cinema\/cinestar/, '/api'),

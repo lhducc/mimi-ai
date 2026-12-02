@@ -14,6 +14,7 @@ type Callbacks = {
   onReady: (capabilities: AiCapabilities) => void
   onEvent: (event: AiEvent) => void
   onError: (message: string) => void
+  onDisconnected?: () => void
   onNotice?: (message: string) => void
   onRecording?: (recording: boolean) => void
 }
@@ -98,8 +99,7 @@ export class AiSession {
     const socket = new WebSocket(url)
     this.socket = socket
     this.connectTimer = setTimeout(() => {
-      if (!this.ready)
-        this.fail('Chưa kết nối được MiMi. Bạn thử lại sau nhé.')
+      if (!this.ready) this.fail('Chưa kết nối được MiMi. Bạn thử lại sau nhé.')
     }, 8000)
     socket.onmessage = (message) => {
       try {
@@ -158,8 +158,7 @@ export class AiSession {
         this.fail('Kết nối AI trả dữ liệu không hợp lệ. Bạn mở lại trợ lý nhé.')
       }
     }
-    socket.onerror = () =>
-      this.fail('Chưa kết nối được MiMi. Bạn thử lại sau nhé.')
+    socket.onerror = () => this.fail('Chưa kết nối được MiMi. Bạn thử lại sau nhé.')
     socket.onclose = () => {
       if (!this.closed) this.fail('Kết nối AI đã ngắt. Bạn mở lại trợ lý để thử tiếp nhé.')
     }
@@ -354,6 +353,7 @@ export class AiSession {
     if (this.closed) return
     this.close()
     this.callbacks.onError(message)
+    this.callbacks.onDisconnected?.()
   }
 
   close() {

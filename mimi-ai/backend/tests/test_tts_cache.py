@@ -27,6 +27,31 @@ class Worker:
         self.closes += 1
 
 
+def test_cinema_logo_case_is_not_spelled_but_original_copy_stays_unchanged():
+    async def scenario():
+        engine = SpeechSynthesizer(Settings(tts_enabled=True))
+        engine.worker = worker = Worker()
+        original = 'CINESTAR Campus, Cinestar Thủ Đức; QR và CINESTARLAND.'
+        async def emit(kind, payload): pass
+        await engine.stream(original, emit)
+        assert worker.writes == [{'text': 'Cinestar Campus, Cinestar Thủ Đức; QR và CINESTARLAND.'}]
+        assert original == 'CINESTAR Campus, Cinestar Thủ Đức; QR và CINESTARLAND.'
+        assert not engine.audio_cache
+    asyncio.run(scenario())
+
+
+def test_tts_preserves_full_highlands_coffee_when_reply_uses_full_name():
+    async def scenario():
+        engine = SpeechSynthesizer(Settings(tts_enabled=True))
+        engine.worker = worker = Worker()
+        original = 'Highlands Coffee Nguyễn Huệ; HIGHLANDS COFFEE, Highlands; Coffee House.'
+        async def emit(kind, payload): pass
+        await engine.stream(original, emit)
+        assert worker.writes == [{'text': original}]
+        assert not engine.audio_cache
+    asyncio.run(scenario())
+
+
 def test_fixed_phrase_replays_same_audio_without_worker_but_private_text_does_not():
     async def scenario():
         engine = SpeechSynthesizer(Settings(tts_enabled=True))

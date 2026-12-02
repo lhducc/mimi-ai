@@ -354,7 +354,7 @@ export function VoicePage() {
                     onClick={() =>
                       send(
                         item === 'cinema'
-                          ? 'Tìm phim cho 2 người'
+                          ? 'Mình muốn đặt vé xem phim'
                           : item === 'bus'
                             ? 'Mình muốn đặt vé xe'
                             : 'Mình muốn đặt Highlands',

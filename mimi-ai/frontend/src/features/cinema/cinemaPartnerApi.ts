@@ -50,6 +50,9 @@ export type LiveSession = {
   room: string
   soldOut: boolean
   minPrice?: number
+  available?: number
+  capacity?: number
+  endsAt?: string
 }
 
 export type LiveSeat = {
@@ -95,6 +98,7 @@ type RawShowtime = {
   hallName?: string | null
   hallType?: string | null
   startsAt: string
+  endsAt?: string
   published?: boolean
   capacity?: number
   booked?: number
@@ -125,6 +129,7 @@ type RawConcession = {
 const DEFAULT_POSTER = fallbackMovies[0]?.poster ?? ''
 
 async function fetchJson<T>(url: string, signal?: AbortSignal): Promise<T | null> {
+  if (signal?.aborted) return null
   if (typeof fetch !== 'function') return null
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 5000)
@@ -237,6 +242,9 @@ export async function fetchPartnerShowtimes(
         room: st.hallName?.trim() || 'Phòng chiếu',
         soldOut: st.published === false || started || (cap > 0 && taken >= cap),
         minPrice: st.minPrice,
+        available: typeof st.capacity === 'number' ? Math.max(0, cap - taken) : undefined,
+        capacity: st.capacity,
+        endsAt: st.endsAt,
       }
     })
     .filter((s) => s.date && s.time)

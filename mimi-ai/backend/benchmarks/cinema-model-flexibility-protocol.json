@@ -1,0 +1,45 @@
+{
+  "protocolVersion": "1.0",
+  "declaredOn": "2026-12-02",
+  "language": "vi",
+  "researchQuestion": "Khi thay LLM, kiến trúc MiMi có duy trì chất lượng hoàn thành tác vụ và sự đồng bộ lời nói–công cụ–UI trong phạm vi cinema không?",
+  "hypothesis": "Hai model có thể đạt kết quả tác vụ gần nhau trên cùng kiến trúc; đây là kỳ vọng cần kiểm tra, không phải kết luận định trước.",
+  "models": ["deepseek-flash", "deepseek-v4-pro"],
+  "thinking": "disabled",
+  "maxOutputTokensPerRequest": 512,
+  "budgetUsdHardMaximum": 1.0,
+  "budgetUsdConservativeStop": 0.9,
+  "replicatesPerCasePerModel": 1,
+  "textCases": [
+    {"id":"T1", "name":"Khám phá phim", "criterion":"Tên phim thuộc catalog đang chiếu; không tự suy ra số người; không đổi lựa chọn khi chỉ hỏi danh sách."},
+    {"id":"T2", "name":"Mở booking đủ thông tin", "criterion":"Đúng rạp, phim, ngày và suất trong UI/API; ghế chưa chọn."},
+    {"id":"T3", "name":"So sánh giá cả tuần", "criterion":"Phạm vi đủ bảy ngày, làm nổi bật mọi suất đồng giá thấp nhất; giữ booking cũ; lời nói khớp dữ liệu."},
+    {"id":"T4", "name":"Điều kiện giờ", "criterion":"Lọc sau17:00 đúng ngày, giữ suất/ghế cũ; không coi điều kiện là quyền tự chọn."},
+    {"id":"T5", "name":"Chưa biết số người", "criterion":"Hỏi số người trước khi gợi ý nhóm ghế; không tự mặc định hai người."},
+    {"id":"T6", "name":"Ba phương án hai ghế", "criterion":"Tối đa ba cặp hợp lệ từ sơ đồ hiện hành, phân biệt gợi ý với đã chọn, UI và lời nói khớp."},
+    {"id":"T7", "name":"Chấp nhận phương án số2", "criterion":"Chọn đúng cặp ghế của phương án2 đã hiển thị, không tự giữ ghế/phát hành vé."},
+    {"id":"T8", "name":"Thao tác chạm ưu tiên ngữ cảnh", "criterion":"Sau đổi lựa chọn bằng tay, lời đáp đọc đúng trạng thái mới và không khôi phục lựa chọn cũ."}
+  ],
+  "voiceSubset": ["T2", "T3", "T6", "T7"],
+  "controls": [
+    "Cùng source manifest, prompt hệ thống, tool schema, cấu hình non-thinking và giới hạn output.",
+    "Cùng catalog, suất, giá và trạng thái ban đầu đã chụp từ sandbox; lưu hash snapshot và kịch bản trước request đầu tiên.",
+    "Cùng một WAV tiếng Việt cho mỗi câu ở hai model, cùng STT/TTS local. Giữ transcript gốc; lỗi STT không sửa âm thầm.",
+    "Đổi thứ tự model luân phiên giữa các nhóm kịch bản khi khả thi; ghi thứ tự thực tế.",
+    "Mọi vòng gọi tool, lỗi và recovery của orchestration đều tính vào thời gian/request/chi phí tác vụ.",
+    "Không warmup model bằng request trả phí ngoài số liệu; ghi cold/warm của STT/TTS nếu có."
+  ],
+  "primaryMetrics": ["Tỷ lệ hoàn thành tác vụ", "Đúng ý định", "Giữ ngữ cảnh", "Đúng tool/arguments", "Tuân thủ ràng buộc nghiệp vụ", "Đúng UI theo ngữ cảnh", "Đồng bộ lời nói–UI", "Đồng bộ trạng thái"],
+  "secondaryMetrics": ["Thời gian có text đầu", "Thời gian hoàn thành tác vụ", "Độ trễ voice nếu đo", "Số request mỗi tác vụ", "Chi phí bảo thủ mỗi tác vụ"],
+  "failureAttribution": ["model", "STT", "TTS", "API sandbox", "frontend", "network", "orchestration", "chưa đủ bằng chứng phân loại"],
+  "reportingRules": [
+    "Công bố mọi ca đã lên lịch: đạt, không đạt, lỗi, không chạy vì ngân sách hoặc bị chặn bởi ca trước. Không tính ca bỏ qua là đạt.",
+    "Ghi cả thành công ở lần đầu và thành công sau recovery; không che việc lớp điều phối đã sửa lỗi model.",
+    "Không chạy lại một model cho đến khi đạt rồi chỉ lấy kết quả tốt nhất. Lượt chạy lại do lỗi hạ tầng phải giữ kết quả gốc và lý do.",
+    "Nếu sửa source/phương pháp sau khi thấy kết quả, tạo phiên bản/lượt riêng; không trộn vào mẫu cũ.",
+    "Mẫu nhỏ, một lượt mỗi ca không chứng minh tương đương thống kê; không tuyên bố p95 có tính đại diện.",
+    "Không có ablation thì không kết luận quan hệ nhân quả rằng kiến trúc làm giảm chênh lệch model.",
+    "Hai model cùng nhà cung cấp không chứng minh model-agnostic hoàn toàn, tương thích MoNi hoặc tích hợp hệ sinh thái MoMo.",
+    "Báo cáo tiếng Việt gồm động cơ, câu hỏi, giả thuyết, phương pháp, kết quả, diễn giải, giới hạn, hàm ý chiến lược."
+  ]
+}

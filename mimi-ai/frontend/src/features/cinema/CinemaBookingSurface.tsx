@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useStoredState } from '@/shared/hooks/useStoredState'
 import { useAiSurface } from '@/shared/hooks/useAiSurface'
 import type { UiController } from '@/shared/lib/uiActions'
@@ -9,6 +9,9 @@ import { BookingOutcome } from '@/shared/ui/BookingOutcome'
 import { Form, FieldError } from '@/shared/ui/Form'
 import { Icon } from '@/shared/ui/Icon'
 import { money } from '@/mocks/catalog'
+import { compareSessions, seatOptions, type CinemaLens, type SeatOption } from './cinemaContext'
+import { CinemaMoviePicker } from './CinemaMoviePicker'
+import { CinemaHoldPanel, type CinemaHold } from './CinemaHoldPanel'
 import {
   branches as mockBranches,
   chains,
@@ -56,6 +59,12 @@ type Props = {
   headerAction?: ReactNode
   embedded?: boolean
   requestedMovieId?: string
+}
+type CinemaData = {
+  branches: LiveBranch[]
+  movies: Partial<Record<PartnerSlug, LiveMovie[]>>
+  showtimes: Record<string, LiveSession[]>
+  seats: Record<string, LiveSeat[]>
 }
 const order: FilmStep[] = ['branch', 'movie', 'time', 'seat', 'snacks', 'review']
 const titles: Record<FilmStep, string> = {
@@ -113,7 +122,14 @@ export function CinemaBookingSurface({
     phone: profile.phone,
     email: profile.email,
   })
-  const [tab, setTab] = useState('now')
+  const [contextual, setContextual] = useState<{ scope: string; lens: CinemaLens } | null>(null)
+  const scopeFor = (value: FilmDraft) =>
+    `${value.branchId}|${value.movieId}|${value.date}|${value.sessionId}`
+  const activeLens = contextual?.scope === scopeFor(draft) ? contextual.lens : null
+  const latestDraft = useRef(draft)
+  useLayoutEffect(() => {
+    latestDraft.current = draft
+  }, [draft])
   const [cityFilter, setCityFilter] = useState('all')
   const [seatFilter, setSeatFilter] = useState('all')
   const [suggestion, setSuggestion] = useState<{
@@ -122,6 +138,13 @@ export function CinemaBookingSurface({
     reason: string
   } | null>(null)
   const [error, setError] = useState('')
+  const [reservation, setReservation] = useState<CinemaHold | null>(null)
+  const [reservationNow, setReservationNow] = useState(() => Date.now())
+  useEffect(() => {
+    if (reservation?.status !== 'PENDING_PAYMENT') return
+    const timer = setInterval(() => setReservationNow(Date.now()), 1000)
+    return () => clearInterval(timer)
+  }, [reservation?.status])
   const [partnerBranches, setPartnerBranches] = useState<Record<PartnerSlug, LiveBranch[] | null>>({
     cinestar: null,
     cgv: null,
@@ -258,11 +281,23 @@ export function CinemaBookingSurface({
   }, [draft.step])
   const movie = activeMovies.find((m) => m.id === draft.movieId)
   const liveBranchShows = branch?.id ? branchShowtimes[branch.id] : undefined
+  const pickerMovies = useMemo(() => {
+    if (!liveBranchShows?.length) return activeMovies
+    const ids = new Set(liveBranchShows.map((session) => session.movieRawId))
+    return [...activeMovies].sort(
+      (a, b) => Number(!a.rawId || !ids.has(a.rawId)) - Number(!b.rawId || !ids.has(b.rawId)),
+    )
+  }, [activeMovies, liveBranchShows])
 
-  const showsFor = (branchId: string, movieId: string, date: string): LiveSession[] => {
+  const showsFor = (
+    branchId: string,
+    movieId: string,
+    date: string,
+    cachedShows = branchShowtimes,
+  ): LiveSession[] => {
     const parsedBranch = parsePartnerId(branchId)
     const parsedMovie = parsePartnerId(movieId)
-    const cached = branchShowtimes[branchId]
+    const cached = cachedShows[branchId]
     if (parsedBranch || parsedMovie) {
       if (!parsedBranch || !parsedMovie || parsedBranch.partner !== parsedMovie.partner) return []
       return (cached ?? []).filter((s) => s.movieRawId === parsedMovie.rawId && s.date === date)
@@ -285,8 +320,8 @@ export function CinemaBookingSurface({
     return () => controller.abort()
   }, [draft.sessionId, liveSeatMap])
 
-  const layoutFor = (sessionId: string): LiveSeat[] => {
-    if (liveSeatMap[sessionId]) return liveSeatMap[sessionId]!
+  const layoutFor = (sessionId: string, cachedSeats = liveSeatMap): LiveSeat[] => {
+    if (cachedSeats[sessionId]) return cachedSeats[sessionId]!
     if (parsePartnerId(sessionId)) return []
     return seatsFor(sessionId).map((s) => {
       const kind = s.kind as LiveSeat['kind']
@@ -362,28 +397,34 @@ export function CinemaBookingSurface({
     [chainBranches, branchCities, cityFilter],
   )
 
-  const nowMovies = useMemo(() => {
-    const list = activeMovies.filter((m) => m.status !== 'COMING_SOON')
-    if (!liveBranchShows?.length) return list
-    const movieIdsWithShows = new Set(liveBranchShows.map((s) => s.movieRawId))
-    return [...list].sort((a, b) => {
-      const aHas = a.rawId && movieIdsWithShows.has(a.rawId) ? 0 : 1
-      const bHas = b.rawId && movieIdsWithShows.has(b.rawId) ? 0 : 1
-      return aHas - bHas
-    })
-  }, [activeMovies, liveBranchShows])
-
-  const soonMovies = useMemo(
-    () => activeMovies.filter((m) => m.status === 'COMING_SOON'),
-    [activeMovies],
-  )
-
   const visibleSuggestion =
     suggestion?.sessionId === draft.sessionId && !draft.seats.length ? suggestion : null
   const index = Math.max(0, order.indexOf(draft.step))
   const patch = (next: Partial<FilmDraft>) => {
     setError('')
-    setDraft({ ...draft, ...next })
+    const value = { ...draft, ...next }
+    if (
+      activeLens &&
+      activeLens.view !== 'seats' &&
+      value.branchId === draft.branchId &&
+      value.movieId === draft.movieId
+    ) {
+      const lens =
+        next.date !== undefined &&
+        (value.date !== draft.date ||
+          activeLens.comparisonScope === 'week' ||
+          activeLens.focusDate !== value.date)
+          ? {
+              ...activeLens,
+              comparisonScope: 'day' as const,
+              focusDate: value.date,
+              focusTime: undefined,
+            }
+          : activeLens
+      setContextual({ scope: scopeFor(value), lens })
+    }
+    latestDraft.current = value
+    setDraft(value)
   }
   function go(step: FilmStep) {
     patch({ step })
@@ -399,11 +440,11 @@ export function CinemaBookingSurface({
     }
     go(order[Math.max(0, index - 1)]!)
   }
-  function validSeats(value: FilmDraft) {
-    const session = showsFor(value.branchId, value.movieId, value.date).find(
+  function validSeats(value: FilmDraft, data?: CinemaData) {
+    const session = showsFor(value.branchId, value.movieId, value.date, data?.showtimes).find(
       (s) => s.id === value.sessionId,
     )
-    const inventory = layoutFor(value.sessionId)
+    const inventory = layoutFor(value.sessionId, data?.seats)
     return (
       !!session &&
       !session.soldOut &&
@@ -413,10 +454,28 @@ export function CinemaBookingSurface({
       value.seats.every((id) => inventory.some((s) => s.id === id && !s.occupied))
     )
   }
-  function stateFor(value: FilmDraft, proposed: typeof suggestion = suggestion) {
-    const activeBranch = branches.find((b) => b.id === value.branchId)
-    const activeShows = showsFor(value.branchId, value.movieId, value.date)
-    const inventory = layoutFor(value.sessionId)
+  function moviesFor(value: FilmDraft, data: CinemaData) {
+    const slug = parsePartnerId(value.branchId)?.partner ?? CHAIN_TO_SLUG[value.chain as ChainName]
+    if (!slug) return []
+    return (
+      (slug && data.movies[slug]) || (parsePartnerId(value.branchId) ? [] : fallbackMoviesMapped)
+    )
+  }
+  function stateFor(
+    value: FilmDraft,
+    proposed: typeof suggestion = suggestion,
+    data: CinemaData = {
+      branches,
+      movies: partnerMovies,
+      showtimes: branchShowtimes,
+      seats: liveSeatMap,
+    },
+    lens: CinemaLens | null = activeLens,
+  ) {
+    const activeBranch = data.branches.find((b) => b.id === value.branchId)
+    const activeShows = showsFor(value.branchId, value.movieId, value.date, data.showtimes)
+    const inventory = layoutFor(value.sessionId, data.seats)
+    const movies = moviesFor(value, data)
     return {
       chain: value.chain,
       branchId: value.branchId,
@@ -440,17 +499,31 @@ export function CinemaBookingSurface({
             }
           : null,
       step: value.step,
-      availableBranches: branches.map((b) => ({ id: b.id, name: b.name, chain: b.chain })),
-      availableMovies: activeMovies.map((m) => ({ id: m.id, title: m.title })),
+      cinemaContext: lens ? contextFor(value, lens, data) : null,
+      reservation:
+        reservation && `cinestar:${reservation.showtimeId}` === value.sessionId
+          ? {
+              status:
+                reservation.status === 'PENDING_PAYMENT' &&
+                Date.parse(reservation.holdExpiresAt) <= reservationNow
+                  ? 'EXPIRED'
+                  : reservation.status,
+              reference: reservation.reference,
+              expiresAt: reservation.holdExpiresAt,
+              seats: reservation.seats.map((seat) => seat.label),
+            }
+          : null,
+      availableBranches: data.branches.map((b) => ({ id: b.id, name: b.name, chain: b.chain })),
+      availableMovies: movies.map((m) => ({ id: m.id, title: m.title, status: m.status })),
       sessions: activeShows,
       showtimeCalendar: value.branchId
-        ? activeMovies.map((movie) => ({
+        ? movies.map((movie) => ({
             movieId: movie.id,
             days: Array.from({ length: 7 }, (_, offset) => {
               const date = day(offset)
               return {
                 date,
-                times: showsFor(value.branchId, movie.id, date)
+                times: showsFor(value.branchId, movie.id, date, data.showtimes)
                   .filter((session) => !session.soldOut)
                   .map((session) => session.time),
               }
@@ -459,95 +532,285 @@ export function CinemaBookingSurface({
         : [],
     }
   }
-  useAiSurface(aiController, 'cinema', stateFor(draft), (incoming) => {
-    if (draft.step === 'payment' || draft.step === 'saved')
-      return { ok: false, error: 'TASK_NOT_EDITABLE' }
-    let next = { ...draft }
-    if (incoming.theater) {
-      const selected = branches.find((b) => b.name === incoming.theater)
-      if (!selected) return { ok: false, error: 'UNKNOWN_THEATER' }
-      if (selected.id !== next.branchId)
-        next = {
-          ...next,
-          branchId: selected.id,
-          chain: selected.chain,
-          sessionId: '',
-          seats: [],
-          snacks: {},
-          step: 'movie',
-        }
-    }
-    if (incoming.movieId) {
-      if (!activeMovies.some((m) => m.id === incoming.movieId))
-        return { ok: false, error: 'UNKNOWN_MOVIE' }
-      if (incoming.movieId !== next.movieId)
-        next = {
-          ...next,
-          movieId: incoming.movieId,
-          sessionId: '',
-          seats: [],
-          step: next.branchId ? 'time' : 'branch',
-        }
-    }
-    if (incoming.date && incoming.date !== next.date) {
-      if (!Array.from({ length: 7 }, (_, i) => day(i)).includes(incoming.date))
-        return { ok: false, error: 'INVALID_CINEMA_DATE' }
-      next = { ...next, date: incoming.date, sessionId: '', seats: [], step: 'time' }
-    }
-    if (incoming.time) {
-      const selected = showsFor(next.branchId, next.movieId, next.date).find(
-        (s) => s.time === incoming.time && !s.soldOut,
-      )
-      if (!selected) return { ok: false, error: 'SHOWTIME_UNAVAILABLE' }
-      if (next.sessionId !== selected.id)
-        next = { ...next, sessionId: selected.id, seats: [], step: 'seat' }
-    }
-    if (incoming.seats) next = { ...next, seats: incoming.seats }
-    if (incoming.suggestedSeats) {
-      if (!incoming.suggestionReason || !validSeats({ ...next, seats: incoming.suggestedSeats }))
-        return { ok: false, error: 'SEAT_UNAVAILABLE' }
-    }
-    if (incoming.step) {
-      const steps: Record<string, FilmStep> = {
-        theaters: 'branch',
-        movies: 'movie',
-        times: 'time',
-        seats: 'seat',
-        review: 'review',
-      }
-      const step = steps[incoming.step]
-      if (!step) return { ok: false, error: 'INVALID_UI_STEP' }
-      next.step = step
-    }
-    if ((next.step === 'seat' || next.step === 'review') && !next.sessionId)
-      return { ok: false, error: 'SELECT_SHOWTIME_FIRST' }
-    if ((incoming.seats?.length || next.step === 'review') && !validSeats(next))
-      return { ok: false, error: 'SEAT_UNAVAILABLE' }
-    if (incoming.suggestedSeats)
-      setSuggestion({
-        sessionId: next.sessionId,
-        seats: incoming.suggestedSeats,
-        reason: incoming.suggestionReason!,
-      })
-    else if (incoming.seats) setSuggestion(null)
-    setDraft(next)
+  function contextFor(
+    value: FilmDraft,
+    lens: CinemaLens,
+    data: CinemaData = {
+      branches,
+      movies: partnerMovies,
+      showtimes: branchShowtimes,
+      seats: liveSeatMap,
+    },
+  ) {
+    const candidates = Array.from({ length: 7 }, (_, i) => day(i)).flatMap((date) =>
+      showsFor(value.branchId, value.movieId, date, data.showtimes),
+    )
+    const compared = compareSessions(candidates, lens, data.seats)
+    const options =
+      lens.view === 'seats' && lens.partySize
+        ? seatOptions(layoutFor(value.sessionId, data.seats), lens.partySize)
+        : []
     return {
-      ok: true,
-      state: stateFor(
-        next,
-        incoming.suggestedSeats
-          ? {
-              sessionId: next.sessionId,
-              seats: incoming.suggestedSeats,
-              reason: incoming.suggestionReason!,
-            }
-          : incoming.seats
-            ? null
-            : suggestion,
-      ),
+      ...lens,
+      sessions: compared,
+      options,
+      selectedDate: value.date,
+      selectedSessionId: value.sessionId,
+      scope: scopeFor(value),
+      reservationChecked: false,
     }
-  })
+  }
+  const comparison = activeLens ? contextFor(draft, activeLens) : null
+  const comparisonDate = activeLens?.focusDate ?? draft.date
+  const weeklyComparison = activeLens?.comparisonScope === 'week'
+  const displayedShows = weeklyComparison
+    ? Array.from({ length: 7 }, (_, i) => day(i)).flatMap((date) =>
+        showsFor(draft.branchId, draft.movieId, date).filter((session) =>
+          comparison?.sessions.some((s) => s.id === session.id && s.recommended),
+        ),
+      )
+    : showsFor(draft.branchId, draft.movieId, comparisonDate)
+  const options = comparison?.options ?? []
+  const optionForSeat = (id: string) => options.find((option) => option.seats.includes(id))
+  function chooseOption(option: SeatOption) {
+    if (!validSeats({ ...draft, seats: option.seats })) return
+    setSuggestion(null)
+    setContextual(null)
+    patch({ seats: option.seats })
+  }
+  useAiSurface(
+    aiController,
+    'cinema',
+    stateFor(draft),
+    async (incoming, isCurrent = () => true) => {
+      const signal = AbortSignal.timeout(6000)
+      if (draft.step === 'payment' || draft.step === 'saved')
+        return { ok: false, error: 'TASK_NOT_EDITABLE' }
+      let next = { ...draft }
+      let nextLens = activeLens
+      let data: CinemaData = {
+        branches,
+        movies: partnerMovies,
+        showtimes: branchShowtimes,
+        seats: liveSeatMap,
+      }
+      let fetchedBranches: typeof partnerBranches | undefined
+      // Resolve a single spoken request against the requested partner, not the
+      // previously rendered chain. Never commit a half-applied draft while loading.
+      if (incoming.theater && !data.branches.some((b) => b.name === incoming.theater)) {
+        const fetched = await fetchAllPartnerBranches(signal)
+        fetchedBranches = fetched
+        const loaded = Object.values(fetched).flatMap((items) => items ?? [])
+        data = {
+          ...data,
+          branches: [
+            ...loaded,
+            ...branches.filter((b) => !loaded.some((item) => item.id === b.id)),
+          ],
+        }
+      }
+      if (incoming.theater) {
+        const selected = data.branches.find((b) => b.name === incoming.theater)
+        if (!selected) return { ok: false, error: 'UNKNOWN_THEATER' }
+        if (selected.id !== next.branchId)
+          next = {
+            ...next,
+            branchId: selected.id,
+            chain: selected.chain,
+            sessionId: '',
+            seats: [],
+            snacks: {},
+            step: 'movie',
+          }
+      }
+      const parsedBranch = parsePartnerId(next.branchId)
+      if (
+        parsedBranch &&
+        (incoming.movieId ||
+          incoming.time ||
+          incoming.seats ||
+          incoming.suggestedSeats ||
+          incoming.contextView)
+      ) {
+        const [movies, shows] = await Promise.all([
+          data.movies[parsedBranch.partner] ?? fetchPartnerMovies(parsedBranch.partner, signal),
+          data.showtimes[next.branchId] ??
+            fetchPartnerShowtimes(parsedBranch.partner, parsedBranch.rawId, new Map(), signal),
+        ])
+        if (!movies || !shows) return { ok: false, error: 'PARTNER_UNAVAILABLE' }
+        data = {
+          ...data,
+          movies: { ...data.movies, [parsedBranch.partner]: movies },
+          showtimes: { ...data.showtimes, [next.branchId]: shows },
+        }
+      }
+      if (incoming.movieId) {
+        if (!moviesFor(next, data).some((m) => m.id === incoming.movieId))
+          return { ok: false, error: 'UNKNOWN_MOVIE' }
+        if (incoming.movieId !== next.movieId)
+          next = {
+            ...next,
+            movieId: incoming.movieId,
+            sessionId: '',
+            seats: [],
+            step: next.branchId ? 'time' : 'branch',
+          }
+      }
+      if (incoming.date && incoming.date !== next.date) {
+        if (!Array.from({ length: 7 }, (_, i) => day(i)).includes(incoming.date))
+          return { ok: false, error: 'INVALID_CINEMA_DATE' }
+        next = { ...next, date: incoming.date, sessionId: '', seats: [], step: 'time' }
+      }
+      if (incoming.time) {
+        const selected = showsFor(next.branchId, next.movieId, next.date, data.showtimes).find(
+          (s) => s.time === incoming.time && !s.soldOut,
+        )
+        if (!selected) return { ok: false, error: 'SHOWTIME_UNAVAILABLE' }
+        if (next.sessionId !== selected.id)
+          next = { ...next, sessionId: selected.id, seats: [], step: 'seat' }
+      }
+      if (scopeFor(next) !== scopeFor(draft)) nextLens = null
+      if (incoming.contextView === 'clear') nextLens = null
+      else if (incoming.contextView) {
+        if (!next.branchId || !next.movieId) return { ok: false, error: 'SELECT_MOVIE_FIRST' }
+        if (
+          incoming.focusDate &&
+          !Array.from({ length: 7 }, (_, i) => day(i)).includes(incoming.focusDate)
+        )
+          return { ok: false, error: 'INVALID_CINEMA_DATE' }
+        nextLens = {
+          view: incoming.contextView as CinemaLens['view'],
+          comparisonScope: incoming.comparisonScope,
+          afterTime: incoming.afterTime,
+          endBefore: incoming.endBefore,
+          focusDate: incoming.comparisonScope === 'week' ? undefined : incoming.focusDate,
+          focusTime: incoming.comparisonScope === 'week' ? undefined : incoming.focusTime,
+          partySize: incoming.partySize,
+        }
+        // Presentation opens the relevant comparison; it never selects a date or session.
+        if ((nextLens.view === 'seats' || nextLens.view === 'adjacent') && !nextLens.partySize)
+          return { ok: false, error: 'PARTY_SIZE_REQUIRED' }
+        next.step = nextLens.view === 'seats' ? 'seat' : 'time'
+        if (nextLens.view === 'seats' && !next.sessionId)
+          return { ok: false, error: 'SELECT_SHOWTIME_FIRST' }
+        if (nextLens.view === 'adjacent') {
+          const date = nextLens.focusDate ?? next.date
+          const candidates = showsFor(next.branchId, next.movieId, date, data.showtimes).filter(
+            (s) => !s.soldOut,
+          )
+          // Bound on-demand availability reads; unknown inventories stay unknown.
+          for (let offset = 0; offset < Math.min(candidates.length, 20); offset += 4) {
+            await Promise.all(
+              candidates.slice(offset, offset + 4).map(async (session) => {
+                const id = parsePartnerId(session.id)
+                if (!id || data.seats[session.id]) return
+                const seats = await fetchPartnerSeats(id.partner, id.rawId, signal)
+                if (seats) data.seats = { ...data.seats, [session.id]: seats }
+              }),
+            )
+          }
+        }
+        if (
+          nextLens.focusTime &&
+          !showsFor(
+            next.branchId,
+            next.movieId,
+            nextLens.focusDate ?? next.date,
+            data.showtimes,
+          ).some((s) => s.time === nextLens!.focusTime)
+        )
+          return { ok: false, error: 'UNKNOWN_SHOWTIME' }
+      }
+      const parsedSession = parsePartnerId(next.sessionId)
+      if (parsedSession && !data.seats[next.sessionId]) {
+        const seats = await fetchPartnerSeats(parsedSession.partner, parsedSession.rawId, signal)
+        if (!seats) return { ok: false, error: 'PARTNER_UNAVAILABLE' }
+        data = { ...data, seats: { ...data.seats, [next.sessionId]: seats } }
+      }
+      if (incoming.optionIndex !== undefined) {
+        const option =
+          nextLens?.view === 'seats'
+            ? contextFor(next, nextLens, data).options.find(
+                (item) => item.index === incoming.optionIndex,
+              )
+            : undefined
+        if (!option) return { ok: false, error: 'STALE_SEAT_OPTION' }
+        next.seats = option.seats
+        nextLens = null
+      }
+      if (incoming.seats) next = { ...next, seats: incoming.seats }
+      if (incoming.suggestedSeats) {
+        if (
+          !incoming.suggestionReason ||
+          !validSeats({ ...next, seats: incoming.suggestedSeats }, data)
+        )
+          return { ok: false, error: 'SEAT_UNAVAILABLE' }
+      }
+      if (incoming.step) {
+        const steps: Record<string, FilmStep> = {
+          theaters: 'branch',
+          movies: 'movie',
+          times: 'time',
+          seats: 'seat',
+          review: 'review',
+        }
+        const step = steps[incoming.step]
+        if (!step) return { ok: false, error: 'INVALID_UI_STEP' }
+        next.step = step
+      }
+      if ((next.step === 'seat' || next.step === 'review') && !next.sessionId)
+        return { ok: false, error: 'SELECT_SHOWTIME_FIRST' }
+      if (
+        (incoming.seats?.length || incoming.optionIndex || next.step === 'review') &&
+        !validSeats(next, data)
+      )
+        return { ok: false, error: 'SEAT_UNAVAILABLE' }
+      if (!isCurrent() || latestDraft.current !== draft)
+        return { ok: false, error: 'STALE_UI_CONTEXT' }
+      if (fetchedBranches) {
+        const resolved = fetchedBranches
+        setPartnerBranches((prev) => ({
+          cinestar: resolved.cinestar ?? prev.cinestar,
+          cgv: resolved.cgv ?? prev.cgv,
+          lotte: resolved.lotte ?? prev.lotte,
+        }))
+      }
+      if (data.movies !== partnerMovies) setPartnerMovies((prev) => ({ ...prev, ...data.movies }))
+      if (data.showtimes !== branchShowtimes)
+        setBranchShowtimes((prev) => ({ ...prev, ...data.showtimes }))
+      if (data.seats !== liveSeatMap) setLiveSeatMap((prev) => ({ ...prev, ...data.seats }))
+      if (incoming.seats || incoming.suggestedSeats) nextLens = null
+      setContextual(nextLens ? { scope: scopeFor(next), lens: nextLens } : null)
+      if (incoming.suggestedSeats)
+        setSuggestion({
+          sessionId: next.sessionId,
+          seats: incoming.suggestedSeats,
+          reason: incoming.suggestionReason!,
+        })
+      else if (incoming.seats) setSuggestion(null)
+      latestDraft.current = next
+      setDraft(next)
+      return {
+        ok: true,
+        state: stateFor(
+          next,
+          incoming.suggestedSeats
+            ? {
+                sessionId: next.sessionId,
+                seats: incoming.suggestedSeats,
+                reason: incoming.suggestionReason!,
+              }
+            : incoming.seats
+              ? null
+              : suggestion,
+          data,
+          nextLens,
+        ),
+      }
+    },
+  )
   function toggleSeat(id: string) {
+    setContextual(null)
     setSuggestion(null)
     if (draft.seats.includes(id)) patch({ seats: draft.seats.filter((s) => s !== id) })
     else if (draft.seats.length < 8) patch({ seats: [...draft.seats, id] })
@@ -696,121 +959,178 @@ export function CinemaBookingSurface({
         </div>
       )}
       {draft.step === 'movie' && (
-        <>
-          <div className={ui.filters}>
-            <button aria-pressed={tab === 'now'} onClick={() => setTab('now')}>
-              Đang chiếu
-            </button>
-            <button aria-pressed={tab === 'soon'} onClick={() => setTab('soon')}>
-              Sắp chiếu
-            </button>
-          </div>
-          {tab === 'now' ? (
-            <div className={styles.movies}>
-              {nowMovies.map((m) => (
-                <button
-                  className={`${ui.panel} ${styles.movie}`}
-                  aria-label={`Chọn phim ${m.title}`}
-                  aria-pressed={draft.movieId === m.id}
-                  key={m.id}
-                  onClick={() => {
-                    if (m.id !== draft.movieId) patch({ movieId: m.id, sessionId: '', seats: [] })
-                    setTab('now')
-                  }}
-                >
-                  <img src={m.poster} alt="" />
-                  <span>
-                    <strong>{m.title}</strong>
-                    <small>
-                      {m.age} · {m.duration} phút
-                    </small>
-                    <small>{m.genre}</small>
-                  </span>
-                  <Icon name={m.id === draft.movieId ? 'check' : 'plus'} size={18} />
-                </button>
-              ))}
-            </div>
-          ) : soonMovies.length > 0 ? (
-            <div className={styles.movies}>
-              {soonMovies.map((m) => (
-                <div className={`${ui.panel} ${styles.movie}`} key={m.id}>
-                  <img src={m.poster} alt="" />
-                  <span>
-                    <strong>{m.title}</strong>
-                    <small>
-                      {m.age} · {m.duration} phút
-                    </small>
-                    <small>{m.genre}</small>
-                  </span>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className={`${ui.panel} ${ui.empty}`}>
-              <Icon name="calendar" size={30} />
-              <h2>Chưa có phim sắp chiếu</h2>
-              <button className="soft-button" onClick={() => setTab('now')}>
-                Xem phim đang chiếu
-              </button>
-            </div>
-          )}
-          {tab === 'now' && (
-            <div className={ui.footer}>
-              <span className={ui.note}>{movie?.title ?? 'Chọn một phim để xem lịch'}</span>
-              <button className="primary-button" disabled={!movie} onClick={() => go('time')}>
-                Xem suất chiếu <Icon name="arrowRight" size={18} />
-              </button>
-            </div>
-          )}
-        </>
+        <CinemaMoviePicker
+          movies={pickerMovies}
+          selectedId={draft.movieId}
+          onSelect={(id) => {
+            if (id !== draft.movieId) patch({ movieId: id, sessionId: '', seats: [] })
+          }}
+          onContinue={() => go('time')}
+        />
       )}
       {draft.step === 'time' && (
         <div className={ui.panel}>
+          {activeLens && (
+            <div className={styles.contextBar} role="status">
+              <span>
+                <Icon name="sparkles" size={16} />{' '}
+                {
+                  {
+                    schedule: 'Suất theo giờ bạn cần',
+                    price: 'So sánh giá từ',
+                    availability: 'So sánh ghế trống',
+                    adjacent: `${activeLens.partySize} ghế liền nhau`,
+                    endTime: 'So sánh giờ kết thúc',
+                    seats: 'Phương án ghế',
+                  }[activeLens.view]
+                }
+                {activeLens.afterTime ? ` · Từ ${activeLens.afterTime}` : ''}
+                {activeLens.endBefore ? ` · Phim xong trước ${activeLens.endBefore}` : ''}
+                {weeklyComparison
+                  ? ` · ${dateLabel(day(0))} – ${dateLabel(day(6))}`
+                  : activeLens.focusDate
+                    ? ` · ${dateLabel(activeLens.focusDate)}`
+                    : ''}
+              </span>
+              <button
+                className="text-button"
+                onClick={() => setContextual(null)}
+                aria-label="Bỏ gợi ý ngữ cảnh"
+              >
+                Bỏ gợi ý
+              </button>
+            </div>
+          )}
           <h2>Chọn ngày xem</h2>
           <div className={styles.days}>
-            {Array.from({ length: 7 }, (_, i) => (
-              <button
-                key={i}
-                data-date={day(i)}
-                aria-pressed={draft.date === day(i)}
-                onClick={() => {
-                  if (day(i) !== draft.date) patch({ date: day(i), sessionId: '', seats: [] })
-                }}
-              >
-                <small>
-                  {i === 0
-                    ? 'Hôm nay'
-                    : i === 1
-                      ? 'Ngày mai'
-                      : new Date(`${day(i)}T12:00`).toLocaleDateString('vi-VN', {
-                          weekday: 'short',
-                        })}
-                </small>
-                <strong>{dateLabel(day(i))}</strong>
-              </button>
-            ))}
-          </div>
-          <h2 className={styles.spaced}>Suất chiếu</h2>
-          {shows.length ? (
-            <div className={ui.choices}>
-              {shows.map((s) => (
+            {Array.from({ length: 7 }, (_, i) => {
+              const matches = comparison?.sessions.filter((s) => s.date === day(i)) ?? []
+              const recommended = matches.some((s) => s.recommended)
+              const prices = matches
+                .filter((s) => s.matches && s.price !== null)
+                .map((s) => s.price!)
+              const available = matches.filter((s) => s.matches && s.available !== null)
+              return (
                 <button
-                  key={s.id}
-                  className={ui.choice}
-                  aria-pressed={s.id === draft.sessionId}
-                  disabled={s.soldOut}
+                  key={i}
+                  data-date={day(i)}
+                  data-context-match={comparison ? recommended : undefined}
+                  className={comparison ? styles.contextCard : undefined}
+                  aria-pressed={draft.date === day(i)}
                   onClick={() => {
-                    if (s.id !== draft.sessionId) patch({ sessionId: s.id, seats: [] })
+                    if (day(i) !== draft.date) patch({ date: day(i), sessionId: '', seats: [] })
+                    else if (activeLens) patch({ date: day(i) })
                   }}
                 >
-                  <strong>{s.time}</strong>
-                  <small>{s.soldOut ? 'Không còn mở bán' : `${s.format} · ${s.language}`}</small>
+                  <small>
+                    {i === 0
+                      ? 'Hôm nay'
+                      : i === 1
+                        ? 'Ngày mai'
+                        : new Date(`${day(i)}T12:00`).toLocaleDateString('vi-VN', {
+                            weekday: 'short',
+                          })}
+                  </small>
+                  <strong>{dateLabel(day(i))}</strong>
+                  {activeLens && (
+                    <small className={styles.contextFact}>
+                      {activeLens.view === 'price'
+                        ? prices.length
+                          ? `Từ ${money(Math.min(...prices))}`
+                          : 'Chưa có giá phù hợp'
+                        : activeLens.view === 'availability'
+                          ? available.length
+                            ? `${available.reduce((n, s) => n + s.available!, 0)} ghế / ${available.length} suất`
+                            : 'Chưa có số ghế'
+                          : `${matches.filter((s) => s.matches && s.known).length} suất phù hợp`}
+                    </small>
+                  )}
+                  {recommended && <span className={styles.contextHint}>MiMi gợi ý</span>}
                 </button>
-              ))}
+              )
+            })}
+          </div>
+          <h2 className={styles.spaced}>
+            {weeklyComparison ? 'Suất được gợi ý trong tuần' : 'Suất chiếu'}
+          </h2>
+          {displayedShows.length ? (
+            <div className={ui.choices}>
+              {displayedShows.map((s) => {
+                const facts = comparison?.sessions.find((item) => item.id === s.id)
+                return (
+                  <button
+                    key={s.id}
+                    className={`${ui.choice} ${facts ? styles.contextCard : ''}`}
+                    data-context-match={facts ? facts.recommended : undefined}
+                    data-context-focus={activeLens?.focusTime === s.time || undefined}
+                    data-session-id={s.id}
+                    aria-pressed={s.id === draft.sessionId}
+                    disabled={s.soldOut}
+                    onClick={() => {
+                      if (s.id !== draft.sessionId)
+                        patch({ date: s.date, sessionId: s.id, seats: [] })
+                    }}
+                  >
+                    <strong>
+                      {weeklyComparison ? `${dateLabel(s.date)} · ` : ''}
+                      {s.time}
+                    </strong>
+                    <small>{s.soldOut ? 'Không còn mở bán' : `${s.format} · ${s.language}`}</small>
+                    {facts && (
+                      <>
+                        {activeLens?.view === 'price' && (
+                          <small className={styles.contextFact}>
+                            {facts.price !== null ? `Từ ${money(facts.price)}` : 'Chưa có giá'}
+                          </small>
+                        )}
+                        {activeLens?.view === 'availability' && (
+                          <small className={styles.contextFact}>
+                            {facts.available !== null
+                              ? `Còn ${facts.available}${facts.capacity !== null ? `/${facts.capacity}` : ''} ghế`
+                              : 'Chưa có số ghế'}
+                          </small>
+                        )}
+                        {activeLens?.view === 'adjacent' && (
+                          <small className={styles.contextFact}>
+                            {facts.adjacency === null
+                              ? 'Chưa kiểm tra ghế'
+                              : facts.adjacency
+                                ? `Có ${activeLens.partySize} ghế liền nhau`
+                                : `Không có ${activeLens.partySize} ghế liền nhau`}
+                          </small>
+                        )}
+                        {(activeLens?.view === 'endTime' || activeLens?.endBefore) && (
+                          <small className={styles.contextFact}>
+                            {facts.end ? `Phim xong ${facts.end}` : 'Chưa có giờ kết thúc'}
+                          </small>
+                        )}
+                        {facts.recommended && (
+                          <span className={styles.contextHint}>
+                            {activeLens?.view === 'price'
+                              ? 'Giá từ thấp nhất trong phạm vi so sánh'
+                              : activeLens?.view === 'availability'
+                                ? 'Nhiều ghế trống nhất trong phạm vi so sánh'
+                                : 'Phù hợp yêu cầu'}
+                          </span>
+                        )}
+                        {!facts.matches && !s.soldOut && (
+                          <small className={styles.contextSecondary}>
+                            Ngoài điều kiện đang so sánh
+                          </small>
+                        )}
+                      </>
+                    )}
+                  </button>
+                )
+              })}
             </div>
           ) : (
             <div className={ui.empty}>
-              <p>Chưa có suất cho phim này tại rạp đã chọn.</p>
+              <p>
+                {weeklyComparison
+                  ? 'Chưa có suất phù hợp với điều kiện đang so sánh.'
+                  : 'Chưa có suất cho phim này tại rạp đã chọn.'}
+              </p>
               <button className="text-button" onClick={() => go('movie')}>
                 Chọn phim khác
               </button>
@@ -818,7 +1138,9 @@ export function CinemaBookingSurface({
           )}
           <div className={ui.footer}>
             <span className={ui.note}>
-              {show ? `${show.room} · ${show.language}` : 'Giá vé theo hạng ghế'}
+              {show
+                ? `${activeLens ? `Đang chọn ${dateLabel(draft.date)} ${show.time} · ` : ''}${show.room} · ${show.language}`
+                : 'Giá vé theo hạng ghế'}
             </span>
             <button
               className="primary-button"
@@ -874,7 +1196,11 @@ export function CinemaBookingSurface({
                         key={s.id}
                         className={styles.seat}
                         data-kind={s.kind}
-                        data-suggested={visibleSuggestion?.seats.includes(s.id) || undefined}
+                        data-suggested={
+                          visibleSuggestion?.seats.includes(s.id) ||
+                          !!optionForSeat(s.id) ||
+                          undefined
+                        }
                         data-muted={seatFilter !== 'all' && s.kind !== seatFilter}
                         disabled={s.occupied}
                         aria-label={`Ghế ${s.id}${s.kind === 'couple' ? ', ghế đôi' : ''}${s.occupied ? ', đã đặt' : ''}`}
@@ -883,12 +1209,45 @@ export function CinemaBookingSurface({
                       >
                         {s.id.slice(1)}
                         {s.kind === 'couple' && <Icon name="heart" size={12} />}
+                        {optionForSeat(s.id) && (
+                          <span className={styles.optionMarker}>{optionForSeat(s.id)!.index}</span>
+                        )}
                       </button>
                     ))}
                 </div>
               ))}
             </div>
           </div>
+          {activeLens?.view === 'seats' && (
+            <div className={styles.seatOptions} role="region" aria-label="Phương án ghế từ MiMi">
+              <div className={styles.contextBar}>
+                <strong>MiMi gợi ý · {activeLens.partySize} người</strong>
+                <button className="text-button" onClick={() => setContextual(null)}>
+                  Bỏ gợi ý
+                </button>
+              </div>
+              {options.length ? (
+                options.map((option) => (
+                  <button
+                    key={option.index}
+                    className={styles.option}
+                    onClick={() => chooseOption(option)}
+                    aria-label={`Chọn phương án ${option.index}: ${option.seats.join(', ')}`}
+                  >
+                    <span className={styles.optionNumber}>{option.index}</span>
+                    <span>
+                      <strong>{option.seats.join(' – ')}</strong>
+                      <small>{option.reason}</small>
+                    </span>
+                    <Icon name="arrowRight" size={18} />
+                  </button>
+                ))
+              ) : (
+                <p>Chưa tìm được cụm {activeLens.partySize} ghế liền nhau đang trống.</p>
+              )}
+              <small>Gợi ý chưa giữ chỗ. Chạm hoặc nói số phương án để chọn.</small>
+            </div>
+          )}
           {visibleSuggestion && (
             <div className={styles.suggestion} role="region" aria-label="Gợi ý ghế từ MiMi">
               <div>
@@ -1159,6 +1518,17 @@ export function CinemaBookingSurface({
       )}
       {draft.step === 'payment' && (
         <div className={`${ui.panel} ${ui.stack}`}>
+          {branch?.partner === 'cinestar' && (
+            <CinemaHoldPanel
+              selection={{
+                branchId: draft.branchId,
+                movieId: draft.movieId,
+                sessionId: draft.sessionId,
+                seats: draft.seats,
+              }}
+              onChange={setReservation}
+            />
+          )}
           <h2>Lưu lựa chọn</h2>
           <div className={ui.spread}>
             <span>Ví tiện ích</span>

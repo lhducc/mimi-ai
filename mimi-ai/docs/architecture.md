@@ -1,5 +1,20 @@
 # Quy ước frontend MiMi
 
+## Context-aware cinema — 02/12/2026
+
+Controller AI xoá context khi handler đang sở hữu surface unregister, chỉ khi context vẫn thuộc dịch vụ đó. Về màn chọn dịch vụ không còn công bố cinema đã unmount; không xoá bản nháp booking. Backend chặn câu trả lời cuối cho yêu cầu mở dịch vụ rõ ràng nếu surface tương ứng chưa được công bố. Nếu model bỏ qua tool, bộ điều phối gửi proposal cho đúng dịch vụ đã được nhận diện rõ từ yêu cầu, chờ UI context tối đa2 giây rồi lấy lời đáp dựa trạng thái mới; timeout không được xác nhận thành công. Text bị chặn không phát ra assistant/TTS. Discovery/hỏi lại tên mơ hồ giữ policy riêng.
+
+CinemaMoviePicker sở hữu tab, kích thước lưới và số trang trong bộ nhớ; nhận danh mục/lựa chọn từ CinemaBookingSurface, không tự gọi API hoặc sửa booking khi đổi trang. Scope phân trang gồm danh mục/tab/lựa chọn/kích thước trang để lựa chọn từ AI hoặc manual hiện đúng vị trí khi thay đổi. Sắp chiếu chỉ hiển thị thông tin. Giữ bộ sắp xếp phim có suất của surface. Starter cinema dùng câu trung tính, local resolver kiểm ranh giới từ để “vé xem phim” không khớp “vé xe”.
+
+Catalog cinema cho prompt và tool dùng chung `tools.cinema_catalog`. Khi adapter live bật, lỗi API trả catalog rỗng/cảnh báo thay vì fallback fixture; ưu tiên danh sách phim có ID đối tác đang hiển thị trên UI. Nút bắt đầu cinema không gán số người; `CinemaLens.partySize` không có mặc định, cần số rõ ràng trước khi gợi ý nhóm ghế. Sandbox local dùng SQL dump của nhóm qua profile mặc định và PostgreSQL riêng 54342; profile embedded dành cho fixture QA. Xem báo cáo QA cho phân biệt dữ liệu cũ/mới.
+
+CinemaBookingSurface giữ góc nhìn hội thoại trong bộ nhớ, tách khỏi booking draft. `cinemaContext.ts` tính so sánh suất và tối đa ba phương án ghế từ dữ liệu đối tác; cùng snapshot được render và gửi trong ack/UI context. Model chỉ chọn góc nhìn/điều kiện hoặc số phương án, không tạo số liệu. `focusDate`/`focusTime` không chọn suất; option hết hiệu lực khi đổi scope. Schema mở rộng chỉ cho cinema, không áp dụng FUTA/Highlands. Xem [hành vi, giới hạn và kiểm chứng](cinema-context-aware.md).
+
+## QA voice cinema với sandbox — 02/12/2026
+
+Đã sửa yêu cầu đầu tiên đến trước khi mount UI và tải catalog/showtime/ghế đúng chain trước khi áp dụng nguyên tử. Handler đang tải bị loại nếu người dùng chạm đổi bản nháp, hủy lượt hoặc đổi surface. Thêm `npm run backend:voice` để opt-in chạy PhoWhisper/DeepSeek/d3. Cinestar qua 3 lượt audio tổng hợp/micro ảo với model và UI thật; CGV qua 4 lượt text gồm đổi ngày; LOTTE qua một lượt text sau chỉnh prompt. Raw STT còn sai tên riêng; người dùng đã thử mic thật và xác nhận UI chạy đúng. Đã sửa CINESTAR viết hoa bị d3 đánh vần bằng cách chuẩn hóa riêng text TTS thành Cinestar; chờ nghe duyệt phát âm. Không phải benchmark hoặc xác nhận giao dịch thật. Xem [báo cáo QA và evidence](voice-cinema-qa-2026-12-02.md).
+
+
 ## Tích hợp cinema sandbox — 02/12/2026
 
 Đã gộp main `46a0d58` với code MiMi mới, giữ sửa ngày/giờ rảnh, inventory gợi ý ghế, FUTA/Highlands và video. Sandbox cinema cùng seed-data, đặc tả, QA và báo cáo đã gom vào `../cinema/`; xem [hướng dẫn](../../cinema/README.md).

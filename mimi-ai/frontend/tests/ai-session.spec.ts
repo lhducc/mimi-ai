@@ -2,6 +2,45 @@ import { test, expect } from '@playwright/test'
 import { registerAndOnboard } from './helpers/account'
 import { captureUi } from './helpers/captureUi'
 
+test('transport reconnect restores context without replaying text or opening microphone', async ({
+  page,
+}) => {
+  let connections = 0
+  let dropped = false
+  const sent: { type: string; service?: string }[] = []
+  await page.routeWebSocket('**/api/session', (socket) => {
+    const connection = ++connections
+    socket.send(
+      JSON.stringify({
+        version: 1,
+        sessionId: `reconnect-${connection}`,
+        sequence: 1,
+        type: 'session.ready',
+        turnId: null,
+        capabilities: { llm: true, stt: true, tts: false, demoTools: true },
+      }),
+    )
+    socket.onMessage((raw) => {
+      const packet = JSON.parse(String(raw))
+      sent.push(packet)
+      if (packet.type === 'turn.text' && !dropped) {
+        dropped = true
+        socket.close({ code: 1012, reason: 'QA restart' })
+      }
+    })
+  })
+  await page.goto('/?ai=local#home')
+  const card = page.getByRole('region', { name: 'MiMi bên bạn', exact: true })
+  await expect(card).toHaveAttribute('data-ai-connected', 'true')
+  const before = connections
+  await card.getByLabel('Yêu cầu cho trợ lý').fill('Giới thiệu một bộ phim đang chiếu')
+  await card.getByRole('button', { name: 'Gửi cho trợ lý' }).click()
+  await expect.poll(() => connections, { timeout: 10000 }).toBe(before + 1)
+  await expect(card).toHaveAttribute('data-ai-connected', 'true')
+  expect(sent.filter((packet) => packet.type === 'turn.text')).toHaveLength(1)
+  expect(sent.filter((packet) => packet.type === 'audio.start')).toHaveLength(0)
+})
+
 for (const width of [1440, 1920]) {
   test(`opt-in AI streams text, keeps personal queries local and cancels at ${width}`, async ({
     page,
