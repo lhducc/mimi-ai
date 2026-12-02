@@ -1,12 +1,28 @@
 # MiMi
 
-**Bạn cứ nói, MiMi lo!**
+<p align="center">
+  <img src="docs/assets/readme/cover.svg" width="100%" alt="MiMi — Bạn cứ nói, MiMi lo! Trợ lý AI cho những nhu cầu mỗi ngày." />
+</p>
 
 MiMi khám phá cách đặt vé và sử dụng dịch vụ bằng hội thoại: người dùng nói yêu cầu, xem thông tin phù hợp trên màn hình rồi tiếp tục lựa chọn bằng giọng nói hoặc thao tác chạm.
 
-MoMo Tech Contest 2026 · Nhóm **404 Sleep Not Found**
+<p align="center"><strong>MoMo Tech Contest 2026</strong> &nbsp; · &nbsp; 404 Sleep Not Found</p>
 
 [Tài liệu](docs/README.md) · [Điểm nhấn kỹ thuật](docs/ENGINEERING_HIGHLIGHTS.md) · [Nghiên cứu](docs/research/README.md) · [Chạy local](#chạy-local) · [Phạm vi đã kiểm chứng](docs/IMPLEMENTATION_STATUS.md)
+
+<details>
+<summary><strong>Mục lục</strong></summary>
+
+- [Bài toán và cách tiếp cận](#bài-toán-và-cách-tiếp-cận)
+- [Những gì đã quan sát được](#những-gì-đã-quan-sát-được)
+- [Cấu trúc repository](#cấu-trúc-repository)
+- [Công nghệ sử dụng](#công-nghệ-sử-dụng)
+- [Chạy local](#chạy-local)
+- [Tài sản, thư viện và công cụ AI](#tài-sản-có-sẵn-thư-viện-và-công-cụ-ai)
+- [Phạm vi hiện tại và bài nộp](#phạm-vi-hiện-tại-và-bài-nộp)
+- [Nhóm và tài liệu chuyên sâu](#nhóm-và-tài-liệu-chuyên-sâu)
+
+</details>
 
 ## Bài toán và cách tiếp cận
 
@@ -72,7 +88,7 @@ npm ci
 npm run dev
 ```
 
-Mở `http://localhost:5173`. FE dùng tài khoản local; mã xác thực mô phỏng là `123456`, không gửi SMS. Dùng thông tin thử nghiệm khi trải nghiệm.
+Mở `http://localhost:5173`. Đăng nhập bằng **số điện thoại (username) + mật khẩu**. Chưa có tài khoản thì chọn **Đăng ký**, nhập mật khẩu ít nhất 6 ký tự và xác nhận mật khẩu, rồi hoàn tất hồ sơ. Tài khoản hiện được lưu trên trình duyệt đã tạo; dùng thông tin thử nghiệm khi trải nghiệm. Xem [luồng tài khoản](mimi-ai/docs/account-flow.md).
 
 ### 2. Backend và voice
 

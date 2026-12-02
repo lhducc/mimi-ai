@@ -85,7 +85,7 @@ Khi làm giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-standard.md)
 
 - UI responsive theo nhận diện riêng MiMi: logo/mascot gốc, hình 3D, lavender/hồng, kính mờ, desktop sidebar và mobile bottom navigation.
 - App shell giữ điều hướng/header trong khung ở zoom 100%; nội dung cuộn theo nhu cầu từng màn. Voice và màn chờ thanh toán ưu tiên vừa khung khi đủ không gian; biểu mẫu và danh sách không bị ép vừa một màn. Desktop home sắp banner và phim cạnh nhau; transcript cuộn riêng. Không dùng CSS zoom hay scale toàn giao diện.
-- Trang chủ mở được để xem trước. Chọn ghế hoặc lưu đơn cần đăng nhập demo bằng số điện thoại và mã mô phỏng 123456; không SMS, mật khẩu hay OAuth thật.
+- Trang chủ mở được để xem trước. Chọn ghế hoặc lưu đơn cần đăng nhập bằng số điện thoại (username) và mật khẩu đã tạo. Đăng ký yêu cầu mật khẩu ít nhất 6 ký tự và xác nhận mật khẩu; không dùng bước OTP/SMS. Tài khoản lưu trên trình duyệt, chưa phải xác thực backend production. Xem [luồng tài khoản](docs/account-flow.md).
 - Tài khoản: đăng ký / đăng nhập demo bằng số điện thoại. Lần đầu phải hoàn tất onboarding thông tin cơ bản, một địa chỉ và tự tick chính sách dữ liệu trước khi vào app. Hồ sơ có chế độ xem/chỉnh sửa, quản lý nhiều địa chỉ và địa chỉ mặc định; bỏ sở thích. GPS chỉ lấy vị trí sau thao tác chủ động và khi được cấp quyền; tra địa chỉ gần đúng qua Photon, cho phép kiểm tra/sửa hoặc nhập tay khi có lỗi. Xem [luồng tài khoản](docs/account-flow.md). Thông tin hồ sơ điền sẵn vào đơn; sửa đơn không đổi hồ sơ.
 - Cinema: lọc thể loại, chọn phim/rạp/suất, chọn ghế trực tiếp hoặc tìm cụm ghế liền nhau gần giữa rạp cho 1–10 người.
 - Voice: có trạng thái mic, waveform, tiến trình và hội thoại mô phỏng bằng nhập văn bản/câu gợi ý. Không bật microphone, không gọi OpenAI, không thực hiện nhận dạng giọng nói.
@@ -99,7 +99,7 @@ Khi làm giao diện, đọc [chuẩn UI/UX MiMi](docs/design/ui-ux-standard.md)
 
 ## Thử luồng chính
 
-Mở trang chủ → Vé xem phim → chọn phim/rạp/suất → Chọn ghế → Đăng ký bằng số điện thoại demo → nhập mã 123456 → kiểm tra thông tin, thêm địa chỉ và đồng ý chính sách → tăng lên 5 người → MiMi chọn giúp → Tiếp tục thanh toán → điền thông tin nhận vé → thử trạng thái thanh toán → Xem vé trải nghiệm.
+Mở trang chủ → Vé xem phim → chọn phim/rạp/suất → Chọn ghế → Đăng ký bằng số điện thoại, mật khẩu và xác nhận mật khẩu (hoặc đăng nhập bằng tài khoản đã tạo) → hoàn tất hồ sơ, địa chỉ và đồng ý chính sách → chọn ghế → kiểm tra thông tin nhận vé và lựa chọn tại bước xem lại. Lựa chọn trên FE không tự phát hành vé hoặc thực hiện thanh toán thật.
 
 Các màn có thể mở trực tiếp bằng `/#home`, `/#cinema`, `/#highlands`, `/#jollibee`, `/#voice`, `/#tickets`, `/#history`, `/#profile`, `/#login`. Màn chọn ghế/thanh toán yêu cầu phiên demo. Đường dẫn `/#food` cũ mở Highlands.
 

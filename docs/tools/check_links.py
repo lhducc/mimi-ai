@@ -7,6 +7,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 FENCE = re.compile(r'^\s*(`{3,}|~{3,}).*?^\s*\1\s*$', re.M | re.S)
 LINK = re.compile(r'!?\[[^\]\n]*\]\(([^)\n]+)\)')
+HTML_LINK = re.compile(r'\b(?:href|src)\s*=\s*[\"\']([^\"\']+)[\"\']', re.I)
 
 def headings(path):
     text = FENCE.sub('', path.read_text(encoding='utf-8-sig'))
@@ -36,7 +37,7 @@ def main():
     cache = {}
     for file in files:
         text = FENCE.sub('', file.read_text(encoding='utf-8-sig'))
-        for match in LINK.finditer(text):
+        for match in [*LINK.finditer(text), *HTML_LINK.finditer(text)]:
             href = match.group(1).strip()
             if href.startswith('<') and href.endswith('>'):
                 href = href[1:-1]

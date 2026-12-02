@@ -1,0 +1,13 @@
+{
+  "description": "SVG layout only; original PNG bytes embedded unchanged. Source artwork is not modified.",
+  "assets": {
+    "logo": {
+      "source": "mimi-ai/frontend/src/shared/assets/brand/mimi-brand-sheet.png",
+      "sha256": "b9f6105a3dfddcccbf3f11c30a3a0e19dddfc9772ed77449421afd114f3af6db"
+    },
+    "mascot": {
+      "source": "mimi-ai/frontend/src/shared/assets/mascot/voice/mimi-call-idle-v3.png",
+      "sha256": "c55ba3247321448e6889d2c4d65932fd1783e3e6966cdafe284eb7de59877d60"
+    }
+  }
+}
