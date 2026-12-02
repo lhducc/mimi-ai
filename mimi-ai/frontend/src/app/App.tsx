@@ -30,6 +30,7 @@ import { useStoredState } from '@/shared/hooks/useStoredState'
 import type { Booking } from '@/features/cinema/types'
 import { emptyProfile, isOnboarded, validPhone } from '@/features/account/types'
 import { Icon } from '@/shared/ui/Icon'
+import { endPartnerSession, livePartners } from '@/shared/lib/partnerApi'
 import './app.css'
 import './responsive.css'
 import './polish.css'
@@ -251,6 +252,7 @@ export function App() {
     if (nextPage !== 'voice') setVoiceService(null)
     setVoiceRequest('')
     if (signedIn && profile.phone !== phone) {
+      if (livePartners) await endPartnerSession()
       try {
         localStorage.removeItem('mimi.demo.cart')
         localStorage.removeItem('mimi.demo.foodNote')
@@ -320,6 +322,7 @@ export function App() {
     signOut()
   }
   function signOut() {
+    if (livePartners) void endPartnerSession()
     try {
       localStorage.removeItem('mimi.demo.cart')
       localStorage.removeItem('mimi.demo.foodNote')

@@ -1,5 +1,7 @@
 # Highlands Sandbox cho MiMi
 
+> Tích hợp MiMi (02/12/2026): web sandbox mặc định chuyển sang **5175** (dev/preview và checkout URL) để MiMi dùng5173, FUTA dùng5174. Dùng cổng5175 thay cho5173 trong các lệnh/link web cũ dưới đây. API vẫn8080. Xem `../mimi-ai/docs/highlands-futa-integration.md` cho cách chạy chung và ranh giới phiên sandbox.
+
 Môi trường giả lập đặt đồ uống của **Highlands Coffee** — bản giả lập, không phải hệ thống thật — dùng cho MiMi (MoMo Tech Contest 2026).
 
 | Thư mục | Nội dung |
@@ -81,4 +83,4 @@ docker compose down            # dừng, giữ dữ liệu (không dùng -v)
 
 Trên máy chủ, đặt giá trị thật cho `DB_PASSWORD`, `SANDBOX_ADMIN_KEY`, `SANDBOX_CORS_ORIGINS` và `SANDBOX_FRONTEND_URL` trong `.env` (không commit file này).
 
-> Demo Sandbox. Đây là bản giả lập cho MoMo Tech Contest 2026, không phải hệ thống thật của Highlands Coffee. Tên món là tên đồ uống phổ biến; giá, cửa hàng, tọa độ và đơn hàng là dữ liệu tự tạo. Không xử lý tiền thật.
+> Demo Sandbox. Highlands Coffee là bản giả lập, không phải hệ thống thật dùng cho demo MoMo Tech Contest 2026. Tên món là tên đồ uống phổ biến; giá, cửa hàng, tọa độ và đơn hàng là dữ liệu tự tạo. Không xử lý tiền thật.

@@ -1,5 +1,6 @@
 """Create local synthetic QA prompts via the running d3 server; no LLM or microphone."""
 import asyncio
+import argparse
 import base64
 import json
 from pathlib import Path
@@ -13,9 +14,14 @@ from scripts.smoke_stt import pcm16
 
 
 async def main():
-    target = Path(sys.argv[1])
+    parser = argparse.ArgumentParser(description='Synthesize public QA prompts through the local d3 server; never calls an LLM.')
+    parser.add_argument('target', type=Path)
+    parser.add_argument('--server', default='ws://127.0.0.1:8765/api/session')
+    parser.add_argument('--origin', default='http://127.0.0.1:5173')
+    args = parser.parse_args()
+    target = args.target
     prompts = json.loads((target / 'prompts.json').read_text(encoding='utf-8'))
-    async with connect('ws://127.0.0.1:8765/api/session', origin='http://127.0.0.1:5173') as socket:
+    async with connect(args.server, origin=args.origin) as socket:
         await socket.recv()
         for i, text in enumerate(prompts):
             pcm = bytearray()

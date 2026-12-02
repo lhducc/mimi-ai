@@ -80,6 +80,13 @@ def entity_hints(text, catalog, service=None):
                 if score > best[0]:
                     best = (score, heard)
         if best[0] >= .84:
+            if kind == 'bus':
+                # A city-like fragment in ordinary comparison language (e.g.
+                # "rẻ nhất trong" ~= "Nha Trang") is not a location request.
+                # Fuzzy city reading is scoped to an explicit route slot.
+                before = value[:value.find(best[1])].strip()
+                if not re.search(r'\b(?:di|den|tu|ve|toi|tuyen|diem di|diem den)$', before):
+                    continue
             hints.append({'heard': best[1], 'candidates': [name], 'evidence': 'catalog-similarity', 'requiresConfirmation': True})
     # A shared short name must remain ambiguous even when either full name looks valid.
     grouped = {}

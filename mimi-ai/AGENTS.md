@@ -2,6 +2,8 @@
 
 ## Phạm vi và lựa chọn đã chốt
 
+- Cập nhật 02/12/2026: Highlands/FUTA đã có luồng live sandbox dùng chung manual/Calling/Accessibility và UI theo ngữ cảnh. Đã kiểm DeepSeek và voice tổng hợp qua micro ảo; chưa phải voice mic người thật hoặc production. Xem [triển khai và giới hạn kiểm chứng](docs/highlands-futa-integration.md). Dòng trạng thái cũ về đối tác bên dưới không áp dụng cho hai sandbox này; auth MiMi/partner, backend tài khoản FE và thanh toán production vẫn chưa nối.
+
 - Backend nghiệp vụ local đã được người dùng yêu cầu triển khai: xem [backend nghiệp vụ](docs/backend-business.md). Tách Controller → Service → Repository, entity/DTO riêng; MiMi sở hữu tài khoản, địa chỉ, reminder, consent và phiên. Catalog thuộc service đối tác, chỉ đọc qua adapter sandbox; đơn chỉ tạo/xem/hủy theo điều kiện, không sửa/xóa tùy ý. FE hiện vẫn chạy demo local, voice/đối tác/thanh toán chưa tích hợp thật; không trình bày như đã hoàn tất kết nối.
 - Người dùng yêu cầu tắt ponytail. Không tự áp dụng skill/workflow ponytail.
 - Khi thiết kế, sửa hoặc đánh giá UI/UX, sử dụng `design-taste-frontend` nếu skill có sẵn. Áp dụng theo brief ứng dụng MiMi; các quy tắc dành cho landing page không được thay thế nhận diện và bố cục ứng dụng đã duyệt.

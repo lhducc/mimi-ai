@@ -11,6 +11,7 @@ from .stt import create_transcriber
 from .business.api import install_business
 from .config import ROOT, local_environment
 from .cinema_holds import install_cinema_holds
+from .partner_booking import install_partner_bookings
 
 RECORDING_PACKET_TIMEOUT = 60
 
@@ -43,6 +44,7 @@ def create_app(settings=None, provider=None, tts=None, transcriber=None, databas
             await holds.close()
     app = FastAPI(title='MiMi local backend', docs_url='/api/docs', redoc_url=None, openapi_url='/api/openapi.json', lifespan=lifespan)
     install_business(app, database_path or local_environment().get('MIMI_DATABASE_PATH', ROOT / 'data' / 'mimi.sqlite3'))
+    install_partner_bookings(app, settings.origins)
     holds = install_cinema_holds(app, settings.origins, local_environment().get('MIMI_CINESTAR_HOLDS_ENABLED') == '1')
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=['localhost', '127.0.0.1', 'testserver'])
     app.add_middleware(CORSMiddleware, allow_origins=list(settings.origins),

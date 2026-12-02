@@ -49,17 +49,17 @@ class BeverageFlowTest {
     void catalogSupportsAccentInsensitiveSearchAndOptionGroups() throws Exception {
         mvc.perform(get("/api/v1/beverage/categories"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(6));
+                .andExpect(jsonPath("$.length()").value(10));
 
         mvc.perform(get("/api/v1/beverage/products").param("q", "tra dao"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[*].id", Matchers.containsInAnyOrder("tra-dao-thach", "tra-xanh-dao")));
+                .andExpect(jsonPath("$[*].id", Matchers.containsInAnyOrder("tra-dao-thach", "tra-xanh-dao", "tra-dao-cam-sa")));
 
         mvc.perform(get("/api/v1/beverage/products/ca-phe-sua-da"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.sizes.length()").value(3))
                 .andExpect(jsonPath("$.option_groups[*].id",
-                        Matchers.contains("ice", "sugar", "topping-coffee")));
+                        Matchers.contains("ice", "sugar", "topping")));
 
         mvc.perform(get("/api/v1/beverage/stores").param("lat", "10.7721").param("lng", "106.6578"))
                 .andExpect(status().isOk())
@@ -75,18 +75,18 @@ class BeverageFlowTest {
 
         JsonNode cart = body(send(post("/api/v1/beverage/carts/" + cartId + "/items"),
                 """
-                {"product_id":"ca-phe-sua-da","size":"M","options":["ice-less","topping-espresso-shot"],"quantity":2}
+                {"product_id":"ca-phe-sua-da","size":"M","options":["ice-less","topping-shot-ca-phe"],"quantity":2}
                 """).andExpect(status().isOk()));
         JsonNode item = cart.get("items").get(0);
-        assertThat(item.get("unit_price").asLong()).isEqualTo(39000 + 10000);
-        assertThat(item.get("line_total").asLong()).isEqualTo(98000);
+        assertThat(item.get("unit_price").asLong()).isEqualTo(39000 + 15000);
+        assertThat(item.get("line_total").asLong()).isEqualTo(108000);
         // Nhóm bắt buộc không gửi (đường) được áp dụng mặc định.
         assertThat(item.get("options").findValuesAsText("option_id"))
-                .containsExactly("ice-less", "sugar-100", "topping-espresso-shot");
+                .containsExactly("ice-less", "sugar-100", "topping-shot-ca-phe");
         assertThat(cart.get("ready_to_checkout").asBoolean()).isTrue();
-        assertThat(cart.get("pricing").get("total").asLong()).isEqualTo(98000);
+        assertThat(cart.get("pricing").get("total").asLong()).isEqualTo(108000);
 
-        JsonNode order = body(createOrder(cartId, 98000L, null).andExpect(status().isCreated()));
+        JsonNode order = body(createOrder(cartId, 108000L, null).andExpect(status().isCreated()));
         String orderId = order.get("id").asText();
         assertThat(order.get("status").asText()).isEqualTo("PENDING_PAYMENT");
         assertThat(order.get("payment_status").asText()).isEqualTo("UNPAID");
@@ -94,7 +94,7 @@ class BeverageFlowTest {
 
         JsonNode payment = body(createPayment(orderId, null).andExpect(status().isCreated()));
         assertThat(payment.get("status").asText()).isEqualTo("PENDING");
-        assertThat(payment.get("amount").asLong()).isEqualTo(98000);
+        assertThat(payment.get("amount").asLong()).isEqualTo(108000);
         assertThat(payment.get("checkout_url").asText()).contains("/thanh-toan/");
 
         simulate(payment.get("id").asText(), "SUCCESS", payment.get("checkout_token").asText())
@@ -176,7 +176,7 @@ class BeverageFlowTest {
 
         send(patch("/api/v1/beverage/carts/" + cartId + "/items/" + itemId),
                 """
-                {"size":"L","quantity":3,"options":["topping-thach-dao"]}
+                {"size":"L","quantity":3,"options":["topping-thach-trai-cay"]}
                 """)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.items[0].unit_price").value(65000 + 10000))
@@ -184,14 +184,14 @@ class BeverageFlowTest {
 
         send(patch("/api/v1/beverage/carts/" + cartId + "/items/" + itemId),
                 """
-                {"options":["topping-espresso-shot"]}
+                {"options":["heat-hot"]}
                 """)
                 .andExpect(status().isUnprocessableEntity())
                 .andExpect(jsonPath("$.code").value("OPTION_NOT_APPLICABLE"));
 
         send(patch("/api/v1/beverage/carts/" + cartId + "/items/" + itemId),
                 """
-                {"options":["ice-less","ice-more"]}
+                {"options":["ice-less","ice-none"]}
                 """)
                 .andExpect(status().isUnprocessableEntity())
                 .andExpect(jsonPath("$.code").value("TOO_MANY_OPTIONS"));
@@ -208,13 +208,13 @@ class BeverageFlowTest {
     void promoCodeAppliesDiscountAndIsReevaluated() throws Exception {
         mvc.perform(get("/api/v1/beverage/promotions"))
                 .andExpect(jsonPath("$.length()").value(13))
-                .andExpect(jsonPath("$[0].code").value("HLSANDBOX5"));
+                .andExpect(jsonPath("$[0].code").value("HLORDER5"));
 
         String cartId = createCart("hl-nguyen-hue", "PICKUP");
         JsonNode cart = addItem(cartId, "tra-sen-hat-sen", "S", 1); // 45.000đ
         String itemId = cart.get("items").get(0).get("id").asText();
 
-        send(post("/api/v1/beverage/carts/" + cartId + "/promotion"), "{\"code\":\"bbsandbox5\"}")
+        send(post("/api/v1/beverage/carts/" + cartId + "/promotion"), "{\"code\":\"hlsandbox5\"}")
                 .andExpect(status().isUnprocessableEntity())
                 .andExpect(jsonPath("$.code").value("PROMO_MIN_SUBTOTAL"));
         send(post("/api/v1/beverage/carts/" + cartId + "/promotion"), "{\"code\":\"KHONGCO\"}")
@@ -222,7 +222,7 @@ class BeverageFlowTest {
                 .andExpect(jsonPath("$.code").value("PROMO_NOT_FOUND"));
 
         send(patch("/api/v1/beverage/carts/" + cartId + "/items/" + itemId), "{\"quantity\":3}"); // 135.000đ
-        send(post("/api/v1/beverage/carts/" + cartId + "/promotion"), "{\"code\":\"bbsandbox5\"}")
+        send(post("/api/v1/beverage/carts/" + cartId + "/promotion"), "{\"code\":\"hlsandbox5\"}")
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.promotion.applied").value(true))
                 .andExpect(jsonPath("$.pricing.discount").value(6750))
@@ -386,7 +386,7 @@ class BeverageFlowTest {
         mvc.perform(get("/api/v1/beverage/products/ca-phe-sua-da"))
                 .andExpect(jsonPath("$.available").value(true));
         mvc.perform(get("/api/v1/beverage/products"))
-                .andExpect(jsonPath("$.length()").value(43));
+                .andExpect(jsonPath("$.length()").value(60));
     }
 
     // ---------- helpers ----------

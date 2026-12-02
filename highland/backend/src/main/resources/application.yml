@@ -64,7 +64,7 @@ sandbox:
   admin-key: ${SANDBOX_ADMIN_KEY:}
   cors-allowed-origins: ${SANDBOX_CORS_ORIGINS:http://localhost:5173,http://localhost:5174,http://localhost:5175}
   # Dùng để tạo checkout_url trỏ tới trang thanh toán giả lập trên frontend.
-  frontend-base-url: ${SANDBOX_FRONTEND_URL:http://localhost:5173}
+  frontend-base-url: ${SANDBOX_FRONTEND_URL:http://localhost:5175}
   timezone: Asia/Ho_Chi_Minh
   seed-on-startup: true
   # Thu muc luu anh upload (tuong doi so voi thu muc chay). Phuc vu tai /uploads/**.

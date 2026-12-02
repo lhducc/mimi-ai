@@ -165,6 +165,9 @@ def install_business(app, database_path):
 
     @router.get('/catalog/{service}', tags=['Partner sandbox'])
     def catalog(service: Literal['cinema', 'bus', 'highlands']):
+        from ..partner_services import live_services_enabled, service_catalog
+        if service != 'cinema' and live_services_enabled():
+            return {'demo': True, **service_catalog(service)}
         return sandbox.read(service)
 
     @router.get('/availability/cinema', tags=['Partner sandbox'])

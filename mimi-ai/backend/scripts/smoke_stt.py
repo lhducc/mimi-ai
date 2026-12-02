@@ -49,7 +49,7 @@ async def main():
             events = []
             started = time.perf_counter()
             async def emit(kind, payload):
-                events.append({'type': kind, 'text': payload['text'], 'elapsedSeconds': time.perf_counter() - started})
+                events.append({'type': kind, 'text': payload.get('text', ''), 'elapsedSeconds': time.perf_counter() - started})
             async def feed():
                 for start in range(0, len(pcm), 3200):
                     await queue.put(pcm[start:start + 3200])

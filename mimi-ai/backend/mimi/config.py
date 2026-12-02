@@ -61,6 +61,7 @@ class Settings:
             raise ValueError('MIMI_PHOWHISPER_DEVICE must be cpu or cuda')
         return cls(
             provider=provider, model=model,
+            origins=tuple(value.strip() for value in env.get('MIMI_ALLOWED_ORIGINS', ','.join(cls.origins)).split(',') if value.strip()),
             api_key=env.get('DEEPSEEK_API_KEY', ''),
             live_enabled=env.get('MIMI_ENABLE_PAID_API') == '1',
             max_calls=max(-1, int(env.get('MIMI_LLM_MAX_CALLS', '0'))),

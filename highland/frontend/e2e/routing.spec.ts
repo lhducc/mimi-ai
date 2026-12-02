@@ -11,10 +11,10 @@ test.beforeEach(async ({ request }) => {
 });
 
 async function addTea(page: Page) {
-  await page.goto('/thuc-don/tra');
+  await page.goto('/thuc-don/tra-trai-cay');
   await page.getByTestId('product-tra-dao-thach').click();
   const dialog = page.getByRole('dialog');
-  await dialog.getByRole('button', { name: /Vừa \(M\)/ }).click();
+  await dialog.locator('label').filter({ hasText: /Vừa \(M\)/ }).click();
   await dialog.getByRole('button', { name: /Thêm vào giỏ/ }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.getByRole('link', { name: /Giỏ hàng/ }).click();
@@ -106,7 +106,7 @@ test.describe('từ chối vị trí', () => {
         value: { getCurrentPosition: (_ok: unknown, err: (e: { code: number }) => void) => setTimeout(() => err({ code: 1 }), 50) },
       });
     });
-    await page.goto('/gio-hang');
+    await addTea(page);
     const picker = page.getByTestId('store-picker');
     await expect(picker).toBeVisible();
     await expect(page.getByTestId('location-message')).toContainText('từ chối');

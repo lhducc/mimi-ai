@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Một app trên một cổng (5173): khách `/`, admin `/admin/`, shipper `/shipper/`.
+// Một app trên một cổng (5175): khách `/`, admin `/admin/`, shipper `/shipper/`.
 // Backend thật ở 8080 (java -jar backend/target/highlands-sandbox-0.1.0-SNAPSHOT.jar). Các spec reset chung một backend nên workers: 1.
 export default defineConfig({
   testDir: './e2e',
@@ -10,7 +10,7 @@ export default defineConfig({
   reporter: [['list']],
   outputDir: 'test-results/pw',
   use: {
-    baseURL: 'http://localhost:5173',
+    baseURL: 'http://localhost:5175',
     trace: 'retain-on-failure',
     locale: 'vi-VN',
   },
@@ -33,7 +33,7 @@ export default defineConfig({
     }]),
     {
       command: 'npm run dev -- --strictPort',
-      url: 'http://localhost:5173',
+      url: 'http://localhost:5175',
       reuseExistingServer: true,
       timeout: 60_000,
     },

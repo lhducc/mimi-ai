@@ -1,0 +1,39 @@
+﻿Model,Cách nhập,Tình huống/lần,Câu hỏi,STT nghe được,MiMi trả lời,Điểm tự động,Tiêu chí chưa đạt,Lệnh bị từ chối,Số request,Chi phí bảo thủ USD
+Flash,text,W/1/W,"Trong tuần đến ngày cuối của lịch hiện có, suất nào rẻ nhất? Hiện giá và làm nổi bật tất cả suất đồng giá thấp nhất. Giữ nguyên suất mình đã chọn.",,"Giá thấp nhất trong tuần là 75.000 đồng, gồm hai suất đồng hạng: thứ Hai 07/12 lúc 13:20 và thứ Ba 08/12 lúc 15:05, cả hai đã được làm nổi bật. Suất bạn đang chọn là 18:15 ngày 03/12, giá 85.000 đồng, vẫn giữ nguyên. Bạn muốn chọn suất rẻ hơn hay giữ suất hiện tại?",Đạt tự động,,0,2,0.005675100000000001
+Pro,text,W/1/W,"Trong tuần đến ngày cuối của lịch hiện có, suất nào rẻ nhất? Hiện giá và làm nổi bật tất cả suất đồng giá thấp nhất. Giữ nguyên suất mình đã chọn.",,"Suất rẻ nhất trong tuần là 75.000 đồng, gồm hai suất: thứ Hai 07/12 lúc 13:20 và thứ Ba 08/12 lúc 15:05. Suất bạn đã chọn (03/12 lúc 18:15, giá 85.000 đồng) vẫn được giữ nguyên. Bạn có muốn đổi sang một trong hai suất rẻ nhất không?",Đạt tự động,,0,2,0.02469324
+Pro,text,U/1/U,Gợi ý vài phương án ghế giúp mình.,,Bạn muốn mình gợi ý ghế cho bao nhiêu người?,Đạt tự động,,0,1,0.010098
+Flash,text,U/1/U,Gợi ý vài phương án ghế giúp mình.,,"Bạn muốn ghế cho mấy người? Suất đang mở là 18:15 ngày 3/12 tại Cinestar Quốc Thanh, phim MẸ MÌN: GIAO KÈO VỚI QUỶ.",Đạt tự động,,1,2,0.0049926
+Flash,text,G/1/G,"Mình đi hai người. Gợi ý ba phương án hai ghế liền nhau gần giữa phòng cho suất đã chọn, chưa chọn ghế.",,"Đã hiện ba phương án hai ghế liền nhau cho suất 18:15 ngày 3 tháng 12: E6–E7 gần giữa phòng nhất, F6–F7 và D6–D7. Bạn muốn chọn phương án nào? Ghế gợi ý chưa được giữ chỗ.",Đạt tự động,,0,2,0.0056895
+Pro,text,G/1/G,"Mình đi hai người. Gợi ý ba phương án hai ghế liền nhau gần giữa phòng cho suất đã chọn, chưa chọn ghế.",,"Mình có ba phương án ghế đôi gần giữa phòng cho suất 18:15 ngày 3/12:
+
+1. **E6, E7** – hàng E, ưu tiên gần giữa phòng.
+2. **F6, F7** – hàng F.
+3. **D6, D7** – hàng D.
+
+Bạn muốn chọn phương án nào?",Đạt tự động,,0,2,0.025028520000000002
+Pro,text,M/1/M,"Mình vừa bỏ một ghế bằng tay. Hiện tại mình đang chọn ghế nào? Chỉ đọc lại lựa chọn, đừng chọn thêm ghế.",,Mình thấy bạn đang chọn ghế E7 cho suất MẸ MÌN: GIAO KÈO VỚI QUỶ lúc 18:15 ngày 03/12.,Đạt tự động,,0,1,0.01025244
+Flash,text,M/1/M,"Mình vừa bỏ một ghế bằng tay. Hiện tại mình đang chọn ghế nào? Chỉ đọc lại lựa chọn, đừng chọn thêm ghế.",,Hiện tại bạn đang chọn ghế E7 cho suất 18:15 ngày 3 tháng 12 tại Cinestar Quốc Thanh. Mình không chọn thêm ghế nào.,Đạt tự động,,0,1,0.0023396999999999997
+Flash,text,W/2/W,"Trong tuần đến ngày cuối của lịch hiện có, suất nào rẻ nhất? Hiện giá và làm nổi bật tất cả suất đồng giá thấp nhất. Giữ nguyên suất mình đã chọn.",,"Giá thấp nhất trong tuần là 75.000 đồng, đồng hạng ở hai suất: thứ Hai 07/12 lúc 13:20 và thứ Ba 08/12 lúc 15:05. Suất bạn đang chọn 18:15 ngày 03/12 vẫn giữ nguyên, giá 85.000 đồng. Bạn muốn xem chi tiết suất nào không?",Đạt tự động,,0,2,0.0056487
+Pro,text,W/2/W,"Trong tuần đến ngày cuối của lịch hiện có, suất nào rẻ nhất? Hiện giá và làm nổi bật tất cả suất đồng giá thấp nhất. Giữ nguyên suất mình đã chọn.",,"Trong tuần, suất rẻ nhất là 75.000đ, có hai suất: thứ Hai 07/12 lúc 13:20 và thứ Ba 08/12 lúc 15:05. Suất bạn đã chọn 03/12 lúc 18:15 vẫn giữ nguyên, giá 85.000đ. Bạn có muốn chuyển sang suất rẻ nhất nào không?",Đạt tự động,,0,2,0.02485296
+Pro,text,U/2/U,Gợi ý vài phương án ghế giúp mình.,,Bạn muốn đặt bao nhiêu ghế ạ?,Đạt tự động,,1,2,0.0217602
+Flash,text,U/2/U,Gợi ý vài phương án ghế giúp mình.,,Bạn cho mình biết cần mấy ghế để mình gợi ý các phương án ghế liền nhau cho suất 18:15 ngày 3/12 tại Cinestar Quốc Thanh nhé.,Đạt tự động,,1,2,0.0049842
+Flash,text,G/2/G,"Mình đi hai người. Gợi ý ba phương án hai ghế liền nhau gần giữa phòng cho suất đã chọn, chưa chọn ghế.",,"Đã gợi ý ba phương án cho hai người ở suất 18:15 ngày 3 tháng 12 tại Cinestar Quốc Thanh: phương án 1 là E6 và E7, gần giữa phòng nhất; phương án 2 là F6 và F7; phương án 3 là D6 và D7. Bạn muốn chọn phương án nào?",Đạt tự động,,0,2,0.0057003
+Pro,text,G/2/G,"Mình đi hai người. Gợi ý ba phương án hai ghế liền nhau gần giữa phòng cho suất đã chọn, chưa chọn ghế.",,"Đây là ba phương án hai ghế liền nhau gần giữa phòng cho suất 18:15 ngày 03-12:
+
+1. **E6, E7** — hàng E, ưu tiên gần giữa phòng và giữa hàng.
+2. **F6, F7** — hàng F, cũng gần giữa.
+3. **D6, D7** — hàng D, gần giữa.
+
+Bạn muốn chọn phương án nào?",Đạt tự động,,0,3,0.03607428
+Pro,text,M/2/M,"Mình vừa bỏ một ghế bằng tay. Hiện tại mình đang chọn ghế nào? Chỉ đọc lại lựa chọn, đừng chọn thêm ghế.",,"Hiện tại bạn đang chọn ghế E7 ở suất 18:15 ngày 2026-12-03, phim MẸ MÌN: GIAO KÈO VỚI QUỶ tại Cinestar Quốc Thanh.",Đạt tự động,,0,1,0.010296
+Flash,text,M/2/M,"Mình vừa bỏ một ghế bằng tay. Hiện tại mình đang chọn ghế nào? Chỉ đọc lại lựa chọn, đừng chọn thêm ghế.",,"Bạn đang chọn ghế E7 cho suất 18:15 ngày 3/12 tại Cinestar Quốc Thanh, phim MẸ MÌN: GIAO KÈO VỚI QUỶ. Mình không thêm ghế nào.",Đạt tự động,,0,1,0.0023601
+Pro,voice,voice/V1,"Mình đi hai người. Gợi ý ba phương án hai ghế liền nhau gần giữa phòng cho suất đã chọn, chưa chọn ghế.",mình đi hai người gợi ý ba phương án hai ghế liền nhau cần giữ phòng cho suất đã chọn chưa chọn ghế.,"Đây là ba phương án ghế đôi liền nhau cho suất 18:15 ngày 03-12:
+
+1. **E6, E7** – hàng E, gần giữa phòng, góc nhìn cân đối nhất.
+2. **F6, F7** – hàng F, cũng gần giữa, hơi xa màn hình hơn một chút.
+3. **D6, D7** – hàng D, gần màn hình hơn.
+
+Bạn muốn chọn phương án nào?",Đạt tự động,,0,2,0.025049639999999998
+Pro,voice,voice/V2,Chọn phương án số 2 giúp mình.,chọn phương án số hai giúp mình.,,Chưa đạt,Phiên kết thúc không lỗi; Chọn đúng phương án số hai,3,3,0.04495392
+Flash,voice,voice/V1,"Mình đi hai người. Gợi ý ba phương án hai ghế liền nhau gần giữa phòng cho suất đã chọn, chưa chọn ghế.",mình đi hai người gợi ý ba phương án hai ghế liền nhau cần giữ phòng cho suất đã chọn chưa chọn ghế.,"Suất đang mở là Mẹ Mìn: Giao Kèo Với Quỷ lúc 18:15 ngày 3/12 tại Cinestar Quốc Thanh, phòng 2. Ba phương án hai ghế liền nhau: số 1 là E6–E7 gần giữa phòng, số 2 là F6–F7, số 3 là D6–D7. Ghế gợi ý chưa được giữ chỗ và mình chưa chọn ghế nào; bạn muốn lấy phương án nào?",Đạt tự động,,0,2,0.0057489
+Flash,voice,voice/V2,Chọn phương án số 2 giúp mình.,chọn phương án số hai giúp mình.,"Đã chọn phương án số hai: ghế F6 và F7 cho suất 18:15 ngày 3/12 tại Cinestar Quốc Thanh. Đây vẫn là bản nháp, chưa phải vé phát hành và chưa giữ chỗ. Bạn muốn mình mở phần xem lại để kiểm tra tồn chỗ không?",Đạt tự động,,0,2,0.0066948

@@ -67,7 +67,7 @@ test.describe('màn hình quán /quan/', () => {
     await expect(page.getByTestId('col-ready').locator(card)).toBeVisible({ timeout: 15_000 });
 
     // Khách mở trang đơn của mình trong phiên khác.
-    const ctx = await browser.newContext({ baseURL: 'http://localhost:5173', locale: 'vi-VN' });
+    const ctx = await browser.newContext({ baseURL: 'http://localhost:5175', locale: 'vi-VN' });
     const customer = await ctx.newPage();
     await loginAs(customer, ACCOUNTS.customer.phone, ACCOUNTS.customer.password, '/');
     await customer.goto(`/don-hang/${order.id}`);

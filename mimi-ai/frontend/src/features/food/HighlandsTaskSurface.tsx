@@ -32,12 +32,19 @@ import { HighlandsItemEditor } from './HighlandsItemEditor'
 import ui from '@/shared/ui/BookingFlow.module.css'
 import review from '@/shared/ui/BookingReview.module.css'
 import styles from './HighlandsBooking.module.css'
+import { livePartners } from '@/shared/lib/partnerApi'
+import { LiveHighlandsSurface } from './LiveHighlandsSurface'
 
-type Props = {
+export type HighlandsSurfaceProps = {
   profile: {
     name: string
     phone: string
-    addresses?: { detail: string; area: string; id: string }[]
+    addresses?: {
+      detail: string
+      area: string
+      id: string
+      location?: { latitude: number; longitude: number }
+    }[]
     defaultAddressId?: string
   }
   signedIn: boolean
@@ -61,7 +68,10 @@ const titles: Record<FoodStep, string> = {
   payment: 'Thanh toán',
   saved: 'Đã lưu lựa chọn',
 }
-export function HighlandsTaskSurface({
+export function HighlandsTaskSurface(props: HighlandsSurfaceProps) {
+  return livePartners ? <LiveHighlandsSurface {...props} /> : <FixtureHighlandsSurface {...props} />
+}
+function FixtureHighlandsSurface({
   profile,
   signedIn,
   onLogin,
@@ -73,7 +83,7 @@ export function HighlandsTaskSurface({
   embedded = false,
   aiController,
   onBack,
-}: Props) {
+}: HighlandsSurfaceProps) {
   const defaultAddress =
     profile.addresses?.find((a) => a.id === profile.defaultAddressId) ?? profile.addresses?.[0]
   const [draft, setDraft] = useStoredState<FoodDraft>(

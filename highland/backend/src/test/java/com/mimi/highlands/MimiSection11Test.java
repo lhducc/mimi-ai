@@ -134,7 +134,7 @@ class MimiSection11Test {
             assertThat(partial.get("store").get("id").asText()).isEqualTo("hl-pasteur");
             assertThat(partial.get("ready_to_checkout").asBoolean()).isTrue();
             JsonNode skipped = byCode(partial.get("issues"), "ITEM_SKIPPED");
-            assertThat(skipped.get("message").asText()).contains("Trà Sen Hạt Sen").contains("PRODUCT_UNAVAILABLE");
+            assertThat(skipped.get("message").asText()).contains("Trà Ô Long Hạt Sen").contains("PRODUCT_UNAVAILABLE");
         } finally {
             setAvailable(admin, "tra-sen-hat-sen", true);
         }

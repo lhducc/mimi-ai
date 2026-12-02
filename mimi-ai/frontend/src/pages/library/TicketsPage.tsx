@@ -53,13 +53,15 @@ export function TicketsPage() {
                     <span>{orderStatus(order)}</span>
                     <h2>{order.title}</h2>
                     <p>{order.detail}</p>
-                    <p className="data-note">
-                      {order.kind === 'cinema'
-                        ? 'Chưa phát hành vé vào rạp.'
-                        : order.kind === 'bus'
-                          ? 'Chưa phát hành vé lên xe.'
-                          : 'Chưa gửi đơn tới cửa hàng.'}
-                    </p>
+                    {!order.partner && (
+                      <p className="data-note">
+                        {order.kind === 'cinema'
+                          ? 'Chưa phát hành vé vào rạp.'
+                          : order.kind === 'bus'
+                            ? 'Chưa phát hành vé lên xe.'
+                            : 'Chưa gửi đơn tới cửa hàng.'}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div className={styles.bottom}>

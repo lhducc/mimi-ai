@@ -250,7 +250,7 @@ def test_past_order_cannot_cancel_and_account_deletion_cascades(client):
     with client.app.state.business_database.transaction() as db:
         assert db.execute('SELECT COUNT(*) FROM orders').fetchone()[0] == 0
         assert db.execute('SELECT COUNT(*) FROM sandbox_seat_claims').fetchone()[0] == 0
-        assert len(db.execute('SELECT * FROM schema_migrations').fetchall()) == 1
+        assert {row['version'] for row in db.execute('SELECT * FROM schema_migrations')} == {'001_initial.sql', '002_partner_sessions.sql'}
 
 
 def test_cors_and_private_response_headers(client):

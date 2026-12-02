@@ -253,7 +253,7 @@ body { background: #fff; }
 .header { box-shadow: 0 2px 7px rgba(28, 21, 17, .16); }
 .header-inner { max-width: 1120px; min-height: 70px; gap: 1rem; padding: .65rem 1rem; }
 .brand { min-width: 125px; position: relative; padding-left: 38px; }
-.brand::before { content: 'B'; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 29px; height: 29px; border: 2px solid var(--red); border-radius: 50%; color: var(--red); display: grid; place-items: center; font-weight: 800; font-size: .95rem; }
+.brand::before { content: 'H'; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 29px; height: 29px; border: 2px solid var(--red); border-radius: 50%; color: var(--red); display: grid; place-items: center; font-weight: 800; font-size: .95rem; }
 .brand-name { color: var(--red); font-size: 1rem; letter-spacing: .08em; }
 .brand-sub { color: var(--muted); font-size: .53rem; letter-spacing: .13em; }
 .nav { gap: .1rem; }

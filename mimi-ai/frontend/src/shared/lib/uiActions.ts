@@ -1,8 +1,19 @@
 import type { Service } from '@/shared/types/services'
 
 export type UiPatch = {
+  partnerView?: 'price' | 'duration' | 'arrival' | 'seats' | 'sizes' | 'cart' | 'clear'
+  departAfter?: string
+  arriveBefore?: string
+  maxPrice?: number
+  referenceIndex?: number
+  seatOptionIndex?: number
+  lineIndex?: number
+  unitIndex?: number
+  focusProductId?: string
   origin?: string
   destination?: string
+  pickup?: string
+  dropoff?: string
   date?: string
   count?: number
   theater?: string
@@ -19,6 +30,7 @@ export type UiPatch = {
   size?: string
   ice?: string
   sugar?: string
+  options?: string[]
   step?: string
   contextView?: string
   comparisonScope?: 'day' | 'week'
@@ -62,7 +74,23 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
   )
     return null
   const allowed: Record<string, string[]> = {
-    bus: ['origin', 'destination', 'date', 'count', 'tripId', 'seats', 'step'],
+    bus: [
+      'origin',
+      'destination',
+      'date',
+      'count',
+      'tripId',
+      'seats',
+      'pickup',
+      'dropoff',
+      'step',
+      'partnerView',
+      'departAfter',
+      'arriveBefore',
+      'maxPrice',
+      'referenceIndex',
+      'seatOptionIndex',
+    ],
     cinema: [
       'theater',
       'movieId',
@@ -82,7 +110,21 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
       'focusTime',
       'optionIndex',
     ],
-    highlands: ['productId', 'quantity', 'fulfillment', 'storeId', 'size', 'ice', 'sugar', 'step'],
+    highlands: [
+      'partnerView',
+      'focusProductId',
+      'lineIndex',
+      'unitIndex',
+      'productId',
+      'quantity',
+      'fulfillment',
+      'storeId',
+      'size',
+      'ice',
+      'sugar',
+      'options',
+      'step',
+    ],
   }
   const patch = raw.patch as Record<string, unknown>
   if (
@@ -100,17 +142,69 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
   )
     return null
   const steps: Record<string, string[]> = {
-    bus: ['search', 'trips', 'seats', 'review'],
+    bus: ['search', 'trips', 'seats', 'stops', 'review'],
     cinema: ['theaters', 'movies', 'times', 'seats', 'review'],
-    highlands: ['menu', 'review'],
+    highlands: ['receive', 'menu', 'review'],
   }
   if (patch.step !== undefined && !steps[String(raw.service)]!.includes(String(patch.step)))
     return null
-  if ((patch.productId === undefined) !== (patch.quantity === undefined)) return null
+  if (
+    raw.service === 'highlands' &&
+    patch.lineIndex === undefined &&
+    patch.unitIndex === undefined &&
+    (patch.productId === undefined) !== (patch.quantity === undefined)
+  )
+    return null
+  if (
+    ['departAfter', 'arriveBefore', 'maxPrice', 'focusProductId'].some(
+      (key) => patch[key] !== undefined,
+    ) &&
+    patch.partnerView === undefined
+  )
+    return null
+  if (patch.partnerView !== undefined) {
+    const views =
+      raw.service === 'bus'
+        ? ['price', 'duration', 'arrival', 'seats', 'clear']
+        : raw.service === 'highlands'
+          ? ['sizes', 'cart', 'clear']
+          : []
+    if (
+      !views.includes(String(patch.partnerView)) ||
+      Object.keys(patch).some(
+        (k) =>
+          ![
+            'partnerView',
+            'departAfter',
+            'arriveBefore',
+            'maxPrice',
+            'focusProductId',
+            'lineIndex',
+          ].includes(k),
+      )
+    )
+      return null
+  }
+  if (
+    patch.unitIndex !== undefined &&
+    (patch.lineIndex !== undefined ||
+      (patch.quantity !== undefined && ![0, 1].includes(Number(patch.quantity))))
+  )
+    return null
+  if (
+    patch.referenceIndex !== undefined &&
+    ['tripId', 'origin', 'destination', 'date', 'count', 'seats', 'seatOptionIndex'].some(
+      (k) => patch[k] !== undefined,
+    )
+  )
+    return null
+  if (patch.seatOptionIndex !== undefined && Object.keys(patch).length !== 1) return null
   if ((patch.suggestedSeats === undefined) !== (patch.suggestionReason === undefined)) return null
   if (
-    ['size', 'ice', 'sugar'].some((key) => patch[key] !== undefined) &&
-    patch.productId === undefined
+    ['size', 'ice', 'sugar', 'options'].some((key) => patch[key] !== undefined) &&
+    patch.productId === undefined &&
+    patch.lineIndex === undefined &&
+    patch.unitIndex === undefined
   )
     return null
   if (
@@ -122,6 +216,25 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
     !Object.keys(patch).length ||
     Object.entries(patch).some(([key, value]) => {
       if (!allowed[String(raw.service)]!.includes(key)) return true
+      if (key === 'partnerView')
+        return !['price', 'duration', 'arrival', 'seats', 'sizes', 'cart', 'clear'].includes(
+          String(value),
+        )
+      if (['referenceIndex', 'seatOptionIndex', 'lineIndex', 'unitIndex', 'maxPrice'].includes(key))
+        return (
+          !Number.isInteger(value) ||
+          Number(value) < (key === 'maxPrice' ? 0 : 1) ||
+          Number(value) >
+            ({
+              referenceIndex: 100,
+              seatOptionIndex: 3,
+              lineIndex: 20,
+              unitIndex: 400,
+              maxPrice: 100000000,
+            }[key] ?? 0)
+        )
+      if (key === 'departAfter' || key === 'arriveBefore')
+        return typeof value !== 'string' || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)
       if (key === 'comparisonScope') return value !== 'day' && value !== 'week'
       if (key === 'contextView')
         return ![
@@ -147,10 +260,16 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
         return (
           !Number.isInteger(value) ||
           Number(value) < 1 ||
-          Number(value) > (raw.service === 'bus' ? 4 : 10)
+          Number(value) > (raw.service === 'bus' ? 5 : 10)
         )
       if (key === 'quantity')
-        return !Number.isInteger(value) || Number(value) < 0 || Number(value) > 10
+        return !Number.isInteger(value) || Number(value) < 0 || Number(value) > 20
+      if (key === 'options')
+        return (
+          !Array.isArray(value) ||
+          value.length > 10 ||
+          value.some((v) => typeof v !== 'string' || !/^[a-zA-Z0-9_-]{1,100}$/.test(v))
+        )
       if (key === 'seats' || key === 'suggestedSeats')
         return (
           !Array.isArray(value) ||

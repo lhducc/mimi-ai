@@ -7,6 +7,14 @@
   min-width: 0;
   color: #41264f;
 }
+.fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
 .steps {
   display: flex;
   padding: 2px 0;

@@ -26,8 +26,10 @@ import ui from '@/shared/ui/BookingFlow.module.css'
 import review from '@/shared/ui/BookingReview.module.css'
 import styles from './FutaBooking.module.css'
 import coachArt from '@/shared/assets/illustrations/intercity-coach.png'
+import { livePartners } from '@/shared/lib/partnerApi'
+import { LiveBusSurface } from './LiveBusSurface'
 
-type Props = {
+export type BusSurfaceProps = {
   profile: { name: string; phone: string; email?: string }
   signedIn: boolean
   onLogin: () => void
@@ -51,7 +53,10 @@ const titles: Record<BusStep, string> = {
   payment: 'Thanh toán',
   saved: 'Đã lưu lựa chọn',
 }
-export function BusTaskSurface({
+export function BusTaskSurface(props: BusSurfaceProps) {
+  return livePartners ? <LiveBusSurface {...props} /> : <FixtureBusSurface {...props} />
+}
+function FixtureBusSurface({
   profile,
   signedIn,
   onLogin,
@@ -64,7 +69,7 @@ export function BusTaskSurface({
   headerAction,
   embedded = false,
   aiController,
-}: Props) {
+}: BusSurfaceProps) {
   const [draft, setDraft] = useStoredState<FutaDraft>(
     'mimi.demo.futaFlow.v2',
     emptyFutaDraft(),
@@ -206,16 +211,24 @@ export function BusTaskSurface({
       tripId: value.tripId,
       seats: value.seats,
       count: value.seats.length,
+      passengerCountMode: 'seats',
       step: value.step,
       pickup: value.pickup,
       dropoff: value.dropoff,
       availableTripIds: currentAvailable.filter((t) => !t.soldOut).map((t) => t.id),
       availableTrips: currentAvailable
         .filter((t) => !t.soldOut)
-        .map(({ id, time, duration, type, price }) => ({ id, time, duration: busDuration(value.from, value.to, duration), type, price })),
+        .map(({ id, time, duration, type, price }) => ({
+          id,
+          time,
+          duration: busDuration(value.from, value.to, duration),
+          type,
+          price,
+        })),
     }
   }
   useAiSurface(aiController, 'bus', stateFor(draft), (incoming) => {
+    if (incoming.count !== undefined) return { ok: false, error: 'PASSENGERS_DERIVED_FROM_SEATS' }
     if (draft.step === 'payment' || draft.step === 'saved')
       return { ok: false, error: 'TASK_NOT_EDITABLE' }
     let next = { ...draft }
