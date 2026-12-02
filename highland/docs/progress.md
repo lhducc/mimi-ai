@@ -1,4 +1,4 @@
-# Tiến độ Bamboo Bean Sandbox
+# Tiến độ Highlands Sandbox
 
 Cập nhật: 30/11/2026. Phạm vi: Sandbox Module 02 (Beverage Ordering) và Payment Simulation dùng chung, theo `mimi-ai-context.md`. Movie Booking không thuộc phạm vi.
 
@@ -93,8 +93,11 @@ Bộ e2e gọi `POST /api/v1/admin/reset` trên backend đang chạy, nên khôn
 | 29/11 | Mục 11 cho MiMi: gợi ý mã, bán chạy/đặt lại, lọc cửa hàng, địa điểm gần đây, hẹn giờ, dùng điểm, mã đơn mới, thông báo + webhook. Xóa toàn bộ Docker cache của project, bỏ Docker khỏi quy trình dev |
 | 30/11 | Bản đồ TrackAsia (nhà cung cấp VN, đúng chủ quyền) làm mặc định trong code; sửa worker maplibre cho dev (`optimizeDeps.exclude`) và production (`setWorkerUrl`) |
 | 30/11 | Tài liệu MiMi: `docs/mimi-api-handoff.md`, tool schema v1.2.0 (30 tool, thêm `get_order_by_code`, `remove_promotion`), webhook dedupe `(order_id, event, occurred_at)`, compose chuyển tiếp biến webhook |
-| 30/11 | Đổi thương hiệu Highlands → **Bamboo Bean Coffee** (hư cấu): package `com.mimi.bamboobean`, jar `bamboobean-sandbox`, id quán `bb-`, mã `BBSANDBOX*`, 17 món đặc trưng đổi tên chung, danh mục Đá Xay. Tên DB/container `highlands` giữ nguyên |
+| 30/11 | Đổi thương hiệu Highlands → **Bamboo Bean Coffee** (hư cấu) để tránh rủi ro nhãn hiệu: package `com.mimi.bamboobean`, jar `bamboobean-sandbox`, id quán `bb-`, mã `BBSANDBOX*`, 17 món đặc trưng đổi tên chung, danh mục Đá Xay. Tên DB/container `highlands` giữ nguyên. **Đã hoàn tác ngày 02/12, xem dòng cuối bảng** |
 | 30/11 | Thay 7 ảnh có logo/biển hiệu hãng khác bằng ảnh Unsplash; `CREDITS.md` ghi tác giả + giấy phép cho toàn bộ ảnh |
 | 30/11 | Sửa lỗi giỏ: địa chỉ mặc định tự điền ghi đè địa chỉ khách vừa chọn (hàng đợi PATCH). Sửa e2e theo giao diện mới: 52 qua |
 | 30/11 | Bộ chọn quán: bấm "Dùng vị trí của tôi" hoặc chọn địa điểm mẫu thì tự chọn quán gần nhất đang mở; ô địa điểm mẫu luôn hiện |
 | 30/11 | Chạy được mọi nơi: README chạy nhanh (H2 / Postgres / web), bỏ đường dẫn tuyệt đối, `/actuator/health` chỉ UP sau khi seed xong. Đã thử bản clone sạch: H2 và Postgres trống đều tự seed (10 quán, 43 món, 13 mã), ảnh đủ |
+| 01/12 | Catalogue 10 danh mục / 60 món, 142 kích cỡ, 13 voucher có điều kiện loại trừ danh mục (`V7`), bộ `design.css`, ảnh món dựng lại (`9ca1dd2`, `14d7d6a`, `914cde1`) |
+| 02/12 | Báo cáo lỗi khi MiMi tương tác với sandbox: `docs/MIMI-INTEGRATION-ISSUES.md`. Kiểm thật trên `main` của `lhducc/mimi-ai` với giọng nói bật và DeepSeek thật |
+| 02/12 | **Hoàn tác việc đổi thương hiệu ngày 30/11, theo yêu cầu người dùng.** Bamboo Bean → Highlands ở toàn bộ 121 file: package `com.mimi.highlands`, jar `highlands-sandbox`, class `HighlandsSandboxApplication`, id quán `hl-`, mã `HLSANDBOX*` và `HLORDER*`. Sửa luôn các câu nói "thương hiệu hư cấu" vì không còn đúng. Rủi ro nhãn hiệu quay lại: repo là repo công khai và "Highlands Coffee" là nhãn hiệu có thật |

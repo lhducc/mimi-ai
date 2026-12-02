@@ -1,28 +1,28 @@
-# Bàn giao API Bamboo Bean Sandbox cho MiMi
+# Bàn giao API Highlands Sandbox cho MiMi
 
-Tài liệu cho bên làm MiMi (AI + giao diện hội thoại). Bamboo Bean Coffee là thương hiệu hư cấu dùng cho demo MoMo Tech Contest 2026. Phía sandbox **chỉ cung cấp dữ liệu và API**, không làm AI.
+Tài liệu cho bên làm MiMi (AI + giao diện hội thoại). Đây là bản giả lập cho MoMo Tech Contest 2026, không phải hệ thống thật của Highlands Coffee. Phía sandbox **chỉ cung cấp dữ liệu và API**, không làm AI.
 Ví dụ JSON bên dưới lấy từ backend thật đang chạy (30/11/2026), đã rút gọn chỗ `…`.
 
-## Lưu ý: đã đổi tên từ Highlands sang Bamboo Bean (30/11/2026)
+## Lưu ý: đã đổi tên từ Highlands sang Highlands (30/11/2026)
 
-Sandbox trước đây dùng tên và dữ liệu của Highlands Coffee. Ngày 30/11/2026 đã đổi toàn bộ sang **Bamboo Bean
-Coffee** — thương hiệu hư cấu dùng cho demo MoMo Tech Contest 2026 — để tránh vi phạm bản quyền và thương hiệu.
+Sandbox trước đây dùng tên và dữ liệu của Highlands Coffee. Ngày 30/11/2026 đã đổi toàn bộ sang **Highlands
+Coffee** — bản giả lập dùng cho demo MoMo Tech Contest 2026 — để tránh vi phạm bản quyền và thương hiệu.
 **Luồng, đường dẫn API và cấu trúc JSON không đổi.** Chỉ có giá trị dữ liệu đổi: nếu adapter MiMi ghi cứng giá trị
 cũ (id quán, mã ưu đãi, id món…) thì sửa theo bảng dưới. Dữ liệu demo đã được nạp lại (`/admin/reset`), nên các
 id cũ không còn tồn tại (gọi sẽ nhận 404).
 
 | Mục | Cũ | Mới |
 |---|---|---|
-| Thương hiệu | Highlands Coffee / Highlands Sandbox | Bamboo Bean Coffee / Bamboo Bean Sandbox |
-| Tên quán | `Highlands Coffee Pasteur`, … | `Bamboo Bean Pasteur`, … (bỏ tiền tố, giữ tên chi nhánh) |
-| Id quán | `hl-cong-hoa`, `hl-dien-bien-phu`, `hl-landmark-81`, `hl-ly-thuong-kiet`, `hl-nguyen-hue`, `hl-pasteur`, `hl-phu-my-hung`, `hl-quang-trung`, `hl-thao-dien`, `hl-vo-van-ngan` | `bb-cong-hoa`, `bb-dien-bien-phu`, `bb-landmark-81`, `bb-ly-thuong-kiet`, `bb-nguyen-hue`, `bb-pasteur`, `bb-phu-my-hung`, `bb-quang-trung`, `bb-thao-dien`, `bb-vo-van-ngan` |
+| Thương hiệu | Highlands Coffee / Highlands Sandbox | Highlands Coffee / Highlands Sandbox |
+| Tên quán | `Highlands Coffee Pasteur`, … | `Highlands Pasteur`, … (bỏ tiền tố, giữ tên chi nhánh) |
+| Id quán | `hl-cong-hoa`, `hl-dien-bien-phu`, `hl-landmark-81`, `hl-ly-thuong-kiet`, `hl-nguyen-hue`, `hl-pasteur`, `hl-phu-my-hung`, `hl-quang-trung`, `hl-thao-dien`, `hl-vo-van-ngan` | `hl-cong-hoa`, `hl-dien-bien-phu`, `hl-landmark-81`, `hl-ly-thuong-kiet`, `hl-nguyen-hue`, `hl-pasteur`, `hl-phu-my-hung`, `hl-quang-trung`, `hl-thao-dien`, `hl-vo-van-ngan` |
 | Ảnh quán | `/images/stores/hl-<tên>.jpg` | `/images/stores/bb-<tên>.jpg` |
 | SĐT quán | `028 3822 0001` … | `028 0000 0001` … `028 0000 0010` (số giả) |
-| Mã ưu đãi | `HLSANDBOX5`, `HLSANDBOX10`, `HLSANDBOX15`, `HLSANDBOX20` | `BBSANDBOX5`, `BBSANDBOX10`, `BBSANDBOX15`, `BBSANDBOX20` |
+| Mã ưu đãi | `HLSANDBOX5`, `HLSANDBOX10`, `HLSANDBOX15`, `HLSANDBOX20` | `HLSANDBOX5`, `HLSANDBOX10`, `HLSANDBOX15`, `HLSANDBOX20` |
 | Danh mục | `Freeze` (`freeze`) | `Đá Xay` (`da-xay`), ảnh `/images/categories/da-xay.jpg` |
 | Dòng món / tag | `PhinDi` (tag `phindi`) | `Cà Phê Kem` (tag `ca-phe-kem`) |
-| Email mẫu | `admin@highlands-sandbox.local` | `admin@bamboobean-sandbox.local` |
-| Webhook mẫu (mục 6) | `/highlands/webhook`, `HIGHLANDS_WEBHOOK_SECRET` | `/bamboobean/webhook`, `BAMBOOBEAN_WEBHOOK_SECRET` (chỉ là tên trong code mẫu) |
+| Email mẫu | `admin@highlands-sandbox.local` | `admin@highlands-sandbox.local` |
+| Webhook mẫu (mục 6) | `/highlands/webhook`, `HIGHLANDS_WEBHOOK_SECRET` | `/highlands/webhook`, `HIGHLANDS_WEBHOOK_SECRET` (chỉ là tên trong code mẫu) |
 
 17 món đổi tên và id (ảnh món đổi theo: `/images/products/<id mới>.jpg`):
 
@@ -149,11 +149,11 @@ Quy tắc kèm theo:
 
 **`search_stores`** — `GET /api/v1/beverage/stores?lat=10.7721&lng=106.6578&q=pasteur&open_now=true`
 ```json
-[{"id":"bb-pasteur","name":"Bamboo Bean Pasteur","address":"Đường Pasteur, Phường Bến Nghé",
+[{"id":"hl-pasteur","name":"Highlands Pasteur","address":"Đường Pasteur, Phường Bến Nghé",
   "district":"Quận 1","city":"TP. Hồ Chí Minh","latitude":10.7835,"longitude":106.6945,
   "opening_time":"07:00","closing_time":"22:30","status":"OPEN","is_open_now":true,
   "supports_delivery":true,"supports_pickup":true,"distance_km":5.4,"duration_minutes":7,
-  "route_source":"OSRM","phone":"028 0000 0006","image_url":"/images/stores/bb-pasteur.jpg"}]
+  "route_source":"OSRM","phone":"028 0000 0006","image_url":"/images/stores/hl-pasteur.jpg"}]
 ```
 
 **`get_product`** — `GET /api/v1/beverage/products/tra-dao-thach`
@@ -174,7 +174,7 @@ Nhóm `required` mà không gửi thì server tự lấy option `is_default`.
 **`create_cart`** — `POST /api/v1/beverage/carts` → `201`
 ```json
 // request
-{"store_id":"bb-pasteur","fulfillment_type":"PICKUP","session_id":"<mimi-session>"}
+{"store_id":"hl-pasteur","fulfillment_type":"PICKUP","session_id":"<mimi-session>"}
 // response: Cart rỗng (cùng cấu trúc với add_to_cart bên dưới), "id" là cart_id
 ```
 Giỏ chưa đủ thông tin vẫn tạo được, `issues[]` cho biết thiếu gì:
@@ -191,7 +191,7 @@ Giỏ chưa đủ thông tin vẫn tạo được, `issues[]` cho biết thiếu
 {"product_id":"tra-dao-thach","size":"M","options":["ice-less","sugar-50","topping-thach-vai"],"quantity":2,"note":"ít ngọt"}
 // response (rút gọn)
 {"id":"4f9c039c-…","status":"ACTIVE","fulfillment_type":"PICKUP",
- "store":{"id":"bb-pasteur","name":"Bamboo Bean Pasteur","is_open_now":true},
+ "store":{"id":"hl-pasteur","name":"Highlands Pasteur","is_open_now":true},
  "items":[{"id":"fb6ab9fa-…","product_id":"tra-dao-thach","product_name":"Trà Đào Thạch","size":"M",
    "options":[{"group_id":"ice","option_id":"ice-less","name":"Ít đá","price":0},
               {"group_id":"sugar","option_id":"sugar-50","name":"50% đường","price":0},
@@ -207,7 +207,7 @@ Giỏ chưa đủ thông tin vẫn tạo được, `issues[]` cho biết thiếu
 {"best":{"code":"HAPPYHOUR","title":"Happy Hour 14h-17h giảm 20% (tối đa 30.000đ)","discount":29800,"condition_text":"…"},
  "usable":[{"code":"HAPPYHOUR","discount":29800,"…":"…"},{"code":"GIAM20K","discount":20000,"…":"…"},
            {"code":"TRAME","discount":16500,"…":"…"},{"code":"GOLDONLY","discount":14900,"…":"…"}],
- "upsell":[{"code":"BBSANDBOX10","title":"Giảm 10% cho đơn từ 250.000đ","add_more":101000,"discount_if_reached":25000,"condition_text":"Giảm 10%, đơn từ 250.000đ."}, "…"]}
+ "upsell":[{"code":"HLSANDBOX10","title":"Giảm 10% cho đơn từ 250.000đ","add_more":101000,"discount_if_reached":25000,"condition_text":"Giảm 10%, đơn từ 250.000đ."}, "…"]}
 ```
 
 **`apply_promotion`** — `POST /api/v1/beverage/carts/{cart_id}/promotion` `{"code":"HAPPYHOUR"}` → giỏ:
@@ -226,7 +226,7 @@ Nếu sau đó bớt món làm tạm tính tụt dưới ngưỡng: mã vẫn g�
 {"cart_id":"475c1d60-…","customer":{"name":"Minh","phone":"0900000201"},"expected_total":119200}
 // response (rút gọn)
 {"id":"4b4839ff-…","code":"301126-UFR7615","status":"PENDING_PAYMENT","status_label":"Chờ thanh toán",
- "payment_status":"UNPAID","fulfillment_type":"PICKUP","store":{"id":"bb-pasteur", "…":"…"},
+ "payment_status":"UNPAID","fulfillment_type":"PICKUP","store":{"id":"hl-pasteur", "…":"…"},
  "items":[…],"pricing":{"subtotal":149000,"discount":29800,"total":119200, "…":"…"},"promo_code":"HAPPYHOUR",
  "payment_expires_at":"2026-11-30T09:06:23Z","allowed_actions":["PAY","CANCEL"],
  "status_history":[{"status":"PENDING_PAYMENT","note":"Đã tạo đơn, chờ thanh toán","at":"2026-11-30T08:51:23Z"}],
@@ -338,7 +338,7 @@ Payload mẫu:
 {"event":"ORDER_READY","order_id":"4b4839ff-…","order_code":"301126-UFR7615","status":"READY_FOR_PICKUP",
  "payment_status":"PAID","occurred_at":"2026-11-30T08:58:51.170Z",
  "data":{"title":"Đơn đã sẵn sàng","message":"Đơn 301126-UFR7615 đã pha xong, mời bạn đến quán lấy.",
-         "user_id":"4f6129d5-…","store_id":"bb-pasteur","store_name":"Bamboo Bean Pasteur",
+         "user_id":"4f6129d5-…","store_id":"hl-pasteur","store_name":"Highlands Pasteur",
          "fulfillment_type":"PICKUP","total":119200,"scheduled_at":null}}
 ```
 `data.user_id` = `null` với đơn khách vãng lai (vẫn có webhook, không có thông báo trong `/me/notifications`).
@@ -351,10 +351,10 @@ import crypto from 'node:crypto';
 import express from 'express';
 
 const app = express();
-const SECRET = process.env.BAMBOOBEAN_WEBHOOK_SECRET;
+const SECRET = process.env.HIGHLANDS_WEBHOOK_SECRET;
 
 // Lấy body thô, KHÔNG parse JSON trước khi kiểm chữ ký.
-app.post('/bamboobean/webhook', express.raw({ type: 'application/json' }), (req, res) => {
+app.post('/highlands/webhook', express.raw({ type: 'application/json' }), (req, res) => {
   const expected = crypto.createHmac('sha256', SECRET).update(req.body).digest('hex');
   const got = String(req.get('X-Signature') || '');
   const ok = got.length === expected.length &&
@@ -373,9 +373,9 @@ import hashlib, hmac, json, os
 from fastapi import FastAPI, Request, Response, BackgroundTasks
 
 app = FastAPI()
-SECRET = os.environ["BAMBOOBEAN_WEBHOOK_SECRET"].encode()
+SECRET = os.environ["HIGHLANDS_WEBHOOK_SECRET"].encode()
 
-@app.post("/bamboobean/webhook")
+@app.post("/highlands/webhook")
 async def webhook(request: Request, tasks: BackgroundTasks):
     raw = await request.body()                       # byte nguyên văn
     expected = hmac.new(SECRET, raw, hashlib.sha256).hexdigest()
@@ -402,10 +402,10 @@ Hội thoại: *"MiMi ơi, mình ở Lý Thường Kiệt, muốn 2 trà thạch
 | # | Người dùng / MiMi | Tool call |
 |---|---|---|
 | 1 | MiMi tìm quán gần, đang mở, cho tự lấy | `search_stores {latitude:10.7721, longitude:106.6578, fulfillment_type:"PICKUP", open_now:true}` |
-| 2 | "Gần nhất là Bamboo Bean Pasteur, 5,4 km." | — |
+| 2 | "Gần nhất là Highlands Pasteur, 5,4 km." | — |
 | 3 | Tìm món | `search_products {query:"tra dao"}` → `get_product {product_id:"tra-dao-thach"}` |
 | 4 | "Bạn lấy size nào? Đường bao nhiêu?" → "M, 50% đường" | — |
-| 5 | Tạo giỏ, thêm món | `create_cart {store_id:"bb-pasteur", fulfillment_type:"PICKUP", session_id}` → `add_to_cart {cart_id, product_id:"tra-dao-thach", size:"M", options:["ice-less","sugar-50"], quantity:2}` |
+| 5 | Tạo giỏ, thêm món | `create_cart {store_id:"hl-pasteur", fulfillment_type:"PICKUP", session_id}` → `add_to_cart {cart_id, product_id:"tra-dao-thach", size:"M", options:["ice-less","sugar-50"], quantity:2}` |
 | 6 | Gợi ý ưu đãi | `get_cart_promotion_suggestions {cart_id}` → "Có mã GIAM20K giảm 20.000đ, dùng nhé?" → "ok" → `apply_promotion {cart_id, code:"GIAM20K"}` |
 | 7 | (Có đăng nhập) gợi ý điểm | `get_my_loyalty` → "Dùng 1.000 điểm giảm 1.000đ?" → **xác nhận** → `set_points_to_use {cart_id, points_to_use:1000}` |
 | 8 | Đọc lại giỏ | `get_cart {cart_id}` → `ready_to_checkout=true`, `pricing.total` |

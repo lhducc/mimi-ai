@@ -2,7 +2,7 @@
 
 > Ngày 2026-12-01: xóa 5 ảnh không còn ai gọi — `categories/khac.jpg`, `categories/matcha.jpg`, `categories/tra.jpg` (danh mục đã đổi id khi nâng lên 10 danh mục) và `banners/hero-2.jpg`, `hero-3.jpg` (chỉ `hero-1` được dùng). Các dòng tương ứng đã bỏ khỏi bảng dưới.
 
-?nh th?t (?? u?ng, b?nh, qu?n, ng??i) d?ng cho sandbox h?c t?p. Bamboo Bean Coffee l? th??ng hi?u h? c?u.
+?nh th?t (?? u?ng, b?nh, qu?n, ng??i) d?ng cho sandbox h?c t?p. Highlands Coffee l? th??ng hi?u h? c?u.
 Kh?ng d?ng ?nh c? logo, bi?n hi?u, ly gi?y in t?n h?ng hay bao b? c? nh?n hi?u th?t. ?nh ng??i l? ?nh ch?n dung CC ng?u nhi?n, kh?ng ph?i ng??i d?ng c? t?n trong d? li?u.
 
 K?ch th??c: m?n 800x800, danh m?c 800x600 (4:3), qu?n 800x500, banner m?i 1500x500 (3:1; banner c? gi? l?i 1600x600), avatar 200x200.
@@ -115,16 +115,16 @@ C?p nh?t 01/12/2026: ??t l?i to?n b? danh m?c (10 id m?i), 60 m?n theo danh s?ch
 
 | file | shows | match | source | licence | author |
 |---|---|---|---|---|---|
-| images/stores/bb-cong-hoa.jpg |  |  | https://unsplash.com/photos/a-room-with-tables-chairs-and-a-wall-cceRffKgi6k | Unsplash License | JIRAN FAMILY |
-| images/stores/bb-dien-bien-phu.jpg |  |  | https://www.flickr.com/photo.gne?id=53766015797 | CC BY-SA 2.0 | m-louis .® |
-| images/stores/bb-landmark-81.jpg |  |  | https://unsplash.com/photos/a-restaurant-with-tables-and-chairs-and-a-painting-on-the-wall-8BilbJReBqc | Unsplash License | Daniel |
-| images/stores/bb-ly-thuong-kiet.jpg |  |  | https://unsplash.com/photos/brown-wooden-table-with-chairs-cdV6wL_Eoy4 | Unsplash License | KWON JUNHO |
-| images/stores/bb-nguyen-hue.jpg |  |  | https://unsplash.com/photos/white-and-brown-dining-table-and-chairs-ZimlF1xeZ8k | Unsplash License | Chesley McCarty |
-| images/stores/bb-pasteur.jpg |  |  | https://unsplash.com/photos/round-brown-wooden-tables-beside-black-leather-sofa-yr9l_xQPDL0 | Unsplash License | 99.films |
-| images/stores/bb-phu-my-hung.jpg |  |  | https://www.flickr.com/photo.gne?id=4765478043 | CC BY-SA 2.0 | La Citta Vita |
-| images/stores/bb-quang-trung.jpg |  |  | https://www.flickr.com/photo.gne?id=8071360766 | CC BY 2.0 | haldanemartin (Flickr)* |
-| images/stores/bb-thao-dien.jpg |  |  | https://unsplash.com/photos/a-room-with-a-bunch-of-chairs-and-tables-4lZyKFyzmWw | Unsplash License | Volodymyr Dobrovolskyy |
-| images/stores/bb-vo-van-ngan.jpg |  |  | https://www.flickr.com/photo.gne?id=7073491517 | CC BY 2.0 | dgmckelvey (Flickr)* |
+| images/stores/hl-cong-hoa.jpg |  |  | https://unsplash.com/photos/a-room-with-tables-chairs-and-a-wall-cceRffKgi6k | Unsplash License | JIRAN FAMILY |
+| images/stores/hl-dien-bien-phu.jpg |  |  | https://www.flickr.com/photo.gne?id=53766015797 | CC BY-SA 2.0 | m-louis .® |
+| images/stores/hl-landmark-81.jpg |  |  | https://unsplash.com/photos/a-restaurant-with-tables-and-chairs-and-a-painting-on-the-wall-8BilbJReBqc | Unsplash License | Daniel |
+| images/stores/hl-ly-thuong-kiet.jpg |  |  | https://unsplash.com/photos/brown-wooden-table-with-chairs-cdV6wL_Eoy4 | Unsplash License | KWON JUNHO |
+| images/stores/hl-nguyen-hue.jpg |  |  | https://unsplash.com/photos/white-and-brown-dining-table-and-chairs-ZimlF1xeZ8k | Unsplash License | Chesley McCarty |
+| images/stores/hl-pasteur.jpg |  |  | https://unsplash.com/photos/round-brown-wooden-tables-beside-black-leather-sofa-yr9l_xQPDL0 | Unsplash License | 99.films |
+| images/stores/hl-phu-my-hung.jpg |  |  | https://www.flickr.com/photo.gne?id=4765478043 | CC BY-SA 2.0 | La Citta Vita |
+| images/stores/hl-quang-trung.jpg |  |  | https://www.flickr.com/photo.gne?id=8071360766 | CC BY 2.0 | haldanemartin (Flickr)* |
+| images/stores/hl-thao-dien.jpg |  |  | https://unsplash.com/photos/a-room-with-a-bunch-of-chairs-and-tables-4lZyKFyzmWw | Unsplash License | Volodymyr Dobrovolskyy |
+| images/stores/hl-vo-van-ngan.jpg |  |  | https://www.flickr.com/photo.gne?id=7073491517 | CC BY 2.0 | dgmckelvey (Flickr)* |
 
 ## Avatar
 

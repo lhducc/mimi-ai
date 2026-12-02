@@ -1,6 +1,6 @@
 spring:
   application:
-    name: bamboobean-sandbox
+    name: highlands-sandbox
   profiles:
     default: local
   datasource:

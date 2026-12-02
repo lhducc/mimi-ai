@@ -39,14 +39,14 @@ test.describe('có vị trí', () => {
     // Bộ chọn trên đầu trang cũng hiện km của quán đang chọn
     await expect(page.getByTestId('store-chip')).toContainText('km');
     // Chọn một cửa hàng khác -> giỏ đổi cửa hàng
-    await page.getByTestId('pick-store-bb-ly-thuong-kiet').click();
-    await expect(page.getByTestId('pick-store-bb-ly-thuong-kiet')).toHaveAttribute('aria-pressed', 'true');
+    await page.getByTestId('pick-store-hl-ly-thuong-kiet').click();
+    await expect(page.getByTestId('pick-store-hl-ly-thuong-kiet')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('store-chip')).toContainText('Lý Thường Kiệt');
   });
 
   test('bấm "Dùng vị trí của tôi": tự chọn quán gần nhất đang mở; mở trang thì không tự đổi quán', async ({ page }) => {
     await page.goto('/');
-    await pickHeaderStore(page, 'bb-landmark-81');
+    await pickHeaderStore(page, 'hl-landmark-81');
     // Tải lại trang: app tự xin vị trí nhưng KHÔNG được đổi quán khách đã chọn.
     await page.reload();
     await expect(page.getByTestId('store-chip')).toContainText('Landmark 81');
@@ -94,7 +94,7 @@ test.describe('từ chối vị trí', () => {
     await pop.getByTestId('preset-location').selectOption({ label: 'Phú Mỹ Hưng (Q.7)' });
     const msg = pop.getByTestId('nearest-message');
     await expect(msg).toContainText('Đã chọn quán gần nhất:');
-    // bb-phu-my-hung đang tạm đóng trong seed nên không được chọn dù gần nhất.
+    // hl-phu-my-hung đang tạm đóng trong seed nên không được chọn dù gần nhất.
     await expect(msg).not.toContainText('Phú Mỹ Hưng ·');
     const name = ((await msg.innerText()).match(/gần nhất: (.+) · /) ?? [])[1]!;
     await expect(page.getByTestId('store-chip')).toContainText(name);

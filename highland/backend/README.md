@@ -1,8 +1,8 @@
-# Bamboo Bean Sandbox — Backend
+# Highlands Sandbox — Backend
 
-Spring Boot 3.5 / Java 21. Đây là API đặt đồ uống giả lập của Bamboo Bean Coffee (thương hiệu hư cấu), để MiMi Agent và web storefront cùng gọi vào.
+Spring Boot 3.5 / Java 21. Đây là API đặt đồ uống giả lập của Highlands Coffee (bản giả lập, không phải hệ thống thật), để MiMi Agent và web storefront cùng gọi vào.
 
-> Demo Sandbox. Dữ liệu và giao dịch chỉ phục vụ MoMo Tech Contest 2026. Bamboo Bean Coffee là thương hiệu hư cấu dùng cho demo MoMo Tech Contest 2026. Không xử lý tiền thật.
+> Demo Sandbox. Dữ liệu và giao dịch chỉ phục vụ MoMo Tech Contest 2026. Đây là bản giả lập cho MoMo Tech Contest 2026, không phải hệ thống thật của Highlands Coffee. Không xử lý tiền thật.
 
 ## Chạy
 

@@ -44,7 +44,7 @@ export default function Layout() {
       <header className="header">
         <div className="header-inner">
           <Link to="/" className="brand" aria-label="Trang chủ">
-            <span className="brand-name">BAMBOO BEAN</span>
+            <span className="brand-name">HIGHLANDS</span>
             <span className="brand-sub">SANDBOX · DEMO</span>
           </Link>
           <nav className="nav">
@@ -82,7 +82,7 @@ export default function Layout() {
             >
               <span className="store-chip-label">Cửa hàng</span>
               <span className="store-chip-value">
-                {current ? current.name.replace('Bamboo Bean ', '') : 'Chọn cửa hàng'}
+                {current ? current.name.replace('Highlands ', '') : 'Chọn cửa hàng'}
                 {current?.distance_km != null && pos ? ` · ${current.distance_km.toFixed(1)} km` : ''}
                 {current && !current.is_open_now ? ' · đóng cửa' : ''}
               </span>
@@ -135,7 +135,7 @@ export default function Layout() {
       <footer className="footer">
         <div className="footer-inner">
           <div>
-            <div className="footer-brand">BAMBOO BEAN SANDBOX</div>
+            <div className="footer-brand">HIGHLANDS SANDBOX</div>
             <p>Môi trường giả lập đặt đồ uống cho MiMi, MoMo Tech Contest 2026.</p>
           </div>
           <div>
@@ -149,7 +149,7 @@ export default function Layout() {
           <div>
             <h4>Lưu ý</h4>
             <p>
-              Bamboo Bean Coffee là thương hiệu hư cấu dùng cho demo MoMo Tech Contest 2026. Món, giá, cửa hàng và đơn
+              Đây là bản giả lập cho MoMo Tech Contest 2026, không phải hệ thống thật của Highlands Coffee. Món, giá, cửa hàng và đơn
               hàng là dữ liệu giả lập, không xử lý tiền thật.
             </p>
             <p className="small">Ảnh minh họa: xem nguồn trong thư mục ảnh của backend (CREDITS.md). Bản đồ: {MAP_ATTRIBUTION_TEXT}.</p>

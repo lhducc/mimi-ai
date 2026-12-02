@@ -1,6 +1,6 @@
-# Bamboo Bean Sandbox cho MiMi
+# Highlands Sandbox cho MiMi
 
-Môi trường giả lập đặt đồ uống của **Bamboo Bean Coffee** — thương hiệu hư cấu — dùng cho MiMi (MoMo Tech Contest 2026).
+Môi trường giả lập đặt đồ uống của **Highlands Coffee** — bản giả lập, không phải hệ thống thật — dùng cho MiMi (MoMo Tech Contest 2026).
 
 | Thư mục | Nội dung |
 |---|---|
@@ -35,7 +35,7 @@ quán, banner, avatar nằm sẵn trong `backend/src/main/resources/static/image
 ```powershell
 cd backend
 mvn -DskipTests package
-java -jar target/bamboobean-sandbox-0.1.0-SNAPSHOT.jar      # cổng 8080, dữ liệu mất khi tắt
+java -jar target/highlands-sandbox-0.1.0-SNAPSHOT.jar      # cổng 8080, dữ liệu mất khi tắt
 ```
 
 Khóa admin mặc định (profile `local`): `local-dev-admin-key`. Mở cửa 24/24 cho demo: đặt thêm
@@ -52,7 +52,7 @@ $env:SPRING_PROFILES_ACTIVE=shared; $env:DB_URL=jdbc:postgresql://localhost:5432
 $env:DB_USERNAME=highlands; $env:DB_PASSWORD=highlands-local; $env:SANDBOX_ADMIN_KEY=local-dev-admin-key
 $env:SANDBOX_ENFORCE_OPENING_HOURS=false; $env:SANDBOX_PROGRESS_STEP_SECONDS=3
 mvn -DskipTests package
-java -jar target/bamboobean-sandbox-0.1.0-SNAPSHOT.jar
+java -jar target/highlands-sandbox-0.1.0-SNAPSHOT.jar
 ```
 
 (Tên DB/container `highlands` là tên nội bộ cũ, giữ lại để không mất dữ liệu; người dùng không thấy.)
@@ -81,4 +81,4 @@ docker compose down            # dừng, giữ dữ liệu (không dùng -v)
 
 Trên máy chủ, đặt giá trị thật cho `DB_PASSWORD`, `SANDBOX_ADMIN_KEY`, `SANDBOX_CORS_ORIGINS` và `SANDBOX_FRONTEND_URL` trong `.env` (không commit file này).
 
-> Demo Sandbox. Bamboo Bean Coffee là thương hiệu hư cấu dùng cho demo MoMo Tech Contest 2026. Tên món là tên đồ uống phổ biến; giá, cửa hàng, tọa độ và đơn hàng là dữ liệu tự tạo. Không xử lý tiền thật.
+> Demo Sandbox. Đây là bản giả lập cho MoMo Tech Contest 2026, không phải hệ thống thật của Highlands Coffee. Tên món là tên đồ uống phổ biến; giá, cửa hàng, tọa độ và đơn hàng là dữ liệu tự tạo. Không xử lý tiền thật.
