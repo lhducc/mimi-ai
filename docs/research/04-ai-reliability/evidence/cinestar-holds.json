@@ -1,0 +1,36 @@
+{
+  "selection": {
+    "branchId": "cinestar:9",
+    "movieId": "cinestar:62",
+    "sessionId": "cinestar:7102",
+    "seats": [
+      "A1",
+      "A2"
+    ]
+  },
+  "checks": [
+    {
+      "check": "UI hold observed independently in sandbox",
+      "passed": true,
+      "reference": "NMCGWBG3"
+    },
+    {
+      "check": "Second browser cannot hold the same seats",
+      "passed": true
+    },
+    {
+      "check": "UI cancellation releases seats in sandbox",
+      "passed": true
+    },
+    {
+      "check": "Actual default five-minute expiry releases seats in sandbox",
+      "passed": true
+    }
+  ],
+  "startedAt": "2026-12-02T09:54:20.356Z",
+  "expiry": {
+    "id": 5359,
+    "reference": "NM9BKYNW",
+    "deadline": "2026-12-02T09:59:25.434801Z"
+  }
+}

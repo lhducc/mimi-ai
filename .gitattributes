@@ -3,4 +3,6 @@ mimi-ai/video/public/**/*.webm filter=lfs diff=lfs merge=lfs -text
 mimi-ai/video/public/**/*.wav filter=lfs diff=lfs merge=lfs -text
 mimi-ai/video/public/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
 mimi-ai/video/public/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/research/**/preliminary/** -text whitespace=cr-at-eol
+docs/research/**/evidence/** -text whitespace=cr-at-eol
 mimi-ai/video/public/**/*.webp filter=lfs diff=lfs merge=lfs -text

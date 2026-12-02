@@ -1,0 +1,41 @@
+{
+  "recordedDate": "2026-12-02",
+  "scope": "Copies of existing preliminary evaluations and local QA; no new measurements.",
+  "files": {
+    "01-llm-interchangeability/preliminary/v1/report.pdf": {
+      "source": "mimi-ai/output/pdf/MiMi-benchmark-Flash-Pro-2026-12-02.pdf",
+      "bytes": 105053,
+      "sha256": "a59d52b7df1ecfdd4650ee8b59234cc541829f297bc5cd8c380e81ce173ad8bb"
+    },
+    "01-llm-interchangeability/preliminary/v1/evidence.zip": {
+      "source": "mimi-ai/output/pdf/MiMi-benchmark-evidence-2026-12-02.zip",
+      "bytes": 3016557,
+      "sha256": "127228b1dbf43b4984eb17867fee616d17b68dea91eaf120e0b4790c4f188a3e"
+    },
+    "01-llm-interchangeability/preliminary/v2/report.pdf": {
+      "source": "mimi-ai/output/pdf/MiMi-benchmark-Flash-Pro-luot-moi-2026-12-02.pdf",
+      "bytes": 97022,
+      "sha256": "a9c889e5bbbfa33876d0a1b3003e7a9fddb76356ef23335040f412977dc8f716"
+    },
+    "01-llm-interchangeability/preliminary/v2/results.csv": {
+      "source": "mimi-ai/output/pdf/MiMi-benchmark-ket-qua-tung-luot-2026-12-02.csv",
+      "bytes": 8366,
+      "sha256": "ade0f03194dcba5a19bc7df723d8d8ef4fd5e2ecfaa2c814966c1866f0e3e22d"
+    },
+    "01-llm-interchangeability/preliminary/v2/evidence.zip": {
+      "source": "mimi-ai/output/pdf/MiMi-benchmark-minh-chung-luot-moi-2026-12-02.zip",
+      "bytes": 1012901,
+      "sha256": "08407a5484ac9235fe395f83432f03e308653321c9e37e22a274cd077d479ad3"
+    },
+    "04-ai-reliability/evidence/cinestar-holds.json": {
+      "source": "mimi-ai/backend/artifacts/cinema-hold-qa/1796205260072/evidence.json",
+      "bytes": 758,
+      "sha256": "4e19f038a72c866bbdf8136c2dcc5f27cbf5a9225063073f97b333880c619a4e"
+    },
+    "04-ai-reliability/evidence/idle-65s.json": {
+      "source": "mimi-ai/backend/artifacts/connection-qa/idle-65s.json",
+      "bytes": 94,
+      "sha256": "ce0b18ca30c4df0de8f27fe3eb94caab5b2d7403dd804d829bc3950c989f4662"
+    }
+  }
+}
