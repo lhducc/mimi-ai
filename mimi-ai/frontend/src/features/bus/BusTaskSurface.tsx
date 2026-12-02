@@ -11,6 +11,7 @@ import { BookingOutcome } from '@/shared/ui/BookingOutcome'
 import { money } from '@/mocks/catalog'
 import {
   busLayout,
+  busDuration,
   cities,
   clockAt,
   day,
@@ -143,12 +144,7 @@ export function BusTaskSurface({
     cities.includes(draft.to) &&
     draft.from !== draft.to &&
     (draft.from === cities[0] || draft.to === cities[0])
-  const duration =
-    draft.to === 'Cần Thơ' || draft.from === 'Cần Thơ'
-      ? 3.5
-      : draft.to === 'Vũng Tàu' || draft.from === 'Vũng Tàu'
-        ? 2.5
-        : (trip?.duration ?? 6)
+  const duration = busDuration(draft.from, draft.to, trip?.duration ?? 6)
   const available = routeAvailable
     ? futaTrips.filter((t) => departure(draft.date, t.time).getTime() > searchedAt)
     : []
@@ -194,83 +190,91 @@ export function BusTaskSurface({
       next.seats.every((id) => busLayout(current).some((s) => s.id === id && !s.occupied))
     )
   }
-  useAiSurface(
-    aiController,
-    'bus',
-    {
-      origin: draft.from,
-      destination: draft.to,
-      date: draft.date,
-      tripId: draft.tripId,
-      seats: draft.seats,
-      count: draft.seats.length,
-      step: draft.step,
-      pickup: draft.pickup,
-      dropoff: draft.dropoff,
-      availableTripIds: available.filter((t) => !t.soldOut).map((t) => t.id),
-    },
-    (incoming) => {
-      if (draft.step === 'payment' || draft.step === 'saved')
-        return { ok: false, error: 'TASK_NOT_EDITABLE' }
-      let next = { ...draft }
+  function stateFor(value: FutaDraft) {
+    const validRoute =
+      cities.includes(value.from) &&
+      cities.includes(value.to) &&
+      value.from !== value.to &&
+      (value.from === cities[0] || value.to === cities[0])
+    const currentAvailable = validRoute
+      ? futaTrips.filter((t) => departure(value.date, t.time).getTime() > searchedAt)
+      : []
+    return {
+      origin: value.from,
+      destination: value.to,
+      date: value.date,
+      tripId: value.tripId,
+      seats: value.seats,
+      count: value.seats.length,
+      step: value.step,
+      pickup: value.pickup,
+      dropoff: value.dropoff,
+      availableTripIds: currentAvailable.filter((t) => !t.soldOut).map((t) => t.id),
+      availableTrips: currentAvailable
+        .filter((t) => !t.soldOut)
+        .map(({ id, time, duration, type, price }) => ({ id, time, duration: busDuration(value.from, value.to, duration), type, price })),
+    }
+  }
+  useAiSurface(aiController, 'bus', stateFor(draft), (incoming) => {
+    if (draft.step === 'payment' || draft.step === 'saved')
+      return { ok: false, error: 'TASK_NOT_EDITABLE' }
+    let next = { ...draft }
+    if (
+      (incoming.origin && incoming.origin !== next.from) ||
+      (incoming.destination && incoming.destination !== next.to) ||
+      (incoming.date && incoming.date !== next.date)
+    )
+      next = { ...next, tripId: '', seats: [], pickup: '', dropoff: '', step: 'search' }
+    if (incoming.origin) {
+      if (!cities.includes(incoming.origin)) return { ok: false, error: 'UNKNOWN_ORIGIN' }
+      next.from = incoming.origin
+    }
+    if (incoming.destination) {
+      if (!cities.includes(incoming.destination)) return { ok: false, error: 'UNKNOWN_DESTINATION' }
+      next.to = incoming.destination
+    }
+    if (incoming.date) {
       if (
-        (incoming.origin && incoming.origin !== next.from) ||
-        (incoming.destination && incoming.destination !== next.to) ||
-        (incoming.date && incoming.date !== next.date)
+        !/^\d{4}-\d{2}-\d{2}$/.test(incoming.date) ||
+        incoming.date < day() ||
+        incoming.date > day(60) ||
+        !Number.isFinite(Date.parse(incoming.date)) ||
+        new Date(incoming.date).toISOString().slice(0, 10) !== incoming.date
       )
-        next = { ...next, tripId: '', seats: [], pickup: '', dropoff: '', step: 'search' }
-      if (incoming.origin) {
-        if (!cities.includes(incoming.origin)) return { ok: false, error: 'UNKNOWN_ORIGIN' }
-        next.from = incoming.origin
+        return { ok: false, error: 'INVALID_DEPARTURE_DATE' }
+      next.date = incoming.date
+    }
+    if (incoming.tripId) {
+      if (!futaTrips.some((t) => t.id === incoming.tripId && !t.soldOut))
+        return { ok: false, error: 'UNKNOWN_TRIP' }
+      next = {
+        ...next,
+        tripId: incoming.tripId,
+        seats: [],
+        pickup: '',
+        dropoff: '',
+        step: 'seats',
       }
-      if (incoming.destination) {
-        if (!cities.includes(incoming.destination))
-          return { ok: false, error: 'UNKNOWN_DESTINATION' }
-        next.to = incoming.destination
-      }
-      if (incoming.date) {
-        if (
-          !/^\d{4}-\d{2}-\d{2}$/.test(incoming.date) ||
-          incoming.date < day() ||
-          incoming.date > day(60) ||
-          !Number.isFinite(Date.parse(incoming.date)) ||
-          new Date(incoming.date).toISOString().slice(0, 10) !== incoming.date
-        )
-          return { ok: false, error: 'INVALID_DEPARTURE_DATE' }
-        next.date = incoming.date
-      }
-      if (incoming.tripId) {
-        if (!futaTrips.some((t) => t.id === incoming.tripId && !t.soldOut))
-          return { ok: false, error: 'UNKNOWN_TRIP' }
-        next = {
-          ...next,
-          tripId: incoming.tripId,
-          seats: [],
-          pickup: '',
-          dropoff: '',
-          step: 'seats',
-        }
-      }
-      if (incoming.seats) next.seats = incoming.seats
-      if (incoming.step) {
-        if (!['search', 'trips', 'seats', 'review'].includes(incoming.step))
-          return { ok: false, error: 'INVALID_UI_STEP' }
-        next.step = incoming.step === 'review' ? 'stops' : (incoming.step as BusStep)
-      }
-      if (next.step !== 'search' && (!next.from || !next.to || next.from === next.to))
-        return { ok: false, error: 'SELECT_ROUTE_FIRST' }
-      if (
-        (next.step === 'seats' || next.step === 'stops') &&
-        (!futaTrips.some((t) => t.id === next.tripId && !t.soldOut) ||
-          !(next.from === cities[0] || next.to === cities[0]))
-      )
-        return { ok: false, error: 'TRIP_UNAVAILABLE' }
-      if ((incoming.seats?.length || next.step === 'stops') && !validSeats(next))
-        return { ok: false, error: 'SEAT_UNAVAILABLE' }
-      setDraft(next)
-      return { ok: true, state: { ...next, count: next.seats.length } }
-    },
-  )
+    }
+    if (incoming.seats) next.seats = incoming.seats
+    if (incoming.step) {
+      if (!['search', 'trips', 'seats', 'review'].includes(incoming.step))
+        return { ok: false, error: 'INVALID_UI_STEP' }
+      next.step = incoming.step === 'review' ? 'stops' : (incoming.step as BusStep)
+    }
+    if (next.step !== 'search' && (!next.from || !next.to || next.from === next.to))
+      return { ok: false, error: 'SELECT_ROUTE_FIRST' }
+    if (
+      (next.step === 'seats' || next.step === 'stops') &&
+      (!futaTrips.some((t) => t.id === next.tripId && !t.soldOut) ||
+        !(next.from === cities[0] || next.to === cities[0]))
+    )
+      return { ok: false, error: 'TRIP_UNAVAILABLE' }
+    if ((incoming.seats?.length || next.step === 'stops') && !validSeats(next))
+      return { ok: false, error: 'SEAT_UNAVAILABLE' }
+    setDraft(next)
+    return { ok: true, state: stateFor(next) }
+  })
   function search() {
     if (draft.from === draft.to) {
       setError('Điểm đi và điểm đến cần khác nhau.')

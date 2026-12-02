@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .business.sandbox import Sandbox
 from .business.entities import BusinessError
 from .catalog_entities import resolve_entity
+from .seat_suggestions import suggest_seats
 
 PARTNER = Sandbox()
 # Catalog ownership stays with the partner adapter, also used by business quotes.
@@ -104,6 +105,17 @@ def execute_tool(name: str, raw: str, ui_context=None):
                       'unknownDates': [date for date in dict.fromkeys(args.dates) if date not in days],
                       'availabilityScope': 'current-ui-calendar', 'reservationChecked': False}
     elif isinstance(args, SeatsArgs):
+        state = (ui_context or {}).get('state', {}) if (ui_context or {}).get('service') == 'cinema' else {}
+        if state.get('branchId') and not state.get('seatInventory'):
+            return {'error': 'SELECT_SHOWTIME_FIRST', 'instruction': 'Use update_ui to select the showtime explicitly requested by the user, then query the active UI seat inventory. Do not suggest seats from the legacy catalog.'}, None
+        if state.get('seatInventory'):
+            if (state.get('movieId'), state.get('theater'), state.get('time')) != (args.movieId, args.theater, args.time):
+                raise ValueError('ACTIVE_SESSION_MISMATCH')
+            seats = suggest_seats(state['seatInventory'], args.count)
+            return {'demo': True, 'catalogVersion': CATALOG['version'], 'seats': seats,
+                    'reason': 'Ghế liền nhau, ưu tiên vùng giữa phòng và giữa hàng.',
+                    'availabilityScope': 'current-ui-inventory', 'reserved': False,
+                    'reservationChecked': False}, None
         session = next((s for s in sessions(args.movieId, args.theater) if s['time'] == args.time), None)
         if session is None:
             raise ValueError('Unknown showtime')
@@ -126,6 +138,10 @@ def execute_tool(name: str, raw: str, ui_context=None):
         datetime.strptime(args.date, '%Y-%m-%d')
         if args.origin not in CATALOG['busCities'] or args.destination not in CATALOG['busCities'] or args.origin == args.destination:
             raise ValueError('Invalid route')
+        state = (ui_context or {}).get('state', {}) if (ui_context or {}).get('service') == 'bus' else {}
+        if (state.get('origin'), state.get('destination'), state.get('date')) == (args.origin, args.destination, args.date) and 'availableTrips' in state:
+            return {'demo': True, 'catalogVersion': CATALOG['version'], 'trips': state['availableTrips'],
+                    'date': args.date, 'availabilityScope': 'current-ui', 'reservationChecked': False}, None
         trips = []
         if args.origin == CATALOG['busCities'][0] and args.destination in ('Đà Lạt', 'Vũng Tàu'):
             for trip in CATALOG['busTrips']:

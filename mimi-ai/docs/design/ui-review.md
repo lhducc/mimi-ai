@@ -1,5 +1,11 @@
 GATE: OPEN 41 — đã dùng đủ 3 vòng taste checker. Không có waiver.
 
+## Bổ sung cho demo voice-first — 02/12/2026
+
+Giữ layout đã duyệt. Thêm panel gợi ý ghế và viền đứt cho suggestedSeats; không tô như đã chọn, có nút nhận gợi ý dùng primary-button của MiMi. Panel nằm cột sơ đồ trên desktop Calling, chuyển cột trên mobile. Đổi phiên/chạm chọn xóa gợi ý. Highlands chuyển từ bước nơi nhận sang menu sau khi AI điền món hợp lệ để kết quả thực sự nhìn thấy; không chỉ cập nhật draft sau màn hình.
+
+Đã kiểm tra controller qua2 FE tests và build/lint/typecheck; đang rà render video desktop1440×1000. Chưa tuyên bố toàn bộ mobile/taste gate đã đạt cho thay đổi mới. Không mở rộng thành redesign ứng dụng.
+
 # Kiểm tra UI MiMi
 
 ## 30/11/2026 — FE preview đầy đủ luồng phim và FUTA

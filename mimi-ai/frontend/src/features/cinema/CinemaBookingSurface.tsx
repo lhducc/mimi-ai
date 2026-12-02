@@ -100,6 +100,11 @@ export function CinemaBookingSurface({
   })
   const [tab, setTab] = useState('now')
   const [seatFilter, setSeatFilter] = useState('all')
+  const [suggestion, setSuggestion] = useState<{
+    sessionId: string
+    seats: string[]
+    reason: string
+  } | null>(null)
   const [error, setError] = useState('')
   const heading = useRef<HTMLHeadingElement>(null)
   const submitted = useRef(false)
@@ -124,6 +129,8 @@ export function CinemaBookingSurface({
   const show = shows.find((s) => s.id === draft.sessionId)
   const layout = seatsFor(draft.sessionId)
   const totals = cinemaTotals(draft)
+  const visibleSuggestion =
+    suggestion?.sessionId === draft.sessionId && !draft.seats.length ? suggestion : null
   const index = Math.max(0, order.indexOf(draft.step))
   const patch = (next: Partial<FilmDraft>) => {
     setError('')
@@ -157,99 +164,138 @@ export function CinemaBookingSurface({
       value.seats.every((id) => inventory.some((s) => s.id === id && !s.occupied))
     )
   }
-  useAiSurface(
-    aiController,
-    'cinema',
-    {
-      chain: draft.chain,
-      branchId: draft.branchId,
-      theater: branch?.name ?? null,
-      movieId: draft.movieId || null,
-      date: draft.date,
-      time: show?.time ?? null,
-      sessionId: draft.sessionId,
-      seats: draft.seats,
-      step: draft.step,
+  function stateFor(value: FilmDraft, proposed: typeof suggestion = suggestion) {
+    const activeBranch = branches.find((b) => b.id === value.branchId)
+    const activeShows = sessions(value.branchId, value.movieId, value.date)
+    const inventory = seatsFor(value.sessionId)
+    return {
+      chain: value.chain,
+      branchId: value.branchId,
+      theater: activeBranch?.name ?? null,
+      movieId: value.movieId || null,
+      date: value.date,
+      time: activeShows.find((session) => session.id === value.sessionId)?.time ?? null,
+      sessionId: value.sessionId,
+      seats: value.seats,
+      suggestedSeats:
+        proposed?.sessionId === value.sessionId && !value.seats.length ? proposed.seats : [],
+      seatInventory: value.sessionId
+        ? {
+            available: inventory.filter((s) => !s.occupied).map((s) => s.id),
+            rows: ['A', 'B', 'C', 'D', 'E', 'F'],
+            coupleRows: ['F'],
+            screenAt: 'A',
+          }
+        : null,
+      step: value.step,
       availableBranches: branches.map((b) => ({ id: b.id, name: b.name, chain: b.chain })),
-      sessions: shows,
-      showtimeCalendar: draft.branchId
+      sessions: activeShows,
+      showtimeCalendar: value.branchId
         ? filmCatalog.map((movie) => ({
             movieId: movie.id,
             days: Array.from({ length: 7 }, (_, offset) => {
               const date = day(offset)
               return {
                 date,
-                times: sessions(draft.branchId, movie.id, date)
+                times: sessions(value.branchId, movie.id, date)
                   .filter((session) => !session.soldOut)
                   .map((session) => session.time),
               }
             }),
           }))
         : [],
-    },
-    (incoming) => {
-      if (draft.step === 'payment' || draft.step === 'saved')
-        return { ok: false, error: 'TASK_NOT_EDITABLE' }
-      let next = { ...draft }
-      if (incoming.theater) {
-        const selected = branches.find((b) => b.name === incoming.theater)
-        if (!selected) return { ok: false, error: 'UNKNOWN_THEATER' }
-        if (selected.id !== next.branchId)
-          next = {
-            ...next,
-            branchId: selected.id,
-            chain: selected.chain,
-            sessionId: '',
-            seats: [],
-            snacks: {},
-            step: 'movie',
-          }
-      }
-      if (incoming.movieId) {
-        if (!filmCatalog.some((m) => m.id === incoming.movieId))
-          return { ok: false, error: 'UNKNOWN_MOVIE' }
-        if (incoming.movieId !== next.movieId)
-          next = {
-            ...next,
-            movieId: incoming.movieId,
-            sessionId: '',
-            seats: [],
-            step: next.branchId ? 'time' : 'branch',
-          }
-      }
-      if (incoming.time) {
-        const selected = sessions(next.branchId, next.movieId, next.date).find(
-          (s) => s.time === incoming.time && !s.soldOut,
-        )
-        if (!selected) return { ok: false, error: 'SHOWTIME_UNAVAILABLE' }
-        if (next.sessionId !== selected.id)
-          next = { ...next, sessionId: selected.id, seats: [], step: 'seat' }
-      }
-      if (incoming.seats) next = { ...next, seats: incoming.seats }
-      if (incoming.step) {
-        const steps: Record<string, FilmStep> = {
-          theaters: 'branch',
-          movies: 'movie',
-          times: 'time',
-          seats: 'seat',
-          review: 'review',
+    }
+  }
+  useAiSurface(aiController, 'cinema', stateFor(draft), (incoming) => {
+    if (draft.step === 'payment' || draft.step === 'saved')
+      return { ok: false, error: 'TASK_NOT_EDITABLE' }
+    let next = { ...draft }
+    if (incoming.theater) {
+      const selected = branches.find((b) => b.name === incoming.theater)
+      if (!selected) return { ok: false, error: 'UNKNOWN_THEATER' }
+      if (selected.id !== next.branchId)
+        next = {
+          ...next,
+          branchId: selected.id,
+          chain: selected.chain,
+          sessionId: '',
+          seats: [],
+          snacks: {},
+          step: 'movie',
         }
-        const step = steps[incoming.step]
-        if (!step) return { ok: false, error: 'INVALID_UI_STEP' }
-        next.step = step
-      }
-      if ((next.step === 'seat' || next.step === 'review') && !next.sessionId)
-        return { ok: false, error: 'SELECT_SHOWTIME_FIRST' }
-      if ((incoming.seats?.length || next.step === 'review') && !validSeats(next))
+    }
+    if (incoming.movieId) {
+      if (!filmCatalog.some((m) => m.id === incoming.movieId))
+        return { ok: false, error: 'UNKNOWN_MOVIE' }
+      if (incoming.movieId !== next.movieId)
+        next = {
+          ...next,
+          movieId: incoming.movieId,
+          sessionId: '',
+          seats: [],
+          step: next.branchId ? 'time' : 'branch',
+        }
+    }
+    if (incoming.date && incoming.date !== next.date) {
+      if (!Array.from({ length: 7 }, (_, i) => day(i)).includes(incoming.date))
+        return { ok: false, error: 'INVALID_CINEMA_DATE' }
+      next = { ...next, date: incoming.date, sessionId: '', seats: [], step: 'time' }
+    }
+    if (incoming.time) {
+      const selected = sessions(next.branchId, next.movieId, next.date).find(
+        (s) => s.time === incoming.time && !s.soldOut,
+      )
+      if (!selected) return { ok: false, error: 'SHOWTIME_UNAVAILABLE' }
+      if (next.sessionId !== selected.id)
+        next = { ...next, sessionId: selected.id, seats: [], step: 'seat' }
+    }
+    if (incoming.seats) next = { ...next, seats: incoming.seats }
+    if (incoming.suggestedSeats) {
+      if (!incoming.suggestionReason || !validSeats({ ...next, seats: incoming.suggestedSeats }))
         return { ok: false, error: 'SEAT_UNAVAILABLE' }
-      setDraft(next)
-      return {
-        ok: true,
-        state: { ...next, theater: branches.find((b) => b.id === next.branchId)?.name },
+    }
+    if (incoming.step) {
+      const steps: Record<string, FilmStep> = {
+        theaters: 'branch',
+        movies: 'movie',
+        times: 'time',
+        seats: 'seat',
+        review: 'review',
       }
-    },
-  )
+      const step = steps[incoming.step]
+      if (!step) return { ok: false, error: 'INVALID_UI_STEP' }
+      next.step = step
+    }
+    if ((next.step === 'seat' || next.step === 'review') && !next.sessionId)
+      return { ok: false, error: 'SELECT_SHOWTIME_FIRST' }
+    if ((incoming.seats?.length || next.step === 'review') && !validSeats(next))
+      return { ok: false, error: 'SEAT_UNAVAILABLE' }
+    if (incoming.suggestedSeats)
+      setSuggestion({
+        sessionId: next.sessionId,
+        seats: incoming.suggestedSeats,
+        reason: incoming.suggestionReason!,
+      })
+    else if (incoming.seats) setSuggestion(null)
+    setDraft(next)
+    return {
+      ok: true,
+      state: stateFor(
+        next,
+        incoming.suggestedSeats
+          ? {
+              sessionId: next.sessionId,
+              seats: incoming.suggestedSeats,
+              reason: incoming.suggestionReason!,
+            }
+          : incoming.seats
+            ? null
+            : suggestion,
+      ),
+    }
+  })
   function toggleSeat(id: string) {
+    setSuggestion(null)
     if (draft.seats.includes(id)) patch({ seats: draft.seats.filter((s) => s !== id) })
     else if (draft.seats.length < 8) patch({ seats: [...draft.seats, id] })
     else setError('Mỗi lần đặt tối đa 8 đơn vị ghế.')
@@ -527,6 +573,7 @@ export function CinemaBookingSurface({
                         key={s.id}
                         className={styles.seat}
                         data-kind={s.kind}
+                        data-suggested={visibleSuggestion?.seats.includes(s.id) || undefined}
                         data-muted={seatFilter !== 'all' && s.kind !== seatFilter}
                         disabled={s.occupied}
                         aria-label={`Ghế ${s.id}${s.kind === 'couple' ? ', ghế đôi' : ''}${s.occupied ? ', đã đặt' : ''}`}
@@ -541,6 +588,23 @@ export function CinemaBookingSurface({
               ))}
             </div>
           </div>
+          {visibleSuggestion && (
+            <div className={styles.suggestion} role="region" aria-label="Gợi ý ghế từ MiMi">
+              <div>
+                <strong>MiMi gợi ý {visibleSuggestion.seats.join(', ')}</strong>
+                <p>{visibleSuggestion.reason}</p>
+              </div>
+              <button
+                className="primary-button"
+                onClick={() => {
+                  patch({ seats: visibleSuggestion.seats })
+                  setSuggestion(null)
+                }}
+              >
+                Chọn ghế này
+              </button>
+            </div>
+          )}
           {error && (
             <p className={ui.error} role="alert">
               {error}
@@ -798,9 +862,7 @@ export function CinemaBookingSurface({
             <span>Ví tiện ích</span>
             <strong className={ui.price}>{money(totals.total)}</strong>
           </div>
-          <p className={ui.muted}>
-            Lưu lựa chọn vào Ví tiện ích. Bạn chưa bị tính phí.
-          </p>
+          <p className={ui.muted}>Lưu lựa chọn vào Ví tiện ích. Bạn chưa bị tính phí.</p>
           {error && (
             <p className={ui.error} role="alert">
               {error}

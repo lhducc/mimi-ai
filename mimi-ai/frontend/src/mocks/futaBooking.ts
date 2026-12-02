@@ -83,6 +83,11 @@ export function busLayout(trip: FutaTrip) {
 export function departure(date: string, time: string) {
   return new Date(`${date}T${time}:00+07:00`)
 }
+export function busDuration(from: string, to: string, base: number) {
+  if ([from, to].includes('Cần Thơ')) return 3.5
+  if ([from, to].includes('Vũng Tàu')) return 2.5
+  return base
+}
 export function clockAt(date: string, time: string, minutes: number) {
   const value = new Date(departure(date, time).getTime() + minutes * 60000)
   const display = value.toLocaleTimeString('vi-VN', {

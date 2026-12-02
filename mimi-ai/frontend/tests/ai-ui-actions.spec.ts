@@ -346,3 +346,38 @@ test('live availability stays on showtimes until the user chooses a specific tim
     await page.evaluate(() => JSON.parse(localStorage.getItem('mimi.demo.booking')!).time),
   ).toBe('21:15')
 })
+
+test('AI seat proposals remain separate from selection and expire on session changes', async ({
+  page,
+}) => {
+  const actions: Patch[] = [
+    {
+      theater: 'Cinestar Quốc Thanh',
+      movieId: 'inside-out',
+      date: futureDay(1),
+      time: '20:30',
+      step: 'seats',
+    },
+  ]
+  const ai = await fixture(page, 'cinema', actions)
+  await ai.start('Tối mai xem Những mảnh ghép cảm xúc 2 ở Quốc Thanh suất 20:30')
+  await expect(page.getByRole('heading', { name: 'Chọn ghế', exact: true })).toBeVisible()
+  const inventory = ai.contexts.at(-1)!.state.seatInventory as { available: string[] }
+  const available = new Set(inventory.available)
+  const start = [3, 4, 5, 6, 7].find((n) => available.has(`D${n}`) && available.has(`D${n + 1}`))!
+  const pair = [`D${start}`, `D${start + 1}`]
+  actions.push({ suggestedSeats: pair, suggestionReason: 'Hai ghế liền nhau, gần giữa phòng.' })
+  await ai.send('Gợi ý hai ghế đẹp giúp mình')
+  const proposal = page.getByRole('region', { name: 'Gợi ý ghế từ MiMi' })
+  await expect(proposal).toContainText(pair.join(', '))
+  expect(ai.contexts.at(-1)!.state.seats).toEqual([])
+  await expect(page.locator('[data-suggested=true]')).toHaveCount(2)
+  await proposal.getByRole('button', { name: 'Chọn ghế này' }).click()
+  await expect.poll(() => ai.contexts.at(-1)!.state.seats).toEqual(pair)
+  await expect(proposal).toHaveCount(0)
+  actions.push({ date: futureDay(2) })
+  await ai.send('Chuyển sang ngày kia')
+  await expect.poll(() => ai.contexts.at(-1)!.state.date).toBe(futureDay(2))
+  expect(ai.contexts.at(-1)!.state.seats).toEqual([])
+  expect(ai.contexts.at(-1)!.state.sessionId).toBe('')
+})

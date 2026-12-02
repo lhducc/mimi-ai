@@ -1,5 +1,11 @@
 # Tiến độ triển khai AI MiMi — cập nhật 30/11/2026
 
+## Kiểm chứng phục vụ phim product — 02/12/2026
+
+Đã chạy hội thoại ghi âm Gia Huy qua microphone ảo → PhoWhisper local → DeepSeek → tool → UI ack → d3 local. Không inject transcript, response hoặc action vào các ca ghi hình. Luồng phim đã gợi ý D5/D6, đổi hàng E5/E6 rồi chọn sau đồng ý; xe đề xuất22:00 theo điều kiện tới nơi buổi sáng; nước điền bạc xỉuM/ít ngọt/ít đá/Nguyễn Huệ. Đây là các happy case có dữ liệu FE local, không phải benchmark mic người thật hoặc xác nhận tích hợp đối tác. Raw transcript giữ nguyên, còn lỗi tên riêng/âm tiếng Việt. Bản dựng được cắt khoảng chờ và ghi lại EDL, không dùng làm thước đo latency.
+
+Kiểm tra code: npm run check đạt;133 backend tests đạt;2 FE tests trọng tâm Highlands và suggestion/selection cinema đạt. Chứng cứ và kịch bản tại video/docs/rebuild, raw voice trace tại video/public/voice-proof. Chưa kiểm toán mọi tổ hợp ngôn ngữ/catalog hoặc giao dịch thật.
+
 ## Điều kiện giờ rảnh và nhu cầu gà rán — 30/11/2026
 
 Người dùng xác nhận Calling/PhoWhisper đã dùng ổn và yêu cầu sửa tự suy diễn chọn suất. `request_policy` phân biệt điều kiện giờ với lựa chọn/giao chọn rõ ràng; executor từ chối time hoặc nhảy ghế chưa chọn suất trong lượt chỉ nói giờ rảnh. Prompt yêu cầu gợi ý rồi chờ chọn; token có tool của các lượt này được giữ tới kiểm tool để không nói đã chọn trước. Local demo FE cũng kiểm điều kiện trước nhánh đọc giờ HH:mm, giữ lựa chọn đang có.

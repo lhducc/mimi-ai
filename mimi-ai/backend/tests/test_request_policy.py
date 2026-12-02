@@ -79,3 +79,32 @@ def test_fried_chicken_cannot_open_drinks_and_service_status_is_honest():
         assert not any('mở Highlands' in e.get('text', '') for e in events)
         assert any(e['type'] == 'assistant.final' and 'gà rán' in e['text'] for e in events)
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize('service,text,patch', [
+    ('cinema', 'Tối mai chọn suất 20:30', {'time': '20:30', 'step': 'seats'}),
+    ('bus', 'Tối ngày kia tìm chuyến xe đi Đà Lạt', {'origin': 'TP. Hồ Chí Minh', 'destination': 'Đà Lạt', 'step': 'trips'}),
+])
+def test_relative_day_cannot_preserve_wrong_default(service, text, patch):
+    async def scenario():
+        events = []
+        class Tts: ready = False
+        class Provider:
+            calls = 0
+            async def complete(self, messages, tools, emit):
+                self.calls += 1
+                if self.calls == 1:
+                    return Completion('', [{'id': 'date', 'function': {'name': 'update_ui',
+                        'arguments': json.dumps({'service': service, **patch})}}], 'fixture', {})
+                error = json.loads(messages[-1]['content'])
+                assert error['error'] == 'REQUESTED_DATE_REQUIRED'
+                assert len(error['date']) == 10
+                return Completion('Mình cần cập nhật đúng ngày trước.', [], 'fixture', {})
+        async def send(event): events.append(event)
+        session = Session(send, Provider(), Tts(), Settings())
+        session.ui_context = {'service': service, 'revision': 1, 'state': {'date': '2000-01-01'}}
+        await session.receive(json.dumps({'version': 1, 'type': 'turn.text', 'turnId': 'day', 'text': text}))
+        await session.task
+        assert not any(e['type'] == 'ui.action' for e in events)
+        assert session.ui_context['state']['date'] == '2000-01-01'
+    asyncio.run(scenario())

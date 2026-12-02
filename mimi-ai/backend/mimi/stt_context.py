@@ -10,7 +10,9 @@ def vocabulary(catalog):
         short = re.sub(r'^cinestar\s+', '', normalized(theater))
         names.append(('cinema', theater, sorted({normalized(theater), short}, key=len, reverse=True)))
     for movie in catalog.get('movies', []):
-        names.append(('cinema', movie['title'], [normalized(movie['title'])]))
+        title = normalized(movie['title'])
+        # A spoken sequel number is a spelling variant of this exact catalog title.
+        names.append(('cinema', movie['title'], list(dict.fromkeys([title, re.sub(r'\b2\b', 'hai', title)]))))
     for product in catalog.get('products', []):
         title = normalized(product['title'])
         names.append(('highlands', product['title'], sorted({title, title.removesuffix(' da')}, key=len, reverse=True)))

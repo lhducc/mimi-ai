@@ -1,0 +1,18 @@
+{
+  "version": "mimi-production-voice-2026-12-02",
+  "profile": {"name": "Minh Anh", "phone": "0901234567", "email": "minhanh@example.com"},
+  "cinema": {
+    "branchId": "cs-qt", "theater": "Cinestar Quốc Thanh", "movieId": "inside-out", "time": "20:30", "dayOffset": 1,
+    "request": "MiMi ơi, tối mai mình muốn xem phim Những mảnh ghép cảm xúc 2 ở Cinestar Quốc Thanh, chọn suất 20 giờ 30, hai người. Gợi ý hai ghế cạnh nhau gần giữa phòng nhé.",
+    "refine": "Mình muốn lùi lại một hàng, vẫn hai ghế cạnh nhau gần giữa nhé.",
+    "accept": "Được rồi, chọn hai ghế đó giúp mình."
+  },
+  "bus": {
+    "origin": "TP. Hồ Chí Minh", "destination": "Đà Lạt", "dayOffset": 2,
+    "request": "MiMi ơi, tối ngày kia mình đi từ Sài Gòn lên Đà Lạt. Tìm chuyến xe khoảng mười giờ tối, sáng tới nơi nhé."
+  },
+  "drink": {
+    "productId": "latte", "storeId": "nguyen-hue", "size": "M", "sugar": "Ít ngọt", "ice": "Ít đá",
+    "request": "MiMi ơi, một bạc xỉu cỡ vừa, ít ngọt, ít đá, mang đi ở Highlands Nguyễn Huệ nhé."
+  }
+}

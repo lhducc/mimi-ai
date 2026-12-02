@@ -170,10 +170,23 @@ export function HighlandsTaskSurface({
   }
   function stateFor(draft: FoodDraft) {
     return {
-      step: ['receive', 'customize', 'cart'].includes(draft.step) ? 'menu' : draft.step,
+      step: ['customize', 'cart'].includes(draft.step) ? 'menu' : draft.step,
       fulfillment: draft.method,
       storeId: draft.storeId,
       receiptReady: validReceive(draft),
+      availableStores: highlandsStores.map(({ id, name, delivery, unavailable }) => ({
+        id,
+        name,
+        delivery,
+        unavailable,
+      })),
+      menuOptions: highlandsMenu.map(({ id, title, sizes, ice, sugar }) => ({
+        id,
+        title,
+        sizes,
+        ice,
+        sugar,
+      })),
       lines: draft.lines.map((l) => ({
         id: l.id,
         productId: l.productId,
@@ -196,6 +209,11 @@ export function HighlandsTaskSurface({
     if (draft.step === 'payment' || draft.step === 'saved')
       return { ok: false, error: 'TASK_NOT_EDITABLE' }
     let next = { ...draft, method: incoming.fulfillment ?? draft.method }
+    if (incoming.storeId) {
+      if (!highlandsStores.some((s) => s.id === incoming.storeId))
+        return { ok: false, error: 'UNKNOWN_STORE' }
+      next.storeId = incoming.storeId
+    }
     if (incoming.productId) {
       const product = highlandsMenu.find((p) => p.id === incoming.productId)
       if (
@@ -206,6 +224,12 @@ export function HighlandsTaskSurface({
       )
         return { ok: false, error: 'UNKNOWN_PRODUCT_OR_QUANTITY' }
       if (!validReceive(next)) return { ok: false, error: 'RECEIPT_REQUIRED' }
+      if (
+        (incoming.size && !product.sizes.some((s) => s.id === incoming.size)) ||
+        (incoming.ice && !product.ice.includes(incoming.ice)) ||
+        (incoming.sugar && !product.sugar.includes(incoming.sugar))
+      )
+        return { ok: false, error: 'INVALID_ITEM_OPTIONS' }
       if (highlandsStores.find((s) => s.id === next.storeId)?.unavailable.includes(product.id))
         return { ok: false, error: 'PRODUCT_UNAVAILABLE' }
       const lines = next.lines.filter((l) => l.productId === product.id)
@@ -224,9 +248,13 @@ export function HighlandsTaskSurface({
               note: '',
             }),
             quantity: incoming.quantity,
+            ...(incoming.size ? { size: incoming.size } : {}),
+            ...(incoming.ice ? { ice: incoming.ice } : {}),
+            ...(incoming.sugar ? { sugar: incoming.sugar } : {}),
           },
         ]
     }
+    if (incoming.productId && next.step === 'receive' && validReceive(next)) next.step = 'menu'
     if (incoming.step === 'review') {
       if (!validCart(next)) return { ok: false, error: 'INVALID_CART_OR_RECEIPT' }
       next.step = 'review'

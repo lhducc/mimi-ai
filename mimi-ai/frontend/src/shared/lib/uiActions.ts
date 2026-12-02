@@ -9,10 +9,16 @@ export type UiPatch = {
   movieId?: string
   time?: string
   seats?: string[]
+  suggestedSeats?: string[]
+  suggestionReason?: string
   tripId?: string
   productId?: string
   quantity?: number
   fulfillment?: 'pickup' | 'delivery'
+  storeId?: string
+  size?: string
+  ice?: string
+  sugar?: string
   step?: string
 }
 export type UiState = Record<string, unknown>
@@ -46,8 +52,18 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
     return null
   const allowed: Record<string, string[]> = {
     bus: ['origin', 'destination', 'date', 'count', 'tripId', 'seats', 'step'],
-    cinema: ['theater', 'movieId', 'time', 'count', 'seats', 'step'],
-    highlands: ['productId', 'quantity', 'fulfillment', 'step'],
+    cinema: [
+      'theater',
+      'movieId',
+      'date',
+      'time',
+      'count',
+      'seats',
+      'suggestedSeats',
+      'suggestionReason',
+      'step',
+    ],
+    highlands: ['productId', 'quantity', 'fulfillment', 'storeId', 'size', 'ice', 'sugar', 'step'],
   }
   const patch = raw.patch as Record<string, unknown>
   const steps: Record<string, string[]> = {
@@ -58,6 +74,12 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
   if (patch.step !== undefined && !steps[String(raw.service)]!.includes(String(patch.step)))
     return null
   if ((patch.productId === undefined) !== (patch.quantity === undefined)) return null
+  if ((patch.suggestedSeats === undefined) !== (patch.suggestionReason === undefined)) return null
+  if (
+    ['size', 'ice', 'sugar'].some((key) => patch[key] !== undefined) &&
+    patch.productId === undefined
+  )
+    return null
   if (
     patch.fulfillment !== undefined &&
     !['pickup', 'delivery'].includes(String(patch.fulfillment))
@@ -75,7 +97,7 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
         )
       if (key === 'quantity')
         return !Number.isInteger(value) || Number(value) < 0 || Number(value) > 10
-      if (key === 'seats')
+      if (key === 'seats' || key === 'suggestedSeats')
         return (
           !Array.isArray(value) ||
           value.length > 10 ||

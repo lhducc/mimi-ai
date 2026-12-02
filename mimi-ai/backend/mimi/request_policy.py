@@ -27,3 +27,21 @@ def fried_chicken_request(text):
             continue
         return True
     return False
+
+
+def relative_booking_day(text):
+    """Guard only unambiguous today/tomorrow/day-after phrases; never mutate STT."""
+    value = normalized(text)
+    if re.search(r'\b(khong|chua|dung|doi y)\b', value):
+        return None
+    if re.search(r'\b\d{4}-\d{1,2}-\d{1,2}\b|\b\d{1,2}[/-]\d{1,2}\b', text):
+        return None
+    # A relative phrase may be incidental speech time (today I book for5/12).
+    # Leave competing explicit/calendar expressions to the language model.
+    if re.search(r'\bngay\s+\d|\bthang\s+(?:\d|mot|hai|ba|bon|nam|sau|bay|tam|chin|muoi)|\bthu\s+(?:hai|ba|tu|nam|sau|bay|[2-7])\b|\bchu nhat\b', value):
+        return None
+    found = set()
+    if re.search(r'\b(?:ngay|toi|sang|chieu) kia\b', value): found.add(2)
+    if re.search(r'\b(?:ngay|toi|sang|chieu) mai\b', value): found.add(1)
+    if re.search(r'\b(?:hom nay|toi nay|sang nay|chieu nay)\b', value): found.add(0)
+    return next(iter(found)) if len(found) == 1 else None

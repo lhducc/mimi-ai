@@ -1,5 +1,11 @@
 # Quy ước frontend MiMi
 
+## Gợi ý từ inventory UI đang mở — 02/12/2026
+
+Cinema công bố inventory ghế trống có phạm vi suất cho tool cinema_adjacent_seats. Bộ xếp hạng chỉ gợi ý chỗ liền nhau đang trống, loại hàng ghế đôi; suggestedSeats/suggestionReason hiển thị riêng với seats đã chọn. Đổi suất làm mất hiệu lực gợi ý. Date action đối chiếu lịch FE bảy ngày. Chấp nhận gợi ý mới áp dụng seats; không giữ chỗ hoặc phát hành vé.
+
+Bus công bố catalog chuyến của đúng tuyến/ngày đang mở, dùng cùng duration với UI; backend nhận các ID có trong context đó. Highlands nhận storeId/size/ice/sugar kiểm theo cửa hàng/menu đang có, cập nhật cùng draft thủ công và mở menu khi đã đủ nơi nhận + món. Context/ack dùng cùng stateFor để tránh trạng thái trung gian. UI context không gồm hồ sơ, địa chỉ hay token. Nghiệp vụ vẫn FE local; chưa nối đối tác/thanh toán.
+
 ## FE booking preview v2 — 30/11/2026
 
 Đã dựng FE trước khi nối sandbox đối tác theo yêu cầu mới. `features/cinema/CinemaBookingSurface.tsx` sở hữu luồng hệ thống/chi nhánh → phim → ngày/suất → hạng/vị trí ghế → bắp nước → liên hệ/review → thanh toán mô phỏng. `features/bus/BusTaskSurface.tsx` là luồng FUTA tìm tuyến/ngày → lọc/sắp xếp chuyến → chạm chỗ (không count trước) → đón/trả → liên hệ/review → thanh toán mô phỏng. Hai surface được ghép vào trang thủ công và Calling, dùng cùng draft localStorage v2; bỏ nguồn ghế và controller UI cinema riêng ở VoicePage.
