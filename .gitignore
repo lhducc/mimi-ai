@@ -20,3 +20,7 @@ Thumbs.db
 
 .vercel
 .env*
+.*-pgdata/
+cinema/qa/ui-ux/screenshots/
+
+.*-pgdata-*/

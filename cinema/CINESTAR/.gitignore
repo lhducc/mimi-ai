@@ -1,0 +1,8 @@
+node_modules/
+dist/
+target/
+.cinestar-pgdata/
+test-results/
+playwright-report/
+.env
+e2e/.auth/

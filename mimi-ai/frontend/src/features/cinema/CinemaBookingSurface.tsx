@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useStoredState } from '@/shared/hooks/useStoredState'
 import { useAiSurface } from '@/shared/hooks/useAiSurface'
 import type { UiController } from '@/shared/lib/uiActions'
@@ -10,20 +10,35 @@ import { Form, FieldError } from '@/shared/ui/Form'
 import { Icon } from '@/shared/ui/Icon'
 import { money } from '@/mocks/catalog'
 import {
-  branches,
+  branches as mockBranches,
   chains,
-  cinemaTotals,
-  concessions,
+  concessions as mockConcessions,
   dateLabel,
   day,
   emptyFilmDraft,
-  filmCatalog,
-  seatKinds,
+  filmCatalog as mockFilmCatalog,
+  seatKinds as mockSeatKinds,
   seatsFor,
   sessions,
   type FilmDraft,
   type FilmStep,
 } from '@/mocks/cinemaBooking'
+import {
+  CHAIN_TO_SLUG,
+  fetchAllPartnerBranches,
+  fetchPartnerConcessions,
+  fetchPartnerMovies,
+  fetchPartnerSeats,
+  fetchPartnerShowtimes,
+  parsePartnerId,
+  type ChainName,
+  type LiveBranch,
+  type LiveConcession,
+  type LiveMovie,
+  type LiveSeat,
+  type LiveSession,
+  type PartnerSlug,
+} from './cinemaPartnerApi'
 import ui from '@/shared/ui/BookingFlow.module.css'
 import styles from './CinemaBookingSurface.module.css'
 import review from '@/shared/ui/BookingReview.module.css'
@@ -79,7 +94,7 @@ export function CinemaBookingSurface({
         return emptyFilmDraft()
       if (saved.date < day())
         return { ...emptyFilmDraft(), chain: saved.chain, branchId: saved.branchId }
-      if (filmCatalog.some((m) => m.id === requestedMovieId))
+      if (mockFilmCatalog.some((m) => m.id === requestedMovieId))
         return {
           ...saved,
           movieId: requestedMovieId,
@@ -99,6 +114,7 @@ export function CinemaBookingSurface({
     email: profile.email,
   })
   const [tab, setTab] = useState('now')
+  const [cityFilter, setCityFilter] = useState('all')
   const [seatFilter, setSeatFilter] = useState('all')
   const [suggestion, setSuggestion] = useState<{
     sessionId: string
@@ -106,6 +122,123 @@ export function CinemaBookingSurface({
     reason: string
   } | null>(null)
   const [error, setError] = useState('')
+  const [partnerBranches, setPartnerBranches] = useState<Record<PartnerSlug, LiveBranch[] | null>>({
+    cinestar: null,
+    cgv: null,
+    lotte: null,
+  })
+  const [partnerMovies, setPartnerMovies] = useState<Partial<Record<PartnerSlug, LiveMovie[]>>>({})
+  const [partnerConcessions, setPartnerConcessions] = useState<
+    Partial<Record<PartnerSlug, LiveConcession[]>>
+  >({})
+  const [branchShowtimes, setBranchShowtimes] = useState<Record<string, LiveSession[]>>({})
+  const [liveSeatMap, setLiveSeatMap] = useState<Record<string, LiveSeat[]>>({})
+
+  useEffect(() => {
+    const controller = new AbortController()
+    void fetchAllPartnerBranches(controller.signal).then((res) => {
+      if (!controller.signal.aborted) setPartnerBranches(res)
+    })
+    return () => controller.abort()
+  }, [])
+
+  const activePartner: PartnerSlug | null = useMemo(() => {
+    const fromBranch = parsePartnerId(draft.branchId)?.partner
+    if (fromBranch) return fromBranch
+    if (draft.chain && draft.chain in CHAIN_TO_SLUG) {
+      return CHAIN_TO_SLUG[draft.chain as ChainName]
+    }
+    return null
+  }, [draft.branchId, draft.chain])
+
+  useEffect(() => {
+    if (!activePartner) return
+    const controller = new AbortController()
+    if (!partnerMovies[activePartner]) {
+      void fetchPartnerMovies(activePartner, controller.signal).then((items) => {
+        if (!controller.signal.aborted && items) {
+          setPartnerMovies((prev) => ({ ...prev, [activePartner]: items }))
+        }
+      })
+    }
+    if (!partnerConcessions[activePartner]) {
+      void fetchPartnerConcessions(activePartner, controller.signal).then((items) => {
+        if (!controller.signal.aborted && items) {
+          setPartnerConcessions((prev) => ({ ...prev, [activePartner]: items }))
+        }
+      })
+    }
+    return () => controller.abort()
+  }, [activePartner, partnerMovies, partnerConcessions])
+
+  const branches: LiveBranch[] = useMemo(() => {
+    const fallbackByChain = (chain: ChainName): LiveBranch[] =>
+      mockBranches
+        .filter((b) => b.chain === chain)
+        .map((b) => ({ id: b.id, chain: b.chain, name: b.name, area: b.area, address: b.address }))
+    return [
+      ...(partnerBranches.cinestar ?? fallbackByChain('Cinestar')),
+      ...(partnerBranches.cgv ?? fallbackByChain('CGV')),
+      ...(partnerBranches.lotte ?? fallbackByChain('Lotte Cinema')),
+    ]
+  }, [partnerBranches])
+
+  const fallbackMoviesMapped: LiveMovie[] = useMemo(
+    () =>
+      mockFilmCatalog.map((m) => ({
+        id: m.id,
+        title: m.title,
+        poster: m.poster,
+        age: m.age,
+        duration: m.duration,
+        genre: m.genre,
+        language: 'Phụ đề',
+        status: 'NOW_SHOWING' as const,
+      })),
+    [],
+  )
+
+  const activeMovies: LiveMovie[] = useMemo(() => {
+    if (activePartner && partnerMovies[activePartner]?.length) {
+      return partnerMovies[activePartner]!
+    }
+    return parsePartnerId(draft.branchId) ? [] : fallbackMoviesMapped
+  }, [activePartner, partnerMovies, fallbackMoviesMapped, draft.branchId])
+
+  const activeConcessions: LiveConcession[] = useMemo(() => {
+    if (activePartner && partnerConcessions[activePartner]?.length) {
+      return partnerConcessions[activePartner]!
+    }
+    if (parsePartnerId(draft.branchId)) return []
+    return mockConcessions.map((c) => ({
+      id: c.id,
+      name: c.name,
+      detail: c.detail,
+      price: c.price,
+      icon: c.icon,
+    }))
+  }, [activePartner, partnerConcessions, draft.branchId])
+
+  const branch = branches.find((b) => b.id === draft.branchId)
+
+  useEffect(() => {
+    if (!branch?.partner || !branch.rawId) return
+    if (branchShowtimes[branch.id]) return
+    const controller = new AbortController()
+    const langMap = new Map<number, string>()
+    for (const m of partnerMovies[branch.partner] ?? []) {
+      if (m.rawId) langMap.set(m.rawId, m.language)
+    }
+    void fetchPartnerShowtimes(branch.partner, branch.rawId, langMap, controller.signal).then(
+      (items) => {
+        if (!controller.signal.aborted && items) {
+          setBranchShowtimes((prev) => ({ ...prev, [branch.id]: items }))
+        }
+      },
+    )
+    return () => controller.abort()
+  }, [branch, branchShowtimes, partnerMovies])
+
   const heading = useRef<HTMLHeadingElement>(null)
   const submitted = useRef(false)
   const previous = useRef(draft.step)
@@ -123,12 +256,128 @@ export function CinemaBookingSurface({
     }
     previous.current = draft.step
   }, [draft.step])
-  const branch = branches.find((b) => b.id === draft.branchId)
-  const movie = filmCatalog.find((m) => m.id === draft.movieId)
-  const shows = sessions(draft.branchId, draft.movieId, draft.date)
+  const movie = activeMovies.find((m) => m.id === draft.movieId)
+  const liveBranchShows = branch?.id ? branchShowtimes[branch.id] : undefined
+
+  const showsFor = (branchId: string, movieId: string, date: string): LiveSession[] => {
+    const parsedBranch = parsePartnerId(branchId)
+    const parsedMovie = parsePartnerId(movieId)
+    const cached = branchShowtimes[branchId]
+    if (parsedBranch || parsedMovie) {
+      if (!parsedBranch || !parsedMovie || parsedBranch.partner !== parsedMovie.partner) return []
+      return (cached ?? []).filter((s) => s.movieRawId === parsedMovie.rawId && s.date === date)
+    }
+    return sessions(branchId, movieId, date).map((s) => ({ ...s, date }))
+  }
+
+  const shows = showsFor(draft.branchId, draft.movieId, draft.date)
   const show = shows.find((s) => s.id === draft.sessionId)
-  const layout = seatsFor(draft.sessionId)
-  const totals = cinemaTotals(draft)
+
+  useEffect(() => {
+    const parsed = parsePartnerId(draft.sessionId)
+    if (!parsed || liveSeatMap[draft.sessionId]) return
+    const controller = new AbortController()
+    void fetchPartnerSeats(parsed.partner, parsed.rawId, controller.signal).then((items) => {
+      if (!controller.signal.aborted && items) {
+        setLiveSeatMap((prev) => ({ ...prev, [draft.sessionId]: items }))
+      }
+    })
+    return () => controller.abort()
+  }, [draft.sessionId, liveSeatMap])
+
+  const layoutFor = (sessionId: string): LiveSeat[] => {
+    if (liveSeatMap[sessionId]) return liveSeatMap[sessionId]!
+    if (parsePartnerId(sessionId)) return []
+    return seatsFor(sessionId).map((s) => {
+      const kind = s.kind as LiveSeat['kind']
+      return {
+        id: s.id,
+        row: s.row,
+        number: Number(s.id.slice(1)),
+        kind,
+        occupied: s.occupied,
+        capacity: s.capacity,
+        price: mockSeatKinds.find((k) => k.id === kind)?.price ?? 65000,
+      }
+    })
+  }
+
+  const layout = layoutFor(draft.sessionId)
+  const activeSeatKinds = useMemo(() => {
+    const kindLabels: Array<{ id: LiveSeat['kind']; name: string; fallback: number }> = [
+      { id: 'standard', name: 'Thường', fallback: 65000 },
+      { id: 'vip', name: 'VIP', fallback: 85000 },
+      { id: 'couple', name: 'Ghế đôi', fallback: 160000 },
+    ]
+    return kindLabels
+      .filter((k) => layout.some((s) => s.kind === k.id))
+      .map((k) => ({
+        id: k.id,
+        name: k.name,
+        price: layout.find((s) => s.kind === k.id)?.price ?? k.fallback,
+      }))
+  }, [layout])
+
+  const seatRows = useMemo(() => {
+    const unique = Array.from(new Set(layout.map((s) => s.row)))
+    return unique.length ? unique : ['A', 'B', 'C', 'D', 'E', 'F']
+  }, [layout])
+
+  const maxSeatCols = useMemo(() => {
+    let max = 10
+    for (const row of seatRows) {
+      const rowSpan = layout
+        .filter((s) => s.row === row)
+        .reduce((sum, s) => sum + (s.kind === 'couple' ? 2 : 1), 0)
+      if (rowSpan > max) max = rowSpan
+    }
+    return max
+  }, [layout, seatRows])
+
+  const totals = useMemo(() => {
+    const selected = layout.filter((s) => draft.seats.includes(s.id))
+    const tickets = selected.reduce((n, s) => n + s.price, 0)
+    const food = activeConcessions.reduce((n, c) => n + (draft.snacks[c.id] || 0) * c.price, 0)
+    return {
+      tickets,
+      food,
+      total: tickets + food,
+      people: selected.reduce((n, s) => n + s.capacity, 0),
+    }
+  }, [layout, draft.seats, draft.snacks, activeConcessions])
+
+  const chainBranches = useMemo(
+    () => branches.filter((b) => b.chain === draft.chain),
+    [branches, draft.chain],
+  )
+  const branchCities = useMemo(
+    () => Array.from(new Set(chainBranches.map((b) => b.area).filter(Boolean))),
+    [chainBranches],
+  )
+  const visibleBranches = useMemo(
+    () =>
+      cityFilter === 'all' || !branchCities.includes(cityFilter)
+        ? chainBranches
+        : chainBranches.filter((b) => b.area === cityFilter),
+    [chainBranches, branchCities, cityFilter],
+  )
+
+  const nowMovies = useMemo(() => {
+    const list = activeMovies.filter((m) => m.status !== 'COMING_SOON')
+    if (!liveBranchShows?.length) return list
+    const movieIdsWithShows = new Set(liveBranchShows.map((s) => s.movieRawId))
+    return [...list].sort((a, b) => {
+      const aHas = a.rawId && movieIdsWithShows.has(a.rawId) ? 0 : 1
+      const bHas = b.rawId && movieIdsWithShows.has(b.rawId) ? 0 : 1
+      return aHas - bHas
+    })
+  }, [activeMovies, liveBranchShows])
+
+  const soonMovies = useMemo(
+    () => activeMovies.filter((m) => m.status === 'COMING_SOON'),
+    [activeMovies],
+  )
+
   const visibleSuggestion =
     suggestion?.sessionId === draft.sessionId && !draft.seats.length ? suggestion : null
   const index = Math.max(0, order.indexOf(draft.step))
@@ -151,10 +400,10 @@ export function CinemaBookingSurface({
     go(order[Math.max(0, index - 1)]!)
   }
   function validSeats(value: FilmDraft) {
-    const session = sessions(value.branchId, value.movieId, value.date).find(
+    const session = showsFor(value.branchId, value.movieId, value.date).find(
       (s) => s.id === value.sessionId,
     )
-    const inventory = seatsFor(value.sessionId)
+    const inventory = layoutFor(value.sessionId)
     return (
       !!session &&
       !session.soldOut &&
@@ -166,8 +415,8 @@ export function CinemaBookingSurface({
   }
   function stateFor(value: FilmDraft, proposed: typeof suggestion = suggestion) {
     const activeBranch = branches.find((b) => b.id === value.branchId)
-    const activeShows = sessions(value.branchId, value.movieId, value.date)
-    const inventory = seatsFor(value.sessionId)
+    const activeShows = showsFor(value.branchId, value.movieId, value.date)
+    const inventory = layoutFor(value.sessionId)
     return {
       chain: value.chain,
       branchId: value.branchId,
@@ -179,25 +428,29 @@ export function CinemaBookingSurface({
       seats: value.seats,
       suggestedSeats:
         proposed?.sessionId === value.sessionId && !value.seats.length ? proposed.seats : [],
-      seatInventory: value.sessionId
-        ? {
-            available: inventory.filter((s) => !s.occupied).map((s) => s.id),
-            rows: ['A', 'B', 'C', 'D', 'E', 'F'],
-            coupleRows: ['F'],
-            screenAt: 'A',
-          }
-        : null,
+      seatInventory:
+        value.sessionId && inventory.length
+          ? {
+              available: inventory.filter((s) => !s.occupied).map((s) => s.id),
+              rows: Array.from(new Set(inventory.map((s) => s.row))),
+              coupleRows: Array.from(
+                new Set(inventory.filter((s) => s.kind === 'couple').map((s) => s.row)),
+              ),
+              screenAt: inventory[0]?.row ?? 'A',
+            }
+          : null,
       step: value.step,
       availableBranches: branches.map((b) => ({ id: b.id, name: b.name, chain: b.chain })),
+      availableMovies: activeMovies.map((m) => ({ id: m.id, title: m.title })),
       sessions: activeShows,
       showtimeCalendar: value.branchId
-        ? filmCatalog.map((movie) => ({
+        ? activeMovies.map((movie) => ({
             movieId: movie.id,
             days: Array.from({ length: 7 }, (_, offset) => {
               const date = day(offset)
               return {
                 date,
-                times: sessions(value.branchId, movie.id, date)
+                times: showsFor(value.branchId, movie.id, date)
                   .filter((session) => !session.soldOut)
                   .map((session) => session.time),
               }
@@ -225,7 +478,7 @@ export function CinemaBookingSurface({
         }
     }
     if (incoming.movieId) {
-      if (!filmCatalog.some((m) => m.id === incoming.movieId))
+      if (!activeMovies.some((m) => m.id === incoming.movieId))
         return { ok: false, error: 'UNKNOWN_MOVIE' }
       if (incoming.movieId !== next.movieId)
         next = {
@@ -242,7 +495,7 @@ export function CinemaBookingSurface({
       next = { ...next, date: incoming.date, sessionId: '', seats: [], step: 'time' }
     }
     if (incoming.time) {
-      const selected = sessions(next.branchId, next.movieId, next.date).find(
+      const selected = showsFor(next.branchId, next.movieId, next.date).find(
         (s) => s.time === incoming.time && !s.soldOut,
       )
       if (!selected) return { ok: false, error: 'SHOWTIME_UNAVAILABLE' }
@@ -366,7 +619,11 @@ export function CinemaBookingSurface({
         <div className={ui.panel}>
           <div className={ui.spread}>
             <h2>Chọn hệ thống rạp</h2>
-            <span className={ui.tag}>TP. Hồ Chí Minh</span>
+            <span className={ui.tag}>
+              {branchCities.length > 1
+                ? `${chainBranches.length} rạp`
+                : branchCities[0] || 'TP. Hồ Chí Minh'}
+            </span>
           </div>
           <div className={ui.choices}>
             {chains.map((chain) => (
@@ -375,35 +632,58 @@ export function CinemaBookingSurface({
                 className={`${ui.choice} ${styles.chain}`}
                 aria-pressed={draft.chain === chain}
                 onClick={() => {
-                  if (chain !== draft.chain)
-                    patch({ chain, branchId: '', sessionId: '', seats: [], snacks: {} })
+                  if (chain !== draft.chain) {
+                    setCityFilter('all')
+                    patch({
+                      chain,
+                      branchId: '',
+                      movieId: '',
+                      sessionId: '',
+                      seats: [],
+                      snacks: {},
+                    })
+                  }
                 }}
               >
                 {chain}
               </button>
             ))}
           </div>
+          {draft.chain && branchCities.length > 1 && (
+            <div className={ui.filters} style={{ marginTop: 14 }}>
+              <button aria-pressed={cityFilter === 'all'} onClick={() => setCityFilter('all')}>
+                Tất cả ({chainBranches.length})
+              </button>
+              {branchCities.map((city) => (
+                <button
+                  key={city}
+                  aria-pressed={cityFilter === city}
+                  onClick={() => setCityFilter(city)}
+                >
+                  {city}
+                </button>
+              ))}
+            </div>
+          )}
           {draft.chain ? (
             <div className={styles.branches}>
-              {branches
-                .filter((b) => b.chain === draft.chain)
-                .map((b) => (
-                  <button
-                    key={b.id}
-                    className={ui.choice}
-                    aria-pressed={b.id === draft.branchId}
-                    onClick={() => {
-                      if (b.id !== draft.branchId)
-                        patch({ branchId: b.id, sessionId: '', seats: [], snacks: {} })
-                    }}
-                  >
-                    <strong>{b.name}</strong>
-                    <small>
-                      <Icon name="pin" size={13} /> {b.address}
-                    </small>
-                    {b.id === draft.branchId && <Icon name="check" size={18} />}
-                  </button>
-                ))}
+              {visibleBranches.map((b) => (
+                <button
+                  key={b.id}
+                  className={ui.choice}
+                  aria-pressed={b.id === draft.branchId}
+                  onClick={() => {
+                    if (b.id !== draft.branchId)
+                      patch({ branchId: b.id, sessionId: '', seats: [], snacks: {} })
+                  }}
+                >
+                  <strong>{b.name}</strong>
+                  <small>
+                    <Icon name="pin" size={13} /> {b.address}
+                  </small>
+                  {b.id === draft.branchId && <Icon name="check" size={18} />}
+                </button>
+              ))}
             </div>
           ) : (
             <p className={styles.prompt}>Chọn hệ thống để xem chi nhánh.</p>
@@ -427,7 +707,7 @@ export function CinemaBookingSurface({
           </div>
           {tab === 'now' ? (
             <div className={styles.movies}>
-              {filmCatalog.map((m) => (
+              {nowMovies.map((m) => (
                 <button
                   className={`${ui.panel} ${styles.movie}`}
                   aria-label={`Chọn phim ${m.title}`}
@@ -448,6 +728,21 @@ export function CinemaBookingSurface({
                   </span>
                   <Icon name={m.id === draft.movieId ? 'check' : 'plus'} size={18} />
                 </button>
+              ))}
+            </div>
+          ) : soonMovies.length > 0 ? (
+            <div className={styles.movies}>
+              {soonMovies.map((m) => (
+                <div className={`${ui.panel} ${styles.movie}`} key={m.id}>
+                  <img src={m.poster} alt="" />
+                  <span>
+                    <strong>{m.title}</strong>
+                    <small>
+                      {m.age} · {m.duration} phút
+                    </small>
+                    <small>{m.genre}</small>
+                  </span>
+                </div>
               ))}
             </div>
           ) : (
@@ -538,7 +833,7 @@ export function CinemaBookingSurface({
       {draft.step === 'seat' && (
         <div className={`${ui.panel} ${embedded ? styles.callSeatPanel : ''}`}>
           <div className={`${ui.filters} ${styles.seatTools}`}>
-            {[{ id: 'all', name: 'Tất cả', price: 0 }, ...seatKinds].map((k) => (
+            {[{ id: 'all', name: 'Tất cả', price: 0 }, ...activeSeatKinds].map((k) => (
               <button
                 key={k.id}
                 aria-pressed={seatFilter === k.id}
@@ -563,8 +858,14 @@ export function CinemaBookingSurface({
             aria-label="Sơ đồ ghế phim, cuộn ngang nếu cần"
           >
             <div className={styles.map}>
-              {['A', 'B', 'C', 'D', 'E', 'F'].map((row) => (
-                <div className={styles.seatRow} key={row}>
+              {seatRows.map((row) => (
+                <div
+                  className={styles.seatRow}
+                  key={row}
+                  style={{
+                    gridTemplateColumns: `16px repeat(${maxSeatCols}, minmax(0, 1fr))`,
+                  }}
+                >
                   <span>{row}</span>
                   {layout
                     .filter((s) => s.row === row)
@@ -630,7 +931,7 @@ export function CinemaBookingSurface({
       {draft.step === 'snacks' && (
         <div className={ui.panel}>
           <div className={ui.stack}>
-            {concessions.map((item) => (
+            {activeConcessions.map((item) => (
               <div className={styles.snack} key={item.id}>
                 <span className={styles.snackIcon}>
                   <Icon name={item.icon} size={25} />
@@ -714,10 +1015,11 @@ export function CinemaBookingSurface({
                 .map((s) => (
                   <div className={review.item} key={s.id}>
                     <span>
-                      <b>{s.id}</b> · {seatKinds.find((k) => k.id === s.kind)?.name} · {s.capacity}{' '}
-                      chỗ
+                      <b>{s.id}</b> ·{' '}
+                      {activeSeatKinds.find((k) => k.id === s.kind)?.name ?? 'Thường'} ·{' '}
+                      {s.capacity} chỗ
                     </span>
-                    <strong>{money(seatKinds.find((k) => k.id === s.kind)!.price)}</strong>
+                    <strong>{money(s.price)}</strong>
                   </div>
                 ))}
             </div>
@@ -729,7 +1031,7 @@ export function CinemaBookingSurface({
                 </button>
               </div>
               {totals.food ? (
-                concessions
+                activeConcessions
                   .filter((item) => draft.snacks[item.id])
                   .map((item) => (
                     <div className={review.item} key={item.id}>
@@ -764,7 +1066,7 @@ export function CinemaBookingSurface({
                 onClick={() =>
                   onReadReview(
                     `Vé xem phim ${movie?.title ?? ''}. ${branch?.name ?? ''}. Ngày ${new Date(`${draft.date}T12:00`).toLocaleDateString('vi-VN')}, suất ${show?.time ?? ''}, ${show?.format ?? ''}, ${show?.language ?? ''}. ${totals.people} chỗ, ghế ${draft.seats.map((id) => (layout.find((seat) => seat.id === id)?.kind === 'couple' ? `${id}, ghế đôi hai chỗ` : id)).join(', ')}. Bắp nước: ${
-                      concessions
+                      activeConcessions
                         .filter((item) => draft.snacks[item.id])
                         .map((item) => `${draft.snacks[item.id]} ${item.name}`)
                         .join(', ') || 'không chọn'

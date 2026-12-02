@@ -1,0 +1,92 @@
+{
+ "checks": {
+  "seat sold twice": 0,
+  "same seat twice in a booking": 0,
+  "shows overlap in a hall": 0,
+  "turnaround < 15 min (not official)": 0,
+  "before release (not official)": 0,
+  "show length <> runtime": 0,
+  "show outside the period": 0,
+  "missing seat price": 0,
+  "seat not in the show's hall": 0,
+  "inactive seat sold": 0,
+  "seat row of another show": 0,
+  "confirmed: tickets <> seats": 0,
+  "confirmed without one SUCCESS payment of its total": 0,
+  "unpaid booking with SUCCESS payment": 0,
+  "dead booking still holding seats": 0,
+  "refunded booking with live ticket": 0,
+  "seats_total <> sum of seats": 0,
+  "concessions_total <> sum of items": 0,
+  "total wrong": 0,
+  "seat price <> price list": 0,
+  "ticket used before its show could start": 0,
+  "future timestamps": 0,
+  "booked after the show started": 0,
+  "customer registered after booking": 0,
+  "hold expired more than 2 min ago": 1,
+  "show without provenance": 0,
+  "active cinema without official source": 0,
+  "other brand leaked": 0,
+  "points <> paid bookings": 0,
+  "voucher below minimum order": 0
+ },
+ "stats": {
+  "movies": 16,
+  "now_showing": 13,
+  "coming_soon": 3,
+  "cinemas": 43,
+  "cities": 21,
+  "halls": 230,
+  "seats": 26316,
+  "shows": {
+   "SIMULATED": 1485,
+   "PROJECTED": 17673
+  },
+  "bookings": {
+   "EXPIRED": 2405,
+   "CANCELLED": 1077,
+   "PENDING_PAYMENT": 1,
+   "CONFIRMED": 46810,
+   "REFUNDED": 576
+  },
+  "tickets": {
+   "CANCELLED": 1200,
+   "USED": 39620,
+   "VALID": 56880
+  },
+  "payments": {
+   "CANCELLED": 1074,
+   "FAILED": 1419,
+   "SUCCESS": 47386,
+   "REFUNDED": 576
+  },
+  "customers": 12000,
+  "concessions": 20,
+  "revenue": 11119877000,
+  "db": "110 MB",
+  "occupancy_by_day": {
+   "2026-11-30": 25.0,
+   "2026-12-01": 9.3,
+   "2026-12-02": 5.2,
+   "2026-12-03": 2.6,
+   "2026-12-04": 3.5,
+   "2026-12-05": 1.7,
+   "2026-12-06": 1.7,
+   "2026-12-07": 1.4,
+   "2026-12-08": 1.0,
+   "2026-12-09": 1.3,
+   "2026-12-10": 1.2,
+   "2026-12-11": 1.6,
+   "2026-12-12": 1.7
+  },
+  "show_fill": {
+   "1-25": 16080,
+   "25-50": 479,
+   "sold_out": 23,
+   "empty": 2426,
+   "50-85": 110,
+   "85-99": 40
+  }
+ }
+}

@@ -1,5 +1,14 @@
 # Tiến độ triển khai AI MiMi — cập nhật 30/11/2026
 
+## Tích hợp cinema sandbox — 02/12/2026
+
+Đã gộp main `46a0d58` với code MiMi mới, giữ sửa ngày/giờ rảnh, inventory gợi ý ghế, FUTA/Highlands và video. Sandbox cinema cùng seed-data, đặc tả, QA và báo cáo đã gom vào `../cinema/`; xem [hướng dẫn](../../cinema/README.md).
+
+FE đọc API rạp/phim/suất/ghế/bắp nước qua proxy Vite; backend voice đọc catalog sandbox và kiểm ID live + context UI. Context WebSocket được giới hạn 128 KB (các message khác vẫn 20 KB) thay vì loại context cinema lớn. HTTP adapter/tool chạy ngoài event loop; kiểm lại context sau validation để không áp dụng action cũ. Calendar, inventory và gợi ý lấy từ surface đang mở. ID live không dùng suất/ghế fixture trong lúc API chưa có dữ liệu.
+
+Đây là tích hợp **đọc dữ liệu sandbox**; FE tài khoản, lưu lựa chọn và thanh toán vẫn local. Chưa nối API giữ ghế/phát hành vé/thanh toán đối tác. Proxy Vite là dev; deployment cần reverse proxy HTTP/WebSocket tương ứng. Chưa kiểm micro người thật hoặc benchmark production trong lượt này.
+
+
 ## Kiểm chứng phục vụ phim product — 02/12/2026
 
 Đã chạy hội thoại ghi âm Gia Huy qua microphone ảo → PhoWhisper local → DeepSeek → tool → UI ack → d3 local. Không inject transcript, response hoặc action vào các ca ghi hình. Luồng phim đã gợi ý D5/D6, đổi hàng E5/E6 rồi chọn sau đồng ý; xe đề xuất22:00 theo điều kiện tới nơi buổi sáng; nước điền bạc xỉuM/ít ngọt/ít đá/Nguyễn Huệ. Đây là các happy case có dữ liệu FE local, không phải benchmark mic người thật hoặc xác nhận tích hợp đối tác. Raw transcript giữ nguyên, còn lỗi tên riêng/âm tiếng Việt. Bản dựng được cắt khoảng chờ và ghi lại EDL, không dùng làm thước đo latency.

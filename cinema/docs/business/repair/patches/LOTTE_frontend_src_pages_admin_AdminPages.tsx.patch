@@ -1,0 +1,11 @@
+--- a/LOTTE/frontend/src/pages/admin/AdminPages.tsx
++++ b/LOTTE/frontend/src/pages/admin/AdminPages.tsx
+@@ -7,7 +7,7 @@
+ 
+ const NAV: [string, string][] = [
+   ['/admin', 'Tổng quan'], ['/admin/movies', 'Phim'], ['/admin/cinemas', 'Rạp'], ['/admin/halls', 'Phòng & ghế'],
+-  ['/admin/showtimes', 'Suất chiếu'], ['/admin/pricing', 'Giá vé'], ['/admin/concessions', 'Bắp nước'], ['/admin/bookings', 'Đơn đặt vé'],
++  ['/admin/showtimes', 'Suất chiếu'], ['/admin/pricing', 'Giá vé'], ['/admin/concessions', 'Bắp nước'], ['/admin/bookings', 'Đơn đặt vé'], ['/admin/reconciliation', 'Đối soát'],
+   ['/admin/payments', 'Thanh toán'], ['/admin/tickets', 'Vé'], ['/admin/promotions', 'Ưu đãi'], ['/admin/vouchers', 'Voucher'],
+   ['/admin/users', 'Người dùng & hạng'], ['/admin/reports', 'Báo cáo'], ['/admin/audit', 'Nhật ký'],
+ ];

@@ -1,5 +1,14 @@
 # Quy ước frontend MiMi
 
+## Tích hợp cinema sandbox — 02/12/2026
+
+Đã gộp main `46a0d58` với code MiMi mới, giữ sửa ngày/giờ rảnh, inventory gợi ý ghế, FUTA/Highlands và video. Sandbox cinema cùng seed-data, đặc tả, QA và báo cáo đã gom vào `../cinema/`; xem [hướng dẫn](../../cinema/README.md).
+
+FE đọc API rạp/phim/suất/ghế/bắp nước qua proxy Vite; backend voice đọc catalog sandbox và kiểm ID live + context UI. Context WebSocket được giới hạn 128 KB (các message khác vẫn 20 KB) thay vì loại context cinema lớn. HTTP adapter/tool chạy ngoài event loop; kiểm lại context sau validation để không áp dụng action cũ. Calendar, inventory và gợi ý lấy từ surface đang mở. ID live không dùng suất/ghế fixture trong lúc API chưa có dữ liệu.
+
+Đây là tích hợp **đọc dữ liệu sandbox**; FE tài khoản, lưu lựa chọn và thanh toán vẫn local. Chưa nối API giữ ghế/phát hành vé/thanh toán đối tác. Proxy Vite là dev; deployment cần reverse proxy HTTP/WebSocket tương ứng. Chưa kiểm micro người thật hoặc benchmark production trong lượt này.
+
+
 ## Gợi ý từ inventory UI đang mở — 02/12/2026
 
 Cinema công bố inventory ghế trống có phạm vi suất cho tool cinema_adjacent_seats. Bộ xếp hạng chỉ gợi ý chỗ liền nhau đang trống, loại hàng ghế đôi; suggestedSeats/suggestionReason hiển thị riêng với seats đã chọn. Đổi suất làm mất hiệu lực gợi ý. Date action đối chiếu lịch FE bảy ngày. Chấp nhận gợi ý mới áp dụng seats; không giữ chỗ hoặc phát hành vé.

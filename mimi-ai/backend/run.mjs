@@ -11,7 +11,7 @@ if (!existsSync(python)) {
 }
 const commands = {
   serve: ['-m', 'uvicorn', 'mimi.app:app', '--host', '127.0.0.1', '--port', '8765',
-    '--ws-max-size', '20000', '--ws-max-queue', '4', '--no-access-log'],
+    '--ws-max-size', '128000', '--ws-max-queue', '4', '--no-access-log'],
   test: ['-m', 'pytest', 'tests', '-q'],
   doctor: ['scripts/doctor.py'],
   vad: ['scripts/prepare_models.py', '--component', 'vad'],

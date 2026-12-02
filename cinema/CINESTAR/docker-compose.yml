@@ -1,0 +1,19 @@
+# Local infrastructure for CINESTAR Cinema Sandbox. PostgreSQL only (Redis is intentionally not used, see docs/SEAT_CONCURRENCY.md).
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: cinestar-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-cinestar}
+      POSTGRES_USER: ${DB_USERNAME:-cinestar}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cinestar_local_only}
+    ports:
+      - "${DB_PORT:-5433}:5432"   # 5433 avoids clashing with a locally installed PostgreSQL on 5432
+    volumes:
+      - cinestar-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-cinestar} -d ${DB_NAME:-cinestar}"]
+      interval: 5s
+      retries: 10
+volumes:
+  cinestar-pgdata:

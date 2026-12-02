@@ -17,6 +17,7 @@ from .speech import SpeechStream
 from .protocol import UiContext, UiResult
 from .ui_actions import UI_TOOL, validate_action
 from .catalog_entities import EntityError
+from .partner_cinema import live_cinema_summary, parse_partner_id
 from .stt_context import entity_hints
 from .request_policy import time_preference_only, fried_chicken_request, relative_booking_day
 from datetime import datetime, timezone, timedelta
@@ -157,7 +158,7 @@ class Session:
         self.history.clear()
 
     async def receive(self, raw):
-        if len(raw.encode()) > 20_000:
+        if len(raw.encode()) > 128_000:
             await self.emit('error', {'code': 'MESSAGE_TOO_LARGE'})
             return
         try:
@@ -166,9 +167,12 @@ class Session:
             await self.emit('error', {'code': 'INVALID_MESSAGE'})
             return
         if isinstance(message, UiContext):
-            if len(raw) <= 5000 and message.revision >= self.ui_context['revision']:
+            if message.revision >= self.ui_context['revision']:
                 self.ui_context = message.model_dump(exclude={'version', 'type'})
                 self.ui_context_changed.set()
+            return
+        if len(raw.encode()) > 20_000:
+            await self.emit('error', {'code': 'MESSAGE_TOO_LARGE'})
             return
         if isinstance(message, UiResult):
             waiter = self.ui_waiters.get(message.actionId)
@@ -331,12 +335,15 @@ class Session:
                 else:
                     await emit('state', {'state': 'thinking'})
                     date = datetime.now(timezone(timedelta(hours=7))).date().isoformat()
-                    catalog = {'theaters': CATALOG['theaters'], 'movies': [{'id': m['id'], 'title': m['title']} for m in CATALOG['movies']],
+                    parsed_branch = parse_partner_id(self.ui_context.get('state', {}).get('branchId'))
+                    live_cinema = await asyncio.to_thread(live_cinema_summary, parsed_branch[0] if parsed_branch else None)
+                    catalog = {'theaters': live_cinema['theaters'] if live_cinema else CATALOG['theaters'],
+                               'movies': live_cinema['movies'] if live_cinema else [{'id': m['id'], 'title': m['title']} for m in CATALOG['movies']],
                                'busCities': CATALOG['busCities'], 'trips': [{'id': t['id'], 'time': t['time']} for t in CATALOG['busTrips']],
                                'products': [{'id': p['id'], 'title': p['title']} for p in CATALOG['products']], 'showtimes': CATALOG['showtimes']}
                     messages = [{'role': 'system', 'content': SYSTEM + '\nNgày Việt Nam: ' + date + '\nCatalog ID/tên hợp lệ: ' + json.dumps(catalog, ensure_ascii=False)}, *self.history,
                                 {'role': 'user', 'content': message.text.strip()}]
-                    hints = entity_hints(message.text, CATALOG, self.ui_context['service'])
+                    hints = entity_hints(message.text, {**CATALOG, **catalog}, self.ui_context['service'])
                     clarify = any(hint['requiresConfirmation'] for hint in hints)
                     preference_only = time_preference_only(message.text)
                     fried_chicken = fried_chicken_request(message.text)
@@ -351,7 +358,7 @@ class Session:
                     if clarify or fried_chicken:
                         turn_tools = [tool for tool in turn_tools if tool['function']['name'] not in ('show_service', 'update_ui')]
                     if discovery:
-                        movies, _ = execute_tool('catalog', '{"service":"cinema"}')
+                        movies, _ = await asyncio.to_thread(execute_tool, 'catalog', '{"service":"cinema"}', self.ui_context)
                         messages[0]['content'] += '\nYêu cầu hiện tại là KHÁM PHÁ PHIM, không phải thao tác đặt vé. Danh mục vừa đọc: ' + json.dumps(movies, ensure_ascii=False) + '\nTrả lời ngay bằng tên các phim có trong danh mục MiMi, rồi mới hỏi sở thích; không đòi tên phim/rạp trước. Không khẳng định đây là lịch chiếu thực tế của đối tác.'
                         turn_tools = [tool for tool in TOOL_SCHEMAS if tool['function']['name'] in ('catalog', 'cinema_sessions')]
                     speech = []
@@ -425,7 +432,13 @@ class Session:
                                     await emit('tool.result', {'name': fn['name'], 'ok': False, 'demo': True})
                                     continue
                                 if fn['name'] == 'update_ui':
-                                    service, patch = validate_action(fn['arguments'], self.ui_context)
+                                    action_context = self.ui_context
+                                    service, patch = await asyncio.to_thread(validate_action, fn['arguments'], action_context)
+                                    if self.ui_context != action_context:
+                                        result = {'applied': False, 'error': 'STALE_UI_CONTEXT', 'instruction': 'Read the latest UI context before retrying.'}
+                                        messages.append({'role': 'tool', 'tool_call_id': call['id'], 'content': json.dumps(result)})
+                                        await emit('tool.result', {'name': 'update_ui', 'ok': False, 'demo': True})
+                                        continue
                                     if preference_only and service == 'cinema' and ('time' in patch or
                                         (not self.ui_context['state'].get('time') and
                                          (patch.get('step') in ('seats', 'review') or 'seats' in patch))):
@@ -474,7 +487,7 @@ class Session:
                                                   'requestedService': expected,
                                                   'instruction': 'Use the service explicitly requested in the latest user message.'}, None
                                 else:
-                                    result, ui = execute_tool(fn['name'], fn['arguments'], self.ui_context)
+                                    result, ui = await asyncio.to_thread(execute_tool, fn['name'], fn['arguments'], self.ui_context)
                                 if ui:
                                     self.ui_context_changed.clear()
                                     await emit('ui.proposal', ui)

@@ -7,6 +7,18 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': { target: 'http://127.0.0.1:8765', ws: true },
+      '/partner-cinema/cinestar': {
+        target: 'http://127.0.0.1:8088',
+        rewrite: (path) => path.replace(/^\/partner-cinema\/cinestar/, '/api'),
+      },
+      '/partner-cinema/cgv': {
+        target: 'http://127.0.0.1:8089',
+        rewrite: (path) => path.replace(/^\/partner-cinema\/cgv/, '/api'),
+      },
+      '/partner-cinema/lotte': {
+        target: 'http://127.0.0.1:8091',
+        rewrite: (path) => path.replace(/^\/partner-cinema\/lotte/, '/api'),
+      },
     },
   },
   plugins: [

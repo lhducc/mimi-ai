@@ -1,6 +1,10 @@
 import { test, expect, type Page } from '@playwright/test'
 import { captureUi } from './helpers/captureUi'
 
+test.beforeEach(async ({ page }) => {
+  await page.route('**/partner-cinema/**', (route) => route.fulfill({ status: 503 }))
+})
+
 test.setTimeout(60000)
 test.use({ timezoneId: 'Asia/Ho_Chi_Minh', deviceScaleFactor: 1 })
 async function start(page: Page, service: string) {

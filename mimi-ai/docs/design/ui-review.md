@@ -1067,3 +1067,12 @@ Rà thêm account-button ở sidebar hẹp: tiêu đề giữ một dòng, tên 
 Theo yêu cầu mới, mọi CTA tính năng từ landing dùng LandingFeatureLink và requireLogin hiện hành. Guest tới #login, lưu đúng destination; đăng nhập/đăng ký xong và qua onboarding quay lại đúng tính năng. Signed-in vào thẳng tính năng. Áp dụng cả header/footer Mở MiMi, Calling, trợ năng và CTA phim/xe/Highlands trong scene. Không thay giao diện, menu section, audio nghe thử hoặc thẻ cài ứng dụng.
 
 Kiểm tra guest/signed-in tại1440/390 với6 đích đến và CTA footer; returnTo giữ qua reload; đăng ký/onboarding và đăng nhập lại đi đúng đích. npm run check đạt. Bộ kiểm tra landing/account/install/auth:36/36 đạt. Không mở rộng thành thay đổi xác thực backend hoặc các deep link của luồng khác.
+
+
+## Đồng bộ cinema sandbox và inventory AI — 02/12/2026
+
+- Gộp main `46a0d58` vào nhánh MiMi mới; giữ luồng/gợi ý ghế, sửa ngày/giờ rảnh, FUTA/Highlands và video đã duyệt. Cinema dùng ID namespace theo đối tác; calendar/inventory lấy cùng state thủ công và Calling. Không dùng ghế/suất mẫu cho ID live khi API đang tải hoặc lỗi. Không redesign.
+- Gom ba rạp cùng seed/QA/docs/reports vào `cinema/`; cập nhật README và hướng dẫn đường dẫn tương đối.
+- `npm run check` đạt. Backend 137 tests đạt. Nhóm AI UI 6 đạt, 4 live DeepSeek opt-in bỏ qua. Booking v2 + Calling 28 ca đạt ở desktop/mobile; Highlands v2 10 ca đã chạy đạt. Một số test AI cũ được sửa selector và giả định theo UI v2 (ngày khởi hành, chọn chỗ xe, tên chi nhánh).
+- Smoke trên Cinestar thật, profile embedded/DB QA riêng: đọc 7 rạp/25 phim; kiểm ID phim và một suất, sơ đồ 95 ghế, gợi ý E5/E6 thuộc inventory trống. Đây là fixture embedded, không phải kiểm toán toàn bộ SQL dump hoặc toàn bộ ba rạp.
+- Chưa chạy lại micro người thật, model thật qua browser hoặc benchmark production. Tài khoản/đơn/thanh toán MiMi vẫn local; giữ ghế, phát hành vé và thanh toán sandbox chưa tích hợp. Không tuyên bố UI taste gate/accessibility audit toàn ứng dụng.

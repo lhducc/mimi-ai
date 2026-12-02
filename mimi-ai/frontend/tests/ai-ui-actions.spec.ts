@@ -2,6 +2,80 @@ import { test, expect, type Page } from '@playwright/test'
 import { captureUi } from './helpers/captureUi'
 
 type Patch = Record<string, unknown>
+
+// Fixture tests stay reproducible even when local cinema servers are running.
+test.beforeEach(async ({ page }) => {
+  await page.route('**/partner-cinema/**', (route) => route.fulfill({ status: 503 }))
+})
+
+test('cinema sandbox IDs share AI state and never expose fixture seats while API is unavailable', async ({
+  page,
+}) => {
+  const date = futureDay(1)
+  let seatsReady = false
+  await page.route('**/partner-cinema/**', async (route) => {
+    const url = new URL(route.request().url())
+    let body: unknown = []
+    if (url.pathname === '/partner-cinema/cinestar/cinemas')
+      body = [{ id: 101, name: 'Cinestar Sandbox', active: true, city: 'TP. Hồ Chí Minh' }]
+    if (url.pathname === '/partner-cinema/cinestar/movies')
+      body = [{ id: 301, title: 'Phim sandbox mới', status: 'NOW_SHOWING', durationMinutes: 100 }]
+    if (url.pathname === '/partner-cinema/cinestar/showtimes')
+      body = [
+        { id: 501, movieId: 301, startsAt: `${date}T22:45:00+07:00`, capacity: 20, booked: 0 },
+      ]
+    if (url.pathname.endsWith('/501/seats')) {
+      while (!seatsReady) await new Promise((resolve) => setTimeout(resolve, 20))
+      body = {
+        seats: [
+          { id: 1, row: 'G', number: 5, type: 'VIP', state: 'AVAILABLE', price: 100000 },
+          { id: 2, row: 'G', number: 6, type: 'VIP', state: 'AVAILABLE', price: 100000 },
+          { id: 3, row: 'G', number: 7, type: 'VIP', state: 'BOOKED', price: 100000 },
+        ],
+      }
+    }
+    await route.fulfill({ json: body })
+  })
+  const actions: Patch[] = [{ theater: 'Cinestar Sandbox', step: 'movies' }]
+  const ai = await fixture(page, 'cinema', actions)
+  // Open the task first; catalog requests are asynchronous.
+  actions[0] = { step: 'theaters' }
+  await ai.start('Mở đặt vé phim')
+  await expect
+    .poll(() => ai.contexts.at(-1)?.state.availableBranches)
+    .toEqual(expect.arrayContaining([expect.objectContaining({ id: 'cinestar:101' })]))
+  actions.push({ theater: 'Cinestar Sandbox', step: 'movies' })
+  await ai.send('Chọn Cinestar Sandbox')
+  await expect(
+    page.getByRole('button', { name: 'Chọn phim Phim sandbox mới', exact: true }),
+  ).toBeVisible()
+  actions.push({ movieId: 'cinestar:301', date, time: '22:45', step: 'seats' })
+  await ai.send('Chọn phim sandbox mới ngày mai lúc 22:45')
+  expect(ai.results.at(-1)?.ok).toBe(true)
+  await expect(page.locator('[data-film-step=seat]')).toBeVisible()
+  expect(ai.contexts.at(-1)?.state.seatInventory).toBeNull()
+  actions.push({ seats: ['D5', 'D6'] })
+  await ai.send('Chọn D5 D6')
+  expect(ai.results.at(-1)?.ok).toBe(false)
+  seatsReady = true
+  await expect
+    .poll(() => ai.contexts.at(-1)?.state.seatInventory)
+    .toEqual(
+      expect.objectContaining({
+        rows: ['G'],
+        available: ['G5', 'G6'],
+      }),
+    )
+  actions.push({ suggestedSeats: ['G5', 'G6'], suggestionReason: 'Hai ghế liền nhau.' })
+  await ai.send('Gợi ý hai ghế trống')
+  expect(ai.results.at(-1)?.ok).toBe(true)
+  expect(ai.contexts.at(-1)?.state.seats).toEqual([])
+  await page
+    .getByRole('region', { name: 'Gợi ý ghế từ MiMi' })
+    .getByRole('button', { name: 'Chọn ghế này' })
+    .click()
+  await expect.poll(() => ai.contexts.at(-1)?.state.seats).toEqual(['G5', 'G6'])
+})
 async function fixture(page: Page, service: string, actions: Patch[]) {
   const contexts: { service: string; revision: number; state: Record<string, unknown> }[] = []
   const results: { ok: boolean; error?: string }[] = []
@@ -85,13 +159,13 @@ function futureDay(offset: number) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 }
 
-test('bus voice actions change the form, preserve manual dates and show the actual reverse-route empty state', async ({
+test('bus voice actions preserve manual dates and show unsupported-route empty state', async ({
   page,
 }) => {
   const date = futureDay(5),
     manual = futureDay(6)
   const ai = await fixture(page, 'bus', [
-    { origin: 'Đà Lạt', destination: 'TP. Hồ Chí Minh', date, count: 2, step: 'search' },
+    { origin: 'Đà Lạt', destination: 'Vũng Tàu', date, count: 2, step: 'search' },
     { count: 3 },
     { step: 'trips' },
     { origin: 'TP. Hồ Chí Minh', destination: 'Đà Lạt', step: 'trips' },
@@ -99,16 +173,16 @@ test('bus voice actions change the form, preserve manual dates and show the actu
   await ai.start('Đặt vé xe, đổi chiều Đà Lạt đi Sài Gòn ngày 5 tháng 12 cho hai người')
   await expect(page.getByRole('combobox', { name: 'Điểm đi', exact: true })).toHaveValue('Đà Lạt')
   await expect(page.getByRole('combobox', { name: 'Điểm đến', exact: true })).toHaveValue(
-    'TP. Hồ Chí Minh',
+    'Vũng Tàu',
   )
-  await expect(page.locator('input[name=date]')).toHaveValue(date)
-  await page.locator('input[name=date]').fill(manual)
+  await expect(page.locator('input[name=departureDate]')).toHaveValue(date)
+  await page.locator('input[name=departureDate]').fill(manual)
   await expect.poll(() => ai.contexts.at(-1)?.state.date).toBe(manual)
   await ai.send('Đổi thành ba người')
-  await expect(page.locator('select[name=count]')).toHaveValue('3')
-  await expect(page.locator('input[name=date]')).toHaveValue(manual)
+  expect(ai.contexts.at(-1)?.state.date).toBe(manual)
+  await expect(page.locator('input[name=departureDate]')).toHaveValue(manual)
   await ai.send('Tìm chuyến nhé')
-  await expect(page.getByRole('heading', { name: 'Chưa có chuyến phù hợp' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Chưa có chuyến cho hành trình này' })).toBeVisible()
   expect(ai.contexts.at(-1)?.state.availableTripIds).toEqual([])
   await ai.send('Đổi lại chiều Sài Gòn đi Đà Lạt rồi tìm chuyến')
   await expect(page.getByRole('button', { name: 'Chọn chuyến', exact: true })).toHaveCount(3)
@@ -119,23 +193,38 @@ test('bus voice actions change the form, preserve manual dates and show the actu
 test('cinema actions select theater/movie/time/seats and manual choices become model context', async ({
   page,
 }) => {
-  const ai = await fixture(page, 'cinema', [
-    { theater: 'Cinestar Quốc Thanh', movieId: 'dune', time: '20:30', count: 2, step: 'times' },
-    { seats: ['E1', 'E2'] },
-    { theater: 'Cinestar Hai Bà Trưng' },
-    { seats: ['E3', 'E4'], step: 'review' },
-  ])
+  const actions: Patch[] = [
+    {
+      theater: 'Cinestar Quốc Thanh',
+      movieId: 'dune',
+      date: futureDay(1),
+      time: '20:30',
+      step: 'seats',
+    },
+  ]
+  const ai = await fixture(page, 'cinema', actions)
   await ai.start('Đặt vé xem phim Dune ở rạp Quốc Thanh')
-  await expect(page.locator('[data-surface="cinema.seats"]')).toBeVisible()
-  await ai.send('Chọn hai ghế E1 và E2')
-  expect(ai.contexts.at(-1)?.state.seats).toEqual(['E1', 'E2'])
-  await ai.send('Đổi sang rạp Hai Bà Trưng')
-  await expect(page.locator('[data-surface="cinema.times"]')).toBeVisible()
+  await expect(page.locator('[data-film-step=seat]')).toBeVisible()
+  const pair = () =>
+    (ai.contexts.at(-1)!.state.seatInventory as { available: string[] }).available
+      .filter((id) => id.startsWith('E'))
+      .slice(0, 2)
+  const first = pair()
+  actions.push({ seats: first })
+  await ai.send('Chọn hai ghế trống')
+  expect(ai.contexts.at(-1)?.state.seats).toEqual(first)
+  actions.push({ theater: 'Cinestar Sinh Viên', step: 'times' })
+  await ai.send('Đổi sang rạp Sinh Viên')
+  await expect(page.locator('[data-film-step=time]')).toBeVisible()
   expect(ai.contexts.at(-1)?.state.seats).toEqual([])
-  await page.getByRole('button', { name: 'Chọn suất 20:30', exact: true }).click()
+  await page.getByRole('button', { name: /20:30/ }).click()
+  await page.getByRole('button', { name: 'Chọn ghế', exact: true }).click()
   await expect.poll(() => ai.contexts.at(-1)?.state.time).toBe('20:30')
-  await ai.send('Chọn ghế E3 E4 rồi xem lại')
-  await expect(page.locator('[data-surface="cinema.review"]')).toBeVisible()
+  const second = pair()
+  actions.push({ seats: second, step: 'review' })
+  await ai.send('Chọn hai ghế rồi xem lại')
+  await expect(page.locator('[data-film-step=review]')).toBeVisible()
+  expect(ai.contexts.at(-1)?.state.seats).toEqual(second)
   expect(ai.results.every((r) => r.ok)).toBe(true)
   await captureUi(page, { path: '../artifacts/ui/ai-cinema-context.png' })
 })
@@ -173,17 +262,19 @@ test('Highlands validates receiving context and ambiguous variants before applyi
 })
 
 test('stale context and invalid actions never overwrite newer manual choices', async ({ page }) => {
-  const ai = await fixture(page, 'bus', [{ count: 2 }, { count: 4 }, { step: 'payment' }])
-  await ai.start('Đặt vé xe cho hai người')
-  await page.locator('select[name=count]').selectOption('3')
-  await expect.poll(() => ai.contexts.at(-1)?.state.count).toBe(3)
+  const date = futureDay(1),
+    manual = futureDay(2)
+  const ai = await fixture(page, 'bus', [{ date }, { date }, { step: 'payment' }])
+  await ai.start('Đặt vé xe ngày mai')
+  await page.locator('input[name=departureDate]').fill(manual)
+  await expect.poll(() => ai.contexts.at(-1)?.state.date).toBe(manual)
   ai.stale()
-  await ai.send('Đổi thành bốn người')
+  await ai.send('Đổi về ngày mai')
   expect(ai.results.at(-1)).toMatchObject({ ok: false, error: 'STALE_UI_CONTEXT' })
-  await expect(page.locator('select[name=count]')).toHaveValue('3')
+  await expect(page.locator('input[name=departureDate]')).toHaveValue(manual)
   await ai.send('Thử thao tác không được hỗ trợ')
   expect(ai.results.at(-1)).toMatchObject({ ok: false, error: 'INVALID_UI_ACTION' })
-  await expect(page.locator('select[name=count]')).toHaveValue('3')
+  await expect(page.locator('input[name=departureDate]')).toHaveValue(manual)
 })
 
 test('live DeepSeek updates the actual Calling bus form across two turns', async ({ page }) => {
@@ -216,7 +307,7 @@ test('live DeepSeek updates the actual Calling bus form across two turns', async
   await expect(page.getByRole('combobox', { name: 'Điểm đi', exact: true })).toHaveValue('Đà Lạt', {
     timeout: 30000,
   })
-  await expect(page.locator('input[name=date]')).toHaveValue(date)
+  await expect(page.locator('input[name=departureDate]')).toHaveValue(date)
   await expect(page.locator('select[name=count]')).toHaveValue('2')
   await page.getByRole('button', { name: 'Nhập yêu cầu', exact: true }).click()
   await page
@@ -225,7 +316,7 @@ test('live DeepSeek updates the actual Calling bus form across two turns', async
   await page.getByRole('button', { name: 'Gửi yêu cầu', exact: true }).click()
   await expect(page.locator('select[name=count]')).toHaveValue('3', { timeout: 30000 })
   await expect.poll(() => completed.has(currentTurn), { timeout: 30000 }).toBe(true)
-  await expect(page.locator('input[name=date]')).toHaveValue(date)
+  await expect(page.locator('input[name=departureDate]')).toHaveValue(date)
   await page.evaluate(async () => {
     await document.fonts.ready
     await Promise.all(

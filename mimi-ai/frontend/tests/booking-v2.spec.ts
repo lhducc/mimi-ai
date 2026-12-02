@@ -1,5 +1,10 @@
 import { test, expect, type Page } from '@playwright/test'
 import { captureUi } from './helpers/captureUi'
+
+test.beforeEach(async ({ page }) => {
+  await page.route('**/partner-cinema/**', (route) => route.fulfill({ status: 503 }))
+})
+
 import { registerAndOnboard } from './helpers/account'
 
 test.setTimeout(60000)
@@ -217,7 +222,9 @@ for (const [width, height] of [
   })
 }
 
-test('cinema chains, back navigation and invalidation without debug payment controls', async ({ page }) => {
+test('cinema chains, back navigation and invalidation without debug payment controls', async ({
+  page,
+}) => {
   await seed(page)
   for (const chain of ['Cinestar', 'CGV', 'Lotte Cinema']) {
     await page.goto('/#cinema')
