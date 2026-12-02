@@ -5,7 +5,7 @@ import { requestLocation, useUserLocation } from '../userLocation';
 
 const CART_KEY = 'hl_cart_id';
 const STORE_KEY = 'hl_store_id';
-const DEFAULT_STORE = 'bb-nguyen-hue';
+const DEFAULT_STORE = 'hl-nguyen-hue';
 
 interface CartContextValue {
   cart: Cart | null;

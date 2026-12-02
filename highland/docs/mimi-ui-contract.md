@@ -6,7 +6,7 @@
 
 ## 1. Phạm vi
 
-Contract này dành cho luồng Beverage Ordering của Bamboo Bean Sandbox.
+Contract này dành cho luồng Beverage Ordering của Highlands Sandbox.
 
 - Sandbox là nguồn dữ liệu cho cửa hàng, món, giá, giỏ, đơn và payment.
 - Agent hiểu ý định, gọi tool và chọn UI đúng bước.
@@ -68,7 +68,7 @@ Dùng trước khi giao hoặc tự lấy. Data lấy nguyên từ `search_store
   "version": "1.0",
   "data": {
     "fulfillment_type": "DELIVERY",
-    "stores": [{ "id": "bb-ly-thuong-kiet", "name": "...", "distance_km": 1.2, "is_open_now": true }]
+    "stores": [{ "id": "hl-ly-thuong-kiet", "name": "...", "distance_km": 1.2, "is_open_now": true }]
   }
 }
 ```

@@ -29,8 +29,8 @@ export async function installMocksV11(page: Page) {
     const list = (await res.json()) as unknown[];
     return json(r, {
       reorder: [
-        { order_id: 'a', order_code: '281126-QWE0412', items_summary: '2 × Cà Phê Sữa Đá, 1 × Trà Sen Hạt Sen', total: 125000, store: { id: 'bb-nguyen-hue', name: 'Bamboo Bean Nguyễn Huệ', address: '', is_open_now: true } },
-        { order_id: 'b', order_code: '271126-RTY8841', items_summary: '1 × Đá Xay Trà Xanh', total: 59000, store: { id: 'bb-ly-thuong-kiet', name: 'Bamboo Bean Lý Thường Kiệt', address: '', is_open_now: true } },
+        { order_id: 'a', order_code: '281126-QWE0412', items_summary: '2 × Cà Phê Sữa Đá, 1 × Trà Sen Hạt Sen', total: 125000, store: { id: 'hl-nguyen-hue', name: 'Highlands Nguyễn Huệ', address: '', is_open_now: true } },
+        { order_id: 'b', order_code: '271126-RTY8841', items_summary: '1 × Đá Xay Trà Xanh', total: 59000, store: { id: 'hl-ly-thuong-kiet', name: 'Highlands Lý Thường Kiệt', address: '', is_open_now: true } },
       ],
       favorites: list.slice(2, 8),
     });
@@ -61,8 +61,8 @@ export async function installMocksV11(page: Page) {
       sub >= 99000
         ? {
             best: { code: 'GIAM20K', title: 'Giảm 20.000đ cho đơn từ 99.000đ', discount: 20000, condition_text: 'Đơn từ 99.000đ' },
-            usable: [{ code: 'BBSANDBOX10', title: 'Giảm 10%', discount: 9000, condition_text: null }],
-            upsell: [{ code: 'BBSANDBOX20', title: 'Giảm 20%', add_more: 51000, discount_if_reached: 30000, condition_text: 'Đơn từ 150.000đ' }],
+            usable: [{ code: 'HLSANDBOX10', title: 'Giảm 10%', discount: 9000, condition_text: null }],
+            upsell: [{ code: 'HLSANDBOX20', title: 'Giảm 20%', add_more: 51000, discount_if_reached: 30000, condition_text: 'Đơn từ 150.000đ' }],
           }
         : {
             best: null,

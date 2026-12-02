@@ -69,7 +69,7 @@ test('đặt món tự đến lấy: menu → giỏ → thanh toán → đơn t�
 
 test('giao hàng: thiếu địa chỉ bị chặn, thanh toán thất bại rồi thử lại thành công', async ({ page }) => {
   await page.goto('/thuc-don/tra');
-  await pickHeaderStore(page, 'bb-ly-thuong-kiet');
+  await pickHeaderStore(page, 'hl-ly-thuong-kiet');
   await addProduct(page, 'tra-dao-thach', /Vừa \(M\)/);
   await page.getByRole('link', { name: /Giỏ hàng/ }).click();
 
@@ -107,7 +107,7 @@ test('giao hàng: thiếu địa chỉ bị chặn, thanh toán thất bại r�
 
 test('mã ưu đãi: hiển thị trên Thực đơn, chưa đủ điều kiện bị từ chối, đủ điều kiện được giảm', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByTestId('promo-BBSANDBOX5')).toContainText('NHẬP MÃ: BBSANDBOX5');
+  await expect(page.getByTestId('promo-HLSANDBOX5')).toContainText('NHẬP MÃ: HLSANDBOX5');
   await expect(page.getByRole('link', { name: /Xem tất cả khuyến mãi/ })).toBeVisible();
 
   await page.goto('/thuc-don/tra');
@@ -163,7 +163,7 @@ test('MiMi đặt qua API, đơn hiển thị đúng trên web và admin đẩy 
   const stores = await (
     await request.get(`${BACKEND}/api/v1/beverage/stores?lat=10.7721&lng=106.6578`, { headers: h })
   ).json();
-  expect(stores[0].id).toBe('bb-ly-thuong-kiet');
+  expect(stores[0].id).toBe('hl-ly-thuong-kiet');
 
   const found = await (await request.get(`${BACKEND}/api/v1/beverage/products?q=tra%20sen`)).json();
   expect(found[0].id).toBe('tra-sen-hat-sen');
@@ -276,7 +276,7 @@ test('sổ địa chỉ: thêm địa chỉ bằng bản đồ/địa chỉ mẫ
 
 test('khuyến mãi có chip trạng thái và điều kiện; ví voucher cần đăng nhập', async ({ page }) => {
   await page.goto('/khuyen-mai');
-  const card = page.getByTestId('voucher-BBSANDBOX5');
+  const card = page.getByTestId('voucher-HLSANDBOX5');
   await expect(card).toContainText('Đang diễn ra');
   await expect(page.getByText('Sắp diễn ra').first()).toBeVisible();
   await expect(page.getByText('Đã hết hạn').first()).toBeVisible();
@@ -309,7 +309,7 @@ test('cửa hàng: bản đồ và khoảng cách trong bộ chọn trên đầu
 test('giao hàng: theo dõi shipper trực tiếp, hoàn tất rồi đánh giá món và shipper', async ({ page, request }) => {
   await login(page);
   await page.goto('/thuc-don/tra');
-  await pickHeaderStore(page, 'bb-ly-thuong-kiet');
+  await pickHeaderStore(page, 'hl-ly-thuong-kiet');
   await addProduct(page, 'tra-dao-thach', /Vừa \(M\)/);
   await page.getByRole('link', { name: /Giỏ hàng/ }).click();
   await page.getByRole('button', { name: 'Giao hàng' }).click();

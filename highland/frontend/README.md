@@ -1,4 +1,4 @@
-# Bamboo Bean Sandbox — Web (khách, admin, shipper, quán)
+# Highlands Sandbox — Web (khách, admin, shipper, quán)
 
 Một app React 19 + Vite + TypeScript, **một cổng 5173**, bốn entry HTML. API theo `docs/api-v2-contract.md`.
 

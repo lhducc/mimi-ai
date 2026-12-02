@@ -73,7 +73,7 @@ export default function MenuExtras() {
                   <strong>{r.order_code}</strong>
                   <div className="small">{r.items_summary}</div>
                   <div className="small muted">
-                    {r.store?.name?.replace('Bamboo Bean ', '')} · {formatVnd(r.total)}
+                    {r.store?.name?.replace('Highlands ', '')} · {formatVnd(r.total)}
                   </div>
                 </div>
                 <button type="button" className="btn primary small" disabled={busyId != null} onClick={() => reorder(r.order_id)} data-testid="reorder-btn">

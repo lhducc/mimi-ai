@@ -96,7 +96,7 @@ async function createDeliveryOrderReady(): Promise<string> {
     return r.json();
   };
   const sid = { 'X-Session-Id': `e2e-admin-${Date.now()}` };
-  const cart = await post('/beverage/carts', { store_id: 'bb-ly-thuong-kiet', fulfillment_type: 'DELIVERY' }, sid);
+  const cart = await post('/beverage/carts', { store_id: 'hl-ly-thuong-kiet', fulfillment_type: 'DELIVERY' }, sid);
   await post(`/beverage/carts/${cart.id}`, {
     fulfillment_type: 'DELIVERY',
     delivery_address: { address_line: '268 Lý Thường Kiệt, Quận 10', latitude: 10.7731, longitude: 106.6602, note: 'e2e' },

@@ -1,4 +1,4 @@
-# Bàn giao — Bamboo Bean Sandbox (MoMo Tech Contest 2026)
+# Bàn giao — Highlands Sandbox (MoMo Tech Contest 2026)
 
 Viết ngày **2026-11-29**. Đọc file này trước, rồi đọc `mimi-ai-context.md` và `docs/progress.md`.
 
@@ -9,7 +9,7 @@ không cần đọc lại cả lịch sử chat.
 
 ## 1. Dự án là gì
 
-Môi trường giả lập (sandbox) đặt đồ uống của **Bamboo Bean Coffee** (thương hiệu hư cấu, đổi
+Môi trường giả lập (sandbox) đặt đồ uống của **Highlands Coffee** (bản giả lập, đổi
 từ Highlands ngày 30/11/2026 để tránh vi phạm thương hiệu), dựng theo luồng đặt đồ uống qua ví MoMo. Mục đích: **cung cấp dữ liệu và API cho trợ lý AI "MiMi"**.
 
 **Quan trọng:** phần AI do bên MiMi làm. Phía chúng ta **chỉ cung cấp dữ liệu và API**,
@@ -63,7 +63,7 @@ $env:DB_USERNAME='highlands'; $env:DB_PASSWORD='highlands-local'
 $env:SANDBOX_ENFORCE_OPENING_HOURS='false'; $env:SANDBOX_PROGRESS_STEP_SECONDS='3'
 $env:SANDBOX_ADMIN_KEY='local-dev-admin-key'
 mvn -o -q -DskipTests package
-Start-Process java -ArgumentList '-jar','target\bamboobean-sandbox-0.1.0-SNAPSHOT.jar' -WindowStyle Hidden
+Start-Process java -ArgumentList '-jar','target\highlands-sandbox-0.1.0-SNAPSHOT.jar' -WindowStyle Hidden
 
 # 3. Web — cổng 5173
 cd D:\highland\frontend
@@ -74,13 +74,13 @@ Start-Process powershell -WindowStyle Hidden -ArgumentList '-Command','npm run d
 Không còn script khởi động: thư mục `scripts/` (bản `dev-all.ps1` cũ chạy H2 trong bộ nhớ)
 đã bỏ. Chạy đúng 3 bước trên.
 
-**Tên nội bộ cũ còn giữ (cố ý):** sau khi đổi thương hiệu sang Bamboo Bean Coffee
+**Tên nội bộ cũ còn giữ (cố ý):** sau khi đổi thương hiệu sang Highlands Coffee
 (30/11/2026), tên DB/user `highlands`, mật khẩu `highlands-local`, container `highlands-pg`,
 volume `highlands-pgdata`, project compose `highlands-sandbox` (và volume `highlands-pg`,
 `highlands-uploads` của compose), key localStorage `hl_*`, class `hl-marker` và thư mục
 `D:\highland` vẫn giữ tên cũ để không mất dữ liệu, không tốn ổ và không đăng xuất người dùng.
-Người dùng không nhìn thấy các tên này. Package Java là `com.mimi.bamboobean`, jar là
-`bamboobean-sandbox-0.1.0-SNAPSHOT.jar`.
+Người dùng không nhìn thấy các tên này. Package Java là `com.mimi.highlands`, jar là
+`highlands-sandbox-0.1.0-SNAPSHOT.jar`.
 
 ### Tắt
 
@@ -104,11 +104,11 @@ docker stop highlands-pg        # giữ dữ liệu
 
 | SĐT | Cửa hàng (`store_id`) | SĐT | Cửa hàng (`store_id`) |
 |---|---|---|---|
-| `0900000301` | Cộng Hòa (`bb-cong-hoa`) | `0900000306` | **Pasteur** (`bb-pasteur`) |
-| `0900000302` | Điện Biên Phủ (`bb-dien-bien-phu`) | `0900000307` | Phú Mỹ Hưng (`bb-phu-my-hung`, tạm đóng) |
-| `0900000303` | Landmark 81 (`bb-landmark-81`) | `0900000308` | Quang Trung (`bb-quang-trung`) |
-| `0900000304` | Lý Thường Kiệt (`bb-ly-thuong-kiet`) | `0900000309` | Thảo Điền (`bb-thao-dien`) |
-| `0900000305` | Nguyễn Huệ (`bb-nguyen-hue`) | `0900000310` | Võ Văn Ngân (`bb-vo-van-ngan`) |
+| `0900000301` | Cộng Hòa (`hl-cong-hoa`) | `0900000306` | **Pasteur** (`hl-pasteur`) |
+| `0900000302` | Điện Biên Phủ (`hl-dien-bien-phu`) | `0900000307` | Phú Mỹ Hưng (`hl-phu-my-hung`, tạm đóng) |
+| `0900000303` | Landmark 81 (`hl-landmark-81`) | `0900000308` | Quang Trung (`hl-quang-trung`) |
+| `0900000304` | Lý Thường Kiệt (`hl-ly-thuong-kiet`) | `0900000309` | Thảo Điền (`hl-thao-dien`) |
+| `0900000305` | Nguyễn Huệ (`hl-nguyen-hue`) | `0900000310` | Võ Văn Ngân (`hl-vo-van-ngan`) |
 
 **5 shipper** `0900000101`–`105` / `shipper123`. Seed để **cả 5 đều Online sẵn**. Khi đơn
 sang Chờ lấy, máy tự gán shipper online, rảnh và **gần quán nhất** — nên shipper nhận đơn
@@ -388,7 +388,7 @@ giao hàng vẽ đường thật. Thử tắt món, đổi giá, tạo mã.
 | Khách mở `/admin/` | Trang 403 |
 | Quán bấm Từ chối | Đơn hủy, khách có thông báo |
 
-Mã ưu đãi để thử: `BBSANDBOX5` (5%, đơn ≥100k), `GIAM20K` (20k, đơn ≥99k), `FREESHIP`
+Mã ưu đãi để thử: `HLSANDBOX5` (5%, đơn ≥100k), `GIAM20K` (20k, đơn ≥99k), `FREESHIP`
 (miễn ship, đơn giao ≥60k), `NEWUSER` (30%, đơn đầu), `TRAME` (15%, chỉ món trà),
 `GOLDONLY` (10%, hạng Vàng), `HAPPYHOUR` (20%, theo giờ), `CHAOHE` (chưa tới ngày),
 `TETSALE` (hết hạn), `FLASH50` (hết lượt).

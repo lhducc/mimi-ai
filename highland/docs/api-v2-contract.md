@@ -1,5 +1,5 @@
 
-# API v2 contract (Bamboo Bean Sandbox, bản đầy đủ)
+# API v2 contract (Highlands Sandbox, bản đầy đủ)
 
 Nguồn sự thật duy nhất cho backend và 3 frontend. API hiện có (`/api/v1/beverage/*`, `/api/v1/payments`, `/api/v1/sandbox/*`) **giữ nguyên và tương thích ngược**; chỉ **thêm** field mới. JSON dùng `snake_case`, tiền là số nguyên VND, thời gian ISO-8601 UTC. Lỗi theo RFC 7807 kèm `code` như hiện tại.
 
@@ -64,7 +64,7 @@ Thêm cột: `type` (`PERCENT` | `FIXED` | `FREE_SHIP`), `discount_amount` (cho 
 
 `Promotion` công khai (`GET /api/v1/beverage/promotions`) thêm các field trên + `status` (`ACTIVE|UPCOMING|EXPIRED|EXHAUSTED`) + `condition_text` (một câu mô tả điều kiện). Áp mã vào giỏ kiểm tra tất cả điều kiện, lỗi trả `code` cụ thể: `PROMO_NOT_FOUND`, `PROMO_EXPIRED`, `PROMO_NOT_STARTED`, `PROMO_EXHAUSTED`, `PROMO_MIN_SUBTOTAL`, `PROMO_FIRST_ORDER_ONLY`, `PROMO_WRONG_FULFILLMENT`, `PROMO_TIER_REQUIRED`, `PROMO_USER_LIMIT`, `PROMO_NO_ELIGIBLE_ITEMS`. `used_count` tăng khi đơn thanh toán thành công, giảm khi hoàn.
 
-Seed tối thiểu 9 mã: 4 mã `BBSANDBOX5/10/15/20` cũ giữ nguyên, thêm `FREESHIP` (FREE_SHIP, đơn giao), `GIAM20K` (FIXED 20.000, đơn từ 99.000), `NEWUSER` (first_order_only, 30%, tối đa 40.000), `TRAME` (PERCENT 15% chỉ danh mục Trà), `GOLDONLY` (min_tier GOLD, 10%), `HAPPYHOUR` (giảm theo khung giờ do `valid_from/valid_to` + giờ trong ngày nếu cần, tùy backend, tối thiểu có 1 mã UPCOMING và 1 mã EXPIRED để demo trạng thái).
+Seed tối thiểu 9 mã: 4 mã `HLSANDBOX5/10/15/20` cũ giữ nguyên, thêm `FREESHIP` (FREE_SHIP, đơn giao), `GIAM20K` (FIXED 20.000, đơn từ 99.000), `NEWUSER` (first_order_only, 30%, tối đa 40.000), `TRAME` (PERCENT 15% chỉ danh mục Trà), `GOLDONLY` (min_tier GOLD, 10%), `HAPPYHOUR` (giảm theo khung giờ do `valid_from/valid_to` + giờ trong ngày nếu cần, tùy backend, tối thiểu có 1 mã UPCOMING và 1 mã EXPIRED để demo trạng thái).
 
 `Voucher = Promotion + {usable: boolean, unusable_reason: string|null}`.
 
