@@ -11,7 +11,7 @@ Ghi nhận 02/12/2026 từ code và bằng chứng local. Đây là bản tổng
 | Chọn ghế | Đã triển khai | Draft, ack và kiểm inventory snapshot | Chọn không đồng nghĩa giữ ghế |
 | Giữ ghế Cinestar local | Triển khai có giới hạn (Partially Implemented) | Giữ, xung đột hai browser, hủy, hết hạn năm phút | Opt-in; khách sandbox tổng hợp; chưa auth/transaction production |
 | Giữ ghế CGV/Lotte qua MiMi | Chưa xác nhận tích hợp | Chưa đánh giá (Not Evaluated) | API sandbox riêng không phải bằng chứng MiMi gọi được |
-| FUTA, Bamboo Bean qua MiMi | Có UI và sandbox riêng | Chưa xác nhận end-to-end mới | `highland/` là Bamboo Bean, UI MiMi dùng Highlands |
+| FUTA, Highlands Coffee qua MiMi | Có UI và sandbox riêng | Chưa xác nhận end-to-end mới | Nhóm đang đồng bộ tên Highlands trong service `highland/`; contract cần kiểm lại khi tích hợp |
 | Backend tài khoản/reminder/đơn | Đã có API local | Tests backend có phạm vi | FE còn dùng localStorage, chưa nối đầy đủ API này |
 | Trợ năng | Triển khai một phần | Tests FE/fixture/layout | Chưa người khiếm thị, VoiceOver/TalkBack, chứng nhận WCAG |
 | Thanh toán/vé đối tác thật | Chưa triển khai | Chưa đánh giá | Không có giao dịch tiền/vé thật |

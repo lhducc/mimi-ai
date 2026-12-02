@@ -12,7 +12,7 @@
 | [Nghiên cứu](research/README.md) | Phương pháp, báo cáo và bằng chứng có phạm vi |
 | [mimi-ai/docs](../mimi-ai/docs) | Tài liệu gốc của ứng dụng |
 | [cinema](../cinema/README.md) | Dữ liệu, đặc tả, API, QA của ba sandbox |
-| [highland](../highland/README.md), [futa-bus](../futa-bus/README.md) | Bamboo Bean và vé xe |
+| [highland](../highland/README.md), [futa-bus](../futa-bus/README.md) | Highlands Coffee và vé xe |
 
 ## Cách bổ sung
 

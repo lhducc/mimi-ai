@@ -7,7 +7,7 @@ Nhóm cần API/nghiệp vụ để phát triển trải nghiệm mà không ph�
 | Service | Phạm vi | Nguồn |
 | --- | --- | --- |
 | Cinestar/CGV/Lotte | Catalog, lịch, ghế, bắp nước và nghiệp vụ sandbox | [cinema](../cinema/README.md) |
-| Bamboo Bean | Thương hiệu đồ uống hư cấu, đơn/thanh toán mô phỏng | [highland](../highland/README.md) |
+| Highlands Coffee | Sandbox đồ uống, đơn/thanh toán mô phỏng | [highland](../highland/README.md) |
 | FUTA | Vé xe, chỗ ngồi, vận hành mô phỏng | [futa-bus](../futa-bus/README.md) |
 
 Sandbox không chứa agent AI của MiMi. Mỗi service sở hữu backend/frontend/dependencies và contract riêng.
@@ -16,7 +16,7 @@ Sandbox không chứa agent AI của MiMi. Mỗi service sở hữu backend/fron
 
 MiMi đọc catalog/lịch/ghế cinema qua HTTP. Gateway giữ ghế Cinestar local có opt-in/xác nhận chủ động; đã kiểm riêng trùng ghế, hủy, hết hạn. Không suy rộng sang CGV/Lotte hoặc rạp thật.
 
-`highland/` hiện là **Bamboo Bean**, dù tên thư mục cũ và UI MiMi dùng **Highlands**. Cần thống nhất thương hiệu/contract trước khi nối; không coi hai danh mục là một dữ liệu. FUTA/đồ uống chưa có bằng chứng end-to-end MiMi trong các lượt cinema.
+Nhóm thống nhất dùng tên **Highlands Coffee** cho sandbox đồ uống và giữ thư mục `highland/`; phần đổi tên trong service do thành viên phụ trách cập nhật. Contract/danh mục cần được đối chiếu khi tích hợp. FUTA/Highlands chưa có bằng chứng end-to-end MiMi trong các lượt cinema.
 
 ## Hướng mở rộng
 
@@ -27,7 +27,7 @@ Tích hợp hệ sinh thái MoMo cần API, định danh, ủy quyền và vận
 - [Adapter backend](../mimi-ai/backend/mimi/partner_cinema.py), [frontend](../mimi-ai/frontend/src/features/cinema/cinemaPartnerApi.ts).
 - [Gateway giữ ghế](../mimi-ai/backend/mimi/cinema_holds.py).
 - [Dữ liệu cinema](../cinema/seed-data/README.md), [đặc tả](../cinema/docs/business).
-- [Contract Bamboo Bean](../highland/docs/mimi-integration.md), [FUTA](../futa-bus/docs/MIMI-API.md).
+- [Contract Highlands Coffee](../highland/docs/mimi-integration.md), [FUTA](../futa-bus/docs/MIMI-API.md).
 - [Khai báo nguồn](../THIRD_PARTY_NOTICES.md).
 
 [Về mục lục](README.md)

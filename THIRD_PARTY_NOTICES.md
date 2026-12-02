@@ -8,13 +8,13 @@ Bản kê nguồn ban đầu để nhóm rà trước nộp. Tệp này không c
 | --- | --- | --- |
 | Logo/mascot/ảnh tham chiếu MiMi | Nhóm cung cấp; ảnh mở rộng tạo bằng ImageGen, có prompt trong [assets](mimi-ai/docs/design/assets.md) | Quyền với ảnh gốc và ảnh tham chiếu do nhóm cung cấp |
 | Poster/catalog cinema | [Bộ dữ liệu cinema](cinema/seed-data/README.md), [SQL dump](cinema/seed-data/sql/README.md); poster demo FE có nguồn TMDB trong [assets](mimi-ai/docs/design/assets.md) | Quyền artwork và phạm vi dùng dữ liệu; lịch/giá/ghế vẫn mô phỏng |
-| Hình đồ uống Bamboo Bean | [CREDITS](highland/backend/src/main/resources/static/images/CREDITS.md) ghi nguồn/author/license, có ảnh minh họa gần đúng | Đối chiếu nguồn và nghĩa vụ attribution theo từng ảnh |
+| Hình đồ uống Highlands Coffee sandbox | [CREDITS](highland/backend/src/main/resources/static/images/CREDITS.md) ghi nguồn/author/license, có ảnh minh họa gần đúng | Đối chiếu nguồn và nghĩa vụ attribution theo từng ảnh |
 | Hình FUTA/địa điểm | [CREDITS](futa-bus/backend/src/main/resources/static/images/CREDITS.md) ghi source/author/license/mức khớp | Không chú thích ảnh gần đúng như ảnh thật của địa điểm/nhà xe |
 | Font | Be Vietnam Pro qua package; [license font video](mimi-ai/video/public/fonts/LICENSE) | Giữ license tương ứng với file font phân phối |
 | Video, nhạc, giọng và recording | [Nguồn video](mimi-ai/video/README.md) và manifest/media trong service | Quyền với nhạc, clip mở đầu, giọng/recording, phạm vi phát hành |
 | Nhãn hiệu đối tác | Tên/logo/ảnh liên quan CGV, Cinestar, Lotte, Highlands, FUTA, MoMo và dịch vụ khác | Chưa có xác nhận hợp tác/quyền nhãn hiệu trong bước rà này |
 
-Thư mục `highland/` hiện mô tả Bamboo Bean, một thương hiệu hư cấu. Tên thư mục không phải bằng chứng hợp tác với Highlands. Dữ liệu sandbox và dữ liệu đối tác vận hành là hai phạm vi khác nhau.
+Nhóm thống nhất tên sandbox đồ uống là Highlands Coffee, giữ thư mục `highland/`. Đây là môi trường mô phỏng của nhóm, không phải bằng chứng hợp tác với Highlands hoặc API vận hành chính thức. Đổi tên không thay thế việc rà quyền đối với hình ảnh, nhãn hiệu và dữ liệu.
 
 ## 2. Dependencies và model
 
@@ -27,7 +27,7 @@ Thư mục `highland/` hiện mô tả Bamboo Bean, một thương hiệu hư c�
 | STT và runtime | faster-whisper, CTranslate2, transformers, ONNX Runtime, NumPy, thư viện GPU theo môi trường | [PhoWhisper requirements](mimi-ai/backend/requirements-phowhisper.txt), [lock](mimi-ai/backend/requirements-phowhisper.lock.txt) |
 | Checkpoint/codec | Silero VAD, VietASR, PhoWhisper, Blaze d3 và codec phụ trợ | [model manifest](mimi-ai/backend/model-manifest.json), [hướng dẫn](mimi-ai/backend/README.md) |
 | Cinema | Spring Boot và dependency Maven; React/Vite theo từng hệ thống | [Cinestar pom](cinema/CINESTAR/backend/pom.xml), [CGV pom](cinema/CGV/backend/pom.xml), [Lotte pom](cinema/LOTTE/backend/pom.xml) |
-| Đồ uống/vé xe | Spring Boot, Flyway và dependency Maven; React, bản đồ và thư viện UI theo service | [Bamboo Bean](highland/backend/pom.xml), [FUTA](futa-bus/backend/pom.xml), [web đồ uống](highland/frontend/package.json), [web vé xe](futa-bus/frontend/package.json) |
+| Đồ uống/vé xe | Spring Boot, Flyway và dependency Maven; React, bản đồ và thư viện UI theo service | [Highlands Coffee](highland/backend/pom.xml), [FUTA](futa-bus/backend/pom.xml), [web đồ uống](highland/frontend/package.json), [web vé xe](futa-bus/frontend/package.json) |
 | Tests/video | Playwright, pytest, Remotion, các thư viện tạo media | [web MiMi](mimi-ai/frontend/package.json), [video package](mimi-ai/video/studio/package.json) |
 
 Model weights/cache không được gom vào tài liệu hoặc source ZIP chỉ vì máy phát triển đã tải được. Nếu model gated hoặc giọng tham chiếu cần quyền riêng, hướng dẫn chuẩn bị phải nêu rõ; không đưa token hoặc recording cá nhân vào evidence công khai.

@@ -58,7 +58,7 @@ repo/
 │   └── research/              # Báo cáo và bằng chứng được chọn
 ├── mimi-ai/                   # MiMi: frontend, backend, tài liệu và video
 ├── cinema/                    # Sandbox CGV/Cinestar/Lotte và dữ liệu cinema
-├── highland/                  # Sandbox đồ uống Bamboo Bean
+├── highland/                  # Sandbox đồ uống Highlands Coffee
 ├── futa-bus/                  # Sandbox vé xe FUTA
 └── vercel.json                # Build frontend từ gốc repository
 ```
@@ -109,10 +109,10 @@ Voice cần STT/TTS sẵn sàng cùng key, quota và opt-in DeepSeek. `npm run b
 | Service | API local | Hướng dẫn |
 | --- | --- | --- |
 | Cinema | Cinestar `8088`, CGV `8089`, Lotte `8091` | [Chạy dữ liệu cinema của nhóm](cinema/README.md) |
-| Đồ uống Bamboo Bean | `8080` | [README service](highland/README.md) |
+| Highlands Coffee | `8080` | [README service](highland/README.md) |
 | FUTA | `8081` | [Cách chạy](futa-bus/RUN.md) |
 
-Chỉ trải nghiệm MiMi thì không cần mở frontend quản trị của mọi sandbox. Các frontend độc lập có thể trùng cổng `5173/5174`; đổi cổng khi chạy cùng lúc. API cinema đã nối local; không suy ra FUTA/Bamboo Bean đã tích hợp end-to-end với MiMi.
+Chỉ trải nghiệm MiMi thì không cần mở frontend quản trị của mọi sandbox. Các frontend độc lập có thể trùng cổng `5173/5174`; đổi cổng khi chạy cùng lúc. API cinema đã nối local; không suy ra FUTA/Highlands đã tích hợp end-to-end với MiMi.
 
 ### 4. Kiểm tra
 
@@ -129,7 +129,7 @@ Frontend tests dùng Chrome qua Playwright. Scripts QA/benchmark có `--live` c�
 ## Tài sản có sẵn, thư viện và công cụ AI
 
 - **Artwork MiMi:** ảnh gốc do nhóm cung cấp; ảnh bổ sung tạo bằng ImageGen. Nguồn/prompt trong [danh mục asset](mimi-ai/docs/design/assets.md).
-- **Dữ liệu:** catalog/poster cinema từ bộ dữ liệu nhóm thu thập; lịch, giá, ghế và giao dịch là sandbox. Các mẫu FE vẫn là dữ liệu mô phỏng. Ảnh FUTA/Bamboo Bean có danh sách nguồn riêng.
+- **Dữ liệu:** catalog/poster cinema từ bộ dữ liệu nhóm thu thập; lịch, giá, ghế và giao dịch là sandbox. Các mẫu FE vẫn là dữ liệu mô phỏng. Ảnh FUTA/Highlands có danh sách nguồn riêng.
 - **Thư viện mã nguồn mở:** React/React DOM, Vite, TypeScript, Lucide, FastAPI, Uvicorn, HTTPX, ONNX Runtime, faster-whisper/CTranslate2, Spring Boot, Flyway, Playwright, pytest và dependencies trong từng manifest/lockfile. Font Be Vietnam Pro và media có khai báo riêng. Đây là các thành phần chính; kiểm kê license của mọi dependency bắc cầu cần được rà riêng.
 - **AI trong sản phẩm:** DeepSeek Flash; Silero, PhoWhisper hoặc VietASR và d3 theo cấu hình. **AI cho nghiên cứu:** DeepSeek V4 Pro. **AI hỗ trợ phát triển:** ChatGPT, Codex, ImageGen đã dùng; nhóm cần rà bổ sung nếu còn công cụ khác.
 
