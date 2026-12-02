@@ -18,7 +18,10 @@ class Completion:
 
 
 class ChatProvider:
-    def __init__(self, settings: Settings, transport=None):
+    def __init__(self, settings: Settings, transport=None, *, max_output_tokens=512):
+        if max_output_tokens not in (512, 1024):
+            raise ValueError('Unsupported output token setting')
+        self.max_output_tokens = max_output_tokens
         self.settings = settings
         self.remaining_calls = settings.max_calls
         self.transport = transport
@@ -36,7 +39,7 @@ class ChatProvider:
         base = 'https://api.deepseek.com'
         payload = {'model': s.model, 'messages': messages, 'tools': tools,
                    'stream': True, 'stream_options': {'include_usage': True},
-                   'max_tokens': 512}
+                   'max_tokens': self.max_output_tokens}
         # Keep the same mode for both models in the initial comparison.
         payload['thinking'] = {'type': 'disabled'}
         text, calls, usage, actual_model = '', {}, {}, s.model

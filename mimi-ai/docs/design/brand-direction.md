@@ -6,6 +6,7 @@
 
 - Logo sử dụng artwork MiMi đã cung cấp. Không thay bằng chữ nghiêng từ font hệ thống kèm một ngôi sao rời.
 - Mascot là nhân vật trung tâm của trải nghiệm voice: giữ thiết kế, tỷ lệ, chất liệu và biểu cảm thống nhất giữa các màn hình.
+- Bố cục theo hướng mắt/cử chỉ của từng pose, không mặc định mascot luôn ở một phía. Pose nhìn sang phải đặt bên trái nội dung; pose nhìn sang trái đặt bên phải; pose chính diện có thể căn giữa hoặc chọn theo tác vụ. Chừa khoảng thở về phía nhân vật nhìn để dẫn mắt vào thông điệp. Không lật artwork/logo để chữa bố cục. Banner README ngày 02/12 dùng mascot trái, logo và chữ phải theo yêu cầu người dùng.
 - Hệ màu lavender, tím và hồng; chất liệu 3D mềm, bề mặt bóng, lớp kính mờ và ánh sáng óng ánh theo ảnh mẫu.
 - Dấu hiệu riêng gồm quỹ đạo quanh logo, sao bốn cánh, tai mèo phát sáng, huy hiệu M và ngôn ngữ sóng âm.
 - Nút voice, thanh điều hướng, thẻ kết quả và các trạng thái tương tác phải được thiết kế cùng một hệ, bám các mockup đã duyệt.

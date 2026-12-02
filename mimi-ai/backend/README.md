@@ -1,5 +1,29 @@
 # MiMi local backend
 
+## QA kết nối, giữ ghế và benchmark — 02/12/2026
+
+- Idle WebSocket không còn bị đóng sau60 giây; deadline chỉ áp dụng thu âm chưa kết thúc. FE thử nối lại tối đa4 lần với backoff, không phát lại lượt cũ hoặc bật mic. QA socket live65 giây đạt; test reconnect không replay/mic đạt.
+- `backend:voice` bật thêm `MIMI_CINESTAR_HOLDS_ENABLED=1` cho sandbox local. Màn sau kiểm tra thông tin có nút giữ ghế5 phút; explicit click mới ghi dữ liệu. Gateway `/api/cinema/holds` dùng tài khoản khách tổng hợp riêng mỗi phiên trình duyệt, cookie HttpOnly/SameSite và kiểm Origin; không chuyển hồ sơ cá nhân hay partner cookie cho LLM. Không phải tích hợp tài khoản đối tác production. Chỉ Cinestar, chưa nối thanh toán/phát hành vé/bắp nước vào booking đối tác.
+- QA live UI/API độc lập đã kiểm HELD, xung đột hai browser, huỷ nhả ghế, EXPIRED sau đúng thời hạn5 phút. Evidence: `artifacts/cinema-hold-qa/1796205260072/evidence.json`. Không chỉnh DB để giả hết hạn. Test timeout/POST không xác định không tự lặp giữ ghế; cần kiểm tra trạng thái.
+- Benchmark đã lên lịch8 text+4 WAV mỗi model, giữ mọi kết quả/censoring; ledger41 request, chi phí tính bảo thủ0,79786728USD trên trần1USD. Nhiều ca Pro bị chặn do dự phòng request có context lớn; không gộp chúng thành lỗi năng lực model. PDF và evidence ZIP ở `../output/pdf/`; raw `artifacts/model-flexibility-2026-12-02`. Chưa đủ bằng chứng kết luận tương đương/model agnostic hoặc nhân quả kiến trúc. Server benchmark8766/frontend5174 đã tắt; không reset ledger để chạy lại trong cùng ngân sách.
+
+## Chạy voice cinema local — 02/12/2026
+
+Sau khi đã có key DeepSeek, model PhoWhisper/d3 và quota trong `backend/.env.local`, chạy từ `mimi-ai/`:
+
+```powershell
+$env:MIMI_PHOWHISPER_DEVICE='cuda' # Máy QA hiện tại; dùng cpu nếu không có CUDA.
+npm run backend:voice
+```
+
+Lệnh này là opt-in bật gọi DeepSeek trả phí, STT PhoWhisper và TTS d3 trong tiến trình hiện tại; giữ model LLM/quota/key đang cấu hình. `MIMI_STT_BACKEND` ở môi trường tiến trình có thể chọn backend khác. `npm run backend` giữ cách khởi động theo cấu hình thông thường, không tự bật trả phí. Không sửa file chứa secret.
+
+Chạy frontend ở terminal riêng bằng `npm run dev`, mở `http://127.0.0.1:5173/?ai=local#voice`, bấm **Bắt đầu cuộc nói chuyện** và cấp quyền mic. Chỉ chạy một phiên QA thoại tại một thời điểm vì worker d3 dùng chung có khóa chống truy cập đồng thời. Ba API cinema cần chạy ở 8088/8089/8091; xem [hướng dẫn cinema](../../cinema/README.md).
+
+QA tự động có opt-in riêng: `node frontend/scripts/qa-cinema-live.mjs --live` từ `mimi-ai/`. Biến `MIMI_QA_PARTNER` nhận `cinestar/cgv/lotte`; `MIMI_QA_STEPS` nhận 1–4; `MIMI_QA_INPUT=voice` dùng audio d3 tổng hợp qua micro ảo và PhoWhisper thật. Phép thử gọi DeepSeek đang bật, không tự bật key/quota, không tạo booking/payment và không phải benchmark mic người thật. Evidence, transcript gốc và audio đầu vào ở `backend/artifacts/cinema-voice-qa/` (không vào Git).
+
+Xem [báo cáo QA](../docs/voice-cinema-qa-2026-12-02.md). Các đoạn bên dưới là lịch sử triển khai; dùng cập nhật này và báo cáo hiện tại khi đối chiếu trạng thái.
+
 ## Chuẩn bị dữ liệu fine-tune STT
 
 `npm run stt:collect` mở công cụ thu giọng local tại `http://127.0.0.1:8770`, có 84 câu tách train/dev/test. Chỉ lưu khi người đọc đồng ý, nghe lại và xác nhận transcript. Audio/manifest ở `backend/data/stt-training/` được ignore, không gửi cloud hoặc Git. `npm run stt:dataset -- prompts` xuất CSV; `-- export` kiểm split và trùng audio/nhãn; `-- evaluate --split dev` đo raw VietASR baseline. Xem [hướng dẫn thu và điều kiện fine-tune](training/README.md). Hiện chưa có dữ liệu người thật hoặc checkpoint huấn luyện tương thích được xác minh; chuẩn bị bộ thu không đồng nghĩa STT đã fine-tune.

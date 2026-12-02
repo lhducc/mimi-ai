@@ -3,6 +3,7 @@ import asyncio
 import base64
 import hashlib
 import json
+import re
 from collections import OrderedDict
 from pathlib import Path
 from .config import ROOT, Settings
@@ -111,7 +112,10 @@ class SpeechSynthesizer:
             pending_bytes = 0
             try:
                 await self.worker.start()
-                await self.worker.write({'text': text})
+                # Partner catalogs use an uppercase logo name, which d3 spells
+                # letter by letter. Normalize only speech input, never UI/STT text.
+                speech_text = re.sub(r'\bCINESTAR\b', 'Cinestar', text, flags=re.IGNORECASE)
+                await self.worker.write({'text': speech_text})
                 count = 0
                 while True:
                     item = await self.worker.read()

@@ -10,6 +10,9 @@ from .tts import SpeechSynthesizer
 from .stt import create_transcriber
 from .business.api import install_business
 from .config import ROOT, local_environment
+from .cinema_holds import install_cinema_holds
+
+RECORDING_PACKET_TIMEOUT = 60
 
 
 def create_app(settings=None, provider=None, tts=None, transcriber=None, database_path=None):
@@ -37,8 +40,10 @@ def create_app(settings=None, provider=None, tts=None, transcriber=None, databas
             await asyncio.gather(*warmups, return_exceptions=True)
             for engine in engines:
                 await engine.close()
+            await holds.close()
     app = FastAPI(title='MiMi local backend', docs_url='/api/docs', redoc_url=None, openapi_url='/api/openapi.json', lifespan=lifespan)
     install_business(app, database_path or local_environment().get('MIMI_DATABASE_PATH', ROOT / 'data' / 'mimi.sqlite3'))
+    holds = install_cinema_holds(app, settings.origins, local_environment().get('MIMI_CINESTAR_HOLDS_ENABLED') == '1')
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=['localhost', '127.0.0.1', 'testserver'])
     app.add_middleware(CORSMiddleware, allow_origins=list(settings.origins),
                        allow_methods=['GET', 'POST', 'PUT', 'DELETE'],
@@ -69,9 +74,16 @@ def create_app(settings=None, provider=None, tts=None, transcriber=None, databas
             await socket.accept()
             await session.hello()
             while True:
-                # Keep a session bounded even if a client starts audio then never ends it.
-                async with asyncio.timeout(60):
-                    packet = await socket.receive()
+                # Idle conversations remain connected. Only an unfinished recording
+                # needs a packet deadline; transport ping/pong detects dead peers.
+                try:
+                    async with asyncio.timeout(RECORDING_PACKET_TIMEOUT if session.recording else None):
+                        packet = await socket.receive()
+                except TimeoutError:
+                    if session.recording:
+                        await session.cancel()
+                        await session.emit('error', {'code': 'STT_NO_SPEECH'})
+                    continue
                 if packet['type'] == 'websocket.disconnect':
                     break
                 raw = packet.get('text')

@@ -29,18 +29,13 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
   const microphoneAttempt = useRef(0)
   const voiceActive = useRef(false)
   const intentHandled = useRef(false)
+  const reconnectAttempts = useRef(0)
   const uiHandlers = useRef(new Map<Service, UiHandler>())
   const uiContext = useRef<{ service: Service | null; revision: number; state: UiState }>({
     service: null,
     revision: 0,
     state: {},
   })
-  const register = useCallback<UiController['register']>((service, handler) => {
-    uiHandlers.current.set(service, handler)
-    return () => {
-      if (uiHandlers.current.get(service) === handler) uiHandlers.current.delete(service)
-    }
-  }, [])
   const publish = useCallback<UiController['publish']>((service, state) => {
     if (
       uiContext.current.service === service &&
@@ -50,6 +45,17 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
     uiContext.current = { service, revision: uiContext.current.revision + 1, state }
     session.current?.setUiContext(uiContext.current)
   }, [])
+  const register = useCallback<UiController['register']>(
+    (service, handler) => {
+      uiHandlers.current.set(service, handler)
+      return () => {
+        if (uiHandlers.current.get(service) !== handler) return
+        uiHandlers.current.delete(service)
+        if (uiContext.current.service === service) publish(null, {})
+      }
+    },
+    [publish],
+  )
   const [sessionGeneration, setSessionGeneration] = useState(0)
   const [conversationActive, setConversationActive] = useState(false)
   const [capabilities, setCapabilities] = useState(noCapabilities)
@@ -70,6 +76,7 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
   useEffect(() => {
     if (!enabled) return
     let active = true
+    let reconnectTimer: ReturnType<typeof setTimeout> | undefined
     const client = new AiSession({
       onRecording: (value) => {
         if (!active) return
@@ -87,10 +94,19 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
       },
       onReady: (value) => {
         if (!active) return
+        reconnectAttempts.current = 0
+        setError('')
         setCapabilities(value)
         setConnected(true)
         if (uiContext.current.service) client.setUiContext(uiContext.current)
         setConversationActive(false)
+      },
+      onDisconnected: () => {
+        if (!active || reconnectAttempts.current >= 4) return
+        const delay = 1000 * 2 ** reconnectAttempts.current++
+        reconnectTimer = setTimeout(() => {
+          if (active) setSessionGeneration((generation) => generation + 1)
+        }, delay)
       },
       onError: (message) => {
         if (!active) return
@@ -143,7 +159,13 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
               return
             }
             try {
-              const result = await handler(action.patch)
+              const result = await handler(
+                action.patch,
+                () =>
+                  client.isCurrentTurn(turnId) &&
+                  uiHandlers.current.get(action.service) === handler &&
+                  uiContext.current.service === action.service,
+              )
               if (!client.isCurrentTurn(turnId)) return
               if (result.ok && result.state) publish(action.service, result.state)
               await new Promise((resolve) => setTimeout(resolve, 0))
@@ -235,6 +257,7 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
     client.connect(`${protocol}//${location.host}/api/session`)
     return () => {
       active = false
+      clearTimeout(reconnectTimer)
       voiceActive.current = false
       localSpeech.current = []
       client.close()

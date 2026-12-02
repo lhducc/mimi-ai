@@ -2,6 +2,10 @@
 
 ## Quy tắc tự rà soát UI và ngữ cảnh Việt Nam — 01/12/2026
 
+### Chọn phim — cập nhật 02/12/2026
+
+Danh sách phim nhiều mục dùng lưới poster theo hàng ngang và phân trang Trước/Sau, có số trang và khoảng mục đang xem. Desktop điều chỉnh số cột/kích thước poster theo vùng nội dung để CTA tiếp tục dễ thấy ở zoom100%; không thu nhỏ chữ. Mobile hai cột, bốn phim/trang và cuộn tự nhiên. Không dùng load more làm danh sách tăng mãi. Tên phim đã chọn và CTA nằm sau trang hiện hành; chuyển trang không đổi booking. AI chọn phim ở trang khác phải đưa người dùng tới đúng trang và tab đang chiếu; phim sắp chiếu chỉ xem thông tin. Giữ cùng picker ở màn thủ công và Calling, không đổi bố cục phần nghiệp vụ khác.
+
 Trước khi bàn giao, tự review và sửa các điểm lệch/thừa/rối mà không chờ người dùng chỉ ra. Build/test đạt không thay thế việc nhìn render và thao tác thực tế.
 
 - **Căn chỉnh:** mỗi cụm có trục căn rõ (mép, tâm hoặc baseline); các thành phần liên quan dùng chung lưới và khoảng cách. Icon căn theo đối tượng nó biểu diễn: vô lăng theo cột giường tài xế, icon trường theo ô nhập, không theo toàn bộ nhãn và lỗi. Kiểm tra cả khi chữ dài/xuống dòng hoặc có thông báo lỗi.

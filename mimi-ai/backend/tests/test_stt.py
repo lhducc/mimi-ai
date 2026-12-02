@@ -132,7 +132,8 @@ def test_automatic_endpoint_runs_without_audio_end_and_discards_inflight_chunks(
         class Auto:
             async def stream(self, queue, emit):
                 await queue.get()
-                return 'Mình muốn xem phim.'
+                # This test isolates endpointing; booking requests additionally require a mounted UI.
+                return 'Chào MiMi.'
         class SlowProvider(Provider):
             async def complete(self, messages, tools, emit):
                 started.set()

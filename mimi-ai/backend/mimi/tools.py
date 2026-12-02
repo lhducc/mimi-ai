@@ -6,7 +6,7 @@ from .business.sandbox import Sandbox
 from .business.entities import BusinessError
 from .catalog_entities import resolve_entity
 from .seat_suggestions import suggest_seats
-from .partner_cinema import live_cinema_summary, live_cinemas, live_movies, live_seats, live_showtimes, parse_partner_id
+from .partner_cinema import live_cinema_summary, live_cinemas, live_movies, live_seats, live_showtimes, parse_partner_id, live_enabled
 
 PARTNER = Sandbox()
 # Catalog ownership stays with the partner adapter, also used by business quotes.
@@ -129,6 +129,24 @@ def sessions(movie_id, theater):
     return result
 
 
+def cinema_catalog(ui_context=None):
+    """One authoritative cinema catalog for prompts and tools; no live-to-fixture fallback."""
+    if not live_enabled():
+        return PARTNER.read('cinema')
+    state = (ui_context or {}).get('state', {}) if (ui_context or {}).get('service') == 'cinema' else {}
+    parsed = parse_partner_id(state.get('branchId'))
+    live = live_cinema_summary(parsed[0] if parsed else None)
+    visible = [m for m in state.get('availableMovies', [])
+               if isinstance(m, dict) and parse_partner_id(m.get('id')) and m.get('status', 'NOW_SHOWING') == 'NOW_SHOWING']
+    if visible:
+        live = {**(live or {}), 'movies': visible, 'totalMovies': len(visible)}
+    if live is None:
+        return {'movies': [], 'theaters': [], 'livePartnerCatalog': True,
+                'error': 'PARTNER_UNAVAILABLE', 'availabilityScope': 'partner-sandbox',
+                'instruction': 'Cinema sandbox is unavailable. Do not substitute legacy titles or invent movies; ask the user to retry.'}
+    return {**live, 'livePartnerCatalog': True, 'availabilityScope': 'partner-sandbox'}
+
+
 def execute_tool(name: str, raw: str, ui_context=None):
     if name not in MODELS:
         raise ValueError('Unknown tool')
@@ -137,14 +155,7 @@ def execute_tool(name: str, raw: str, ui_context=None):
     args = MODELS[name].model_validate_json(raw)
     result, ui = {}, None
     if isinstance(args, CatalogArgs):
-        result = PARTNER.read(args.service)
-        if args.service == 'cinema':
-            state = (ui_context or {}).get('state', {}) if (ui_context or {}).get('service') == 'cinema' else {}
-            parsed_branch = parse_partner_id(state.get('branchId'))
-            active_partner = parsed_branch[0] if parsed_branch else None
-            live = live_cinema_summary(active_partner)
-            if live:
-                result = {**result, **live, 'livePartnerCatalog': True}
+        result = cinema_catalog(ui_context) if args.service == 'cinema' else PARTNER.read(args.service)
     elif isinstance(args, CalendarArgs):
         for date in args.dates:
             datetime.strptime(date, '%Y-%m-%d')

@@ -1,5 +1,10 @@
 # Tiến độ triển khai AI MiMi — cập nhật 30/11/2026
 
+## QA voice cinema với sandbox — 02/12/2026
+
+Đã sửa yêu cầu đầu tiên đến trước khi mount UI và tải catalog/showtime/ghế đúng chain trước khi áp dụng nguyên tử. Handler đang tải bị loại nếu người dùng chạm đổi bản nháp, hủy lượt hoặc đổi surface. Thêm `npm run backend:voice` để opt-in chạy PhoWhisper/DeepSeek/d3. Cinestar qua 3 lượt audio tổng hợp/micro ảo với model và UI thật; CGV qua 4 lượt text gồm đổi ngày; LOTTE qua một lượt text sau chỉnh prompt. Raw STT còn sai tên riêng; người dùng đã thử mic thật và xác nhận UI chạy đúng. Đã sửa CINESTAR viết hoa bị d3 đánh vần bằng cách chuẩn hóa riêng text TTS thành Cinestar; chờ nghe duyệt phát âm. Không phải benchmark hoặc xác nhận giao dịch thật. Xem [báo cáo QA và evidence](voice-cinema-qa-2026-12-02.md).
+
+
 ## Tích hợp cinema sandbox — 02/12/2026
 
 Đã gộp main `46a0d58` với code MiMi mới, giữ sửa ngày/giờ rảnh, inventory gợi ý ghế, FUTA/Highlands và video. Sandbox cinema cùng seed-data, đặc tả, QA và báo cáo đã gom vào `../cinema/`; xem [hướng dẫn](../../cinema/README.md).
@@ -190,6 +195,12 @@ Xem [hướng dẫn chạy](../backend/README.md), [plan](ai-build-plan.md), [ma
 - Không in key hoặc error message có thể chứa key. Chi tiết không bí mật lưu tại `backend/artifacts/llm-smoke/` (Git ignore). Không đổi cấu hình mặc định để bật API trả phí lâu dài; lần thử chỉ cấp quota một request DeepSeek trong tiến trình thử.
 
 Đây là lịch sử kiểm tra trước khi người dùng yêu cầu bỏ gọi OpenAI; runtime hiện không gọi OpenAI nữa.
+
+## Context-aware cinema — 02/12/2026
+
+Đã thêm góc nhìn giá, chỗ trống, giờ chiếu/kết thúc, ghế liền nhau và ba phương án ghế đánh số. FE tính dữ liệu từ API; model dùng cùng snapshot qua UI acknowledgement. Xem ngày khác không đổi booking; chọn phương án bằng giọng/chạm áp dụng cùng danh sách hiện hành, đổi scope loại phương án cũ. Chỉ triển khai cinema; FUTA/Highlands chờ tích hợp và test. `npm run check` đạt, backend 142 tests đạt; AI UI 11 đạt/4 live opt-in cũ skip, booking/Calling 28 đạt. Live Cinestar + DeepSeek Flash năm lượt text đạt; chưa phải benchmark hai model hoặc production. Chi tiết: [cinema-context-aware.md](cinema-context-aware.md).
+
+Live thoại tổng hợp context-aware cũng đạt năm lượt qua micro ảo/PhoWhisper/DeepSeek/d3, chọn đúng phương án 2 E6/E7; không có lỗi, tất cả action được UI xác nhận. Chưa thử lại mic người thật với phần mở rộng này.
 
 ## Tiếp tục sau backend nghiệp vụ — 29/11/2026
 

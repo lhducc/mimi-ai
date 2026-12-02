@@ -28,12 +28,21 @@ const commands = {
   'stt-dataset': ['-m', 'training.dataset'],
 }
 const command = process.argv[2] || 'serve'
+// Explicit opt-in entry point; ordinary backend startup keeps paid calls off.
+commands['serve-voice'] = commands.serve
 if (!Object.hasOwn(commands, command)) {
   console.error('Unknown backend command')
   process.exit(1)
 }
 const child = spawn(python, [...commands[command], ...process.argv.slice(3)], {
-  cwd: root, stdio: 'inherit', env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
+  cwd: root, stdio: 'inherit', env: {
+    ...process.env, PYTHONIOENCODING: 'utf-8',
+    ...(command === 'serve-voice' ? {
+      MIMI_ENABLE_PAID_API: '1', MIMI_STT_ENABLED: '1', MIMI_TTS_ENABLED: '1',
+      MIMI_CINESTAR_HOLDS_ENABLED: '1',
+      MIMI_STT_BACKEND: process.env.MIMI_STT_BACKEND || 'phowhisper',
+    } : {}),
+  },
 })
 child.on('error', () => { console.error('Unable to start backend Python'); process.exitCode = 1 })
 child.on('exit', (code) => { process.exitCode = code ?? 1 })

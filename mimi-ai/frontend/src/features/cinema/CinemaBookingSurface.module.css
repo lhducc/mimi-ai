@@ -33,42 +33,6 @@
   text-align: center;
   padding: 22px 0;
 }
-.movies {
-  display: grid;
-  gap: 12px;
-}
-.movie {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  text-align: left;
-  padding: 12px 18px;
-  color: #4b2b5e;
-}
-.movie[aria-pressed='true'] {
-  border-color: #bb4ac8;
-  background: #faeafa;
-}
-.movie img {
-  width: 56px;
-  height: 72px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-.movie > span {
-  display: grid;
-  gap: 7px;
-  flex: 1;
-  min-width: 0;
-}
-.movie strong {
-  font-size: 15px;
-}
-.movie small {
-  font-size: 11px;
-  line-height: 1.5;
-  color: #795f88;
-}
 .days {
   display: flex;
   gap: 8px;
@@ -238,13 +202,6 @@
   .snack :global(.stepper) {
     margin-left: auto;
   }
-  .movie {
-    padding: 12px;
-    gap: 12px;
-  }
-  .movie strong {
-    font-size: 14px;
-  }
   .chain {
     font-size: 14px;
   }
@@ -333,6 +290,160 @@
   border: 2px dashed #a02bbc;
   background: #f4dbfa;
   box-shadow: 0 0 0 3px #ed2bb414;
+}
+.seat[data-suggested='true'][aria-pressed='true'] {
+  border-style: solid;
+  background: #c52ba4;
+  color: white;
+  border-color: #a81d8e;
+  box-shadow: inset 0 -3px #a81d8e;
+}
+.contextBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: #722582;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.contextBar > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.contextBar button {
+  flex-shrink: 0;
+  min-height: 44px;
+}
+.contextCard {
+  position: relative;
+  transition:
+    border-color 160ms,
+    background-color 160ms;
+}
+.contextCard[data-context-match='true'] {
+  border-color: #a153b8;
+  box-shadow: inset 0 0 0 1px #a153b8;
+  background: #fcf4ff;
+}
+.contextCard[data-context-focus='true'] {
+  outline: 2px dashed #7b2b97;
+  outline-offset: 3px;
+}
+.contextCard[aria-pressed='true'] {
+  border-style: solid;
+  box-shadow: inset 0 0 0 2px #7b2b97;
+}
+.contextFact {
+  color: #40324d;
+  line-height: 1.5;
+  white-space: normal;
+}
+.contextHint {
+  color: #722582;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 650;
+}
+.days .contextCard[aria-pressed='true'] .contextFact,
+.days .contextCard[aria-pressed='true'] .contextHint {
+  color: white;
+}
+.contextSecondary {
+  color: #6c6373;
+  font-size: 11px;
+  white-space: normal;
+}
+.seat {
+  position: relative;
+}
+.optionMarker {
+  position: absolute;
+  top: -8px;
+  right: -5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #812aa0;
+  color: white;
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+}
+.seatOptions {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid #d9b5e9;
+  border-radius: 14px;
+  min-width: 0;
+}
+.seatOptions .contextBar {
+  margin-bottom: 4px;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid #e9deef;
+  background: transparent;
+  min-height: 52px;
+  color: #3b2849;
+}
+.option:hover {
+  background: #f8effc;
+}
+.option > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.option small {
+  display: block;
+  margin-top: 3px;
+  color: #6c6373;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.optionNumber {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border: 1px dashed #a153b8;
+  border-radius: 8px;
+  color: #722582;
+  font-weight: 700;
+}
+.seatOptions > small {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #6c6373;
+  line-height: 1.5;
+}
+@media (min-width: 1000px) {
+  .callSeatPanel .seatOptions {
+    grid-column: 2;
+    grid-row: 4;
+    margin: 0;
+  }
+}
+@media (max-width: 760px) {
+  .contextBar {
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contextCard {
+    transition: none;
+  }
 }
 .suggestion {
   min-width: 0;

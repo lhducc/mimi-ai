@@ -14,6 +14,7 @@
     "test": "npm run test --workspace @mimi/frontend",
     "test:pwa": "npm run build && npm run test:pwa --workspace @mimi/frontend",
     "backend": "node backend/run.mjs serve",
+    "backend:voice": "node backend/run.mjs serve-voice",
     "test:backend": "node backend/run.mjs test",
     "test:backend-server": "node backend/run.mjs smoke-server",
     "ai:doctor": "node backend/run.mjs doctor",

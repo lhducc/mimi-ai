@@ -12,7 +12,8 @@ export function useAiSurface(
   const register = controller?.register
   const publish = controller?.publish
   useEffect(() => {
-    if (register && service) return register(service, (patch) => applyCurrent(patch))
+    if (register && service)
+      return register(service, (patch, isCurrent) => applyCurrent(patch, isCurrent))
   }, [register, service])
   useEffect(() => {
     if (publish && service) publish(service, state)

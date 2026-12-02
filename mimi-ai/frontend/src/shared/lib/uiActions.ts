@@ -20,10 +20,21 @@ export type UiPatch = {
   ice?: string
   sugar?: string
   step?: string
+  contextView?: string
+  comparisonScope?: 'day' | 'week'
+  afterTime?: string
+  endBefore?: string
+  partySize?: number
+  focusDate?: string
+  focusTime?: string
+  optionIndex?: number
 }
 export type UiState = Record<string, unknown>
 export type UiActionResult = { ok: boolean; error?: string; state?: UiState }
-export type UiHandler = (patch: UiPatch) => UiActionResult | Promise<UiActionResult>
+export type UiHandler = (
+  patch: UiPatch,
+  isCurrent?: () => boolean,
+) => UiActionResult | Promise<UiActionResult>
 export type UiController = {
   register: (service: Service, handler: UiHandler) => () => void
   publish: (service: Service | null, state: UiState) => void
@@ -62,10 +73,32 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
       'suggestedSeats',
       'suggestionReason',
       'step',
+      'contextView',
+      'comparisonScope',
+      'afterTime',
+      'endBefore',
+      'partySize',
+      'focusDate',
+      'focusTime',
+      'optionIndex',
     ],
     highlands: ['productId', 'quantity', 'fulfillment', 'storeId', 'size', 'ice', 'sugar', 'step'],
   }
   const patch = raw.patch as Record<string, unknown>
+  if (
+    ['comparisonScope', 'afterTime', 'endBefore', 'focusDate', 'focusTime', 'partySize'].some(
+      (key) => patch[key] !== undefined,
+    ) &&
+    patch.contextView === undefined
+  )
+    return null
+  if (
+    patch.optionIndex !== undefined &&
+    ['seats', 'suggestedSeats', 'contextView', 'theater', 'movieId', 'date', 'time'].some(
+      (key) => patch[key] !== undefined,
+    )
+  )
+    return null
   const steps: Record<string, string[]> = {
     bus: ['search', 'trips', 'seats', 'review'],
     cinema: ['theaters', 'movies', 'times', 'seats', 'review'],
@@ -89,6 +122,27 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
     !Object.keys(patch).length ||
     Object.entries(patch).some(([key, value]) => {
       if (!allowed[String(raw.service)]!.includes(key)) return true
+      if (key === 'comparisonScope') return value !== 'day' && value !== 'week'
+      if (key === 'contextView')
+        return ![
+          'schedule',
+          'price',
+          'availability',
+          'adjacent',
+          'endTime',
+          'seats',
+          'clear',
+        ].includes(String(value))
+      if (key === 'afterTime' || key === 'endBefore' || key === 'focusTime')
+        return typeof value !== 'string' || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)
+      if (key === 'focusDate')
+        return typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)
+      if (key === 'partySize' || key === 'optionIndex')
+        return (
+          !Number.isInteger(value) ||
+          Number(value) < 1 ||
+          Number(value) > (key === 'partySize' ? 8 : 3)
+        )
       if (key === 'count')
         return (
           !Number.isInteger(value) ||
