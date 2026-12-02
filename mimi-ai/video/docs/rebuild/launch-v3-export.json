@@ -1,0 +1,17 @@
+{
+  "file": "video\\out\\final\\mimi-launch-v3.mp4",
+  "sha256": "248e9d0d12f9395720e5177d5040134c8475826873ded05673e988264a4a16dd",
+  "frames": 2306,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "fps": "30/1",
+  "duration": "76.885000",
+  "bytes": 14449534,
+  "peak_dbfs": -4.652026642501463,
+  "rms_dbfs": -22.578576686980483,
+  "clipped_samples": 0,
+  "locked_demo_unchanged": true,
+  "no_music_picture_bitstream_identical": true
+}

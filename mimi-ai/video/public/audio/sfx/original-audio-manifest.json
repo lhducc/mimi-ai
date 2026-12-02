@@ -1,0 +1,86 @@
+{
+  "generator": "generate-original.py",
+  "version": 1,
+  "assets": [
+    {
+      "file": "mimi-soft-whoosh.wav",
+      "source": "Original procedural sound design generated for MiMi; no sampled recordings",
+      "author": "MiMi video production",
+      "purpose": "Single camera/page movement; airy onset and soft tail",
+      "rights": "Original project asset; no third-party sample license required",
+      "sha256": "c5e3d280c5f43357fb47369bfa0582dadbbcf585c92e1bec3a162bb6dec71d35",
+      "duration_seconds": 0.65,
+      "sample_rate": 48000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sample_peak_dbfs": -12.001,
+      "rms_dbfs": -27.068,
+      "energy_peak_10ms_seconds": 0.31,
+      "energy_peak_30fps_frames": 9.3,
+      "changes": [
+        "Generated directly as WAV; peak-scaled to -12 dBFS"
+      ],
+      "audition_status": "Not listened to by this sourcing agent; technical analysis only"
+    },
+    {
+      "file": "mimi-dry-click.wav",
+      "source": "Original procedural sound design generated for MiMi; no sampled recordings",
+      "author": "MiMi video production",
+      "purpose": "Single deliberate touch/click emphasis, not app notification tone",
+      "rights": "Original project asset; no third-party sample license required",
+      "sha256": "e7805186ee4467590b75e2c5411a1c5d1c2caf0ec4625ff3ea79aaa4d13d57ae",
+      "duration_seconds": 0.13,
+      "sample_rate": 48000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sample_peak_dbfs": -14.001,
+      "rms_dbfs": -33.493,
+      "energy_peak_10ms_seconds": 0.0,
+      "energy_peak_30fps_frames": 0.0,
+      "changes": [
+        "Generated directly as WAV; peak-scaled to -14 dBFS"
+      ],
+      "audition_status": "Not listened to by this sourcing agent; technical analysis only"
+    },
+    {
+      "file": "mimi-soft-impact.wav",
+      "source": "Original procedural sound design generated for MiMi; no sampled recordings",
+      "author": "MiMi video production",
+      "purpose": "Restrained logo/hero settle; no explosive or trailer-like weight",
+      "rights": "Original project asset; no third-party sample license required",
+      "sha256": "c0c39b00be8700d6d63ded973a63684f4ba03b01bc89a87ea1bcff63e2e76767",
+      "duration_seconds": 0.85,
+      "sample_rate": 48000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sample_peak_dbfs": -15.002,
+      "rms_dbfs": -31.751,
+      "energy_peak_10ms_seconds": 0.01,
+      "energy_peak_30fps_frames": 0.3,
+      "changes": [
+        "Generated directly as WAV; peak-scaled to -15 dBFS"
+      ],
+      "audition_status": "Not listened to by this sourcing agent; technical analysis only"
+    },
+    {
+      "file": "mimi-brand-shimmer.wav",
+      "source": "Original procedural sound design generated for MiMi; no sampled recordings",
+      "author": "MiMi video production",
+      "purpose": "Original light brand punctuation for launch reveal/sign-off; not live system feedback",
+      "rights": "Original project asset; no third-party sample license required",
+      "sha256": "a25c02bb01fb60a45391f4c8836a79baeaf8ba06d93a49508869e5ed229d0a59",
+      "duration_seconds": 1.25,
+      "sample_rate": 48000,
+      "channels": 1,
+      "codec": "pcm_s16le",
+      "sample_peak_dbfs": -17.001,
+      "rms_dbfs": -31.292,
+      "energy_peak_10ms_seconds": 0.01,
+      "energy_peak_30fps_frames": 0.3,
+      "changes": [
+        "Generated directly as WAV; peak-scaled to -17 dBFS"
+      ],
+      "audition_status": "Not listened to by this sourcing agent; technical analysis only"
+    }
+  ]
+}

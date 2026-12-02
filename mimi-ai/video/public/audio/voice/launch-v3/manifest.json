@@ -1,0 +1,79 @@
+{
+  "source": "gia-huy-launch-opening.mp3",
+  "sha256": "b8e27c6d3d44fe4529484a9d05e31d76fc904371388c7546613e988b877c0740",
+  "process": "Decoded48kHz mono. Paragraph cuts in measured quiet gaps,80ms head100ms tail retained, idle pauses aligned to original scene boundaries. No speech speed or pitch change. ASR advisory only. Master unchanged.",
+  "clips": [
+    {
+      "paragraph": 1,
+      "text": "Tối thứ Sáu, bạn chỉ muốn rủ nhau đi xem một bộ phim.",
+      "sourceStart": 0.0,
+      "sourceEnd": 3.12,
+      "placedAt": 0.55,
+      "seconds": 3.12
+    },
+    {
+      "paragraph": 2,
+      "text": "Mở ứng dụng của rạp này, rồi rạp khác.",
+      "sourceStart": 3.475,
+      "sourceEnd": 5.825,
+      "placedAt": 4.5,
+      "seconds": 2.35
+    },
+    {
+      "paragraph": 3,
+      "text": "Chọn phim, chọn suất, chọn ghế. Rồi điền lại thông tin.",
+      "sourceStart": 6.11,
+      "sourceEnd": 9.93,
+      "placedAt": 7,
+      "seconds": 3.82
+    },
+    {
+      "paragraph": 4,
+      "text": "Cuối tuần muốn đi Đà Lạt?",
+      "sourceStart": 10.309999999999999,
+      "sourceEnd": 11.59,
+      "placedAt": 11.1,
+      "seconds": 1.28
+    },
+    {
+      "paragraph": 5,
+      "text": "Lại bắt đầu từ đầu, ở một nơi khác.",
+      "sourceStart": 11.915,
+      "sourceEnd": 14.135,
+      "placedAt": 12.55,
+      "seconds": 2.22
+    },
+    {
+      "paragraph": 6,
+      "text": "Mỗi dịch vụ, một màn hình.",
+      "sourceStart": 14.48,
+      "sourceEnd": 16.240000000000002,
+      "placedAt": 15.1,
+      "seconds": 1.76
+    },
+    {
+      "paragraph": 7,
+      "text": "Mỗi lần đổi ý, lại thêm một lượt thao tác.",
+      "sourceStart": 16.48,
+      "sourceEnd": 18.98,
+      "placedAt": 17.1,
+      "seconds": 2.5
+    },
+    {
+      "paragraph": 8,
+      "text": "Một cuộc hẹn vui, bỗng thành cả danh sách việc phải làm.",
+      "sourceStart": 19.32,
+      "sourceEnd": 22.36,
+      "placedAt": 20.45,
+      "seconds": 3.04
+    },
+    {
+      "paragraph": 9,
+      "text": "Nếu bạn chỉ cần nói ra, thì sao?",
+      "sourceStart": 22.725,
+      "sourceEnd": 24.855,
+      "placedAt": 25.05,
+      "seconds": 2.13
+    }
+  ]
+}

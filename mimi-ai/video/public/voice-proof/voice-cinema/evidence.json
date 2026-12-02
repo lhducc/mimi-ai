@@ -1,0 +1,7443 @@
+{
+  "mode": "cinema",
+  "names": [
+    "customer-cinema",
+    "customer-refine",
+    "customer-accept"
+  ],
+  "source": "Gia Huy prerecorded WAV supplied as virtual microphone; actual local PhoWhisper, DeepSeek, d3 and applied UI acknowledgements",
+  "started": 1796183031593,
+  "events": [
+    {
+      "direction": "received",
+      "at": 288,
+      "capabilities": {
+        "llm": true,
+        "tts": true,
+        "stt": true,
+        "vad": true,
+        "automaticEndpointing": true,
+        "demoTools": true
+      },
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": null,
+      "sequence": 1,
+      "type": "session.ready"
+    },
+    {
+      "direction": "sent",
+      "at": 1351,
+      "version": 1,
+      "type": "audio.start",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sampleRate": 16000,
+      "format": "pcm_s16le",
+      "channels": 1
+    },
+    {
+      "direction": "received",
+      "at": 1360,
+      "state": "listening",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 2,
+      "type": "state"
+    },
+    {
+      "direction": "sent",
+      "at": 1752,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 0,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 1851,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 1,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 1951,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 2,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 2050,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 3,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 2150,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 4,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 2252,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 5,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 2351,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 6,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 2451,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 7,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 2551,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 8,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 2650,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 9,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 2752,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 10,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 2851,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 11,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 2951,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 12,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 3051,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 13,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 3151,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 14,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 3252,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 15,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 3351,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 16,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 3451,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 17,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 3551,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 18,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 3651,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 19,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 3752,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 20,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 3851,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 21,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 3951,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 22,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 4052,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 23,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 4151,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 24,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 4252,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 25,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 4351,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 26,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 4451,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 27,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 4551,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 28,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 4651,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 29,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 4751,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 30,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 4851,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 31,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 4951,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 32,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 5050,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 33,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 5150,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 34,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 5250,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 35,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 5350,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 36,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 5451,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 37,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 5550,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 38,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 5651,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 39,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 5752,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 40,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 5850,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 41,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 5951,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 42,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 6051,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 43,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 6152,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 44,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 6252,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 45,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 6351,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 46,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 6451,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 47,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 6551,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 48,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 6651,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 49,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 6752,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 50,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 6851,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 51,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 6950,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 52,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 7051,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 53,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 7151,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 54,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 7252,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 55,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 7351,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 56,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 7452,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 57,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 7550,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 58,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 7651,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 59,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 7752,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 60,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 7850,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 61,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 7953,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 62,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 8051,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 63,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 8151,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 64,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 8251,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 65,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 8351,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 66,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 8450,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 67,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 8550,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 68,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 8651,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 69,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 8753,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 70,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 8851,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 71,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 8951,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 72,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 9050,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 73,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 9154,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 74,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 9251,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 75,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 9351,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 76,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 9450,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 77,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 9551,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 78,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 9651,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 79,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 9751,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 80,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 9851,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 81,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 9953,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 82,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 10051,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 83,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 10151,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 84,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 10251,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 85,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 10351,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 86,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 10451,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 87,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 10551,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 88,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 10652,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 89,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 10750,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 90,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 10851,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 91,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 10956,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 92,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 11050,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 93,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 11151,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 94,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 11251,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 95,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 11351,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 96,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 11453,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 97,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 11551,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 98,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 11651,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 99,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 11751,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 100,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 11851,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 101,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 11950,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 102,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 12051,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 103,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 12152,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 104,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 12251,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 105,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 12351,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 106,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 12453,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 107,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 12551,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 108,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 12651,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 109,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 12750,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 110,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 12851,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 111,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "received",
+      "at": 12855,
+      "reason": "speech-end",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 3,
+      "type": "input.end"
+    },
+    {
+      "direction": "received",
+      "at": 13689,
+      "text": "my ơi tối mai mình muốn xem phim những mảnh ghép cảm xúc hai ở si nét ta quốc thanh trọn suốt hai mươi giờ ba mưi hai người gợi ý hai ghế cạnh nhau gần giữa phòng nhé.",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 4,
+      "type": "transcript.final"
+    },
+    {
+      "direction": "received",
+      "at": 13834,
+      "state": "thinking",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 5,
+      "type": "state"
+    },
+    {
+      "direction": "received",
+      "at": 14829,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 5432,
+        "completion_tokens": 147,
+        "total_tokens": 5579,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 4280
+      },
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 6,
+      "type": "llm.usage"
+    },
+    {
+      "direction": "received",
+      "at": 14829,
+      "catalogVersion": "mimi-sandbox-v1",
+      "service": "cinema",
+      "surface": "seats",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 7,
+      "type": "ui.proposal"
+    },
+    {
+      "direction": "sent",
+      "at": 14862,
+      "version": 1,
+      "type": "ui.context",
+      "service": "cinema",
+      "revision": 1,
+      "state": {
+        "chain": "",
+        "branchId": "",
+        "theater": null,
+        "movieId": null,
+        "date": "2026-12-02",
+        "time": null,
+        "sessionId": "",
+        "seats": [],
+        "suggestedSeats": [],
+        "seatInventory": null,
+        "step": "branch",
+        "availableBranches": [
+          {
+            "id": "cs-qt",
+            "name": "Cinestar Quốc Thanh",
+            "chain": "Cinestar"
+          },
+          {
+            "id": "cs-sv",
+            "name": "Cinestar Sinh Viên",
+            "chain": "Cinestar"
+          },
+          {
+            "id": "cgv-su",
+            "name": "CGV Sư Vạn Hạnh",
+            "chain": "CGV"
+          },
+          {
+            "id": "cgv-cd",
+            "name": "CGV Crescent Mall",
+            "chain": "CGV"
+          },
+          {
+            "id": "lotte-nt",
+            "name": "Lotte Cinema Nam Sài Gòn",
+            "chain": "Lotte Cinema"
+          },
+          {
+            "id": "lotte-gv",
+            "name": "Lotte Cinema Gò Vấp",
+            "chain": "Lotte Cinema"
+          }
+        ],
+        "sessions": [],
+        "showtimeCalendar": []
+      }
+    },
+    {
+      "direction": "received",
+      "at": 14863,
+      "name": "show_service",
+      "ok": true,
+      "demo": true,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 8,
+      "type": "tool.result"
+    },
+    {
+      "direction": "received",
+      "at": 15012,
+      "name": "cinema_adjacent_seats",
+      "ok": true,
+      "demo": true,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 9,
+      "type": "tool.result"
+    },
+    {
+      "direction": "received",
+      "at": 16117,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 6238,
+        "completion_tokens": 198,
+        "total_tokens": 6436,
+        "prompt_tokens_details": {
+          "cached_tokens": 2944
+        },
+        "prompt_cache_hit_tokens": 2944,
+        "prompt_cache_miss_tokens": 3294
+      },
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 10,
+      "type": "llm.usage"
+    },
+    {
+      "direction": "received",
+      "at": 16133,
+      "catalogVersion": "mimi-sandbox-v1",
+      "actionId": "ddbd254ded1746458c0cfd894635a6a6",
+      "service": "cinema",
+      "patch": {
+        "date": "2026-12-03",
+        "theater": "Cinestar Quốc Thanh",
+        "movieId": "inside-out",
+        "time": "20:30",
+        "suggestedSeats": [
+          "D5",
+          "D6"
+        ],
+        "suggestionReason": "Hai ghế liền nhau, hàng D gần giữa phòng",
+        "step": "seats"
+      },
+      "expectedRevision": 1,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 11,
+      "type": "ui.action"
+    },
+    {
+      "direction": "sent",
+      "at": 16133,
+      "version": 1,
+      "type": "ui.context",
+      "service": "cinema",
+      "revision": 2,
+      "state": {
+        "chain": "Cinestar",
+        "branchId": "cs-qt",
+        "theater": "Cinestar Quốc Thanh",
+        "movieId": "inside-out",
+        "date": "2026-12-03",
+        "time": "20:30",
+        "sessionId": "cs-qt:inside-out:2026-12-03:20:30",
+        "seats": [],
+        "suggestedSeats": [
+          "D5",
+          "D6"
+        ],
+        "seatInventory": {
+          "available": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9",
+            "A10",
+            "B2",
+            "B3",
+            "B5",
+            "B6",
+            "B7",
+            "B8",
+            "B9",
+            "B10",
+            "C1",
+            "C3",
+            "C4",
+            "C5",
+            "C6",
+            "C7",
+            "C8",
+            "C9",
+            "C10",
+            "D1",
+            "D2",
+            "D4",
+            "D5",
+            "D6",
+            "D7",
+            "D8",
+            "D9",
+            "D10",
+            "E1",
+            "E2",
+            "E3",
+            "E5",
+            "E6",
+            "E7",
+            "E8",
+            "E9",
+            "E10",
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "rows": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "coupleRows": [
+            "F"
+          ],
+          "screenAt": "A"
+        },
+        "step": "seat",
+        "availableBranches": [
+          {
+            "id": "cs-qt",
+            "name": "Cinestar Quốc Thanh",
+            "chain": "Cinestar"
+          },
+          {
+            "id": "cs-sv",
+            "name": "Cinestar Sinh Viên",
+            "chain": "Cinestar"
+          },
+          {
+            "id": "cgv-su",
+            "name": "CGV Sư Vạn Hạnh",
+            "chain": "CGV"
+          },
+          {
+            "id": "cgv-cd",
+            "name": "CGV Crescent Mall",
+            "chain": "CGV"
+          },
+          {
+            "id": "lotte-nt",
+            "name": "Lotte Cinema Nam Sài Gòn",
+            "chain": "Lotte Cinema"
+          },
+          {
+            "id": "lotte-gv",
+            "name": "Lotte Cinema Gò Vấp",
+            "chain": "Lotte Cinema"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "cs-qt:inside-out:2026-12-03:10:15",
+            "time": "10:15",
+            "format": "2D",
+            "language": "Lồng tiếng",
+            "room": "Phòng 1",
+            "soldOut": true
+          },
+          {
+            "id": "cs-qt:inside-out:2026-12-03:14:30",
+            "time": "14:30",
+            "format": "2D",
+            "language": "Lồng tiếng",
+            "room": "Phòng 2",
+            "soldOut": false
+          },
+          {
+            "id": "cs-qt:inside-out:2026-12-03:18:00",
+            "time": "18:00",
+            "format": "3D",
+            "language": "Phụ đề",
+            "room": "Phòng 1",
+            "soldOut": false
+          },
+          {
+            "id": "cs-qt:inside-out:2026-12-03:20:30",
+            "time": "20:30",
+            "format": "2D",
+            "language": "Phụ đề",
+            "room": "Phòng 2",
+            "soldOut": false
+          },
+          {
+            "id": "cs-qt:inside-out:2026-12-03:22:15",
+            "time": "22:15",
+            "format": "2D",
+            "language": "Phụ đề",
+            "room": "Phòng 1",
+            "soldOut": false
+          }
+        ],
+        "showtimeCalendar": [
+          {
+            "movieId": "dune",
+            "days": [
+              {
+                "date": "2026-12-02",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-03",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-04",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-05",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-06",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-07",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-08",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              }
+            ]
+          },
+          {
+            "movieId": "inside-out",
+            "days": [
+              {
+                "date": "2026-12-02",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-03",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-04",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-05",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-06",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-07",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-08",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              }
+            ]
+          },
+          {
+            "movieId": "deadpool",
+            "days": [
+              {
+                "date": "2026-12-02",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-03",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-04",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-05",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-06",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-07",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-08",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "direction": "sent",
+      "at": 16185,
+      "version": 1,
+      "type": "ui.result",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "actionId": "ddbd254ded1746458c0cfd894635a6a6",
+      "ok": true
+    },
+    {
+      "direction": "received",
+      "at": 16224,
+      "name": "update_ui",
+      "ok": true,
+      "demo": true,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 12,
+      "type": "tool.result"
+    },
+    {
+      "direction": "received",
+      "at": 17327,
+      "text": "Đã mở phần ghế cho Những mảnh ghép cảm xúc 2 tại Cinestar Quốc Thanh, tối mai 3/12 lúc 20:30. Gợi ý hai ghế cạnh nhau gần giữa phòng là D5 và D6, hiện đang trống nhưng chưa được giữ. Bạn có muốn chọn hai ghế này không?",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 13,
+      "type": "assistant.delta"
+    },
+    {
+      "direction": "received",
+      "at": 17371,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 9459,
+        "completion_tokens": 99,
+        "total_tokens": 9558,
+        "prompt_tokens_details": {
+          "cached_tokens": 3072
+        },
+        "prompt_cache_hit_tokens": 3072,
+        "prompt_cache_miss_tokens": 6387
+      },
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 14,
+      "type": "llm.usage"
+    },
+    {
+      "direction": "received",
+      "at": 17372,
+      "text": "Đã mở phần ghế cho Những mảnh ghép cảm xúc 2 tại Cinestar Quốc Thanh, tối mai 3/12 lúc 20:30. Gợi ý hai ghế cạnh nhau gần giữa phòng là D5 và D6, hiện đang trống nhưng chưa được giữ. Bạn có muốn chọn hai ghế này không?",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 15,
+      "type": "assistant.final"
+    },
+    {
+      "direction": "received",
+      "at": 17741,
+      "state": "speaking",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 16,
+      "type": "state"
+    },
+    {
+      "direction": "received",
+      "at": 17791,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 0,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 17,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 17960,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 1,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 18,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 18085,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 2,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 19,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 18288,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 3,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 20,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 18505,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 4,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 21,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 18710,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 5,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 22,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 18911,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 6,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 23,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 19006,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 7,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 24,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 19208,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 8,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 25,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 19411,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 9,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 26,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 19505,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 10,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 27,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 19709,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 11,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 28,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 19913,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 12,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 29,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 20129,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 13,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 30,
+      "type": "audio.chunk",
+      "pcmBytes": 3840
+    },
+    {
+      "direction": "received",
+      "at": 20177,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 14,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 31,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 20381,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 15,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 32,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 20584,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 16,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 33,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 20785,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 17,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 34,
+      "type": "audio.chunk",
+      "pcmBytes": 3840
+    },
+    {
+      "direction": "received",
+      "at": 20832,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 18,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 35,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 21037,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 19,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 36,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 21238,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 20,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 37,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 21441,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 21,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 38,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 21644,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 22,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 39,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 21848,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 23,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 40,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 22050,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 24,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 41,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 22252,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 25,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 42,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 22470,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 26,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 43,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 22686,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 27,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 44,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 22902,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 28,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 45,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 23107,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 29,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 46,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 23312,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 30,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 47,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 23516,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 31,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 48,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 23717,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 32,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 49,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 23918,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 33,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 50,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 24123,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 34,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 51,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 24328,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 35,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 52,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 24545,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 36,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 53,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 24746,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 37,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 54,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 24951,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 38,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 55,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 25154,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 39,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 56,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 25665,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 40,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 57,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 25875,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 41,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 58,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 26000,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 42,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 59,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 26216,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 43,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 60,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 26342,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 44,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 61,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 26559,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 45,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 62,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 26773,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 46,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 63,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 26869,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 47,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 64,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 27087,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 48,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 65,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 27288,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 49,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 66,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 27384,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 50,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 67,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 27589,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 51,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 68,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 27791,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 52,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 69,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 28008,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 53,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 70,
+      "type": "audio.chunk",
+      "pcmBytes": 3840
+    },
+    {
+      "direction": "received",
+      "at": 28055,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 54,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 71,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 28273,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 55,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 72,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 28476,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 56,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 73,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 28679,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 57,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 74,
+      "type": "audio.chunk",
+      "pcmBytes": 3840
+    },
+    {
+      "direction": "received",
+      "at": 28728,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 58,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 75,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 28931,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 59,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 76,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 29135,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 60,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 77,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 29337,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 61,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 78,
+      "type": "audio.chunk",
+      "pcmBytes": 3840
+    },
+    {
+      "direction": "received",
+      "at": 29387,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 62,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 79,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 29590,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 63,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 80,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 29792,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 64,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 81,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 30009,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 65,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 82,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 30224,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 66,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 83,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 30427,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 67,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 84,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 30631,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 68,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 85,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 30723,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 69,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 86,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 30929,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 70,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 87,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 31131,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 71,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 88,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 31333,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 72,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 89,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 31536,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 73,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 90,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 31753,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 74,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 91,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 32295,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 75,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 92,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 32502,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 76,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 93,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 32627,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 77,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 94,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 32828,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 78,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 95,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 32953,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 79,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 96,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 33155,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 80,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 97,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 33358,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 81,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 98,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 33451,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 82,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 99,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 33654,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 83,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 100,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 33860,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 84,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 101,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 33953,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 85,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 102,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 34160,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 86,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 103,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 34283,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 104,
+      "type": "audio.end"
+    },
+    {
+      "direction": "received",
+      "at": 34284,
+      "elapsedMs": 20593,
+      "metrics": {
+        "firstTextMs": 3638,
+        "llmCompleteMs": 3638,
+        "firstAudioMs": 4052
+      },
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d18c3c46-d053-4271-99d3-606fe9a88db7",
+      "sequence": 105,
+      "type": "turn.end"
+    },
+    {
+      "direction": "sent",
+      "at": 34937,
+      "version": 1,
+      "type": "audio.start",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sampleRate": 16000,
+      "format": "pcm_s16le",
+      "channels": 1
+    },
+    {
+      "direction": "received",
+      "at": 34998,
+      "state": "listening",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 106,
+      "type": "state"
+    },
+    {
+      "direction": "sent",
+      "at": 35171,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 0,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 35271,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 1,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 35371,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 2,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 35471,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 3,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 35571,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 4,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 35671,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 5,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 35772,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 6,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 35871,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 7,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 35971,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 8,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 36072,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 9,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 36172,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 10,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 36271,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 11,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 36371,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 12,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 36471,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 13,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 36571,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 14,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 36671,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 15,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 36771,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 16,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 36872,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 17,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 36971,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 18,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 37071,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 19,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 37171,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 20,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 37271,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 21,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 37371,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 22,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 37471,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 23,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 37570,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 24,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 37671,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 25,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 37772,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 26,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 37871,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 27,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 37971,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 28,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 38073,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 29,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 38171,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 30,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 38271,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 31,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 38372,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 32,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 38472,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 33,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 38572,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 34,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 38671,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 35,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 38771,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 36,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 38871,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 37,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "received",
+      "at": 38876,
+      "reason": "speech-end",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 107,
+      "type": "input.end"
+    },
+    {
+      "direction": "received",
+      "at": 39413,
+      "text": "lùi lại một hàng giúp mình vẫn hai ghế cạnh nhau nhé.",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 108,
+      "type": "transcript.final"
+    },
+    {
+      "direction": "received",
+      "at": 39625,
+      "state": "thinking",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 109,
+      "type": "state"
+    },
+    {
+      "direction": "received",
+      "at": 40734,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 9327,
+        "completion_tokens": 113,
+        "total_tokens": 9440,
+        "prompt_tokens_details": {
+          "cached_tokens": 2688
+        },
+        "prompt_cache_hit_tokens": 2688,
+        "prompt_cache_miss_tokens": 6639
+      },
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 110,
+      "type": "llm.usage"
+    },
+    {
+      "direction": "received",
+      "at": 40754,
+      "catalogVersion": "mimi-sandbox-v1",
+      "actionId": "14e601143b014d0b9d431b022c49f2de",
+      "service": "cinema",
+      "patch": {
+        "suggestedSeats": [
+          "E5",
+          "E6"
+        ],
+        "suggestionReason": "Lùi một hàng so với D5-D6, E5-E6 vẫn liền nhau và gần giữa phòng"
+      },
+      "expectedRevision": 2,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 111,
+      "type": "ui.action"
+    },
+    {
+      "direction": "sent",
+      "at": 40755,
+      "version": 1,
+      "type": "ui.context",
+      "service": "cinema",
+      "revision": 3,
+      "state": {
+        "chain": "Cinestar",
+        "branchId": "cs-qt",
+        "theater": "Cinestar Quốc Thanh",
+        "movieId": "inside-out",
+        "date": "2026-12-03",
+        "time": "20:30",
+        "sessionId": "cs-qt:inside-out:2026-12-03:20:30",
+        "seats": [],
+        "suggestedSeats": [
+          "E5",
+          "E6"
+        ],
+        "seatInventory": {
+          "available": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9",
+            "A10",
+            "B2",
+            "B3",
+            "B5",
+            "B6",
+            "B7",
+            "B8",
+            "B9",
+            "B10",
+            "C1",
+            "C3",
+            "C4",
+            "C5",
+            "C6",
+            "C7",
+            "C8",
+            "C9",
+            "C10",
+            "D1",
+            "D2",
+            "D4",
+            "D5",
+            "D6",
+            "D7",
+            "D8",
+            "D9",
+            "D10",
+            "E1",
+            "E2",
+            "E3",
+            "E5",
+            "E6",
+            "E7",
+            "E8",
+            "E9",
+            "E10",
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "rows": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "coupleRows": [
+            "F"
+          ],
+          "screenAt": "A"
+        },
+        "step": "seat",
+        "availableBranches": [
+          {
+            "id": "cs-qt",
+            "name": "Cinestar Quốc Thanh",
+            "chain": "Cinestar"
+          },
+          {
+            "id": "cs-sv",
+            "name": "Cinestar Sinh Viên",
+            "chain": "Cinestar"
+          },
+          {
+            "id": "cgv-su",
+            "name": "CGV Sư Vạn Hạnh",
+            "chain": "CGV"
+          },
+          {
+            "id": "cgv-cd",
+            "name": "CGV Crescent Mall",
+            "chain": "CGV"
+          },
+          {
+            "id": "lotte-nt",
+            "name": "Lotte Cinema Nam Sài Gòn",
+            "chain": "Lotte Cinema"
+          },
+          {
+            "id": "lotte-gv",
+            "name": "Lotte Cinema Gò Vấp",
+            "chain": "Lotte Cinema"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "cs-qt:inside-out:2026-12-03:10:15",
+            "time": "10:15",
+            "format": "2D",
+            "language": "Lồng tiếng",
+            "room": "Phòng 1",
+            "soldOut": true
+          },
+          {
+            "id": "cs-qt:inside-out:2026-12-03:14:30",
+            "time": "14:30",
+            "format": "2D",
+            "language": "Lồng tiếng",
+            "room": "Phòng 2",
+            "soldOut": false
+          },
+          {
+            "id": "cs-qt:inside-out:2026-12-03:18:00",
+            "time": "18:00",
+            "format": "3D",
+            "language": "Phụ đề",
+            "room": "Phòng 1",
+            "soldOut": false
+          },
+          {
+            "id": "cs-qt:inside-out:2026-12-03:20:30",
+            "time": "20:30",
+            "format": "2D",
+            "language": "Phụ đề",
+            "room": "Phòng 2",
+            "soldOut": false
+          },
+          {
+            "id": "cs-qt:inside-out:2026-12-03:22:15",
+            "time": "22:15",
+            "format": "2D",
+            "language": "Phụ đề",
+            "room": "Phòng 1",
+            "soldOut": false
+          }
+        ],
+        "showtimeCalendar": [
+          {
+            "movieId": "dune",
+            "days": [
+              {
+                "date": "2026-12-02",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-03",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-04",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-05",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-06",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-07",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-08",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              }
+            ]
+          },
+          {
+            "movieId": "inside-out",
+            "days": [
+              {
+                "date": "2026-12-02",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-03",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-04",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-05",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-06",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-07",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-08",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              }
+            ]
+          },
+          {
+            "movieId": "deadpool",
+            "days": [
+              {
+                "date": "2026-12-02",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-03",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-04",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-05",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-06",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-07",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-08",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "direction": "sent",
+      "at": 40822,
+      "version": 1,
+      "type": "ui.result",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "actionId": "14e601143b014d0b9d431b022c49f2de",
+      "ok": true
+    },
+    {
+      "direction": "received",
+      "at": 40839,
+      "name": "update_ui",
+      "ok": true,
+      "demo": true,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 112,
+      "type": "tool.result"
+    },
+    {
+      "direction": "received",
+      "at": 42157,
+      "text": "Đã cập nhật gợi ý lùi một hàng thành E5 và E6, vẫn liền nhau và gần giữa phòng cho suất 20:30 tối mai. Hai ghế này đang trống nhưng chưa được giữ. Bạn muốn chọn luôn cặp này không?",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 113,
+      "type": "assistant.delta"
+    },
+    {
+      "direction": "received",
+      "at": 42247,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 11100,
+        "completion_tokens": 80,
+        "total_tokens": 11180,
+        "prompt_tokens_details": {
+          "cached_tokens": 2688
+        },
+        "prompt_cache_hit_tokens": 2688,
+        "prompt_cache_miss_tokens": 8412
+      },
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 114,
+      "type": "llm.usage"
+    },
+    {
+      "direction": "received",
+      "at": 42247,
+      "text": "Đã cập nhật gợi ý lùi một hàng thành E5 và E6, vẫn liền nhau và gần giữa phòng cho suất 20:30 tối mai. Hai ghế này đang trống nhưng chưa được giữ. Bạn muốn chọn luôn cặp này không?",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 115,
+      "type": "assistant.final"
+    },
+    {
+      "direction": "received",
+      "at": 42746,
+      "state": "speaking",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 116,
+      "type": "state"
+    },
+    {
+      "direction": "received",
+      "at": 42838,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 0,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 117,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 42964,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 1,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 118,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 43090,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 2,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 119,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 43296,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 3,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 120,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 43423,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 4,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 121,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 43625,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 5,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 122,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 43750,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 6,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 123,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 43960,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 7,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 124,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 44097,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 8,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 125,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 44299,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 9,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 126,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 44426,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 10,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 127,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 44629,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 11,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 128,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 44754,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 12,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 129,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 44957,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 13,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 130,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 45106,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 14,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 131,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 45335,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 15,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 132,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 45490,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 16,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 133,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 45660,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 17,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 134,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 45901,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 18,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 135,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 46106,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 19,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 136,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 46226,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 20,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 137,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 46439,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 21,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 138,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 46628,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 22,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 139,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 46836,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 23,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 140,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 46965,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 24,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 141,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 47171,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 25,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 142,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 47306,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 26,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 143,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 47519,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 27,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 144,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 47649,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 28,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 145,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 47877,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 29,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 146,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 47995,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 30,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 147,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 48200,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 31,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 148,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 48329,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 32,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 149,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 48541,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 33,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 150,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 48681,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 34,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 151,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 48896,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 35,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 152,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 49023,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 36,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 153,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 49241,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 37,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 154,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 49381,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 38,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 155,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 49583,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 39,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 156,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 49717,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 40,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 157,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 49929,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 41,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 158,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 50057,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 42,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 159,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 50270,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 43,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 160,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 50395,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 44,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 161,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 50595,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 45,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 162,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 50722,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 46,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 163,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 50925,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 47,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 164,
+      "type": "audio.chunk",
+      "pcmBytes": 3840
+    },
+    {
+      "direction": "received",
+      "at": 51554,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 48,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 165,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 51769,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 49,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 166,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 51905,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 50,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 167,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 52119,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 51,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 168,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 52249,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 52,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 169,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 52451,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 53,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 170,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 52599,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 54,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 171,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 52807,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 55,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 172,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 52932,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 56,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 173,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 53137,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 57,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 174,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 53259,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 58,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 175,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 53475,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 59,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 176,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 53603,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 60,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 177,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 53818,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 61,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 178,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 53946,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 62,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 179,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 54165,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 63,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 180,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 54304,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 64,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 181,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 54960,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 65,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 182,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 55177,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 66,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 183,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 55319,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 67,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 184,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 55537,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 68,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 185,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 55660,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 69,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 186,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 55862,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 70,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 187,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 55987,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 71,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 188,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 56193,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 72,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 189,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 56319,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 73,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 190,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 56524,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 74,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 191,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 56649,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 75,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 192,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 56866,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 76,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 193,
+      "type": "audio.chunk",
+      "pcmBytes": 3840
+    },
+    {
+      "direction": "received",
+      "at": 56909,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 194,
+      "type": "audio.end"
+    },
+    {
+      "direction": "received",
+      "at": 56910,
+      "elapsedMs": 17496,
+      "metrics": {
+        "firstTextMs": 2744,
+        "llmCompleteMs": 2744,
+        "firstAudioMs": 3333
+      },
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "d94b181e-7abb-4a8e-b4e0-f56fe758e675",
+      "sequence": 195,
+      "type": "turn.end"
+    },
+    {
+      "direction": "sent",
+      "at": 57660,
+      "version": 1,
+      "type": "audio.start",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sampleRate": 16000,
+      "format": "pcm_s16le",
+      "channels": 1
+    },
+    {
+      "direction": "received",
+      "at": 57737,
+      "state": "listening",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 196,
+      "type": "state"
+    },
+    {
+      "direction": "sent",
+      "at": 58001,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 0,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 58102,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 1,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 58201,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 2,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 58301,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 3,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 58401,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 4,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 58501,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 5,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 58602,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 6,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 58701,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 7,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 58801,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 8,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 58901,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 9,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 59008,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 10,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 59101,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 11,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 59202,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 12,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 59301,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 13,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 59403,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 14,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 59502,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 15,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 59601,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 16,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 59702,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 17,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 59801,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 18,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 59901,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 19,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 60004,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 20,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 60101,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 21,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 60203,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 22,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 60302,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 23,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 60401,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 24,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 60501,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 25,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "received",
+      "at": 60505,
+      "reason": "speech-end",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 197,
+      "type": "input.end"
+    },
+    {
+      "direction": "received",
+      "at": 60927,
+      "text": "được rồi chọn hai ghế đó nhé.",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 198,
+      "type": "transcript.final"
+    },
+    {
+      "direction": "received",
+      "at": 61126,
+      "state": "thinking",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 199,
+      "type": "state"
+    },
+    {
+      "direction": "received",
+      "at": 62210,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 11198,
+        "completion_tokens": 79,
+        "total_tokens": 11277,
+        "prompt_tokens_details": {
+          "cached_tokens": 11008
+        },
+        "prompt_cache_hit_tokens": 11008,
+        "prompt_cache_miss_tokens": 190
+      },
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 200,
+      "type": "llm.usage"
+    },
+    {
+      "direction": "received",
+      "at": 62221,
+      "catalogVersion": "mimi-sandbox-v1",
+      "actionId": "60039d09bb8241cb9ee8fbc62dd669c1",
+      "service": "cinema",
+      "patch": {
+        "seats": [
+          "E5",
+          "E6"
+        ],
+        "step": "review"
+      },
+      "expectedRevision": 3,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 201,
+      "type": "ui.action"
+    },
+    {
+      "direction": "sent",
+      "at": 62221,
+      "version": 1,
+      "type": "ui.context",
+      "service": "cinema",
+      "revision": 4,
+      "state": {
+        "chain": "Cinestar",
+        "branchId": "cs-qt",
+        "theater": "Cinestar Quốc Thanh",
+        "movieId": "inside-out",
+        "date": "2026-12-03",
+        "time": "20:30",
+        "sessionId": "cs-qt:inside-out:2026-12-03:20:30",
+        "seats": [
+          "E5",
+          "E6"
+        ],
+        "suggestedSeats": [],
+        "seatInventory": {
+          "available": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9",
+            "A10",
+            "B2",
+            "B3",
+            "B5",
+            "B6",
+            "B7",
+            "B8",
+            "B9",
+            "B10",
+            "C1",
+            "C3",
+            "C4",
+            "C5",
+            "C6",
+            "C7",
+            "C8",
+            "C9",
+            "C10",
+            "D1",
+            "D2",
+            "D4",
+            "D5",
+            "D6",
+            "D7",
+            "D8",
+            "D9",
+            "D10",
+            "E1",
+            "E2",
+            "E3",
+            "E5",
+            "E6",
+            "E7",
+            "E8",
+            "E9",
+            "E10",
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "rows": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "coupleRows": [
+            "F"
+          ],
+          "screenAt": "A"
+        },
+        "step": "review",
+        "availableBranches": [
+          {
+            "id": "cs-qt",
+            "name": "Cinestar Quốc Thanh",
+            "chain": "Cinestar"
+          },
+          {
+            "id": "cs-sv",
+            "name": "Cinestar Sinh Viên",
+            "chain": "Cinestar"
+          },
+          {
+            "id": "cgv-su",
+            "name": "CGV Sư Vạn Hạnh",
+            "chain": "CGV"
+          },
+          {
+            "id": "cgv-cd",
+            "name": "CGV Crescent Mall",
+            "chain": "CGV"
+          },
+          {
+            "id": "lotte-nt",
+            "name": "Lotte Cinema Nam Sài Gòn",
+            "chain": "Lotte Cinema"
+          },
+          {
+            "id": "lotte-gv",
+            "name": "Lotte Cinema Gò Vấp",
+            "chain": "Lotte Cinema"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "cs-qt:inside-out:2026-12-03:10:15",
+            "time": "10:15",
+            "format": "2D",
+            "language": "Lồng tiếng",
+            "room": "Phòng 1",
+            "soldOut": true
+          },
+          {
+            "id": "cs-qt:inside-out:2026-12-03:14:30",
+            "time": "14:30",
+            "format": "2D",
+            "language": "Lồng tiếng",
+            "room": "Phòng 2",
+            "soldOut": false
+          },
+          {
+            "id": "cs-qt:inside-out:2026-12-03:18:00",
+            "time": "18:00",
+            "format": "3D",
+            "language": "Phụ đề",
+            "room": "Phòng 1",
+            "soldOut": false
+          },
+          {
+            "id": "cs-qt:inside-out:2026-12-03:20:30",
+            "time": "20:30",
+            "format": "2D",
+            "language": "Phụ đề",
+            "room": "Phòng 2",
+            "soldOut": false
+          },
+          {
+            "id": "cs-qt:inside-out:2026-12-03:22:15",
+            "time": "22:15",
+            "format": "2D",
+            "language": "Phụ đề",
+            "room": "Phòng 1",
+            "soldOut": false
+          }
+        ],
+        "showtimeCalendar": [
+          {
+            "movieId": "dune",
+            "days": [
+              {
+                "date": "2026-12-02",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-03",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-04",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-05",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-06",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-07",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-08",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              }
+            ]
+          },
+          {
+            "movieId": "inside-out",
+            "days": [
+              {
+                "date": "2026-12-02",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-03",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-04",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-05",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-06",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-07",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-08",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              }
+            ]
+          },
+          {
+            "movieId": "deadpool",
+            "days": [
+              {
+                "date": "2026-12-02",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-03",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-04",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-05",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-06",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-07",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              },
+              {
+                "date": "2026-12-08",
+                "times": [
+                  "14:30",
+                  "18:00",
+                  "20:30",
+                  "22:15"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "direction": "sent",
+      "at": 62275,
+      "version": 1,
+      "type": "ui.result",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "actionId": "60039d09bb8241cb9ee8fbc62dd669c1",
+      "ok": true
+    },
+    {
+      "direction": "received",
+      "at": 62278,
+      "name": "update_ui",
+      "ok": true,
+      "demo": true,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 202,
+      "type": "tool.result"
+    },
+    {
+      "direction": "received",
+      "at": 63365,
+      "text": "Đã chọn ghế E5 và E6 cho suất 20:30 tối mai 3/12 tại Cinestar Quốc Thanh, phim Những mảnh ghép cảm xúc 2. Đây mới là bản nháp xem lại, chưa phải vé phát hành; bạn kiểm tra lại rồi xác nhận giúp mình nhé.",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 203,
+      "type": "assistant.delta"
+    },
+    {
+      "direction": "received",
+      "at": 63422,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 12937,
+        "completion_tokens": 94,
+        "total_tokens": 13031,
+        "prompt_tokens_details": {
+          "cached_tokens": 2688
+        },
+        "prompt_cache_hit_tokens": 2688,
+        "prompt_cache_miss_tokens": 10249
+      },
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 204,
+      "type": "llm.usage"
+    },
+    {
+      "direction": "received",
+      "at": 63422,
+      "text": "Đã chọn ghế E5 và E6 cho suất 20:30 tối mai 3/12 tại Cinestar Quốc Thanh, phim Những mảnh ghép cảm xúc 2. Đây mới là bản nháp xem lại, chưa phải vé phát hành; bạn kiểm tra lại rồi xác nhận giúp mình nhé.",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 205,
+      "type": "assistant.final"
+    },
+    {
+      "direction": "received",
+      "at": 63889,
+      "state": "speaking",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 206,
+      "type": "state"
+    },
+    {
+      "direction": "received",
+      "at": 63961,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 0,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 207,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 64095,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 1,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 208,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 64221,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 2,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 209,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 64423,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 3,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 210,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 64548,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 4,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 211,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 64768,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 5,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 212,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 64902,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 6,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 213,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 65112,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 7,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 214,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 65238,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 8,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 215,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 65457,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 9,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 216,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 65584,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 10,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 217,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 65798,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 11,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 218,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 65925,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 12,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 219,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 66128,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 13,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 220,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 66333,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 14,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 221,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 66552,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 15,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 222,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 66754,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 16,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 223,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 66852,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 17,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 224,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 67053,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 18,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 225,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 67258,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 19,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 226,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 67363,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 20,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 227,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 67576,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 21,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 228,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 67775,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 22,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 229,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 67874,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 23,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 230,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 68075,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 24,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 231,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 68279,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 25,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 232,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 68374,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 26,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 233,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 68579,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 27,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 234,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 68783,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 28,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 235,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 68875,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 29,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 236,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 69081,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 30,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 237,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 69282,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 31,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 238,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 69373,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 32,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 239,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 69596,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 33,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 240,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 69798,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 34,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 241,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 69883,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 35,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 242,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 70104,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 36,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 243,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 70316,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 37,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 244,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 70413,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 38,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 245,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 70615,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 39,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 246,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 70817,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 40,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 247,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 70926,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 41,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 248,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 71134,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 42,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 249,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 71354,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 43,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 250,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 71446,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 44,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 251,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 71660,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 45,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 252,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 71877,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 46,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 253,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 71986,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 47,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 254,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 72205,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 48,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 255,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 72407,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 49,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 256,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 72502,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 50,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 257,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 72720,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 51,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 258,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 72937,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 52,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 259,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 73037,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 53,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 260,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 73241,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 54,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 261,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 74084,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 55,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 262,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 74291,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 56,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 263,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 74414,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 57,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 264,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 74614,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 58,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 265,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 74740,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 59,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 266,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 74956,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 60,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 267,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 75082,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 61,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 268,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 75290,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 62,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 269,
+      "type": "audio.chunk",
+      "pcmBytes": 11520
+    },
+    {
+      "direction": "received",
+      "at": 75425,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 63,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 270,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 75629,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 64,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 271,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 75850,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 65,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 272,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 76051,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 66,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 273,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 76255,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 67,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 274,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 76464,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 68,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 275,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 76676,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 69,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 276,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 76770,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 70,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 277,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 76986,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 71,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 278,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 77204,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 72,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 279,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 77299,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 73,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 280,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 77506,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 74,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 281,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 77725,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 75,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 282,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 77815,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 76,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 283,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 78020,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 77,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 284,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 78238,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 78,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 285,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 78333,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 79,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 286,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 78553,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 80,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 287,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 78772,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 81,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 288,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 78860,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 82,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 289,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 79064,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 83,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 290,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 79268,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 84,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 291,
+      "type": "audio.chunk",
+      "pcmBytes": 7680
+    },
+    {
+      "direction": "received",
+      "at": 79361,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 85,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 292,
+      "type": "audio.chunk",
+      "pcmBytes": 19200
+    },
+    {
+      "direction": "received",
+      "at": 79564,
+      "format": "pcm_s16le",
+      "sampleRate": 48000,
+      "channels": 1,
+      "audioSequence": 86,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 293,
+      "type": "audio.chunk",
+      "pcmBytes": 3840
+    },
+    {
+      "direction": "received",
+      "at": 79609,
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 294,
+      "type": "audio.end"
+    },
+    {
+      "direction": "received",
+      "at": 79612,
+      "elapsedMs": 18682,
+      "metrics": {
+        "firstTextMs": 2437,
+        "llmCompleteMs": 2437,
+        "firstAudioMs": 2961
+      },
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "cf9844fc-1349-43c1-95a8-27243f83eb10",
+      "sequence": 295,
+      "type": "turn.end"
+    },
+    {
+      "direction": "sent",
+      "at": 80359,
+      "version": 1,
+      "type": "audio.start",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sampleRate": 16000,
+      "format": "pcm_s16le",
+      "channels": 1
+    },
+    {
+      "direction": "received",
+      "at": 80425,
+      "state": "listening",
+      "version": 1,
+      "sessionId": "7766c12c9ef64a788a31c4762d6a83c8",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 296,
+      "type": "state"
+    },
+    {
+      "direction": "sent",
+      "at": 80582,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 0,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 80682,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 1,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 80782,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 2,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 80884,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 3,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 80982,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 4,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 81083,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 5,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 81182,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 6,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 81282,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 7,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 81384,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 8,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 81483,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 9,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 81585,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 10,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 81945,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 11,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 81945,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 12,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 81945,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 13,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 81986,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 14,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 82082,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 15,
+      "pcmBytes": 3200
+    },
+    {
+      "direction": "sent",
+      "at": 82183,
+      "version": 1,
+      "type": "audio.chunk",
+      "turnId": "129f168d-20c1-4103-a9ed-6b997cfc9dbb",
+      "sequence": 16,
+      "pcmBytes": 3200
+    }
+  ],
+  "errors": [],
+  "completed": 3,
+  "finalContext": {
+    "version": 1,
+    "type": "ui.context",
+    "service": "cinema",
+    "revision": 4,
+    "state": {
+      "chain": "Cinestar",
+      "branchId": "cs-qt",
+      "theater": "Cinestar Quốc Thanh",
+      "movieId": "inside-out",
+      "date": "2026-12-03",
+      "time": "20:30",
+      "sessionId": "cs-qt:inside-out:2026-12-03:20:30",
+      "seats": [
+        "E5",
+        "E6"
+      ],
+      "suggestedSeats": [],
+      "seatInventory": {
+        "available": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9",
+          "A10",
+          "B2",
+          "B3",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "B10",
+          "C1",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9",
+          "C10",
+          "D1",
+          "D2",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "D9",
+          "D10",
+          "E1",
+          "E2",
+          "E3",
+          "E5",
+          "E6",
+          "E7",
+          "E8",
+          "E9",
+          "E10",
+          "F1",
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "rows": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "coupleRows": [
+          "F"
+        ],
+        "screenAt": "A"
+      },
+      "step": "review",
+      "availableBranches": [
+        {
+          "id": "cs-qt",
+          "name": "Cinestar Quốc Thanh",
+          "chain": "Cinestar"
+        },
+        {
+          "id": "cs-sv",
+          "name": "Cinestar Sinh Viên",
+          "chain": "Cinestar"
+        },
+        {
+          "id": "cgv-su",
+          "name": "CGV Sư Vạn Hạnh",
+          "chain": "CGV"
+        },
+        {
+          "id": "cgv-cd",
+          "name": "CGV Crescent Mall",
+          "chain": "CGV"
+        },
+        {
+          "id": "lotte-nt",
+          "name": "Lotte Cinema Nam Sài Gòn",
+          "chain": "Lotte Cinema"
+        },
+        {
+          "id": "lotte-gv",
+          "name": "Lotte Cinema Gò Vấp",
+          "chain": "Lotte Cinema"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "cs-qt:inside-out:2026-12-03:10:15",
+          "time": "10:15",
+          "format": "2D",
+          "language": "Lồng tiếng",
+          "room": "Phòng 1",
+          "soldOut": true
+        },
+        {
+          "id": "cs-qt:inside-out:2026-12-03:14:30",
+          "time": "14:30",
+          "format": "2D",
+          "language": "Lồng tiếng",
+          "room": "Phòng 2",
+          "soldOut": false
+        },
+        {
+          "id": "cs-qt:inside-out:2026-12-03:18:00",
+          "time": "18:00",
+          "format": "3D",
+          "language": "Phụ đề",
+          "room": "Phòng 1",
+          "soldOut": false
+        },
+        {
+          "id": "cs-qt:inside-out:2026-12-03:20:30",
+          "time": "20:30",
+          "format": "2D",
+          "language": "Phụ đề",
+          "room": "Phòng 2",
+          "soldOut": false
+        },
+        {
+          "id": "cs-qt:inside-out:2026-12-03:22:15",
+          "time": "22:15",
+          "format": "2D",
+          "language": "Phụ đề",
+          "room": "Phòng 1",
+          "soldOut": false
+        }
+      ],
+      "showtimeCalendar": [
+        {
+          "movieId": "dune",
+          "days": [
+            {
+              "date": "2026-12-02",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-03",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-04",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-05",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-06",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-07",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-08",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            }
+          ]
+        },
+        {
+          "movieId": "inside-out",
+          "days": [
+            {
+              "date": "2026-12-02",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-03",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-04",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-05",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-06",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-07",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-08",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            }
+          ]
+        },
+        {
+          "movieId": "deadpool",
+          "days": [
+            {
+              "date": "2026-12-02",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-03",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-04",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-05",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-06",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-07",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            },
+            {
+              "date": "2026-12-08",
+              "times": [
+                "14:30",
+                "18:00",
+                "20:30",
+                "22:15"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

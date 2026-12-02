@@ -1,0 +1,9 @@
+{
+  "source": "Existing approved MiMi product artwork, copied without redraw",
+  "assets": {
+    "logo.png": "brand/mimi-brand-sheet.png",
+    "listening.png": "mascot/voice/mimi-call-listening-v3.png",
+    "welcome.png": "mascot/voice/mimi-call-idle-v3.png",
+    "suggesting.png": "mascot/voice/mimi-call-suggesting-v3.png"
+  }
+}

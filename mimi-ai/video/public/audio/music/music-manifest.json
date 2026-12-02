@@ -1,0 +1,48 @@
+{
+  "file": "house-vibez.mp3",
+  "title": "House Vibez",
+  "artist": "Lily J",
+  "source": "Copied byte-for-byte from video-shotcraft/assets/audio/bgm/house-vibez.mp3",
+  "original_url": "https://assets.mixkit.co/music/745/745.mp3",
+  "catalog_url": "https://mixkit.co/free-stock-music/house/",
+  "license_url": "https://mixkit.co/license/#musicFree",
+  "license_name": "Mixkit Stock Music Free License",
+  "sha256": "eff4aceea32ed5f9651673cedfd86f5b2de143dd865f56d7b5c79d43dd9e81f5",
+  "duration_seconds": 111.46449,
+  "sample_rate": 44100,
+  "channels": 2,
+  "sample_peak_dbfs": 0.0,
+  "rms_dbfs": -12.131,
+  "energy_peak_10ms_seconds": 67.96,
+  "tempo_candidates_simple_energy_autocorrelation": [
+    [
+      4.42413726421382,
+      122.449,
+      49
+    ],
+    [
+      1.582767968847199,
+      120.0,
+      50
+    ],
+    [
+      0.9933283439225612,
+      127.66,
+      47
+    ],
+    [
+      0.9902550690722798,
+      125.0,
+      48
+    ],
+    [
+      0.8685859242072324,
+      95.238,
+      63
+    ]
+  ],
+  "tempo_status": "Coarse energy autocorrelation only, not a fitted/validated beat grid. Do not claim beat-synchronized editing.",
+  "use": "Quiet underscore; final timeline volume and ducking set by maker; no exact beat-sync claim.",
+  "audition_status": "Not listened to by sourcing agent; technical analysis only",
+  "changes": []
+}

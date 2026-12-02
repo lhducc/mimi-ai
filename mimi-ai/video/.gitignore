@@ -1,0 +1,11 @@
+out/
+studio/.git/
+public/captures/*.webm
+studio/public/
+studio/public-empty/
+
+docs/cleanup-manifest.json
+
+.cache/
+
+public/audio/music/analysis/

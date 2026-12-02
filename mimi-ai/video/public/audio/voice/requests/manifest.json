@@ -1,0 +1,65 @@
+{
+  "source": "gia-huy-requests-v2.mp3",
+  "sha256": "46c293f510604563004ce4326f46d7a2fcf4634524c328ce2153c0010f5ca06a",
+  "tool": "ElevenLabs UI; Gia Huy - Southern TV Host; Generation 1",
+  "credits_used": 495,
+  "process": "48kHz PCM paragraph splits at measured quiet intervals; master unchanged; 16kHz derivative for virtual microphone",
+  "clips": [
+    {
+      "name": "customer-cinema",
+      "source_start": 0,
+      "source_end": 10.18,
+      "seconds": 10.18,
+      "frames30": 306
+    },
+    {
+      "name": "customer-refine",
+      "source_start": 10.18,
+      "source_end": 13.155,
+      "seconds": 2.975,
+      "frames30": 90
+    },
+    {
+      "name": "customer-accept",
+      "source_start": 13.155,
+      "source_end": 15.355,
+      "seconds": 2.2,
+      "frames30": 66
+    },
+    {
+      "name": "customer-bus",
+      "source_start": 15.355,
+      "source_end": 22.3,
+      "seconds": 6.945,
+      "frames30": 209
+    },
+    {
+      "name": "customer-drink",
+      "source_start": 22.3,
+      "source_end": 28.3,
+      "seconds": 6.0,
+      "frames30": 180
+    },
+    {
+      "name": "call01",
+      "source_start": 28.3,
+      "source_end": 29.425,
+      "seconds": 1.125,
+      "frames30": 34
+    },
+    {
+      "name": "call02",
+      "source_start": 29.425,
+      "source_end": 31.19,
+      "seconds": 1.765,
+      "frames30": 53
+    },
+    {
+      "name": "call03",
+      "source_start": 31.19,
+      "source_end": 32.28735416666667,
+      "seconds": 1.0973541666666666,
+      "frames30": 33
+    }
+  ]
+}

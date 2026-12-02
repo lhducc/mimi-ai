@@ -1,0 +1,11 @@
+{
+  "source": "clips/mimi03.wav",
+  "quiet_interval": [
+    1.36,
+    1.67
+  ],
+  "cut": 1.5,
+  "source_unchanged": true,
+  "journey_seconds": 1.5,
+  "coffee_seconds": 1.73
+}

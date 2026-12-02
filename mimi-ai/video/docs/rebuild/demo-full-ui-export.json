@@ -1,0 +1,18 @@
+{
+  "request": "Keep outerframe,title,caption; show full recorded application including MiMi conversation area.",
+  "source": "1440x1000 actual recordings",
+  "layout": "contain full source in1680x760 frame; no crop, pan, zoom or distortion",
+  "audio": "Same dialogue/music timeline as previous demo",
+  "note": "Calling renders MiMi in top conversationbar, not large rightside promotionalcard. Kept actual UI.",
+  "verification": {
+    "output": "video\\out\\final\\mimi-demo-full-ui-voice-music.mp4",
+    "frames": "3000",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "seconds": "100.011000",
+    "audio_packets_identical_to_previous": true,
+    "bytes": 11136420
+  }
+}

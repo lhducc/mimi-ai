@@ -1,0 +1,15 @@
+{
+  "user_request": "Keep exactfull first25s of suppliedteammate film; new Gia Huy voice saved by user; demo locked.",
+  "picture_source": "E:/Donwload/mimi launch teamate.mp4",
+  "source_sha256": "c730ed9e84a47a0622534a9178c8c585807096181020b541af959c0620b3bd11",
+  "opening": "Original picture0\u201328s, including complete0\u201325s painpoints plusquestion. Audio source muted. Newauthorized voice paragraphaligned, no speed/pitchchange.",
+  "timeline": "LaunchV3.tsx;2306frames30fps,76.8667seconds. Demo100seconds total176.8667 under3minutes.",
+  "demo_sha256": "7b57edd9779367cbbb29b36ec49f7b2714bfcdeca1370904db4d8404e81acdbd",
+  "voice_provenance": "public/audio/voice/launch-v3/manifest.json",
+  "final_call_to_answer": "Retimed V2 rapidending, measuredvoicedgap0.517seconds, preserved.",
+  "retained_reference_derivative": {
+    "file": "public/reference/teammate-opening.mp4",
+    "process": "Video-only stream copy of original0\u201328s; full original file remains at user-provided E:/Donwload path. No scaling, speed change or re-encoding.",
+    "sha256": "bd960678df9155c7ba059de68b7ac3501bc4e8ef38f96e4929caa2c2bdeceb10"
+  }
+}

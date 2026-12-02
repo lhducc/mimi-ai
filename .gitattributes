@@ -1,0 +1,6 @@
+mimi-ai/video/public/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+mimi-ai/video/public/**/*.webm filter=lfs diff=lfs merge=lfs -text
+mimi-ai/video/public/**/*.wav filter=lfs diff=lfs merge=lfs -text
+mimi-ai/video/public/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
+mimi-ai/video/public/**/*.png filter=lfs diff=lfs merge=lfs -text
+mimi-ai/video/public/**/*.webp filter=lfs diff=lfs merge=lfs -text

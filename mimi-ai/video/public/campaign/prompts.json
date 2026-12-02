@@ -1,0 +1,25 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "mode": "new campaign assets with material references; transparent_background=true",
+  "date": "2026-12-02",
+  "assets": [
+    {
+      "file": "cinema-pair.png",
+      "reference": "../brand/everyday-coffee.webp",
+      "source": "C:/Users/pduc2/.codex/generated_images/01a2336c-396c-72f3-86ba-4212cf37b56e/exec-4f8f6046-c27c-42bc-99cc-f58e944e0394.png",
+      "prompt": "Create a NEW transparent-background production asset for the MiMi product launch film: a pair of premium cinema armchairs, front three-quarter view, side by side, gently facing the viewer. Exactly two complete armchairs, anatomically correct furniture, rich plum upholstery with soft lavender and pink satin edges, small dark cup holders, subtle cyan rim reflection. They share a low elegant translucent lavender oval plinth, entire asset fully in frame with generous margin. Reference image is MATERIAL AND LIGHTING REFERENCE ONLY: match its polished soft 3D studio quality, glossy lavender/pink details and inviting dimensionality; do not reproduce the coffee, tray, phin, stars or composition. No text, no numbers, no logo, no mascot, no ticket, no people, no floating UI, no background or baked rectangular ground. Clear silhouette, restrained highlights, high-end consumer product campaign, isolated true alpha transparency. This will be animated in a professional motion graphics film, so keep geometry clean and objects at one coherent camera angle."
+    },
+    {
+      "file": "sleeper-coach.png",
+      "reference": "cinema-pair.png",
+      "source": "C:/Users/pduc2/.codex/generated_images/01a2336c-396c-72f3-86ba-4212cf37b56e/exec-6efc2e92-1637-49a5-9a2e-ad2e85818263.png",
+      "prompt": "Create a NEW matching production asset in the same MiMi campaign set as the reference cinema chairs. Reference is MATERIAL, CAMERA and LIGHTING guidance only; do not include chairs. Subject: one elegant intercity sleeper coach, warm orange body, dark plum glazing, restrained lavender/pink/cyan reflections. Three-quarter front view, nose facing left, long side clearly legible, believable coach proportions and clean wheels, complete vehicle entirely within frame with generous transparent margins. Place on a very low translucent lavender oval plinth matching the reference. Premium soft polished dimensional 3D render, bright controlled studio highlights, realistic polished materials with friendly rounded forms, no toy eyes or cartoon features. No company logo, no letters or numbers, no tickets, no people, no scenery, no UI. Isolated TRUE TRANSPARENT alpha background with only a subtle local shadow beneath the plinth; do not paint a dark background, broad glow or haze around the object. This is a separate animation cutout for a professional Vietnamese AI companion launch."
+    },
+    {
+      "file": "takeaway-bac-xiu.png",
+      "reference": "cinema-pair.png",
+      "source": "C:/Users/pduc2/.codex/generated_images/01a2336c-396c-72f3-86ba-4212cf37b56e/exec-83e1727b-16a9-4bdf-8483-5fd05bc55cb1.png",
+      "prompt": "Create a NEW independent asset for the same polished MiMi campaign set as the reference. Reference is material and lighting guidance ONLY, do not include seats. Subject: one premium clear takeaway cup of iced Vietnamese milk coffee (bạc xỉu), pale milk below espresso swirls, realistic clear ice, transparent fitted lid with a lavender reusable straw, a simple unlettered satin pink-purple sleeve around lower middle. Glass and liquid beautifully lit, tiny condensation droplets, subtle cyan/pink rim reflections, not an opaque purple drink. Entire cup and straw complete, upright front three-quarter camera. One low translucent lavender oval plinth underneath matching reference. True TRANSPARENT alpha background with no backdrop and no broad haze. Restrained local contact shadow only. Premium soft dimensional 3D render, coherent high-end consumer-product photography quality. No logo, letters, words, numbers, stars, mascot, hands, floating parts, extra cups, coffee phin or scenery. Generous transparent margins, clean cutout suitable for motion graphics."
+    }
+  ]
+}

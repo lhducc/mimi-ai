@@ -1,0 +1,80 @@
+{
+  "source_cleanup_render_parity": [
+    {
+      "composition": "launch",
+      "frame": "element-0840",
+      "pixel_identical": true
+    },
+    {
+      "composition": "launch",
+      "frame": "element-1400",
+      "pixel_identical": true
+    },
+    {
+      "composition": "launch",
+      "frame": "element-1750",
+      "pixel_identical": true
+    },
+    {
+      "composition": "launch",
+      "frame": "element-2100",
+      "pixel_identical": true
+    },
+    {
+      "composition": "demo",
+      "frame": "element-0640",
+      "pixel_identical": true
+    },
+    {
+      "composition": "demo",
+      "frame": "element-1560",
+      "pixel_identical": true
+    },
+    {
+      "composition": "demo",
+      "frame": "element-2560",
+      "pixel_identical": true
+    }
+  ],
+  "retained_exports": [
+    {
+      "file": "mimi-launch-demo-final.mp4",
+      "sha256": "1f810841b3c6c57b1be1b31ca6e03b10d9933c1e5a43e323226bf0df457fd74b"
+    },
+    {
+      "file": "mimi-launch-v3.mp4",
+      "sha256": "248e9d0d12f9395720e5177d5040134c8475826873ded05673e988264a4a16dd"
+    },
+    {
+      "file": "mimi-demo-full-ui-voice-music.mp4",
+      "sha256": "7b57edd9779367cbbb29b36ec49f7b2714bfcdeca1370904db4d8404e81acdbd"
+    }
+  ],
+  "download_copy_identical": true,
+  "trimmed_reference_pixel_parity": [
+    {
+      "frame": 60,
+      "pixel_identical": true
+    },
+    {
+      "frame": 390,
+      "pixel_identical": true
+    },
+    {
+      "frame": 720,
+      "pixel_identical": true
+    },
+    {
+      "frame": 839,
+      "pixel_identical": true
+    }
+  ],
+  "required_media_exist": 34,
+  "mimi_clip_pcm_matches_master_recipe": true,
+  "post_cleanup_smoke_render": {
+    "launch_frames": 8,
+    "demo_frames": 3,
+    "passed": true
+  },
+  "approved_export_hashes_unchanged_after_all_cleanup": true
+}

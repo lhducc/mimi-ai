@@ -1,0 +1,21 @@
+{
+  "file": "E:\\mimi-agent\\mimi-ai\\video\\out\\final\\mimi-launch-demo-final.mp4",
+  "sources": [
+    "E:\\mimi-agent\\mimi-ai\\video\\out\\final\\mimi-launch-v3.mp4",
+    "E:\\mimi-agent\\mimi-ai\\video\\out\\final\\mimi-demo-full-ui-voice-music.mp4"
+  ],
+  "source_sha256": [
+    "248e9d0d12f9395720e5177d5040134c8475826873ded05673e988264a4a16dd",
+    "7b57edd9779367cbbb29b36ec49f7b2714bfcdeca1370904db4d8404e81acdbd"
+  ],
+  "duration_seconds": 176.908667,
+  "frames": 5306,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "encoded_picture_nals_identical_to_approved_sources": true,
+  "audio_video_timestamps_monotonic": true,
+  "method": "Original encoded video copied. Audio decoded, joined at exact frame boundary, and encoded AAC256k to avoid encoder-padding overlap. No editorial, voice, music or loudness changes."
+}

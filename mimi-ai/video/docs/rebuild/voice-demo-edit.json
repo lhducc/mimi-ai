@@ -1,0 +1,172 @@
+{
+  "fps": 30,
+  "duration": 3000,
+  "segments": [
+    {
+      "mode": "cinema",
+      "turn": 0,
+      "role": "request",
+      "fromFrame": 90,
+      "duration": 309,
+      "sourceFrame": 53
+    },
+    {
+      "mode": "cinema",
+      "turn": 0,
+      "role": "action",
+      "fromFrame": 399,
+      "duration": 25,
+      "sourceFrame": 479
+    },
+    {
+      "mode": "cinema",
+      "turn": 0,
+      "role": "reply",
+      "fromFrame": 424,
+      "duration": 431,
+      "sourceFrame": 533
+    },
+    {
+      "mode": "cinema",
+      "turn": 1,
+      "role": "request",
+      "fromFrame": 855,
+      "duration": 93,
+      "sourceFrame": 1060
+    },
+    {
+      "mode": "cinema",
+      "turn": 1,
+      "role": "action",
+      "fromFrame": 948,
+      "duration": 26,
+      "sourceFrame": 1218
+    },
+    {
+      "mode": "cinema",
+      "turn": 1,
+      "role": "reply",
+      "fromFrame": 974,
+      "duration": 352,
+      "sourceFrame": 1284
+    },
+    {
+      "mode": "cinema",
+      "turn": 2,
+      "role": "request",
+      "fromFrame": 1326,
+      "duration": 70,
+      "sourceFrame": 1742
+    },
+    {
+      "mode": "cinema",
+      "turn": 2,
+      "role": "action",
+      "fromFrame": 1396,
+      "duration": 26,
+      "sourceFrame": 1862
+    },
+    {
+      "mode": "cinema",
+      "turn": 2,
+      "role": "reply",
+      "fromFrame": 1422,
+      "duration": 290,
+      "sourceFrame": 1918
+    },
+    {
+      "mode": "bus",
+      "turn": 0,
+      "role": "request",
+      "fromFrame": 1712,
+      "duration": 212,
+      "sourceFrame": 53
+    },
+    {
+      "mode": "bus",
+      "turn": 0,
+      "role": "action",
+      "fromFrame": 1924,
+      "duration": 25,
+      "sourceFrame": 334
+    },
+    {
+      "mode": "bus",
+      "turn": 0,
+      "role": "action",
+      "fromFrame": 1949,
+      "duration": 25,
+      "sourceFrame": 478
+    },
+    {
+      "mode": "bus",
+      "turn": 0,
+      "role": "reply",
+      "fromFrame": 1974,
+      "duration": 334,
+      "sourceFrame": 533
+    },
+    {
+      "mode": "drink",
+      "turn": 0,
+      "role": "request",
+      "fromFrame": 2308,
+      "duration": 184,
+      "sourceFrame": 54
+    },
+    {
+      "mode": "drink",
+      "turn": 0,
+      "role": "action",
+      "fromFrame": 2492,
+      "duration": 25,
+      "sourceFrame": 325
+    },
+    {
+      "mode": "drink",
+      "turn": 0,
+      "role": "reply",
+      "fromFrame": 2517,
+      "duration": 175,
+      "sourceFrame": 371
+    }
+  ],
+  "contentEnd": 2692,
+  "crescendoFrom": 2700,
+  "outroFrom": 2880,
+  "proofs": [
+    {
+      "mode": "cinema",
+      "evidenceSha256": "8bb288af4dada86c4fa000077b7a14a649bd7a20de1b64c931db52dd0f989d54",
+      "recordingSha256": "67bc3728137220d95e430b65d8c0f3b4f068879495d21d492cfb217083192217"
+    },
+    {
+      "mode": "bus",
+      "evidenceSha256": "677a80ce55154477aa12a473058ced767966f238447dae68694180bd14eea355",
+      "recordingSha256": "e9d0fcb8a59060e1db0e68864ced4849cb6d8fc7c9f2481c757f525b3e94ccd4"
+    },
+    {
+      "mode": "drink",
+      "evidenceSha256": "d581d5e6ba71a6ced75b610cabb0b78317eaf34ba2792c910adfbe2c948682d6",
+      "recordingSha256": "75702053333daddb9d074461f6195ed2453c76a1a8b285739677b7b3fa4c8648"
+    }
+  ],
+  "facts": {
+    "cinema": {
+      "initial": [
+        "D5",
+        "D6"
+      ],
+      "refined": [
+        "E5",
+        "E6"
+      ],
+      "selected": [
+        "E5",
+        "E6"
+      ],
+      "date": "2026-12-03"
+    }
+  },
+  "method": "Actual recorded UI at 1x. Idle waits and trailing reply sentences removed at hard editorial cuts. No UI reconstruction, injected transcript, assistant response or benchmark claim. Captions outside the app are editorial summaries. Original recorded microphone supplied through an isolated virtual input. Response PCM scheduled from actual received chunks using the client audioTail rule."
+}
