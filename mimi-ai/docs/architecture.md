@@ -1,6 +1,18 @@
 # Quy ước frontend MiMi
 
+## Highlands/FUTA live sandbox — 02/12/2026
+
+03/12: xác nhận Highlands buộc đúng `cartId`, không chỉ đúng giá/revision. Hủy AI sau khi PUT đã hoàn tất có thể khôi phục snapshot giỏ trước bằng revision, không sửa đơn đã gửi hoặc ghi đè tab mới. Review không hợp lệ cũng hoàn tác bản nháp chưa áp dụng. FUTA chỉ giữ ghế sau khi kiểm đủ điểm cho bước review; hold từ action bị hủy được nhả theo revision riêng của hold, giữ nguyên qua các lần quote. Cache phiên bị bỏ khi hết hạn và init xếp hàng bị vô hiệu sau logout. Xem [báo cáo độ bền](highlands-futa-hardening-2026-12-03.md).
+
+Ngữ cảnh dùng `busContext.ts`/`highlandsContext.ts` để tính phần trình bày từ snapshot API/UI; model yêu cầu góc nhìn bằng `partnerView`, không cung cấp giá hoặc tự tô thành đã chọn. Chuyến và phương án ghế dùng số thứ tự thuộc danh sách hiện tại. Highlands phân biệt `lineIndex` (cả dòng) và `unitIndex` (một ly), có thể tách dòng nhiều ly trước khi server chuẩn hóa lại. Schema cấm trộn presentation với mutation; `partner_policy.py` chặn thay lựa chọn từ câu hỏi/phủ định và yêu cầu panel hiện trước câu trả lời so sánh. Guard tiếng Việt có giới hạn, không thay thế xác nhận gửi đơn ở API.
+
+Hai surface chọn đường live mặc định; fixture cũ chỉ dùng khi `VITE_MIMI_PARTNER_MODE=fixture`. LiveHighlandsSurface/LiveBusSurface dùng `/api/v1/partners` của MiMi, cùng ghép trong thủ công, Calling và Accessibility. Python PartnerBookings sở hữu phiên browser, giỏ/hold/attempt/đơn và xác nhận; PartnerServices gọi HTTP sandbox định sẵn. Có migration mới, không đổi nghĩa đơn local hoặc tự chuyển draft v2 thành giao dịch. Catalog/tool/validator đọc cùng nguồn live, lỗi không fallback fixture. Highlands theo nhóm option của món; bus theo inventory chuyến và số khách tối đa5. Ví dùng liên kết đối tác + status server, không cho giả chuyển trạng thái. Xem [triển khai và kiểm chứng](highlands-futa-integration.md) cho ranh giới phiên sandbox, timeout FUTA, checkout và các phần chưa nối.
+
 ## Context-aware cinema — 02/12/2026
+
+Chuẩn bị v4: `cinema_selection_error` chặn thay lựa chọn từ câu hỏi so sánh/phủ định và chặn `suggestedSeats` thay danh sách đánh số hiện hành. `cinema_response.py` tính thứ/ngày và kiểm các khẳng định cụ thể theo snapshot cuối trước text/TTS. Lời bị chặn được log cùng lý do, model được yêu cầu sửa trong giới hạn vòng hiện có; không đổi UI để hợp thức hóa lời đáp. Bộ kiểm tra không phải bộ hiểu ngôn ngữ đầy đủ. Bộ chấm offline và điều kiện đóng băng đầu vào/review mô tả trong [protocol v4](benchmark-v4-protocol.md); chưa chạy phép đo v4.
+
+Sau benchmark v3, `Session` bổ sung số người đã được người dùng xác nhận, độc lập với lựa chọn của model/UI. `request_policy.py` chặn thao tác gợi ý nhóm ghế có số lượng chưa xác nhận hoặc sai với yêu cầu; chưa biết thì hỏi lại. Đây là bản sửa sau phép đo, không làm thay đổi kết quả v3 đã lưu. Xem `backend/tests/test_cinema_party_policy.py` và [phạm vi kiểm chứng](cinema-context-aware.md).
 
 Controller AI xoá context khi handler đang sở hữu surface unregister, chỉ khi context vẫn thuộc dịch vụ đó. Về màn chọn dịch vụ không còn công bố cinema đã unmount; không xoá bản nháp booking. Backend chặn câu trả lời cuối cho yêu cầu mở dịch vụ rõ ràng nếu surface tương ứng chưa được công bố. Nếu model bỏ qua tool, bộ điều phối gửi proposal cho đúng dịch vụ đã được nhận diện rõ từ yêu cầu, chờ UI context tối đa2 giây rồi lấy lời đáp dựa trạng thái mới; timeout không được xác nhận thành công. Text bị chặn không phát ra assistant/TTS. Discovery/hỏi lại tên mơ hồ giữ policy riêng.
 

@@ -1,4 +1,4 @@
-# Tích hợp MiMi Agent với Bamboo Bean Sandbox
+# Tích hợp MiMi Agent với Highlands Sandbox
 
 Base URL local: `http://localhost:8080`. JSON dùng `snake_case`. Tiền tệ là VND, số nguyên.
 
@@ -26,7 +26,7 @@ Giới hạn độ dài: `note` của đơn tối đa 255 ký tự (khớp app t
 
 ## Luồng đặt món
 
-Ví dụ hội thoại: "MiMi ơi, mình đang ở trường, muốn uống Bamboo Bean."
+Ví dụ hội thoại: "MiMi ơi, mình đang ở trường, muốn uống Highlands."
 
 1. **Tìm cửa hàng gần.** Gọi `GET /api/v1/beverage/stores?lat=10.7721&lng=106.6578`. Kết quả đã sắp theo `distance_km`. Kiểm tra `is_open_now`, `supports_delivery` và `supports_pickup`.
 2. **Gợi ý danh mục.** Gọi `GET /api/v1/beverage/categories`.
@@ -35,7 +35,7 @@ Ví dụ hội thoại: "MiMi ơi, mình đang ở trường, muốn uống Bamb
 5. **Tạo giỏ.**
    ```http
    POST /api/v1/beverage/carts
-   {"store_id":"bb-ly-thuong-kiet","fulfillment_type":"DELIVERY","session_id":"<mimi-session>"}
+   {"store_id":"hl-ly-thuong-kiet","fulfillment_type":"DELIVERY","session_id":"<mimi-session>"}
    ```
 6. **Thêm món.**
    ```http
@@ -128,7 +128,7 @@ X-Webhook-Event: ORDER_READY
 {"event":"ORDER_READY","order_id":"...","order_code":"291126-UAS1239","status":"READY_FOR_PICKUP",
  "payment_status":"PAID","occurred_at":"2026-11-29T09:52:51.170Z",
  "data":{"title":"Đơn đã sẵn sàng","message":"Đơn 291126-UAS1239 đã pha xong, mời bạn đến quán lấy.",
-         "user_id":"...","store_id":"bb-nguyen-hue","store_name":"...","fulfillment_type":"PICKUP","total":69250,"scheduled_at":null}}
+         "user_id":"...","store_id":"hl-nguyen-hue","store_name":"...","fulfillment_type":"PICKUP","total":69250,"scheduled_at":null}}
 ```
 
 Adapter của MiMi:
@@ -146,7 +146,7 @@ Mã đơn dạng `ddMMyy-XXXNNNN` (ví dụ `291126-UAS1239`: ngày 29/11/2026, 
 ## Mã ưu đãi
 
 - Danh sách mã: `GET /api/v1/beverage/promotions`. Mỗi mã có `code`, `discount_percent` và `min_subtotal`.
-- Áp mã: `POST /carts/{cartId}/promotion` với `{"code":"BBSANDBOX5"}`. Server trả `422 PROMO_NOT_FOUND` nếu mã không tồn tại, `422 PROMO_MIN_SUBTOTAL` nếu tạm tính chưa đủ (xem `details.min_subtotal`).
+- Áp mã: `POST /carts/{cartId}/promotion` với `{"code":"HLSANDBOX5"}`. Server trả `422 PROMO_NOT_FOUND` nếu mã không tồn tại, `422 PROMO_MIN_SUBTOTAL` nếu tạm tính chưa đủ (xem `details.min_subtotal`).
 - Gỡ mã: `DELETE /carts/{cartId}/promotion` (tool `remove_promotion`).
 - Giỏ trả về `promotion` và `pricing.discount`. Nếu người dùng bớt món làm tạm tính tụt dưới ngưỡng, mã vẫn gắn nhưng `promotion.applied = false` và `discount = 0`. Trường hợp này không chặn đặt hàng, nên MiMi phải đọc lại `pricing.total` trước khi xác nhận với người dùng.
 
@@ -187,7 +187,7 @@ Mọi lỗi trả về `application/problem+json`. MiMi nên xử lý theo trư�
 
 ## Dữ liệu demo (sau reset)
 
-- 10 cửa hàng ở TP. Hồ Chí Minh. `bb-phu-my-hung` đang tạm đóng. `bb-cong-hoa` không giao hàng.
+- 10 cửa hàng ở TP. Hồ Chí Minh. `hl-phu-my-hung` đang tạm đóng. `hl-cong-hoa` không giao hàng.
 - 43 món chia 6 danh mục. `tra-xanh-dau-do` đang hết hàng để demo kịch bản 15.2.B.
 - Tài khoản khách demo `0900000201` / `user123` (hạng Vàng, có điểm để thử luồng dùng điểm và đặt lại).
 - Reset dữ liệu: `POST /api/v1/admin/reset` với header `X-Admin-Key`.

@@ -25,14 +25,14 @@ export async function createDeliveryOrder(request: APIRequestContext) {
   const cart = await (
     await request.post(`${BACKEND}/api/v1/beverage/carts`, {
       headers: h,
-      data: { store_id: 'bb-ly-thuong-kiet', fulfillment_type: 'DELIVERY', session_id: sid },
+      data: { store_id: 'hl-ly-thuong-kiet', fulfillment_type: 'DELIVERY', session_id: sid },
     })
   ).json();
   const upd = await request.patch(`${BACKEND}/api/v1/beverage/carts/${cart.id}`, {
     headers: h,
     data: {
       fulfillment_type: 'DELIVERY',
-      store_id: 'bb-ly-thuong-kiet',
+      store_id: 'hl-ly-thuong-kiet',
       delivery_address: { address_line: '268 Lý Thường Kiệt, Phường 14, Quận 10', latitude: 10.7731, longitude: 106.6602 },
     },
   });

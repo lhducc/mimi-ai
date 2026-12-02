@@ -591,7 +591,7 @@ test('bus voice actions preserve manual dates and show unsupported-route empty s
   const date = futureDay(5),
     manual = futureDay(6)
   const ai = await fixture(page, 'bus', [
-    { origin: 'Đà Lạt', destination: 'Vũng Tàu', date, count: 2, step: 'search' },
+    { origin: 'Đà Lạt', destination: 'Vũng Tàu', date, step: 'search' },
     { count: 3 },
     { step: 'trips' },
     { origin: 'TP. Hồ Chí Minh', destination: 'Đà Lạt', step: 'trips' },
@@ -605,6 +605,8 @@ test('bus voice actions preserve manual dates and show unsupported-route empty s
   await page.locator('input[name=departureDate]').fill(manual)
   await expect.poll(() => ai.contexts.at(-1)?.state.date).toBe(manual)
   await ai.send('Đổi thành ba người')
+  expect(ai.results.at(-1)).toMatchObject({ ok: false, error: 'PASSENGERS_DERIVED_FROM_SEATS' })
+  expect(ai.contexts.at(-1)?.state.count).toBe(0)
   expect(ai.contexts.at(-1)?.state.date).toBe(manual)
   await expect(page.locator('input[name=departureDate]')).toHaveValue(manual)
   await ai.send('Tìm chuyến nhé')
@@ -614,7 +616,7 @@ test('bus voice actions preserve manual dates and show unsupported-route empty s
   expect(ai.contexts.at(-1)?.state.availableTripIds).toEqual([])
   await ai.send('Đổi lại chiều Sài Gòn đi Đà Lạt rồi tìm chuyến')
   await expect(page.getByRole('button', { name: 'Chọn chuyến', exact: true })).toHaveCount(3)
-  expect(ai.results.every((r) => r.ok)).toBe(true)
+  expect(ai.results.map((r) => r.ok)).toEqual([true, false, true, true])
   await captureUi(page, { path: '../artifacts/ui/ai-bus-context.png' })
 })
 

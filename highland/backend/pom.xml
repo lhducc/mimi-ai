@@ -12,10 +12,10 @@
     </parent>
 
     <groupId>com.mimi</groupId>
-    <artifactId>bamboobean-sandbox</artifactId>
+    <artifactId>highlands-sandbox</artifactId>
     <version>0.1.0-SNAPSHOT</version>
-    <name>bamboobean-sandbox</name>
-    <description>Bamboo Bean Coffee (fictional brand) beverage ordering sandbox for MiMi (MoMo Tech Contest 2026 demo)</description>
+    <name>highlands-sandbox</name>
+    <description>Highlands Coffee (fictional brand) beverage ordering sandbox for MiMi (MoMo Tech Contest 2026 demo)</description>
 
     <properties>
         <java.version>21</java.version>

@@ -69,10 +69,11 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
-      port: 5173,
+      port: 5175,
+      strictPort: true,
       // Dev: chuyá»ƒn API vÃ  áº£nh sang backend Spring Boot Ä‘á»ƒ frontend vÃ  backend cÃ¹ng origin.
       proxy,
     },
-    preview: { port: 5173, proxy },
+    preview: { port: 5175, strictPort: true, proxy },
   };
 });

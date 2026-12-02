@@ -12,6 +12,7 @@ export type DemoOrder = {
   fulfillment?: 'pickup' | 'delivery'
   location?: string
   contact?: string
+  partner?: { service: 'highlands' | 'futa'; requestId: string; remoteId: string; code: string }
 }
 export type Reminder = { id: string; text: string; at: string; done: boolean }
 export const serviceNames: Record<Service, string> = {

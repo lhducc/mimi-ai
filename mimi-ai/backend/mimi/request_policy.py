@@ -1,6 +1,91 @@
 """Distinguish stated preferences from permission to select a booking option."""
 import re
+import json
+import unicodedata
 from .catalog_entities import normalized
+
+
+_PARTY_WORDS = {'mot': 1, 'hai': 2, 'ba': 3, 'bon': 4, 'tu': 4, 'nam': 5,
+                'sau': 6, 'bay': 7, 'tam': 8, 'chin': 9, 'muoi': 10}
+_PARTY_NUMBER = r'(?:\d{1,2}|mot|hai|ba|bon|tu|nam|sau|bay|tam|chin|muoi)'
+
+
+def stated_cinema_party_size(text, *, answering=False):
+    """Trust explicit user quantities, never model/UI suggestions or option numbers.
+
+    Conservative local rule: ambiguous/multiple counts stay unknown. Bare numbers
+    are accepted only while answering the party-size question, never generally.
+    """
+    value = normalized(text)
+    if re.search(r'\b(?:chua biet|chua ro|chua chot|chua quyet|chua xac dinh|khong chac)\b', value):
+        return None
+    if re.search(r'\b(?:mot minh|di le)\b', value) and not re.search(r'\b(?:khong|chua)\s+(?:di\s+)?(?:mot minh|di le)\b', value):
+        return 1
+    values = []
+    for match in re.finditer(rf'\b({_PARTY_NUMBER})\s*(?:nguoi|ghe|cho|ve)\b', value):
+        before = value[:match.start()].strip()
+        if re.search(r'\b(?:khong|chua|dung)(?:\s+(?:phai|con|chon|lay|dat|can|muon))?$', before):
+            continue
+        # Availability/price questions describe inventory, not the user's group.
+        if re.search(r'\b(?:con|co)$', before) and re.search(r'\b(?:trong|khong|gia|bao nhieu)\b', value[match.end():]):
+            continue
+        if re.search(r'\bphim\s*["“\']?$', before):
+            continue
+        raw = match.group(1)
+        values.append(int(raw) if raw.isdigit() else _PARTY_WORDS[raw])
+    if not values:
+        # e.g. "tụi mình đi ba", but not "phương án ba" or "thứ ba".
+        match = re.search(rf'\b(?:minh|toi|tui|minh va ban|ca nhom|nhom minh|tu[i]? minh)\s+(?:di|co)\s+({_PARTY_NUMBER})\s*$', value)
+        if match:
+            raw = match.group(1); values.append(int(raw) if raw.isdigit() else _PARTY_WORDS[raw])
+    if not values and answering:
+        match = re.fullmatch(rf'({_PARTY_NUMBER})(?:\s+(?:a|nhe|nha|thoi))?[.!?]*', value)
+        if match:
+            raw = match.group(1); values.append(int(raw) if raw.isdigit() else _PARTY_WORDS[raw])
+    return values[0] if values and len(set(values)) == 1 and 1 <= values[0] <= 8 else None
+
+
+def cinema_seat_suggestion_request(text):
+    value = normalized(text)
+    return bool(re.search(r'\b(?:goi y|de xuat|tim|chon giup|chon ho|tu van)\b.{0,90}\b(?:ghe|cho ngoi)\b', value)
+                or re.search(r'\bghe\b.{0,40}\b(?:lien nhau|gan giua|giua phong)\b', value))
+
+
+def cinema_party_needs_confirmation(text):
+    value = normalized(text)
+    return bool(re.search(rf'\b{_PARTY_NUMBER}\s*(?:nguoi|ghe|cho|ve)\b', value)
+                or re.search(r'\b(?:chua biet|chua ro|chua chot|chua quyet|chua xac dinh|khong chac)\b.{0,35}\b(?:nguoi|ghe|so luong)\b', value))
+
+
+def cinema_party_action_error(name, raw, trusted_size, context=None):
+    """Authorize quantities in model-origin group actions from user evidence only."""
+    try:
+        args = json.loads(raw)
+    except (ValueError, TypeError):
+        return None  # Existing schema validator reports malformed arguments.
+    if not isinstance(args, dict):
+        return None
+    if name == 'cinema_adjacent_seats':
+        counts = [args.get('count')]
+    elif name == 'update_ui' and args.get('service') == 'cinema' and 'optionIndex' in args:
+        options = ((context or {}).get('state', {}).get('cinemaContext') or {}).get('options', [])
+        option = next((o for o in options if o.get('index') == args['optionIndex']), None)
+        # Missing/stale options are handled by the surface's existing validator.
+        counts = [len(option.get('seats', []))] if option else [trusted_size]
+    elif name == 'update_ui' and args.get('service') == 'cinema' and (
+            args.get('contextView') in ('seats', 'adjacent') or 'partySize' in args or 'suggestedSeats' in args):
+        counts = [args.get('partySize')] if 'partySize' in args or args.get('contextView') in ('seats', 'adjacent') else []
+        if 'suggestedSeats' in args and isinstance(args['suggestedSeats'], list):
+            counts.append(len(args['suggestedSeats']))
+    else:
+        return None
+    if trusted_size is None:
+        return {'applied': False, 'error': 'PARTY_SIZE_REQUIRED',
+                'instruction': 'Ask the user how many people/seats. Do not assume a number, create seat groups, or claim suggestions were shown.'}
+    if any(count != trusted_size for count in counts):
+        return {'applied': False, 'error': 'PARTY_SIZE_NOT_CONFIRMED', 'confirmedPartySize': trusted_size,
+                'instruction': 'Use only the quantity explicitly stated by the user; do not substitute the number of options or a default.'}
+    return None
 
 
 def time_preference_only(text):
@@ -13,6 +98,40 @@ def time_preference_only(text):
     delegated = re.search(r'\b(tu chon|chon ho|chon giup|chon suat phu hop|suat nao cung duoc)\b', value)
     explicit = re.search(r'\b(?:chon|lay|dat|doi|cho)\s+(?:(?:minh|toi|ban|giup|sang|thanh)\s+){0,4}suat\s+(?:luc\s+)?(?:\d|mot|hai|ba|bon|nam|sau|bay|tam|chin|muoi)', value)
     return not bool(delegated or explicit)
+
+
+def cinema_selection_error(text, raw, context):
+    """Keep comparison/recommendation questions separate from booking mutations."""
+    try:
+        args = json.loads(raw)
+    except (ValueError, TypeError):
+        return None
+    if not isinstance(args, dict) or args.get('service') != 'cinema':
+        return None
+    value = ''.join(c for c in unicodedata.normalize('NFD', text.lower())
+                    if unicodedata.category(c) != 'Mn').replace('đ', 'd')
+    fields = {'theater': r'rap', 'movieId': r'phim', 'date': r'ngay',
+              'time': r'suat|gio', 'seats': r'ghe|cho', 'optionIndex': r'phuong an|ghe'}
+    mutations = set(fields) & args.keys()
+    question = re.search(r'\b(?:suat nao|ngay nao|re nhat|thap nhat|so sanh|goi y|de xuat|con bao nhieu)\b', value)
+    # Remove explicitly negated instructions before looking for a positive selection.
+    positive = re.sub(r'\b(?:khong|chua|dung)\s+(?:tu\s+)?(?:chon|doi|dat|lay|bo)\b[^,;.!?]*',
+                      lambda match: ' ' * len(match[0]), value)
+    negative = False
+    for key in mutations:
+        denied = list(re.finditer(rf'\b(?:khong|chua|dung)\s+(?:tu\s+)?(?:chon|doi|dat|lay|bo)\s+(?:(?:giup|ho|minh|toi|sang)\s+){{0,3}}(?:{fields[key]})\b', value))
+        allowed = list(re.finditer(rf'\b(?:chon|doi|dat|lay|bo)\s+(?:(?:giup|ho|minh|toi|sang|thanh|lai)\s+){{0,3}}(?:{fields[key]})\b', positive))
+        if denied and (not allowed or denied[-1].start() > allowed[-1].start()):
+            negative = True
+    selected = re.search(r'\b(?:chon|doi sang|doi thanh|doi lai|dat|lay|bo ghe|bo cho)\b', positive)
+    if mutations and (negative or question and not selected):
+        return {'applied': False, 'error': 'CINEMA_SELECTION_NOT_AUTHORIZED',
+                'instruction': 'This is a comparison, suggestion or negated selection. Preserve booking fields; use contextView/focusDate/focusTime for presentation, then ask before selecting.'}
+    lens = context.get('state', {}).get('cinemaContext') or {}
+    if 'suggestedSeats' in args and lens.get('options'):
+        return {'applied': False, 'error': 'SEAT_OPTIONS_ACTIVE',
+                'instruction': 'Numbered options already exist. Do not replace them with suggestedSeats. Preserve the list; use optionIndex only when the user chooses, or contextView=seats to request new options.'}
+    return None
 
 
 def fried_chicken_request(text):

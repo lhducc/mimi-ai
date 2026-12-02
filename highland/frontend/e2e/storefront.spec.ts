@@ -12,8 +12,8 @@ async function resetSandbox(request: APIRequestContext) {
 async function addProduct(page: Page, productId: string, size?: RegExp, options: RegExp[] = []) {
   await page.getByTestId(`product-${productId}`).click();
   const dialog = page.getByRole('dialog');
-  if (size) await dialog.getByRole('button', { name: size }).click();
-  for (const o of options) await dialog.getByRole('button', { name: o }).click();
+  if (size) await dialog.locator('label').filter({ hasText: size }).click();
+  for (const o of options) await dialog.locator('label').filter({ hasText: o }).click();
   await dialog.getByRole('button', { name: /Thêm vào giỏ/ }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
 }
@@ -41,20 +41,20 @@ test('đặt món tự đến lấy: menu → giỏ → thanh toán → đơn t�
   await expect(page.getByRole('heading', { name: 'Cà Phê Kem', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Dòng sản phẩm khác' })).toBeVisible();
 
-  await addProduct(page, 'ca-phe-sua-da', /Lớn \(L\)/, [/Ít đá/, /Thêm shot espresso/]);
+  await addProduct(page, 'ca-phe-sua-da', /Lớn \(L\)/, [/Ít đá/, /Shot cà phê thêm/]);
   await expect(page.locator('.cart-button .badge')).toHaveText('1');
 
   await page.getByRole('link', { name: /Giỏ hàng/ }).click();
   await expect(page.getByText('Cà Phê Sữa Đá', { exact: true })).toBeVisible();
-  await expect(page.getByText('Ít đá · 100% đường (bình thường) · Thêm shot espresso')).toBeVisible();
-  // L = 45.000đ + espresso 10.000đ
-  await expect(page.locator('dd.total')).toHaveText('55.000đ');
+  await expect(page.getByText('Ít đá · 100% đường (bình thường) · Shot cà phê thêm')).toBeVisible();
+  // L = 45.000đ + shot cà phê 15.000đ
+  await expect(page.locator('dd.total')).toHaveText('60.000đ');
 
   await fillCustomer(page);
   await page.getByRole('button', { name: 'Đặt hàng & thanh toán' }).click();
 
   await expect(page).toHaveURL(/\/thanh-toan\/.+\?token=/);
-  await expect(page.locator('.pay-amount')).toHaveText('55.000đ');
+  await expect(page.locator('.pay-amount')).toHaveText('60.000đ');
   await page.getByRole('button', { name: 'Xác nhận thanh toán' }).click();
   await expect(page.getByTestId('payment-status')).toHaveText('Thành công');
 
@@ -68,8 +68,8 @@ test('đặt món tự đến lấy: menu → giỏ → thanh toán → đơn t�
 });
 
 test('giao hàng: thiếu địa chỉ bị chặn, thanh toán thất bại rồi thử lại thành công', async ({ page }) => {
-  await page.goto('/thuc-don/tra');
-  await pickHeaderStore(page, 'bb-ly-thuong-kiet');
+  await page.goto('/thuc-don/tra-trai-cay');
+  await pickHeaderStore(page, 'hl-ly-thuong-kiet');
   await addProduct(page, 'tra-dao-thach', /Vừa \(M\)/);
   await page.getByRole('link', { name: /Giỏ hàng/ }).click();
 
@@ -107,20 +107,20 @@ test('giao hàng: thiếu địa chỉ bị chặn, thanh toán thất bại r�
 
 test('mã ưu đãi: hiển thị trên Thực đơn, chưa đủ điều kiện bị từ chối, đủ điều kiện được giảm', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByTestId('promo-BBSANDBOX5')).toContainText('NHẬP MÃ: BBSANDBOX5');
+  await expect(page.getByTestId('promo-HLSANDBOX5')).toContainText('NHẬP MÃ: HLSANDBOX5');
   await expect(page.getByRole('link', { name: /Xem tất cả khuyến mãi/ })).toBeVisible();
 
-  await page.goto('/thuc-don/tra');
+  await page.goto('/thuc-don/tra-trai-cay');
   await addProduct(page, 'tra-sen-hat-sen', /Nhỏ \(S\)/); // 45.000đ
   await page.getByRole('link', { name: /Giỏ hàng/ }).click();
-  await page.getByLabel('Mã ưu đãi').fill('bbsandbox5');
+  await page.getByLabel('Mã ưu đãi').fill('hlsandbox5');
   await promoForm(page).getByRole('button', { name: 'Áp dụng' }).click();
   await expect(page.getByTestId('promo-error')).toContainText(/tạm tính từ|giá trị tối thiểu/);
 
   await page.getByLabel('Mã ưu đãi').fill('KHONGTONTAI');
   await promoForm(page).getByRole('button', { name: 'Áp dụng' }).click();
   await expect(page.getByTestId('promo-error')).toContainText('Mã ưu đãi không tồn tại');
-  await page.getByLabel('Mã ưu đãi').fill('bbsandbox5');
+  await page.getByLabel('Mã ưu đãi').fill('hlsandbox5');
 
   await page.getByRole('button', { name: 'Tăng' }).first().click();
   await page.getByRole('button', { name: 'Tăng' }).first().click(); // 3 ly = 135.000đ
@@ -131,16 +131,16 @@ test('mã ưu đãi: hiển thị trên Thực đơn, chưa đủ điều kiện
   await expect(page.locator('dd.total')).toHaveText('128.250đ');
 });
 
-test('món hết hàng hiển thị Tạm hết và không thêm được', async ({ page }) => {
-  await page.goto('/thuc-don/tra');
+test('món hết hàng hiển thị Hết hàng và không thêm được', async ({ page }) => {
+  await page.goto('/thuc-don/tra-sua');
   const card = page.getByTestId('product-tra-xanh-dau-do');
-  await expect(card.getByText('Tạm hết')).toBeVisible();
-  await card.click();
-  await expect(page.getByRole('dialog').getByRole('button', { name: 'Tạm hết hàng' })).toBeDisabled();
+  await expect(card.getByText('Hết hàng')).toBeVisible();
+  await expect(card).toBeDisabled();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
 test('admin tắt món: món trong giỏ bị đánh dấu và chặn đặt hàng', async ({ page, request }) => {
-  await page.goto('/thuc-don/khac');
+  await page.goto('/thuc-don/banh');
   await addProduct(page, 'banh-chuoi');
   const res = await request.patch(`${BACKEND}/api/v1/admin/products/banh-chuoi`, {
     headers: { 'X-Admin-Key': ADMIN_KEY },
@@ -163,9 +163,9 @@ test('MiMi đặt qua API, đơn hiển thị đúng trên web và admin đẩy 
   const stores = await (
     await request.get(`${BACKEND}/api/v1/beverage/stores?lat=10.7721&lng=106.6578`, { headers: h })
   ).json();
-  expect(stores[0].id).toBe('bb-ly-thuong-kiet');
+  expect(stores[0].id).toBe('hl-ly-thuong-kiet');
 
-  const found = await (await request.get(`${BACKEND}/api/v1/beverage/products?q=tra%20sen`)).json();
+  const found = await (await request.get(`${BACKEND}/api/v1/beverage/products?q=hat%20sen`)).json();
   expect(found[0].id).toBe('tra-sen-hat-sen');
 
   const cart = await (
@@ -213,7 +213,7 @@ test('MiMi đặt qua API, đơn hiển thị đúng trên web và admin đẩy 
   await page.getByRole('button', { name: 'Xác nhận thanh toán' }).click();
   await expect(page).toHaveURL(new RegExp(`/don-hang/${order.id}`));
   await expect(page.getByRole('heading', { name: `Đơn ${order.code}` })).toBeVisible();
-  await expect(page.getByText('2 × Trà Sen Hạt Sen')).toBeVisible();
+  await expect(page.getByText('2 × Trà Ô Long Hạt Sen')).toBeVisible();
   await expect(page.getByText('Ít đá · 50% đường')).toBeVisible();
 
   const after = await (await request.get(`${BACKEND}/api/v1/beverage/orders/${order.id}`)).json();
@@ -266,7 +266,7 @@ test('sổ địa chỉ: thêm địa chỉ bằng bản đồ/địa chỉ mẫ
   await page.getByRole('button', { name: 'Lưu địa chỉ' }).click();
   await expect(page.getByTestId('address-item').filter({ hasText: 'Văn phòng E2E' })).toBeVisible();
 
-  await page.goto('/thuc-don/tra');
+  await page.goto('/thuc-don/tra-trai-cay');
   await addProduct(page, 'tra-dao-thach', /Vừa \(M\)/);
   await page.getByRole('link', { name: /Giỏ hàng/ }).click();
   await page.getByRole('button', { name: 'Giao hàng' }).click();
@@ -276,14 +276,15 @@ test('sổ địa chỉ: thêm địa chỉ bằng bản đồ/địa chỉ mẫ
 
 test('khuyến mãi có chip trạng thái và điều kiện; ví voucher cần đăng nhập', async ({ page }) => {
   await page.goto('/khuyen-mai');
-  const card = page.getByTestId('voucher-BBSANDBOX5');
+  const card = page.getByTestId('voucher-HLSANDBOX5');
   await expect(card).toContainText('Đang diễn ra');
   await expect(page.getByText('Sắp diễn ra').first()).toBeVisible();
   await expect(page.getByText('Đã hết hạn').first()).toBeVisible();
   await expect(card.locator('.voucher-cond')).not.toBeEmpty();
 
   await page.goto('/vi-voucher');
-  await expect(page.getByText('Đăng nhập để xem ví voucher của bạn.')).toBeVisible();
+  await expect(page.getByText('Đăng nhập để xem ví voucher', { exact: true })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: 'Đăng nhập', exact: true })).toHaveAttribute('href', '/dang-nhap?next=/vi-voucher');
   await login(page);
   await page.goto('/vi-voucher');
   await expect(page.locator('.voucher-card').first()).toBeVisible();
@@ -308,8 +309,8 @@ test('cửa hàng: bản đồ và khoảng cách trong bộ chọn trên đầu
 
 test('giao hàng: theo dõi shipper trực tiếp, hoàn tất rồi đánh giá món và shipper', async ({ page, request }) => {
   await login(page);
-  await page.goto('/thuc-don/tra');
-  await pickHeaderStore(page, 'bb-ly-thuong-kiet');
+  await page.goto('/thuc-don/tra-trai-cay');
+  await pickHeaderStore(page, 'hl-ly-thuong-kiet');
   await addProduct(page, 'tra-dao-thach', /Vừa \(M\)/);
   await page.getByRole('link', { name: /Giỏ hàng/ }).click();
   await page.getByRole('button', { name: 'Giao hàng' }).click();
@@ -350,7 +351,7 @@ test('giao hàng: theo dõi shipper trực tiếp, hoàn tất rồi đánh giá
 
 test('lịch sử đơn và "Đặt lại"', async ({ page }) => {
   await login(page);
-  await page.goto('/thuc-don/tra');
+  await page.goto('/thuc-don/tra-trai-cay');
   await addProduct(page, 'tra-dao-thach', /Vừa \(M\)/);
   await page.getByRole('link', { name: /Giỏ hàng/ }).click();
   await fillCustomer(page);

@@ -182,6 +182,10 @@
   display: flex;
   gap: 8px;
 }
+.liveOptions > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+}
 .optionGroup label {
   display: grid;
   grid-template-columns: 16px auto;

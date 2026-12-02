@@ -140,8 +140,8 @@ test('cửa hàng: bộ chọn ngay trên đầu trang — tìm kiếm, thành p
   await expect(pop.getByRole('button', { name: 'Đang mở cửa', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await pop.getByRole('button', { name: 'Giao hàng', exact: true }).click();
   await expect(pop.getByRole('button', { name: 'Giao hàng', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  // bb-cong-hoa không giao hàng (seed): chờ danh sách lọc xong rồi mới đọc dòng đầu.
-  await expect(pop.getByTestId('pick-store-bb-cong-hoa')).toHaveCount(0);
+  // hl-cong-hoa không giao hàng (seed): chờ danh sách lọc xong rồi mới đọc dòng đầu.
+  await expect(pop.getByTestId('pick-store-hl-cong-hoa')).toHaveCount(0);
   await expect(rows.first()).toBeVisible();
   await expect(pop.locator('[data-testid^="pick-store-"] .ok-text')).toHaveCount(await rows.count());
 

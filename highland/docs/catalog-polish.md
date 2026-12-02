@@ -8,21 +8,21 @@ phải làm giống highlands, ảnh đẹp, category giống, tên sản phẩm
 
 ## 0. Thương hiệu — KHÔNG đổi lại
 
-Dự án này **đã được đổi tên thành Bamboo Bean Coffee**, một thương hiệu hư cấu, ở commit
+Dự án này **đã được đổi tên thành Highlands Coffee**, bản giả lập, ở commit
 `99b4f9d`. Lý do ghi trong commit đó:
 
 - Mọi chữ Highlands hiện cho người dùng là nhãn hiệu có bản quyền.
 - 7 ảnh có logo hoặc biển hiệu của hãng khác đã bị thay.
 - 17 món mang dấu ấn riêng của Highlands đã đổi sang tên chung.
 
-Bản Bamboo Bean đã nằm trên nhánh `main` của repo chung (`lhducc/mimi-ai`), commit
-*"feat: Bamboo Bean Coffee sandbox"*.
+Bản Highlands đã nằm trên nhánh `main` của repo chung (`lhducc/mimi-ai`), commit
+*"feat: Highlands Coffee sandbox"*.
 
 Người dùng nói rõ **"không cần copy"**. Vậy:
 
 | Làm | Không làm |
 |---|---|
-| Giữ tên **Bamboo Bean Coffee** | Đổi lại thành Highlands |
+| Giữ tên **Highlands Coffee** | Đổi lại thành Highlands |
 | Học **cách tổ chức** danh mục của chuỗi cà phê thật | Copy tên món của Highlands |
 | Đặt tên món hay, nghe ngon, của mình | Dùng tên món đặc trưng của hãng khác |
 | Ảnh đẹp, giấy phép tự do | Ảnh có logo hãng khác |
@@ -109,9 +109,9 @@ Hiện tại có 13 mã nhưng lẫn lộn. Chia lại:
 
 | Mã | Giảm | Đơn từ | Loại trừ |
 |---|---|---|---|
-| `BBORDER5` | 5% | 200.000đ | danh mục `dong-goi` |
-| `BBORDER10` | 10% | 400.000đ | danh mục `dong-goi` |
-| `BBORDER15` | 15% | 700.000đ | danh mục `dong-goi` |
+| `HLORDER5` | 5% | 200.000đ | danh mục `dong-goi` |
+| `HLORDER10` | 10% | 400.000đ | danh mục `dong-goi` |
+| `HLORDER15` | 15% | 700.000đ | danh mục `dong-goi` |
 
 Ba mã này cần **điều kiện loại trừ danh mục**, là thứ backend chưa có. Thêm nó.
 Điều kiện phải hiện cho khách đọc, đúng kiểu trang thật ghi "Áp dụng cho tất cả sản phẩm
@@ -121,7 +121,7 @@ trừ Bình/Ly giữ nhiệt, Cà Phê Đóng Gói".
 
 | Mã | Giảm | Điều kiện |
 |---|---|---|
-| `BBSANDBOX5` | 5% | Đơn từ 100.000đ |
+| `HLSANDBOX5` | 5% | Đơn từ 100.000đ |
 | `GIAM20K` | 20.000đ | Đơn từ 99.000đ |
 | `FREESHIP` | Miễn phí ship | Đơn giao từ 60.000đ |
 | `NEWUSER` | 30% | Chỉ đơn đầu tiên |

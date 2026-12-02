@@ -1,5 +1,9 @@
 # Backend nghiệp vụ MiMi
 
+## Highlands/FUTA sandbox — cập nhật 02/12/2026
+
+Luồng mới dùng `/api/v1/partners` qua PartnerBookings/PartnerServices, giỏ/hold/quote/đơn nằm ở sandbox. Migration `002_partner_sessions.sql` lưu phiên browser và attempt để ràng buộc quyền truy cập/chống gửi trùng; chưa liên kết auth đối tác hoặc đồng bộ account qua thiết bị. Catalog công khai Highlands/bus chuyển sang nguồn live khi bật mode live. `/me/orders` và ledger được mô tả bên dưới vẫn là nghiệp vụ local, không dùng để phát hành đơn đối tác. FE tài khoản vẫn localStorage; xem [cách chạy và phạm vi kiểm chứng](highlands-futa-integration.md).
+
 Triển khai local ngày 29/11/2026 theo các luồng FE hiện có. Python/FastAPI dùng chung tiến trình với khung AI; nghiệp vụ không phụ thuộc model, voice hoặc API tính phí. **Frontend vẫn dùng tài khoản/đơn localStorage**, chưa chuyển sang API này. Không tự nhập tài khoản demo, password hash SHA-256 hoặc mật khẩu mặc định từ trình duyệt vào database.
 
 ## Cấu trúc và quyền sở hữu

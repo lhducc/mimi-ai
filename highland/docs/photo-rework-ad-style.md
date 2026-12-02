@@ -53,7 +53,7 @@ CDN tải được mà **không cần khóa API**; đã kiểm.
 |---|---|
 | Shutterstock, Getty, iStock, Adobe Stock, Dreamstime | Ảnh bán tiền, có bản quyền |
 | `highlandscoffee.com.vn` và `order.highlandscoffee.com.vn` | Chặn máy tự động, và điều khoản của họ cấm phân phối lại |
-| Ảnh có logo, biển hiệu, ly giấy in tên hãng, bao bì có nhãn hiệu thật | Dự án là thương hiệu hư cấu Bamboo Bean |
+| Ảnh có logo, biển hiệu, ly giấy in tên hãng, bao bì có nhãn hiệu thật | Dự án là bản giả lập của Highlands |
 | `rembg`, tách nền, xoá nền | Chính nó làm hỏng vòng trước |
 
 ## Kết quả phải giao

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useApp } from '@/app/AppContext'
 import { money } from '@/mocks/catalog'
 import { Icon } from '@/shared/ui/Icon'
@@ -6,6 +6,13 @@ import coachArt from '@/shared/assets/illustrations/intercity-coach.png'
 import { BrandIllustration } from '@/shared/ui/Brand'
 import { useReadout } from './useReadout'
 import type { OrderKind } from '@/shared/types/services'
+import { PartnerOrderPanel } from '@/shared/ui/PartnerOrderPanel'
+import {
+  partnerRequest,
+  partnerOrderStatus,
+  errorText,
+  type PartnerOrder,
+} from '@/shared/lib/partnerApi'
 import styles from './Accessibility.module.css'
 
 export function AccessibilityTickets() {
@@ -13,6 +20,9 @@ export function AccessibilityTickets() {
   const [expanded, setExpanded] = useState('')
   const { read, announcement, error: readError } = useReadout()
   const [filter, setFilter] = useState<OrderKind | 'all'>('all')
+  const [partnerError, setPartnerError] = useState('')
+  const readRequest = useRef<AbortController | null>(null)
+  useEffect(() => () => readRequest.current?.abort(), [])
   const filters = [
     { id: 'all', label: 'Tất cả', icon: 'wallet' },
     { id: 'cinema', label: 'Vé phim', icon: 'film' },
@@ -21,6 +31,8 @@ export function AccessibilityTickets() {
   ] as const
   const filtered = app.orders.filter((order) => filter === 'all' || order.kind === filter)
   function selectFilter(value: OrderKind | 'all') {
+    readRequest.current?.abort()
+    setPartnerError('')
     setFilter(value)
     setExpanded('')
   }
@@ -97,11 +109,33 @@ export function AccessibilityTickets() {
                   <button
                     className={styles.secondary}
                     aria-label={`Đọc thông tin ${order.title}`}
-                    onClick={() =>
+                    onClick={() => {
+                      readRequest.current?.abort()
+                      const request = new AbortController()
+                      readRequest.current = request
+                      if (order.partner) {
+                        setPartnerError('')
+                        void partnerRequest<PartnerOrder>(
+                          `/orders/${encodeURIComponent(order.partner.requestId)}`,
+                          'GET',
+                          undefined,
+                          request.signal,
+                        )
+                          .then((current) => {
+                            if (request.signal.aborted) return
+                            read(
+                              `${order.title}. ${order.detail}. Mã đơn ${current.code}. ${partnerOrderStatus(current)}. Tổng tiền ${money(current.total)}.`,
+                            )
+                          })
+                          .catch((e: unknown) => {
+                            if (!request.signal.aborted) setPartnerError(errorText(e))
+                          })
+                        return
+                      }
                       read(
                         `${order.title}. ${order.detail}. Tổng tiền ${money(order.amount)}. Mã lựa chọn ${order.id}. Chưa phát hành vé hoặc gửi đơn.`,
                       )
-                    }
+                    }}
                   >
                     <Icon name="volume" size={20} />
                     Đọc thông tin
@@ -119,6 +153,7 @@ export function AccessibilityTickets() {
                 </div>
                 {expanded === order.id && (
                   <div id={`access-ticket-${order.id}`} className={styles.ticketDetail}>
+                    {order.partner && <PartnerOrderPanel requestId={order.partner.requestId} />}
                     <dl>
                       <div>
                         <dt>Mã lựa chọn</dt>
@@ -152,7 +187,7 @@ export function AccessibilityTickets() {
                         </div>
                       )}
                     </dl>
-                    <p>Chưa phát hành vé hoặc mã QR sử dụng thực tế.</p>
+                    {!order.partner && <p>Chưa phát hành vé hoặc mã QR sử dụng thực tế.</p>}
                   </div>
                 )}
               </li>
@@ -193,6 +228,11 @@ export function AccessibilityTickets() {
             </button>
           )}
         </div>
+      )}
+      {partnerError && (
+        <p role="alert" className={styles.error}>
+          {partnerError}
+        </p>
       )}
       {readError && (
         <p role="alert" className={styles.error}>

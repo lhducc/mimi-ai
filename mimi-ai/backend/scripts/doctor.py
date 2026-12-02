@@ -12,6 +12,13 @@ from mimi.tts import SpeechSynthesizer
 from mimi.stt import create_transcriber
 
 
+def package_version(name):
+    try:
+        return importlib.metadata.version(name)
+    except importlib.metadata.PackageNotFoundError:
+        return 'not-installed'
+
+
 def main():
     settings = Settings.load()
     env = local_environment()
@@ -21,7 +28,7 @@ def main():
     stt_directory = settings.phowhisper_model_dir if settings.stt_backend == 'phowhisper' else settings.stt_model_dir
     report = {
         'python': platform.python_version(), 'platform': platform.system(),
-        'packages': {name: importlib.metadata.version(name) for name in
+        'packages': {name: package_version(name) for name in
                      ('vieneu', 'viet-asr', 'onnxruntime', 'fastapi', 'httpx', 'numpy')},
         'credentialPresent': {name: bool(env.get(name)) for name in
                               ('DEEPSEEK_API_KEY', 'HF_TOKEN')},

@@ -1,5 +1,25 @@
 GATE: OPEN 41 — đã dùng đủ 3 vòng taste checker. Không có waiver.
 
+## Highlands/FUTA — khôi phục, ngữ cảnh mobile và trợ năng — 03/12/2026
+
+Không đổi bố cục đã duyệt. Đã xem panel so sánh size Highlands, so sánh giá FUTA và gợi ý ghế ở 390/320; nút đóng ở trong panel, không tràn ngang. Giá nhóm ghế ghi rõ “Tổng N chỗ”, tách khỏi mã ghế. Editor Highlands nhận tới20 phần để sửa được dòng server đã gộp hợp lệ. Ca AI bị hủy giữa PUT/hold, review chưa đủ điều kiện và giỏ biến mất đã có kiểm chứng server, không chỉ bỏ response trên màn hình.
+
+Sửa readout Vé & đơn trợ năng: bỏ phản hồi cũ khi người dùng đã yêu cầu đọc đơn khác, đổi bộ lọc hoặc rời màn. Test response A đến sau B đã tái hiện lỗi rồi đạt sau sửa; 20 ca trợ năng hiện có vẫn đạt. Nhóm tài khoản/nhập yêu cầu đạt32 ca trước sửa, gồm 20 ca trợ năng; không cộng hai lần cùng ca. Bộ đa dịch vụ cũ đã cập nhật theo flowv2, 8 ca đạt. Nhóm AI action/reconnect26 đạt/6 opt-in bỏ qua. Đã kiểm DeepSeek thật từ Home qua hỏi quán → giỏ Highlands → FUTA3 khách, giữ nguyên giỏ; không dùng model giả để khẳng định ca này.
+
+Build/lint/typecheck MiMi đạt ở lượt gần nhất; Java Highlands52 đạt và frontend hai sandbox build đạt. Chi tiết độ bền, phạm vi thời điểm kiểm và các giới hạn ở [báo cáo](../highlands-futa-hardening-2026-12-03.md). Chưa chạy lại toàn bộ taste gate hoặc chứng nhận VoiceOver/TalkBack/WCAG.
+
+## Highlands/FUTA — ngữ cảnh, rebrand và voice live — 02/12/2026
+
+Giữ bố cục đã duyệt. Thêm góc nhìn so sánh FUTA (giá/thời lượng/giờ đến), đánh dấu đủ chuyến đồng hạng, gợi ý ghế liền nhưng chưa chọn. Highlands so sánh size đúng món và phân biệt dòng nhiều ly với từng ly theo số hiển thị. Panel dùng cùng nhận diện MiMi; không cho model tự tạo giá hoặc gửi đơn. Nhóm option live dùng lưới co giãn để đường/topping dài vẫn đọc và chạm được trên mobile. Đã xem ảnh editor390, review Highlands và sơ đồ/review FUTA desktop/mobile; chưa chạy lại toàn bộ taste checker hoặc VoiceOver/TalkBack.
+
+`npm run check` đạt; backend240 đạt/1 opt-in skip; hồi quy fixture/ngữ cảnh43 đạt. Live browser8 đạt/10 skip (model/voice opt-in và companion desktop); DeepSeek thật2 hội thoại đạt, voice tổng hợp qua micro ảo/PhoWhisper/DeepSeek/d3 có2 ca đạt. Chưa thử mic người thật. Highlands đã rebrand từ main; migration DB cũ giữ ID/đơn và đổi tên hiển thị, được kiểm trên H2 file riêng. Chi tiết và giới hạn ở [bàn giao](../highlands-futa-integration.md); mục live sandbox bên dưới là kết quả lượt kiểm trước phần mở rộng này.
+
+## Highlands/FUTA live sandbox — 02/12/2026
+
+Giữ nhận diện/bố cục booking đã duyệt; thêm live surface dùng chung ở manual/Calling/Accessibility, fixture v2 chỉ chạy theo config riêng. Highlands lấy ảnh/menu/quán/size/option từ API, phân trang8 món và giỏ server; sửa giỏ chuẩn hóa lại các dòng server đã gộp. FUTA dùng số khách1–5, layout tầng/hàng/cột của chuyến, hold có thời hạn, điểm đón/trả và quote server. Review/xác nhận/checkout tách bước, đơn đối tác không dùng timeline giả. Ví thường/trợ năng đọc status qua cùng panel; thao tác hủy Highlands có xác nhận riêng.
+
+Đã xem render desktop1440/mobile390 cho review Highlands và sơ đồ/review FUTA; không tràn ngang, CTA ở sau thông tin, form dùng Form/FieldError. Chỉnh nhóm label/icon search, bỏ viền fieldset mặc định, tách option thành dòng riêng và CTA review theo card. 8 bài Playwright live đạt/2 bỏ qua entry companion desktop trên mobile; 38 regression fixture đạt; backend224 đạt/1 live opt-in bỏ qua trong bộ thường, test API live10 đạt. Checkout sandbox đã được người dùng giả lập qua nút trên chính trang đối tác rồi MiMi đọc lại trạng thái; AI UI dùng WebSocket kịch bản + API thật, chưa kiểm model/mic live hoặc VoiceOver/TalkBack trong đợt này. Không tuyên bố toàn bộ taste gate đạt. Ảnh QA nằm ở `frontend/artifacts/ui/partners-*` và không là asset runtime. QA source Highlands trước rebrand còn tên Bamboo Bean từ dữ liệu sandbox, không tự sửa tên trong MiMi.
+
 ## Context-aware cinema — 02/12/2026
 
 Thêm CinemaHoldPanel ở bước sau review, chỉ Cinestar local khi config bật; giữ/huỷ/kiểm trạng thái qua backend gateway riêng. Hiện reference và countdown, nói rõ chưa thanh toán/phát hành vé. QA live hai browser: HELD từ UI được endpoint seatmap độc lập xác nhận, browser2 bị409, huỷ nhả và chờ thật5 phút tự EXPIRED. Backend152 tests đạt (gồm budget guard); reconnect FE test đạt; npm run check đạt. Chưa kiểm đầy đủ visual/mobile/a11y của panel mới; không tuyên bố taste gate đạt. Báo cáo benchmark giữ nguyên source manifest108 file, không trộn các sửa sau phép đo; kết quả/các giới hạn nằm trong PDF riêng.

@@ -62,7 +62,7 @@ export default function OrdersPage() {
                     {formatTime(o.created_at)}
                     {o.scheduled_at && <div className="small scheduled-line" data-testid="row-scheduled">Hẹn nhận: {formatTime(o.scheduled_at)}</div>}
                   </td>
-                  <td>{o.store.name.replace('Bamboo Bean ', '')}</td>
+                  <td>{o.store.name.replace('Highlands ', '')}</td>
                   <td>{formatVnd(o.pricing.total)}</td>
                   <td>{o.status_label}</td>
                   <td>{paymentStatusLabel[o.payment_status]}</td>

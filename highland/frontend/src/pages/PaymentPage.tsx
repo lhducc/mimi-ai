@@ -53,7 +53,7 @@ export default function PaymentPage() {
         {payment && (
           <>
             <div className="pay-amount">{formatVnd(payment.amount)}</div>
-            <p className="muted">Thanh toán đơn hàng Bamboo Bean Sandbox</p>
+            <p className="muted">Thanh toán đơn hàng Highlands Sandbox</p>
             <p>
               Trạng thái: <strong data-testid="payment-status">{paymentStatusLabel[payment.status]}</strong>
             </p>

@@ -72,7 +72,7 @@ export default function StorePicker({ pickupOnly = true, onPicked }: Props = {})
         setBusyId(best.id);
         await setStore(best.id);
       }
-      setNotice({ ok: true, text: `Đã chọn quán gần nhất: ${best.name.replace('Bamboo Bean ', '')} · ${best.distance_km!.toFixed(1)} km` });
+      setNotice({ ok: true, text: `Đã chọn quán gần nhất: ${best.name.replace('Highlands ', '')} · ${best.distance_km!.toFixed(1)} km` });
       setFocus([best.latitude, best.longitude]);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Không đổi được cửa hàng.');
@@ -177,7 +177,7 @@ export default function StorePicker({ pickupOnly = true, onPicked }: Props = {})
                 data-testid={`pick-store-${s.id}`}
               >
                 <span className="store-pick-main">
-                  <strong>{s.name.replace('Bamboo Bean ', '')}</strong>
+                  <strong>{s.name.replace('Highlands ', '')}</strong>
                   <span className="small muted">{s.address}, {s.district}</span>
                 </span>
                 <span className="store-pick-meta">

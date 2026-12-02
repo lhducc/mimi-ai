@@ -7,6 +7,7 @@ from .business.entities import BusinessError
 from .catalog_entities import resolve_entity
 from .seat_suggestions import suggest_seats
 from .partner_cinema import live_cinema_summary, live_cinemas, live_movies, live_seats, live_showtimes, parse_partner_id, live_enabled
+from .partner_services import PARTNERS, service_catalog, live_services_enabled, MAX_BUS_PASSENGERS
 
 PARTNER = Sandbox()
 # Catalog ownership stays with the partner adapter, also used by business quotes.
@@ -22,6 +23,10 @@ class Arguments(BaseModel):
 
 class CatalogArgs(Arguments):
     service: Literal['cinema', 'bus', 'highlands']
+
+
+class HighlandsProductArgs(Arguments):
+    productId: Annotated[str, Field(min_length=1, max_length=100)]
 
 
 class SessionArgs(Arguments):
@@ -43,21 +48,23 @@ class BusArgs(Arguments):
     origin: str
     destination: str
     date: Annotated[str, Field(pattern=r'^\d{4}-\d{2}-\d{2}$')]
+    count: Annotated[int, Field(ge=1, le=MAX_BUS_PASSENGERS)] = 1
 
 
 class SurfaceArgs(Arguments):
     service: Literal['cinema', 'bus', 'highlands']
-    surface: Literal['theaters', 'movies', 'times', 'seats', 'search', 'menu']
+    surface: Literal['theaters', 'movies', 'times', 'seats', 'search', 'trips', 'stops', 'receive', 'menu', 'review']
 
 
-MODELS = {'catalog': CatalogArgs, 'cinema_sessions': SessionArgs, 'cinema_schedule': CalendarArgs,
+MODELS = {'catalog': CatalogArgs, 'highlands_product': HighlandsProductArgs, 'cinema_sessions': SessionArgs, 'cinema_schedule': CalendarArgs,
           'cinema_adjacent_seats': SeatsArgs, 'bus_search': BusArgs, 'show_service': SurfaceArgs}
 DESCRIPTIONS = {
+    'highlands_product': 'Read exact sizes and option_groups for a Highlands product ID. Call before customizing ice, sugar or toppings. Use only available option IDs; some products have no ice/sugar options.',
     'cinema_schedule': 'Read date-specific showtimes from the current cinema UI calendar for the selected branch. Query all candidate dates together (up to 7); filter returned times by the user preference. Does not select a date/time or reserve seats. Prefer this over cinema_sessions when dates matter.',
     'catalog': 'Read the demo catalog. For what movies are available/now showing, list cinema movies first; no movie or theater is needed. Only these IDs and prices exist; no real transactions.',
     'cinema_sessions': 'Read showtimes for one known movie and theater, not the list of available movies. Use catalog for movie discovery. Fixture-only, without local order claims. Recheck availability before booking.',
     'cinema_adjacent_seats': 'Suggest adjacent seats from partner fixtures only, without local order claims. Does not reserve or buy them.',
-    'bus_search': 'Read demo bus trips for the given date/route. Fixture-only; does not check local order claims or reserve seats.',
+    'bus_search': 'Read FUTA sandbox trips for the exact route/date and passenger count (1–5). Does not select a trip, hold seats, create a booking or pay. Use IDs and prices returned by the partner or current UI only.',
     'show_service': 'Suggest a supported service UI surface; does not confirm any transaction.',
 }
 TOOL_SCHEMAS = [{'type': 'function', 'function': {
@@ -155,7 +162,11 @@ def execute_tool(name: str, raw: str, ui_context=None):
     args = MODELS[name].model_validate_json(raw)
     result, ui = {}, None
     if isinstance(args, CatalogArgs):
-        result = cinema_catalog(ui_context) if args.service == 'cinema' else PARTNER.read(args.service)
+        result = cinema_catalog(ui_context) if args.service == 'cinema' else service_catalog(args.service, ui_context) if live_services_enabled() else PARTNER.read(args.service)
+    elif isinstance(args, HighlandsProductArgs):
+        if not live_services_enabled():
+            raise ValueError('LIVE_PARTNER_REQUIRED')
+        result = PARTNERS.request('highlands', 'GET', '/api/v1/beverage/products/' + PARTNERS.identifier(args.productId))
     elif isinstance(args, CalendarArgs):
         for date in args.dates:
             datetime.strptime(date, '%Y-%m-%d')
@@ -227,6 +238,20 @@ def execute_tool(name: str, raw: str, ui_context=None):
                     'date': state.get('date'), 'availabilityScope': 'current-ui-calendar', 'reservationChecked': False}, None
         result = {'sessions': sessions(args.movieId, args.theater)}
     elif isinstance(args, BusArgs):
+        if live_services_enabled():
+            cities = PARTNERS.cities()
+            args.origin = resolve_entity(args.origin, cities, 'origin')
+            args.destination = resolve_entity(args.destination, cities, 'destination')
+            datetime.strptime(args.date, '%Y-%m-%d')
+            state = (ui_context or {}).get('state', {}) if (ui_context or {}).get('service') == 'bus' else {}
+            if (state.get('origin'), state.get('destination'), state.get('date'), state.get('count')) == (args.origin, args.destination, args.date, args.count) and state.get('source') == 'partner-sandbox' and state.get('tripsLoaded'):
+                trips = state.get('availableTrips', [])
+            else:
+                trips = [{'id': t['id'], 'time': t['depart_local'], 'arrival': t['arrive_local'],
+                          'duration': t['duration_minutes'] / 60, 'type': t['bus_type']['name'],
+                          'price': t['price'], 'available': t['seats_available']} for t in PARTNERS.trips(args.origin, args.destination, args.date, args.count)]
+            return {'demo': True, 'catalogVersion': CATALOG['version'], 'trips': trips, 'date': args.date,
+                    'count': args.count, 'availabilityScope': 'partner-sandbox', 'reservationChecked': False}, None
         args.origin = resolve_entity(args.origin, CATALOG['busCities'], 'origin')
         args.destination = resolve_entity(args.destination, CATALOG['busCities'], 'destination')
         datetime.strptime(args.date, '%Y-%m-%d')
@@ -242,7 +267,7 @@ def execute_tool(name: str, raw: str, ui_context=None):
                 trips.append(PARTNER.bus_trip(args.origin, args.destination, trip['id']))
         result = {'trips': trips, 'date': args.date}
     elif isinstance(args, SurfaceArgs):
-        allowed = {'cinema': ('theaters', 'movies', 'times', 'seats'), 'bus': ('search',), 'highlands': ('menu',)}
+        allowed = {'cinema': ('theaters', 'movies', 'times', 'seats', 'review'), 'bus': ('search', 'trips', 'seats', 'stops', 'review'), 'highlands': ('receive', 'menu', 'review')}
         if args.surface not in allowed[args.service]:
             raise ValueError('Unsupported surface')
         ui = {'catalogVersion': CATALOG['version'], 'service': args.service, 'surface': args.surface}

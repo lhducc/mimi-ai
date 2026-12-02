@@ -60,8 +60,9 @@ def test_seat_truth_and_no_reservation():
 def test_surface_catalog_is_allowlisted():
     result, ui = execute_tool('show_service', '{"service":"bus","surface":"search"}')
     assert ui['catalogVersion'] == 'mimi-sandbox-v1' and result['demo']
+    assert execute_tool('show_service', '{"service":"bus","surface":"seats"}')[1]['surface'] == 'seats'
     with pytest.raises(ValueError):
-        execute_tool('show_service', '{"service":"bus","surface":"seats"}')
+        execute_tool('show_service', '{"service":"bus","surface":"menu"}')
 
 
 def test_bus_matches_supported_routes():

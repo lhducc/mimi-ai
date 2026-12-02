@@ -143,7 +143,8 @@ def test_misheard_theater_prefix_keeps_distinctive_catalog_name(raw):
 
 def test_ambiguous_theater_is_not_guessed_and_actions_cannot_pay():
     with pytest.raises(EntityError): resolve_entity('Cinestar', CATALOG['theaters'], 'theater')
-    for action in [{'service':'bus','step':'payment'}, {'service':'bus','count':5}, {'service':'cinema','origin':'Sài Gòn'}]:
+    assert validate_action('{"service":"bus","count":5}')[1]['count'] == 5
+    for action in [{'service':'bus','step':'payment'}, {'service':'bus','count':6}, {'service':'cinema','origin':'Sài Gòn'}]:
         with pytest.raises(ValueError): validate_action(json.dumps(action))
 
 

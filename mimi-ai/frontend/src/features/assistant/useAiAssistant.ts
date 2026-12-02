@@ -215,9 +215,9 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
           event.catalogVersion === 'mimi-sandbox-v1'
         ) {
           const allowed: Record<string, string[]> = {
-            cinema: ['theaters', 'movies', 'times', 'seats'],
-            bus: ['search'],
-            highlands: ['menu'],
+            cinema: ['theaters', 'movies', 'times', 'seats', 'review'],
+            bus: ['search', 'trips', 'seats', 'stops', 'review'],
+            highlands: ['receive', 'menu', 'review'],
           }
           if (
             typeof event.service === 'string' &&

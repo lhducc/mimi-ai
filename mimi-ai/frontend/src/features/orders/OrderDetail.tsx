@@ -2,6 +2,7 @@ import type { DemoOrder } from '@/shared/types/services'
 import { orderStages, orderStatus } from '@/shared/lib/orderProgress'
 import { money } from '@/mocks/catalog'
 import styles from './OrderDetail.module.css'
+import { PartnerOrderPanel } from '@/shared/ui/PartnerOrderPanel'
 
 export function OrderDetail({
   order,
@@ -10,6 +11,13 @@ export function OrderDetail({
   order: DemoOrder
   onUpdate: (order: DemoOrder) => void
 }) {
+  if (order.partner)
+    return (
+      <div className={styles.detail}>
+        <p>{order.detail}</p>
+        <PartnerOrderPanel requestId={order.partner.requestId} />
+      </div>
+    )
   const stages = orderStages(order)
   const current = stages.findIndex((stage) => stage === (order.status ?? 'saved'))
   return (

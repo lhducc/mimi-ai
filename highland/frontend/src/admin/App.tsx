@@ -58,7 +58,7 @@ function Shell({ user, onLogout }: { user: User; onLogout: () => void }) {
       <aside className={`sidebar ${collapsed ? 'collapsed' : ''} ${open ? 'open' : ''}`} data-testid="sidebar">
         <div className="brand">
           <div className="brand-logo">☕</div>
-          <span className="brand-name">Bamboo Bean Admin</span>
+          <span className="brand-name">Highlands Admin</span>
         </div>
         <nav className="nav">
           {NAV.map((g) => (

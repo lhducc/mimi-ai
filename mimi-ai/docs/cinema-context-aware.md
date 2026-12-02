@@ -15,6 +15,14 @@ Ngày triển khai: 02/12/2026. Phạm vi: cinema, dùng chung surface thủ cô
 
 ## Hợp đồng và nguồn dữ liệu
 
+Chuẩn bị v4: câu hỏi so sánh/gợi ý và chỉ dẫn phủ định được kiểm trước khi phát action thay lựa chọn; lệnh `suggestedSeats` không được làm mất danh sách đánh số đang có. Lời đáp cuối được kiểm lại với snapshot sau mọi action trước text/TTS; thông tin cụ thể sai bị chặn và yêu cầu sửa, có log lời gốc và chi phí lần sửa. Không coi bộ luật là khả năng hiểu mọi câu. Xem [protocol và phạm vi bộ chấm v4](benchmark-v4-protocol.md). Kiểm offline trên lời đáp v3 bắt lại ca Flash nói sai giá và Pro nói sai thứ mà bộ chấm cũ bỏ sót, không ghi đè điểm hoặc artifacts v3.
+
+Sửa sau benchmark v3 (02/12/2026): Session lưu số người từ câu người dùng nói rõ; không lấy từ mặc định, lịch sử lời MiMi hoặc `cinemaContext`. Chưa biết số người mà yêu cầu gợi ý ghế thì hỏi lại, chưa gọi model để tạo phương án. Backend chặn `partySize`, số ghế gợi ý, `cinema_adjacent_seats.count` và lựa chọn phương án cũ nếu số ghế không khớp số người đã xác nhận. “Phương án số 2” không xác nhận hai người. Thay đổi số người cập nhật giá trị; câu mơ hồ/phủ định về số người khiến hệ thống cần xác nhận lại; rời cinema xóa giá trị trong phiên. Bộ luật nhận diện bảo thủ, không khẳng định hiểu mọi cách diễn đạt tiếng Việt.
+
+Kiểm thử hồi quy dùng provider giả lập và UI acknowledgement giả lập, không tính vào benchmark và không gọi API trả phí. Kết quả v3 được giữ nguyên trên mã nguồn trước bản sửa; không dùng kết quả đó để tuyên bố bản sửa đã được benchmark lại.
+
+Kiểm chứng bản sửa: 185 test backend đạt; `ai-ui-actions.spec.ts` có 16 test UI đạt và 6 test live không chạy; `npm run check` đạt. WebSocket của backend mới đang chạy trả đúng câu hỏi số người và 16 audio chunk local cho “Gợi ý vài phương án ghế giúp mình”, không phát action chọn/gợi ý ghế hoặc gọi model ở nhánh này. Chưa chạy lại DeepSeek Flash/Pro sau bản sửa, chưa xác nhận lại mic thật.
+
 So sánh cả tuần dùng `comparisonScope: week`: xét đủ bảy ngày trong calendar, bỏ giới hạn `focusDate`/`focusTime`, làm nổi bật mọi ngày và suất đồng hạng. Phần suất hiển thị các gợi ý kèm ngày để không chỉ mở lịch của ngày đang chọn. So sánh một ngày dùng `comparisonScope: day` và `focusDate`. Chọn một suất gợi ý dùng đúng ngày của suất đó; chạm đổi ngày quay về phạm vi ngày. Booking không đổi khi chỉ hỏi so sánh.
 
 QA live sửa focus tuần: Cinestar + DeepSeek Flash xác nhận đúng hai suất giá 75.000đ: 04/12 10:00 và 08/12 14:25. Cả thẻ ngày và thẻ suất đều được kiểm `data-context-match=true`, giữ suất 03/12 18:00; không có lỗi, action week được UI xác nhận. Evidence local: `backend/artifacts/cinema-voice-qa/1796200061004-cinestar-text/evidence.json`.

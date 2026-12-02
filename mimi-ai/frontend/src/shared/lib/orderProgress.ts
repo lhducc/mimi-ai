@@ -5,6 +5,7 @@ export function orderStages(order: DemoOrder) {
     : (['saved', 'confirmed', 'completed'] as const)
 }
 export function orderStatus(order: DemoOrder) {
+  if (order.partner) return 'Xem trạng thái dịch vụ'
   const status = order.status ?? 'saved'
   return {
     saved: 'Đã lưu lựa chọn',

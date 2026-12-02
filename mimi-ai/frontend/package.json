@@ -10,6 +10,8 @@
     "typecheck": "tsc -b",
     "lint": "eslint . --max-warnings 0",
     "test": "playwright test",
+    "test:partners": "playwright test --config playwright.partners.config.ts",
+    "test:fixtures": "playwright test --config playwright.fixtures.config.ts",
     "test:pwa": "playwright test --config playwright.pwa.config.ts",
     "format": "prettier --write src tests *.ts *.js *.json index.html"
   },

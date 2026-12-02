@@ -328,6 +328,7 @@
   border-color: #9e218d;
   box-shadow: inset 0 -3px #9e218d;
 }
+.beds button[data-suggested='true']:not([aria-pressed='true']) { outline: 2px dashed #a636bb; outline-offset: 2px; }
 .beds button:disabled {
   background: #d8ccdf;
   color: #80718b;
