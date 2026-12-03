@@ -29,6 +29,7 @@ from .partner_policy import partner_selection_error, partner_presentation_error
 from .catalog_entities import EntityError
 from .cinema_response import cinema_response_errors, cinema_calendar, cinema_seating_facts
 from .stt_context import entity_hints
+from .partner_intents import bus_trip_choice, highlands_size_choice
 import logging
 
 log = logging.getLogger('uvicorn.error')
@@ -103,7 +104,7 @@ def explicit_service_request(text):
         return None
     patterns = {
         'cinema': r'\b(?:dat|mua|mo)\s+(?:(?:cho|giup)\s+(?:minh|toi)\s+)?ve\s+(?:xem\s+)?phim\b|\bmuon\s+xem\s+phim\b',
-        'bus': r'\b(?:dat|mua|mo)\s+(?:(?:cho|giup)\s+(?:minh|toi)\s+)?ve\s+xe(?:\s+khach)?\b|\btim\s+(?:giup\s+minh\s+)?chuyen\s+xe\b',
+        'bus': r'\b(?:dat|mua|mo)\s+(?:(?:cho|giup)\s+(?:minh|toi)\s+)?ve\s+xe(?:\s+khach)?\b|\btim\s+(?:giup\s+minh\s+)?chuyen\s+(?:xe|tu)\b',
         'highlands': r'\b(?:dat|mua|mo)\s+(?:(?:cho|giup)\s+(?:minh|toi)\s+)?(?:highlands?|ca phe|do uong|nuoc)\b',
     }
     matches = [service for service, pattern in patterns.items() if re.search(pattern, value)]
@@ -157,6 +158,23 @@ class Session:
             self.sequence += 1
             await self.send({**(payload or {}), 'version': 1, 'sessionId': self.id, 'turnId': turn,
                              'sequence': self.sequence, 'type': kind})
+
+    async def apply_resolved_patch(self, service, patch, emit):
+        """Apply grounded current-turn intent and wait for the actual surface ACK."""
+        for _ in range(3):
+            action_id = uuid.uuid4().hex
+            waiter = asyncio.get_running_loop().create_future()
+            self.ui_waiters[action_id] = waiter
+            try:
+                await emit('ui.action', {'catalogVersion': CATALOG['version'], 'actionId': action_id,
+                    'service': service, 'patch': patch, 'expectedRevision': self.ui_context['revision']})
+                async with asyncio.timeout(8):
+                    result = await waiter
+            finally:
+                self.ui_waiters.pop(action_id, None)
+            if result.get('error') != 'STALE_UI_CONTEXT':
+                return result
+        return result
 
     async def hello(self):
         await self.emit('session.ready', {'capabilities': {
@@ -397,7 +415,8 @@ class Session:
                     await self.tts.stream(message.text, emit)
                 else:
                     await emit('state', {'state': 'thinking'})
-                    cinema_turn = self.ui_context['service'] == 'cinema' or explicit_service_request(message.text) == 'cinema'
+                    requested_service = explicit_service_request(message.text)
+                    cinema_turn = (requested_service or self.ui_context['service']) == 'cinema'
                     party_size = None
                     requested_seat_constraints = {}
                     if cinema_turn:
@@ -452,12 +471,12 @@ class Session:
                     date = datetime.now(timezone(timedelta(hours=7))).date().isoformat()
                     current_cinema = await asyncio.to_thread(cinema_catalog, self.ui_context)
                     cinema_search_result = None
-                    requested_search = await asyncio.to_thread(search_request, message.text, self.cinema_search, self.ui_context,
-                        datetime.now(timezone(timedelta(hours=7))).date())
+                    requested_search = (await asyncio.to_thread(search_request, message.text, self.cinema_search, self.ui_context,
+                        datetime.now(timezone(timedelta(hours=7))).date())) if requested_service not in ('bus', 'highlands') else None
                     if requested_search:
                         self.cinema_search = requested_search
                         cinema_search_result = await asyncio.to_thread(find_showtimes, requested_search['movie'], requested_search['date'], requested_search.get('excludeTheater'))
-                    requested_navigation = await asyncio.to_thread(navigation_request, message.text, self.ui_context, self.cinema_search)
+                    requested_navigation = (await asyncio.to_thread(navigation_request, message.text, self.ui_context, self.cinema_search)) if requested_service not in ('bus', 'highlands') else None
                     catalog = {'theaters': current_cinema.get('theaters', []),
                                'movies': current_cinema.get('movies', []),
                                'busCities': CATALOG['busCities'], 'trips': [{'id': t['id'], 'time': t['time']} for t in CATALOG['busTrips']],
@@ -497,7 +516,7 @@ class Session:
                     location_context = await asyncio.to_thread(location_query_context, message.text)
                     if location_context is not None:
                         messages[0]['content'] += '\nCinemaLocation (địa chỉ thật từ catalog cả ba chuỗi, không giới hạn theo rạp đang chọn): ' + json.dumps(location_context, ensure_ascii=False) + '\nChỉ biết khu vực rộng như Thủ Đức thì nói rạp trong khu vực, không khẳng định gần nhất hoặc xếp theo khoảng cách. Nêu địa chỉ giúp phân biệt và hỏi phường/đường/mốc. Không ưu tiên Cinestar, CGV hay LOTTE mặc định. Giữ lựa chọn UI.'
-                    hints = entity_hints(message.text, {**CATALOG, **catalog}, self.ui_context['service'])
+                    hints = entity_hints(message.text, {**CATALOG, **catalog}, requested_service or self.ui_context['service'])
                     clarify = any(hint['requiresConfirmation'] for hint in hints)
                     preference_only = time_preference_only(message.text)
                     fried_chicken = fried_chicken_request(message.text)
@@ -521,6 +540,40 @@ class Session:
                                 self.ui_context_changed.clear()
                         messages[0]['content'] += '\nĐã mở dịch vụ theo yêu cầu và nhận UI context. Hỏi thông tin còn thiếu ngay trên màn hình này; không đòi đủ thông tin rồi mới mở, không đặt lại các lựa chọn đang có.'
                     navigation_applied = False
+                    resolved_reply = None
+                    if cinema_search_result is not None and not clarify:
+                        if self.ui_context['service'] != 'cinema':
+                            self.ui_context_changed.clear()
+                            await emit('ui.proposal', {'catalogVersion': CATALOG['version'], 'service': 'cinema', 'surface': 'theaters'})
+                            async with asyncio.timeout(12):
+                                while self.ui_context['service'] != 'cinema':
+                                    await self.ui_context_changed.wait()
+                                    self.ui_context_changed.clear()
+                        presentation = {'movie': cinema_search_result.get('movie', requested_search['movie']),
+                            'date': requested_search['date'], 'complete': cinema_search_result.get('complete', False),
+                            'matches': [{k: s[k] for k in ('branchId', 'movieId', 'theater', 'time')}
+                                        for s in cinema_search_result.get('matches', [])]}
+                        result = await self.apply_resolved_patch('cinema', {'cinemaSearch': presentation}, emit)
+                        if result.get('applied'):
+                            names = list(dict.fromkeys(s['theater'] for s in presentation['matches']))
+                            resolved_reply = (f'Mình đã mở các rạp có suất cho {presentation["movie"]} ngày {presentation["date"][8:10]}/{presentation["date"][5:7]}. '
+                                              + 'Có ' + ', '.join(names[:5]) + '. Bạn muốn xem suất ở rạp nào?') if names else 'Mình chưa tìm thấy suất đúng phim và ngày bạn yêu cầu trong dữ liệu đã kiểm tra.'
+                            if not presentation['complete']:
+                                resolved_reply += ' Một số rạp chưa trả dữ liệu nên kết quả chưa đầy đủ.'
+                    resolved_patch = bus_trip_choice(message.text, self.ui_context) or highlands_size_choice(message.text, self.ui_context)
+                    if resolved_patch and not clarify:
+                        service, resolved_patch = await asyncio.to_thread(validate_action, json.dumps({'service': self.ui_context['service'], **resolved_patch}), self.ui_context)
+                        result = await self.apply_resolved_patch(service, resolved_patch, emit)
+                        if result.get('applied'):
+                            resolved_reply = ('Đã chọn chuyến và mở sơ đồ chỗ. Mình chưa chọn chỗ nào cho bạn.' if service == 'bus'
+                                              else 'Đã cập nhật kích cỡ cho món trong giỏ của bạn.')
+                    if requested_seat_constraints and party_size and self.ui_context['state'].get('step') == 'seat':
+                        seat_patch = {'contextView': 'seats', 'partySize': party_size, **self.cinema_seat_constraints}
+                        if party_size == 2:
+                            seat_patch['seatPreference'] = self.cinema_seat_preference or 'adjacent'
+                        result = await self.apply_resolved_patch('cinema', seat_patch, emit)
+                        if result.get('applied'):
+                            resolved_reply = 'Mình đã cập nhật phương án ghế theo hạng và vị trí bạn vừa yêu cầu. Bạn chọn phương án nào?'
                     if requested_navigation and not clarify and navigation_error(requested_navigation, self.ui_context):
                         # A resolved explicit choice does not need the model to repeat an
                         # opening/selection tool across several rounds. Apply and verify first.
@@ -585,7 +638,7 @@ class Session:
                             await emit(kind, payload)
                             if kind == 'assistant.delta' and speech_stream:
                                 speech_stream.feed(payload['text'])
-                        confirmed_navigation = navigation_reply(requested_navigation, round_context) if navigation_applied and not turn_tools else None
+                        confirmed_navigation = resolved_reply or (navigation_reply(requested_navigation, round_context) if navigation_applied and not turn_tools else None)
                         completion = (Completion(confirmed_navigation, [], 'ui-state', {}) if confirmed_navigation
                                       else await self.provider.complete(messages, turn_tools, token))
                         if guarded and self.ui_context != round_context:
@@ -721,6 +774,9 @@ class Session:
                                         await emit('tool.result', {'name': 'update_ui', 'ok': False, 'demo': True})
                                         continue
                                     service, patch = await asyncio.to_thread(validate_action, fn['arguments'], action_context)
+                                    if requested_service and service != requested_service:
+                                        messages.append({'role': 'tool', 'tool_call_id': call['id'], 'content': json.dumps({'error': 'REQUESTED_SERVICE_MISMATCH', 'service': requested_service})})
+                                        continue
                                     if service == 'bus':
                                         seat_error = bus_seat_selection_error(message.text, patch, action_context)
                                         if seat_error:
@@ -741,6 +797,8 @@ class Session:
                                         patch['seatPreference'] = self.cinema_seat_preference
                                     if service == 'cinema' and patch.get('contextView') == 'seats':
                                         patch.update(self.cinema_seat_constraints)
+                                        if party_size == 2 and patch.get('seatKind') in ('vip', 'standard'):
+                                            patch['seatPreference'] = 'adjacent'
                                     if self.ui_context != action_context:
                                         result = {'applied': False, 'error': 'STALE_UI_CONTEXT', 'instruction': 'Read the latest UI context before retrying.'}
                                         messages.append({'role': 'tool', 'tool_call_id': call['id'], 'content': json.dumps(result)})

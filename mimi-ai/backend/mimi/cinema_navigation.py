@@ -8,6 +8,9 @@ from .request_policy import relative_booking_day
 
 def navigation_request(text, context, search=None):
     value = normalized(text)
+    # A route destination also happens to be a cinema name. It is not a branch choice.
+    if re.search(r'\b(?:chuyen|ve xe|tuyen xe|xe khach)\b', value) and not re.search(r'\b(?:rap|phim)\b', value):
+        return None
     value = re.sub(r'\b(?:chua|khong|dung)\s+(?:tu\s+)?chon\s+(?:suat(?:\s+hay\s+ghe)?|ghe)\b', '', value)
     if not re.search(r'\b(?:chon|chot|lay|vao|mo|dat)\b', value):
         return None

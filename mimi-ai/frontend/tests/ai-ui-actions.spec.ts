@@ -1,8 +1,18 @@
 import { test, expect, type Page } from '@playwright/test'
 import { captureUi } from './helpers/captureUi'
 import { compareSessions, seatOptions } from '../src/features/cinema/cinemaContext'
+import { resolveHighlandsSize, type HighlandsProduct } from '../src/features/food/highlandsPartnerApi'
 
 type Patch = Record<string, unknown>
+
+test('Highlands size aliases map only to sizes supported by the selected product', () => {
+  const product: HighlandsProduct = { id: 'coffee', name: 'Cà phê', category_id: 'coffee', description: '', image_url: '', available: true, price_from: 29000,
+    sizes: [{ code: 'S', label: 'Nhỏ', price: 29000 }, { code: 'M', label: 'Vừa', price: 35000 }] }
+  for (const alias of ['S', 's', 'nhỏ', 'size nhỏ', 'size S', 'cỡ nhỏ'])
+    expect(resolveHighlandsSize(alias, product)).toBe('S')
+  expect(resolveHighlandsSize('size M', product)).toBe('M')
+  expect(resolveHighlandsSize('L', product)).toBeUndefined()
+})
 
 test('VIP right-side suggestions exclude center, wrong types, occupied seats and never relax constraints', () => {
   const layout = ['D', 'E', 'F'].flatMap((row) =>

@@ -5,6 +5,8 @@ MoMo Tech Contest 2026 · 404 Sleep Not Found
 
 > **Cập nhật tích hợp 03/12/2026:** tài khoản/hồ sơ/địa chỉ/lịch đã nối backend API; các nguồn ghim `4302399` trong phần dưới là nền kiến trúc và evidence lịch sử. Xem thêm [trạng thái hiện tại](../../mimi-ai/docs/ai-build-status.md).
 
+> **Hồi quy happy case 03/12:** kết quả tìm phim/ngày được trình bày trên UI trước khi trả lời; yêu cầu tuyến xe mới ưu tiên hơn ngữ cảnh rạp cũ. Tham chiếu chuyến đang hiển thị, đổi VIP/vị trí ghế và alias size được đối chiếu dữ liệu rồi chờ ACK. Xem [phạm vi kiểm chứng](../../mimi-ai/docs/ai-build-status.md#hồi-quy-happy-case-và-chuyển-ngữ-cảnh--03122026); không thay thế benchmark lịch sử bên dưới.
+
 ## 1. Từ câu trả lời đúng đến hành động đúng
 
 Bạn yêu cầu MiMi chọn phương án ghế số hai. Model hiểu đúng câu nói. Nhưng nếu phương án đó thuộc suất chiếu trước, hoặc người dùng vừa đổi phim trên màn hình, việc chọn đúng số hai vẫn có thể dẫn đến một lựa chọn sai.

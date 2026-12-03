@@ -18,6 +18,7 @@ import { HighlandsOverlay } from './HighlandsOverlay'
 import { HighlandsLiveEditor } from './HighlandsLiveEditor'
 import {
   defaultLine,
+  resolveHighlandsSize,
   validOptions,
   cartLines,
   type HighlandsCatalog,
@@ -322,7 +323,11 @@ export function LiveHighlandsSurface(props: HighlandsSurfaceProps) {
           ...(existing ?? defaultLine(p)),
           quantity: incoming.quantity ?? (incoming.unitIndex ? 1 : existing?.quantity) ?? 1,
         }
-        if (incoming.size) line.size = incoming.size
+        if (incoming.size) {
+          const size = resolveHighlandsSize(incoming.size, p)
+          if (!size) return { ok: false, error: 'INVALID_ITEM_SIZE' }
+          line.size = size
+        }
         if (incoming.options) line.options = incoming.options
         for (const kind of ['ice', 'sugar'] as const) {
           if (!incoming[kind]) continue

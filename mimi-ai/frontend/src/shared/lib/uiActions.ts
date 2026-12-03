@@ -1,6 +1,14 @@
 import type { Service } from '@/shared/types/services'
 
+export type CinemaSearchResults = {
+  movie: string
+  date: string
+  complete: boolean
+  matches: { branchId: string; movieId: string; theater: string; time: string }[]
+}
+
 export type UiPatch = {
+  cinemaSearch?: CinemaSearchResults
   partnerView?: 'price' | 'duration' | 'arrival' | 'seats' | 'sizes' | 'cart' | 'clear'
   departAfter?: string
   arriveBefore?: string
@@ -95,6 +103,7 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
       'seatOptionIndex',
     ],
     cinema: [
+      'cinemaSearch',
       'theater',
       'movieId',
       'date',
@@ -232,6 +241,15 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
     !Object.keys(patch).length ||
     Object.entries(patch).some(([key, value]) => {
       if (!allowed[String(raw.service)]!.includes(key)) return true
+      if (key === 'cinemaSearch') {
+        const result = value as CinemaSearchResults | null
+        return !result || typeof result.movie !== 'string' || result.movie.length > 240 ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(result.date) || typeof result.complete !== 'boolean' ||
+          !Array.isArray(result.matches) || result.matches.length > 5000 ||
+          result.matches.some((s) => !s || ['branchId', 'movieId', 'theater', 'time'].some(
+            (k) => typeof s[k as keyof typeof s] !== 'string' || s[k as keyof typeof s].length > 240,
+          ) || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s.time)) || Object.keys(patch).length !== 1
+      }
       if (key === 'partnerView')
         return !['price', 'duration', 'arrival', 'seats', 'sizes', 'cart', 'clear'].includes(
           String(value),

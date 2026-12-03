@@ -502,6 +502,7 @@ export function LiveBusSurface(props: BusSurfaceProps) {
       if (incoming.pickup) pick = incoming.pickup
       if (incoming.dropoff) drop = incoming.dropoff
       if (incoming.step) nextStep = incoming.step as Step
+      if (incoming.tripId && ['search', 'trips'].includes(nextStep)) nextStep = 'seats'
       if (['trips', 'seats', 'stops', 'review'].includes(nextStep) && !validQuery(nextQuery))
         return { ok: false, error: 'SELECT_ROUTE_FIRST' }
       if (['seats', 'stops', 'review'].includes(nextStep) && !current)
