@@ -50,6 +50,16 @@ deploy_mimi() {
     log "Preparing Blaze-d3 TTS model..."
     .venv/bin/python scripts/prepare_models.py --component tts || true
   fi
+  if [ ! -f "artifacts/reference.wav" ]; then
+    mkdir -p artifacts
+    if [ -f "$APP_DIR/mimi-ai/frontend/public/audio/mimi-greeting-helo.wav" ]; then
+      log "Using bundled MiMi greeting voice as artifacts/reference.wav..."
+      cp "$APP_DIR/mimi-ai/frontend/public/audio/mimi-greeting-helo.wav" "artifacts/reference.wav"
+    elif [ -f "$APP_DIR/mimi-ai/video/public/audio/voice/clips/mimi01.wav" ]; then
+      log "Using bundled MiMi clip as artifacts/reference.wav..."
+      cp "$APP_DIR/mimi-ai/video/public/audio/voice/clips/mimi01.wav" "artifacts/reference.wav"
+    fi
+  fi
 
   restart_if_exists "mimi-backend"
 }
