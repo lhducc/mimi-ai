@@ -6,9 +6,15 @@ REPO_URL="${REPO_URL:-https://github.com/lhducc/mimi-ai.git}"
 APP_DIR="${APP_DIR:-/opt/mimi-ai}"
 RUN_USER="${SUDO_USER:-$USER}"
 
-echo "==> 1. Cai dat goi he thong (git, nginx, python3, java 21, maven, postgresql)..."
+echo "==> 1. Cai dat goi he thong (git, python3, java 21, maven, postgresql)..."
 sudo apt-get update -y
-sudo apt-get install -y git curl ca-certificates gnupg nginx python3 python3-venv python3-pip openjdk-21-jdk maven postgresql postgresql-contrib
+sudo apt-get install -y git curl ca-certificates gnupg python3 python3-venv python3-pip maven postgresql postgresql-contrib
+if ! command -v java >/dev/null 2>&1; then
+  sudo apt-get install -y openjdk-21-jdk
+fi
+if ! systemctl is-active --quiet caddy 2>/dev/null; then
+  sudo apt-get install -y nginx
+fi
 
 echo "==> 2. Cai dat Node.js 22..."
 if ! command -v node >/dev/null 2>&1 || [ "$(node -v | cut -d. -f1 | tr -d v)" -lt 22 ]; then
@@ -45,10 +51,15 @@ RestartSec=3
 WantedBy=multi-user.target
 EOF
 
-echo "==> 6. Cau hinh Nginx..."
-sudo cp "$APP_DIR/deploy/ec2/nginx-mimi.conf" /etc/nginx/sites-available/mimi
-sudo ln -sf /etc/nginx/sites-available/mimi /etc/nginx/sites-enabled/mimi
-sudo rm -f /etc/nginx/sites-enabled/default
+if ! systemctl is-active --quiet caddy 2>/dev/null; then
+  echo "==> 6. Cau hinh Nginx..."
+  sudo cp "$APP_DIR/deploy/ec2/nginx-mimi.conf" /etc/nginx/sites-available/mimi
+  sudo ln -sf /etc/nginx/sites-available/mimi /etc/nginx/sites-enabled/mimi
+  sudo rm -f /etc/nginx/sites-enabled/default
+  sudo systemctl enable nginx
+else
+  echo "==> 6. Phat hien Caddy dang chay — giu nguyen reverse proxy hien co (bo qua Nginx)."
+fi
 
 echo "==> 7. Cap quyen sudo restart khong can mat khau cho GitHub Actions deploy..."
 sudo tee /etc/sudoers.d/mimi-deploy >/dev/null <<EOF
@@ -57,7 +68,7 @@ EOF
 sudo chmod 440 /etc/sudoers.d/mimi-deploy
 
 sudo systemctl daemon-reload
-sudo systemctl enable mimi-backend nginx
+sudo systemctl enable mimi-backend
 
 echo "==> 8. Chay deploy lan dau..."
 APP_DIR="$APP_DIR" DEPLOY_TARGET="mimi" bash "$APP_DIR/deploy/ec2/deploy.sh"

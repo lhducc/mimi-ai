@@ -94,7 +94,7 @@ case "$DEPLOY_TARGET" in
     ;;
 esac
 
-if command -v nginx >/dev/null 2>&1; then
+if command -v nginx >/dev/null 2>&1 && systemctl is-active --quiet nginx 2>/dev/null; then
   log "Testing and reloading Nginx..."
   sudo nginx -t
   sudo systemctl reload nginx

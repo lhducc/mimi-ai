@@ -84,11 +84,13 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           port: ${{ secrets.EC2_PORT || 22 }}
           command_timeout: 20m
-          envs: DEPLOY_TARGET,APP_DIR,DEEPSEEK_API_KEY,MIMI_LLM_MODEL,MIMI_ENABLE_PAID_API
+          envs: DEPLOY_TARGET,APP_DIR,GH_TOKEN,DEEPSEEK_API_KEY,MIMI_LLM_MODEL,MIMI_ENABLE_PAID_API
           script: |
             set -euo pipefail
             APP_DIR="${APP_DIR:-/opt/mimi-ai}"
             DEPLOY_TARGET="${DEPLOY_TARGET:-all}"
+            AUTH_B64="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+            GIT_AUTH=(-c "http.extraheader=AUTHORIZATION: basic ${AUTH_B64}")
 
             if [ ! -d "$APP_DIR/.git" ]; then
               echo "[deploy-ec2] First-time deploy detected — auto-bootstrapping EC2..."
@@ -96,13 +98,13 @@ jobs:
               sudo apt-get install -y git curl
               sudo mkdir -p "$APP_DIR"
               sudo chown -R "$USER:$USER" "$APP_DIR"
-              git clone -b main "https://github.com/${{ github.repository }}.git" "$APP_DIR"
+              git "${GIT_AUTH[@]}" clone -b main "https://github.com/${{ github.repository }}.git" "$APP_DIR"
               chmod +x "$APP_DIR/deploy/ec2/bootstrap-ec2.sh" "$APP_DIR/deploy/ec2/deploy.sh"
               REPO_URL="https://github.com/${{ github.repository }}.git" APP_DIR="$APP_DIR" bash "$APP_DIR/deploy/ec2/bootstrap-ec2.sh"
             fi
 
             cd "$APP_DIR"
-            git fetch origin main
+            git "${GIT_AUTH[@]}" fetch origin main
             git checkout main
             git reset --hard origin/main
 
@@ -124,6 +126,7 @@ jobs:
         env:
           DEPLOY_TARGET: ${{ github.event.inputs.target || 'all' }}
           APP_DIR: ${{ vars.EC2_APP_DIR || '/opt/mimi-ai' }}
+          GH_TOKEN: ${{ github.token }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           MIMI_LLM_MODEL: ${{ vars.MIMI_LLM_MODEL || 'deepseek-flash' }}
           MIMI_ENABLE_PAID_API: ${{ vars.MIMI_ENABLE_PAID_API || '1' }}
