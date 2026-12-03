@@ -216,12 +216,15 @@ export class AiSession {
         this.socket.send(JSON.stringify({ version: 1, type, turnId, text, location }))
     }
     const query = text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd')
-      .replace(/[^a-z0-9]+/g, ' ')
+      .replace(/[^a-z0-9]+/g, ' ').trim()
     const explicitArea = /\b(?:minh|toi|em|tao)\s+(?:dang\s+)?o\s+(?!(?:day|gan day)\b)[a-z]/.test(query)
+    const findCinema = /^tim(?: giup)?(?: toi| minh)? rap(?: chieu phim| phim)?(?: nao)?(?: voi| nhe)?$/.test(query)
     if (
       type === 'turn.text' &&
-      /\b(rap|xem phim|ve phim|suat chieu)\b/.test(query) &&
-      /\b(?:gan|quanh)(?:\s+(?:cho|noi|khu vuc))?\s+(?:day|toi|minh|vi tri|nhat)\b/.test(query) &&
+      (findCinema || (
+        /\b(rap|xem phim|ve phim|suat chieu)\b/.test(query) &&
+        /\b(?:gan|quanh)(?:\s+(?:cho|noi|khu vuc))?\s+(?:day|toi|minh|vi tri|nhat)\b/.test(query)
+      )) &&
       !explicitArea
     )
       void currentPosition().then(send)

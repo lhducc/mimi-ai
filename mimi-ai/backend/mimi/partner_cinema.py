@@ -291,6 +291,7 @@ def nearby_showtimes(query, raw_text, candidates, movie_search=None):
 
 NEARBY_RE = re.compile(r'\b(?:gan|quanh)(?:\s+(?:cho|noi|khu vuc))?\s+(?:day|toi|minh|vi tri|nhat)\b')
 CINEMA_RE = re.compile(r'\b(rap|xem phim|suat chieu|ve phim)\b')
+FIND_CINEMA_RE = re.compile(r'^tim(?: giup)?(?: toi| minh)? rap(?: chieu phim| phim)?(?: nao)?(?: voi| nhe)?$')
 
 
 def normalize_area(value):
@@ -301,16 +302,16 @@ def normalize_area(value):
 
 def nearby_cinema_request(text):
     query = normalize_area(text)
-    return bool(CINEMA_RE.search(query) and NEARBY_RE.search(query))
+    return bool(FIND_CINEMA_RE.fullmatch(query) or (CINEMA_RE.search(query) and NEARBY_RE.search(query)))
 
 
 def location_query_context(text, location=None, movie_search=None):
     """Use a fresh device fix for nearby searches and catalog addresses for explicit areas."""
     query = normalize_area(text)
-    if not CINEMA_RE.search(query) or not re.search(r'\b(gan|quanh|khu vuc|minh o|toi o|dia chi)\b', query):
+    nearby = nearby_cinema_request(text)
+    if not nearby and (not CINEMA_RE.search(query) or not re.search(r'\b(gan|quanh|khu vuc|minh o|toi o|dia chi)\b', query)):
         return None
     cinemas = live_cinemas()
-    nearby = NEARBY_RE.search(query)
     ignored = set('minh toi ban dang o thi rap nao gan nhat quanh khu vuc cho giup xem phim co la cac voi va cua den muon tim mot nay ho chi minh thanh pho tp hcm sai gon'.split())
     words = [word for word in query.split() if word not in ignored]
     phrases = [' '.join(words[i:i + size]) for size in (3, 2) for i in range(len(words) - size + 1)]
@@ -321,9 +322,9 @@ def location_query_context(text, location=None, movie_search=None):
         if matched:
             matches.append({**cinema, 'matchedArea': max(matched, key=len)})
     explicit_area = bool(matches)
-    wants_showtimes = movie_search or re.search(
+    wants_showtimes = movie_search or (not FIND_CINEMA_RE.fullmatch(query) and re.search(
         r'\b(suat|chieu|xem phim|hom nay|toi nay|ngay mai|gio|lich)\b', query,
-    ) or re.search(r'\b(?:\d{1,2}(?::\d{2}|h\d{0,2}|/\d{1,2})|\d{4}-\d{2}-\d{2})\b', text)
+    )) or re.search(r'\b(?:\d{1,2}(?::\d{2}|h\d{0,2}|/\d{1,2})|\d{4}-\d{2}-\d{2})\b', text)
     if nearby and location and location.accuracy <= 2000 and not explicit_area:
         ranked = cinemas_by_distance(cinemas, location)
         if wants_showtimes:

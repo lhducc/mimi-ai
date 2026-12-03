@@ -90,6 +90,9 @@ def test_nearest_branch_does_not_require_remaining_showtimes(monkeypatch):
     assert partner_cinema.location_query_context(
         'Rạp phim nào gần chỗ tôi nhất?', DeviceLocation(latitude=10.86, longitude=106.65, accuracy=20),
     )['kind'] == 'branch'
+    assert partner_cinema.location_query_context(
+        'Tìm giúp mình rạp chiếu phim nhé', DeviceLocation(latitude=10.86, longitude=106.65, accuracy=20),
+    )['kind'] == 'branch'
     unavailable = partner_cinema.location_query_context(query)
     assert unavailable['distanceKnown'] is False
     assert 'bật quyền Vị trí' in partner_cinema.nearby_reply(unavailable)
