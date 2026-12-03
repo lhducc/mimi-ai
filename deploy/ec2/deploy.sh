@@ -23,7 +23,11 @@ deploy_mimi() {
   log "=== Deploying MiMi Frontend ==="
   cd "$APP_DIR/mimi-ai"
   npm ci
-  npm run build
+  # The AI session code is compiled out unless this is set at build time (useAiAssistant.ts).
+  VITE_MIMI_AI_ENABLED="${VITE_MIMI_AI_ENABLED:-1}" npm run build
+  if ! grep -rqs "api/session" dist/assets frontend/dist/assets; then
+    echo "Frontend build has no AI session code (VITE_MIMI_AI_ENABLED=${VITE_MIMI_AI_ENABLED:-1})" >&2; exit 1
+  fi
 
   log "=== Deploying MiMi Backend ==="
   cd "$APP_DIR/mimi-ai/backend"
