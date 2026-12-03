@@ -282,7 +282,11 @@ def execute_tool(name: str, raw: str, ui_context=None):
             return {'demo': True, 'catalogVersion': CATALOG['version'], 'trips': state['availableTrips'],
                     'date': args.date, 'availabilityScope': 'current-ui', 'reservationChecked': False}, None
         trips = []
-        if args.origin == CATALOG['busCities'][0] and args.destination in ('Đà Lạt', 'Vũng Tàu'):
+        bus_state = (ui_context or {}).get('state', {}) if (ui_context or {}).get('service') == 'bus' else {}
+        if bus_state.get('availableTrips') and (bus_state.get('origin'), bus_state.get('destination'), bus_state.get('date')) == (args.origin, args.destination, args.date):
+            # The open bus screen already lists this search; answer from what the user sees.
+            trips = [{k: t[k] for k in ('id', 'time', 'type', 'price') if k in t} for t in bus_state['availableTrips']]
+        elif args.origin == CATALOG['busCities'][0] and args.destination in ('Đà Lạt', 'Vũng Tàu'):
             for trip in CATALOG['busTrips']:
                 trips.append(PARTNER.bus_trip(args.origin, args.destination, trip['id']))
         result = {'trips': trips, 'date': args.date}

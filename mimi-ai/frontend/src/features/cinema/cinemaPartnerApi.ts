@@ -1,4 +1,4 @@
-import { filmCatalog as fallbackMovies } from '@/mocks/cinemaBooking'
+import { posterFallback } from './posterFallback'
 
 export type PartnerSlug = 'cinestar' | 'cgv' | 'lotte'
 export type ChainName = 'Cinestar' | 'CGV' | 'Lotte Cinema'
@@ -126,7 +126,6 @@ type RawConcession = {
   available?: boolean
 }
 
-const DEFAULT_POSTER = fallbackMovies[0]?.poster ?? ''
 
 async function fetchJson<T>(url: string, signal?: AbortSignal): Promise<T | null> {
   if (signal?.aborted) return null
@@ -203,7 +202,8 @@ export async function fetchPartnerMovies(slug: PartnerSlug, signal?: AbortSignal
       rawId: m.id,
       partner: slug,
       title: m.title,
-      poster: m.posterUrl?.trim() || DEFAULT_POSTER,
+      // never borrow another movie's artwork: no poster → this movie's own title card
+      poster: m.posterUrl?.trim() || posterFallback(m.title),
       age: m.ageRating && m.ageRating !== 'NA' ? m.ageRating : 'P',
       duration: m.durationMinutes && m.durationMinutes > 0 ? m.durationMinutes : 110,
       genre: m.genres?.trim() || 'Điện ảnh',

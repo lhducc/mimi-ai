@@ -1,5 +1,6 @@
 node_modules/
 dist/
+target/
 coverage/
 test-results/
 test-results-pwa/
@@ -22,5 +23,6 @@ Thumbs.db
 .env*
 .*-pgdata/
 cinema/qa/ui-ux/screenshots/
-
+qa/ui-ux/screenshots/
 .*-pgdata-*/
+product-video/

@@ -25,6 +25,21 @@ def gen(brand, scale="small", city=None):
     return g, rep, files
 
 
+class Posters(unittest.TestCase):  # pure, no database needed
+    def test_banner_shared_by_different_movies_is_dropped(self):
+        ms = [dict(title="Mầm nhớ (HANIFF)", poster="https://x/haniff.jpg"), dict(title="Kurak (HANIFF)", poster="https://x/haniff.jpg"),
+              dict(title="HEXE LT (P)", poster="https://x/hexed.jpg"), dict(title="HEXE PĐ (P)", poster="https://x/hexed.jpg")]
+        G.dedupe_posters(ms)
+        self.assertEqual([m["poster"] for m in ms], [None, None, "https://x/hexed.jpg", "https://x/hexed.jpg"])
+
+    def test_no_brand_keeps_a_poster_on_two_different_movies(self):
+        for norm in (G.norm_cinestar, G.norm_lotte, G.norm_cgv):
+            by = {}
+            for m in G.dedupe_posters(norm()[1]):
+                if m["poster"] and m["poster"] not in G.JOINT_POSTERS: by.setdefault(m["poster"], set()).add(G.base_title(m["title"]))
+            self.assertEqual({u: t for u, t in by.items() if len(t) > 1}, {}, norm.__name__)
+
+
 class Generator(unittest.TestCase):
     def test_same_seed_same_data(self):
         self.assertEqual(gen("cinestar")[2], gen("cinestar")[2])
