@@ -4,6 +4,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from seed import G, sql
 
 CHECKS = {
+    # different movies (ignoring LT/PĐ/SUB/age/Rerun versions) must not share one poster image; joint key art is listed in generate.JOINT_POSTERS
+    "poster shared by different movies": "SELECT count(*) FROM (SELECT poster_url FROM movies WHERE poster_url IS NOT NULL AND status<>'ARCHIVED' AND poster_url NOT IN ({joint}) "
+                                          r"GROUP BY poster_url HAVING count(DISTINCT lower(trim(regexp_replace(title, '\((P|K|T13|T16|T18|HANIFF|Rerun|Chiếu Lại)\)|\m(LT|PĐ|SUB|2D|3D|IMAX)\M', '', 'gi'))))>1) x",
     "seat sold twice": "SELECT count(*) FROM (SELECT 1 FROM booking_seats WHERE active GROUP BY showtime_id,seat_id HAVING count(*)>1) x",
     "same seat twice in a booking": "SELECT count(*) FROM (SELECT 1 FROM booking_seats GROUP BY booking_id,seat_id HAVING count(*)>1) x",
     "shows overlap in a hall": "SELECT count(*) FROM showtimes a JOIN showtimes b ON a.hall_id=b.hall_id AND a.id<b.id AND a.starts_at<b.ends_at AND b.starts_at<a.ends_at",
@@ -54,7 +57,8 @@ STATS = """SELECT json_build_object('movies',(SELECT count(*) FROM movies WHERE 
 def main(b):
     db = G.BRANDS[b]["db"]; bad = 0; res = {}
     f = dict(disc={"cgv": "discount_total-points_used*1000", "lotte": "discount", "cinestar": "0"}[b], base="bs.base_price" if b == "cgv" else "bs.price", brand=b, b=b,
-             host={"cgv": "cgv[.]vn", "lotte": "lottecinemavn[.]com", "cinestar": "cinestar[.]com[.]vn"}[b])
+             host={"cgv": "cgv[.]vn", "lotte": "lottecinemavn[.]com", "cinestar": "cinestar[.]com[.]vn"}[b],
+             joint=",".join("'" + u + "'" for u in sorted(G.JOINT_POSTERS)) or "''")
     for n, q in {**CHECKS, **EXTRA[b]}.items():
         for k, v in f.items(): q = q.replace("{%s}" % k, v)
         r = int(sql(db, q)); res[n] = r; bad += r > 0

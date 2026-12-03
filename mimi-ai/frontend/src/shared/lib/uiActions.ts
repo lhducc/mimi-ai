@@ -46,7 +46,7 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
     return null
   const allowed: Record<string, string[]> = {
     bus: ['origin', 'destination', 'date', 'count', 'tripId', 'seats', 'step'],
-    cinema: ['theater', 'movieId', 'time', 'count', 'seats', 'step'],
+    cinema: ['theater', 'movieId', 'date', 'time', 'count', 'seats', 'step'],
     highlands: ['productId', 'quantity', 'fulfillment', 'step'],
   }
   const patch = raw.patch as Record<string, unknown>
@@ -73,6 +73,7 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
           Number(value) < 1 ||
           Number(value) > (raw.service === 'bus' ? 4 : 10)
         )
+      if (key === 'date') return typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)
       if (key === 'quantity')
         return !Number.isInteger(value) || Number(value) < 0 || Number(value) > 10
       if (key === 'seats')

@@ -41,6 +41,7 @@ import {
 } from './cinemaPartnerApi'
 import ui from '@/shared/ui/BookingFlow.module.css'
 import styles from './CinemaBookingSurface.module.css'
+import { PosterImg } from './PosterImg'
 import review from '@/shared/ui/BookingReview.module.css'
 
 type Props = {
@@ -437,7 +438,7 @@ export function CinemaBookingSurface({
           }))
         : [],
     },
-    (incoming) => {
+    async (incoming) => {
       if (draft.step === 'payment' || draft.step === 'saved')
         return { ok: false, error: 'TASK_NOT_EDITABLE' }
       let next = { ...draft }
@@ -458,10 +459,37 @@ export function CinemaBookingSurface({
       if (incoming.date && incoming.date !== next.date) {
         next = { ...next, date: incoming.date, sessionId: '', seats: [] }
       }
+      // A partner branch's movies and showtimes load only after that branch is on screen. When one action
+      // selects the branch together with a movie or time, load them here before matching.
+      const partner = parsePartnerId(next.branchId)?.partner
+      let movies = activeMovies
+      let branchShows = branchShowtimes[next.branchId]
+      if (partner && (incoming.movieId || incoming.time)) {
+        const loaded = partnerMovies[partner] ?? (await fetchPartnerMovies(partner))
+        if (loaded?.length) {
+          movies = loaded
+          if (!partnerMovies[partner]) setPartnerMovies((prev) => ({ ...prev, [partner]: loaded }))
+        }
+        const target = branches.find((b) => b.id === next.branchId)
+        if (!branchShows && target?.rawId) {
+          const langs = new Map(movies.filter((m) => m.rawId).map((m) => [m.rawId!, m.language]))
+          const fetched = await fetchPartnerShowtimes(partner, target.rawId, langs)
+          if (fetched) {
+            branchShows = fetched
+            setBranchShowtimes((prev) => ({ ...prev, [target.id]: fetched }))
+          }
+        }
+      }
+      const showsForNext = (movieId: string, date: string): LiveSession[] => {
+        const parsedMovie = parsePartnerId(movieId)
+        if (parsePartnerId(next.branchId) && parsedMovie && branchShows)
+          return branchShows.filter((s) => s.movieRawId === parsedMovie.rawId && s.date === date)
+        return showsFor(next.branchId, movieId, date)
+      }
       if (incoming.movieId) {
         const matchedMovie =
-          activeMovies.find((m) => m.id === incoming.movieId) ??
-          activeMovies.find((m) => m.title.toLowerCase() === incoming.movieId!.toLowerCase())
+          movies.find((m) => m.id === incoming.movieId) ??
+          movies.find((m) => m.title.toLowerCase() === incoming.movieId!.toLowerCase())
         if (!matchedMovie) return { ok: false, error: 'UNKNOWN_MOVIE' }
         if (matchedMovie.id !== next.movieId)
           next = {
@@ -473,7 +501,7 @@ export function CinemaBookingSurface({
           }
       }
       if (incoming.time) {
-        const selected = showsFor(next.branchId, next.movieId, next.date).find(
+        const selected = showsForNext(next.movieId, next.date).find(
           (s) => s.time === incoming.time && !s.soldOut,
         )
         if (!selected) return { ok: false, error: 'SHOWTIME_UNAVAILABLE' }
@@ -491,7 +519,7 @@ export function CinemaBookingSurface({
         }
         const step = steps[incoming.step]
         if (!step) return { ok: false, error: 'INVALID_UI_STEP' }
-        next.step = step
+        next = { ...next, step }
       }
       if ((next.step === 'seat' || next.step === 'review') && !next.sessionId)
         return { ok: false, error: 'SELECT_SHOWTIME_FIRST' }
@@ -670,7 +698,7 @@ export function CinemaBookingSurface({
                     setTab('now')
                   }}
                 >
-                  <img src={m.poster} alt="" />
+                  <PosterImg src={m.poster} title={m.title} />
                   <span>
                     <strong>{m.title}</strong>
                     <small>
@@ -686,7 +714,7 @@ export function CinemaBookingSurface({
             <div className={styles.movies}>
               {soonMovies.map((m) => (
                 <div className={`${ui.panel} ${styles.movie}`} key={m.id}>
-                  <img src={m.poster} alt="" />
+                  <PosterImg src={m.poster} title={m.title} />
                   <span>
                     <strong>{m.title}</strong>
                     <small>
@@ -924,7 +952,7 @@ export function CinemaBookingSurface({
               </button>
             </div>
             <div className={review.identity}>
-              {movie && <img src={movie.poster} alt="" />}
+              {movie && <PosterImg src={movie.poster} title={movie.title} />}
               <div>
                 <strong>{movie?.title}</strong>
                 <p>{branch?.name}</p>

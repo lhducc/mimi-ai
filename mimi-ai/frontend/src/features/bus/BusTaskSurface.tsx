@@ -208,6 +208,19 @@ export function BusTaskSurface({
       pickup: draft.pickup,
       dropoff: draft.dropoff,
       availableTripIds: available.filter((t) => !t.soldOut).map((t) => t.id),
+      // Seat ids: A = lower deck, B = upper deck.
+      availableTrips: available
+        .filter((t) => !t.soldOut)
+        .map((t) => ({
+          id: t.id,
+          time: t.time,
+          type: t.type,
+          price: t.price,
+          freeSeats: busLayout(t)
+            .filter((s) => !s.occupied)
+            .map((s) => s.id),
+        })),
+      seatDecks: { A: 'tầng dưới', B: 'tầng trên' },
     },
     (incoming) => {
       if (draft.step === 'payment' || draft.step === 'saved')

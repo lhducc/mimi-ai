@@ -22,3 +22,4 @@ Thumbs.db
 .env*
 .*-pgdata/
 qa/ui-ux/screenshots/
+product-video/

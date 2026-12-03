@@ -1,5 +1,6 @@
 {
  "checks": {
+  "poster shared by different movies": 0,
   "seat sold twice": 0,
   "same seat twice in a booking": 0,
   "shows overlap in a hall": 0,
@@ -24,7 +25,7 @@
   "future timestamps": 0,
   "booked after the show started": 0,
   "customer registered after booking": 0,
-  "hold expired more than 2 min ago": 3,
+  "hold expired more than 2 min ago": 0,
   "show without provenance": 0,
   "active cinema without official source": 0,
   "other brand leaked": 0,
@@ -46,9 +47,8 @@
    "PROJECTED": 32492
   },
   "bookings": {
-   "EXPIRED": 5151,
+   "EXPIRED": 5154,
    "CANCELLED": 2118,
-   "PENDING_PAYMENT": 3,
    "CONFIRMED": 99684,
    "REFUNDED": 1209
   },
@@ -83,8 +83,8 @@
    "2026-12-12": 2.0
   },
   "show_fill": {
-   "1-25": 30394,
-   "25-50": 1116,
+   "1-25": 30395,
+   "25-50": 1115,
    "empty": 3219,
    "50-85": 304,
    "85-99": 101,

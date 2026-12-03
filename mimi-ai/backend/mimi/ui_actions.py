@@ -23,7 +23,7 @@ class UpdateUiArgs(Arguments):
     productId: str | None = None
     quantity: Annotated[int, Field(ge=0, le=10)] | None = None
     fulfillment: Literal['pickup', 'delivery'] | None = None
-    step: Literal['search', 'trips', 'theaters', 'movies', 'times', 'seats', 'menu', 'review'] | None = None
+    step: Literal['search', 'trips', 'theaters', 'movies', 'times', 'seats', 'menu', 'review'] | None = Field(default=None, description="For bus, 'review' opens the pickup/drop-off step (after seats are chosen).")
 
 
 UI_TOOL = {'type': 'function', 'function': {
@@ -78,7 +78,12 @@ def validate_action(raw, ui_context=None):
                 raise ValueError('UNKNOWN_SHOWTIME')
         elif patch['time'] not in CATALOG['showtimes']:
             raise ValueError('UNKNOWN_SHOWTIME')
-    if 'tripId' in patch and patch['tripId'] not in {t['id'] for t in CATALOG['busTrips']}: raise ValueError('UNKNOWN_TRIP')
+    if 'tripId' in patch:
+        # The open bus screen lists its own trips; accept those ids as well as the fixture catalog.
+        bus_state = (ui_context or {}).get('state', {}) if (ui_context or {}).get('service') == 'bus' else {}
+        ui_trips = {t for t in bus_state.get('availableTripIds', []) if isinstance(t, str)}
+        known = ui_trips if 'availableTripIds' in bus_state else {t['id'] for t in CATALOG['busTrips']}
+        if patch['tripId'] not in known: raise ValueError('UNKNOWN_TRIP')
     if service == 'bus' and patch.get('count', 1) > 4: raise ValueError('INVALID_PASSENGER_COUNT')
     if 'productId' in patch:
         products = CATALOG['products']
