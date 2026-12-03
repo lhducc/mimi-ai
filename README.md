@@ -13,6 +13,18 @@
   <a href="#chạy-local">Chạy local</a>
 </p>
 
+## Product Showcase
+
+<p align="center">
+  <a href="https://youtu.be/jTVZb4RAEPg">
+    <img src="https://i.ytimg.com/vi/jTVZb4RAEPg/maxresdefault.jpg?v=2" width="860" alt="Introducing MiMi — Product Launch &amp; Demo" />
+  </a>
+</p>
+
+<p align="center"><a href="https://youtu.be/jTVZb4RAEPg"><strong>▶ Introducing MiMi — Xem video giới thiệu và demo sản phẩm</strong></a></p>
+
+Video kết hợp Product Launch và Product Demo trong một hành trình, từ vấn đề người dùng đến trải nghiệm MiMi trong thực tế.
+
 ## Khi công nghệ thích nghi với người dùng
 
 Một hệ sinh thái dịch vụ số có thể cung cấp rất nhiều tiện ích. Nhưng khi muốn xem phim, tìm chuyến xe hay đặt một ly nước, người dùng vẫn thường phải tìm đúng tính năng, đi qua nhiều màn hình, đọc và kết nối thông tin trước khi đưa ra quyết định.
@@ -113,7 +125,7 @@ Không dùng những kết quả này để khẳng định model tương đươ
 - **Frontend:** Web/PWA; domain được ghi nhận là [mimi-ai.online](https://mimi-ai.online). Tài liệu deployment xác nhận một bản frontend trước đó; trạng thái bản main sau PR #12 và backend công khai chưa được xác minh trong lượt biên soạn.
 - **Voice:** pipeline local tiếng Việt, half-duplex; DeepSeek Flash mặc định, V4 Pro cho nghiên cứu. Chưa có đánh giá rộng mic người thật, tiếng ồn hoặc nhiều vùng giọng.
 - **Nghiệp vụ:** ba miền sandbox như trên; đăng ký/đăng nhập, hồ sơ, địa chỉ và lịch cá nhân đã nối API backend, dữ liệu riêng được kiểm tra quyền sở hữu. Khách chưa đăng nhập xem nội dung công khai; dùng dịch vụ hoặc gọi MiMi cần đăng nhập. Vé/đơn và phiên đối tác vẫn theo phạm vi sandbox, không có giao dịch tài chính production.
-- **Video:** Product Launch + Product Demo khoảng 2 phút 57 giây theo tài liệu video; bản demo ghi nhận voice/UI thực trong môi trường ghi hình, có cắt khoảng chờ, không phải benchmark latency. [Nguồn và hướng dẫn tái dựng](mimi-ai/video/README.md).
+- **Video:** [Product Showcase](https://youtu.be/jTVZb4RAEPg) kết hợp Product Launch và Product Demo; bản demo ghi nhận voice/UI thực trong môi trường ghi hình, có cắt khoảng chờ, không phải benchmark latency. [Nguồn và hướng dẫn tái dựng](mimi-ai/video/README.md).
 
 Tài liệu giữ cấu trúc tám trụ cột của nhánh `docs/revamp`. Các benchmark và nguồn lịch sử vẫn ghim nền [4302399 — PR #12](https://github.com/lhducc/mimi-ai/commit/43023997d5564946410685360b7c5133044dc778); phần tài khoản/lịch và Dynamic UI có cập nhật ngày 03/12/2026. Xem [phạm vi readiness](docs/06-quality-production/README.md), [trạng thái kỹ thuật hiện tại](mimi-ai/docs/ai-build-status.md) và [triển khai EC2](deploy/ec2/README.md) trước khi đánh giá khả năng vận hành.
 
@@ -219,7 +231,7 @@ Frontend tests dùng Chrome qua Playwright. Scripts QA/benchmark có `--live` c�
 
 Theo yêu cầu thể lệ nhóm ghi nhận, thành phần bài nộp gồm hướng dẫn PDF tối đa một trang A4, mã nguồn ZIP có README, mô tả PDF tối đa mười slide và video MP4 tối đa ba phút. Nghiên cứu và evidence trong repository là phần bổ sung, không thay thế các thành phần bắt buộc.
 
-URL/tài khoản trải nghiệm, bản video cuối, quyền tài sản và danh sách AI cần được nhóm xác nhận trước khi đóng gói. Danh sách thành viên và phần đóng góp của **404 Sleep Not Found** cần nhóm bổ sung.
+URL/tài khoản trải nghiệm, quyền tài sản và danh sách AI cần được nhóm xác nhận trước khi đóng gói. Danh sách thành viên và phần đóng góp của **404 Sleep Not Found** cần nhóm bổ sung.
 
 ---
 
