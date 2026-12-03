@@ -2,7 +2,7 @@ import { ScheduleNotice } from '@/shared/ui/ScheduleNotice'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useStoredState } from '@/shared/hooks/useStoredState'
 import { useAiSurface } from '@/shared/hooks/useAiSurface'
-import type { UiController } from '@/shared/lib/uiActions'
+import type { UiController, CinemaSearchResults } from '@/shared/lib/uiActions'
 import type { DemoOrder } from '@/shared/types/services'
 import { ServiceHeader } from '@/shared/ui/ServiceHeader'
 import { BookingSteps } from '@/shared/ui/BookingSteps'
@@ -124,6 +124,7 @@ export function CinemaBookingSurface({
     email: profile.email,
   })
   const [contextual, setContextual] = useState<{ scope: string; lens: CinemaLens } | null>(null)
+  const [searchResults, setSearchResults] = useState<CinemaSearchResults | null>(null)
   const scopeFor = (value: FilmDraft) =>
     `${value.branchId}|${value.movieId}|${value.date}|${value.sessionId}`
   const activeLens = contextual?.scope === scopeFor(draft) ? contextual.lens : null
@@ -431,6 +432,10 @@ export function CinemaBookingSurface({
     patch({ step })
   }
   function back() {
+    if (searchResults) {
+      setSearchResults(null)
+      return
+    }
     if (draft.step === 'branch' || draft.step === 'saved') {
       onBack()
       return
@@ -511,6 +516,7 @@ export function CinemaBookingSurface({
           : null,
       step: value.step,
       cinemaContext: lens ? contextFor(value, lens, data) : null,
+      cinemaSearch: searchResults,
       reservation:
         reservation && `cinestar:${reservation.showtimeId}` === value.sessionId
           ? {
@@ -602,6 +608,17 @@ export function CinemaBookingSurface({
       const signal = AbortSignal.timeout(6000)
       if (draft.step === 'payment' || draft.step === 'saved')
         return { ok: false, error: 'TASK_NOT_EDITABLE' }
+      if (incoming.cinemaSearch) {
+        const fetched = await fetchAllPartnerBranches(signal)
+        if (!isCurrent()) return { ok: false, error: 'STALE_ACTION' }
+        setPartnerBranches((previous) => ({
+          cinestar: fetched.cinestar ?? previous.cinestar,
+          cgv: fetched.cgv ?? previous.cgv,
+          lotte: fetched.lotte ?? previous.lotte,
+        }))
+        setSearchResults(incoming.cinemaSearch)
+        return { ok: true, state: { ...stateFor(draft), cinemaSearch: incoming.cinemaSearch } }
+      }
       let next = { ...draft }
       let nextLens = activeLens
       let data: CinemaData = {
@@ -823,10 +840,12 @@ export function CinemaBookingSurface({
         })
       else if (incoming.seats) setSuggestion(null)
       latestDraft.current = next
+      const remainingSearch = incoming.theater || incoming.movieId || incoming.time || incoming.step ? null : searchResults
+      setSearchResults(remainingSearch)
       setDraft(next)
       return {
         ok: true,
-        state: stateFor(
+        state: { ...stateFor(
           next,
           incoming.suggestedSeats
             ? {
@@ -839,7 +858,7 @@ export function CinemaBookingSurface({
               : suggestion,
           data,
           nextLens,
-        ),
+        ), cinemaSearch: remainingSearch },
       }
     },
   )
@@ -885,7 +904,7 @@ export function CinemaBookingSurface({
         }
       />
       <ServiceHeader
-        title={titles[draft.step]}
+        title={searchResults ? 'Tìm rạp theo phim' : titles[draft.step]}
         level={embedded ? 2 : 1}
         action={headerAction}
         headingRef={heading}
@@ -898,6 +917,35 @@ export function CinemaBookingSurface({
             : 'Quay lại bước trước'
         }
       />
+      {searchResults && (
+        <section className={ui.panel} aria-label="Rạp có suất chiếu phù hợp">
+          <div className={ui.spread}>
+            <h2>{searchResults.movie}</h2>
+            <button className={styles.closeSearch} aria-label="Đóng kết quả" onClick={() => setSearchResults(null)}>Đóng</button>
+          </div>
+          <p>Suất ngày {dateLabel(searchResults.date)}</p>
+          {!searchResults.complete && <p role="status">Một số rạp chưa trả dữ liệu. Dưới đây là các suất đã kiểm tra được.</p>}
+          {!searchResults.matches.length && <p>Chưa tìm thấy suất phù hợp trong dữ liệu đã kiểm tra.</p>}
+          <div className={styles.branches}>
+            {Array.from(new Set(searchResults.matches.map((s) => s.branchId))).map((id) => {
+              const matches = searchResults.matches.filter((s) => s.branchId === id)
+              const first = matches[0]!
+              return <button key={id} className={`${ui.choice} ${styles.searchBranch}`} onClick={() => {
+                const selected = branches.find((b) => b.id === id)
+                if (!selected) return
+                patch({ branchId: id, chain: selected.chain, movieId: first.movieId,
+                  date: searchResults.date, sessionId: '', seats: [], snacks: {}, step: 'time' })
+                setSearchResults(null)
+              }}>
+                <strong>{first.theater}</strong>
+                <span>{matches.map((s) => s.time).join(' · ')}</span>
+                <span>Xem suất <Icon name="arrowRight" size={16} /></span>
+              </button>
+            })}
+          </div>
+        </section>
+      )}
+      <div className={styles.bookingContent} hidden={!!searchResults}>
       {!['payment', 'saved'].includes(draft.step) && (
         <BookingSteps
           labels={['Rạp', 'Phim', 'Suất', 'Ghế', 'Bắp nước', 'Kiểm tra']}
@@ -1619,6 +1667,7 @@ export function CinemaBookingSurface({
           onSecondary={() => setDraft(emptyFilmDraft())}
         />
       )}
+      </div>
     </section>
   )
 }

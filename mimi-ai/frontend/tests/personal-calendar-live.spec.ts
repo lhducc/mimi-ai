@@ -3,6 +3,45 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { captureUi } from './helpers/captureUi'
 import { registerAndOnboard } from './helpers/account'
 
+test('live happy case searches film then switches to bus route and selects numbered trip once', async ({ page }) => {
+  test.skip(process.env.MIMI_CALENDAR_LIVE_AI !== '1')
+  test.setTimeout(120_000)
+  const url = process.env.MIMI_CALENDAR_E2E_URL!
+  const events: Record<string, unknown>[] = []
+  page.on('websocket', (socket) => socket.on('framereceived', ({ payload }) => {
+    const event = JSON.parse(String(payload))
+    if (['turn.end', 'assistant.final', 'ui.action', 'error', 'llm.usage'].includes(event.type)) events.push(event)
+  }))
+  await page.goto(`${url}/#login`)
+  await registerAndOnboard(page, '09' + String(Date.now()).slice(-8))
+  await page.goto(`${url}/?ai=local#home`)
+  await page.getByLabel('Yêu cầu cho trợ lý', { exact: true }).fill('Mình muốn xem phim Mẹ Mìn hôm nay. Tìm giúp mình rạp có chiếu hôm nay.')
+  await page.getByRole('button', { name: 'Gửi cho trợ lý', exact: true }).click()
+  await expect.poll(() => events.filter((e) => e.type === 'turn.end').length, { timeout: 60_000 }).toBe(1)
+  const results = page.getByRole('region', { name: 'Rạp có suất chiếu phù hợp' })
+  await expect(results).toBeVisible()
+  await expect(results).toContainText(/MẸ MÌN|Mẹ Mìn/)
+  await captureUi(page, { path: '../artifacts/ui/cinema-live-search.png' })
+  async function say(text: string, count: number) {
+    await page.getByRole('button', { name: /Nhập yêu cầu/ }).click()
+    await page.getByLabel('Nhắn cho MiMi').fill(text)
+    await page.getByRole('button', { name: 'Gửi yêu cầu', exact: true }).click()
+    await expect.poll(() => events.filter((e) => e.type === 'turn.end').length, { timeout: 60_000 }).toBe(count)
+  }
+  try {
+    await say('Tìm chuyến từ Thành phố Hồ Chí Minh đi Đà Lạt ngày mai.', 2)
+    await expect(page.locator('[data-bus-step]')).toHaveAttribute('data-bus-step', 'trips')
+    await expect(page.locator('[data-trip-id]')).toHaveCount(3)
+    await say('Chọn chuyến số 2, chưa chọn chỗ.', 3)
+    await expect(page.locator('[data-bus-step]')).toHaveAttribute('data-bus-step', 'seats')
+    await expect(page.locator('[data-bus-step]')).toContainText('Chưa chọn chỗ')
+    expect(events.filter((e) => e.type === 'error')).toEqual([])
+  } finally {
+    await mkdir('../artifacts', { recursive: true })
+    await writeFile('../artifacts/happy-case-live.json', JSON.stringify(events, null, 2))
+  }
+})
+
 test('live cinema branch choice opens movies then confirmed movie opens times', async ({
   page,
 }) => {

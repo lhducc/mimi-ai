@@ -109,13 +109,18 @@ def test_session_search_does_not_apply_wrong_branch_or_speak_wrong_date(monkeypa
                     return Completion('CGV khác có suất 21:25 ngày 04/12.', [], 'fake', {})
                 return Completion('CGV khác có suất 21:25 ngày 03/12.', [], 'fake', {})
         events = []
-        async def send(event): events.append(event)
+        async def send(event):
+            events.append(event)
+            if event['type'] == 'ui.action' and 'cinemaSearch' in event['patch']:
+                # Exercise the model fallback when a presentation cannot be applied.
+                await s.receive(json.dumps({'version': 1, 'type': 'ui.result', 'turnId': event['turnId'],
+                    'actionId': event['actionId'], 'ok': False, 'error': 'TASK_NOT_EDITABLE'}))
         s = Session(send, Provider(), Tts(), Settings())
         s.ui_context = {'service': 'cinema', 'revision': 1, 'state': {'theater': 'Cinestar Sinh Viên'}}
         await s.receive(json.dumps({'version': 1, 'type': 'turn.text', 'turnId': 'search',
             'text': 'Tìm rạp có chiếu Mẹ Mìn ngày 03/12/2026'}))
         await s.task
-        assert not any(e['type'] == 'ui.action' for e in events)
+        assert not any(e['type'] == 'ui.action' and 'cinemaSearch' not in e['patch'] for e in events)
         assert any(e['type'] == 'assistant.final' and '03/12' in e['text'] for e in events)
         assert not any('04/12' in e.get('text', '') for e in events if e['type'] in ('assistant.final', 'assistant.delta'))
     asyncio.run(scenario())

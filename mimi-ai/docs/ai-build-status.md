@@ -2,6 +2,14 @@
 
 Cập nhật 03/12/2026 — frontend tài khoản/hồ sơ/lịch đã nối API backend. Xem [lịch cá nhân](personal-calendar.md) cho phạm vi, phiên xác thực, UI theo ngữ cảnh và giới hạn kiểm chứng. Các mô tả FE tài khoản chỉ dùng localStorage bên dưới là lịch sử trước thay đổi này.
 
+## Hồi quy happy case và chuyển ngữ cảnh — 03/12/2026
+
+Tìm phim/ngày trên các cinema sandbox phát một presentation chỉ đọc từ kết quả API qua WebSocket, chờ UI ACK trước khi xác nhận. UI hiển thị đúng phim, ngày, rạp và giờ đã kiểm tra; chọn một rạp mở bước suất, không tự chọn suất/ghế. Không hiển thị bộ chọn phim cũ phía dưới kết quả. Nguồn lỗi/thiếu dữ liệu được nêu rõ, không đổi sang ngày khác. Payload presentation do backend tạo, không có trong tool schema cho model tự điền.
+
+Ý định “Tìm chuyến từ Thành phố Hồ Chí Minh đi Đà Lạt ngày mai” ưu tiên service bus, chặn chọn nhầm Cinestar Đà Lạt từ ngữ cảnh cũ. Chọn chuyến theo số trên UI hoặc giờ cụ thể đối chiếu ID hiện hành rồi mở sơ đồ, không chọn chỗ. VIP/phía phải ghi đè ưu tiên ghế đôi trước đó ngay lượt đầu. Highlands nhận size nhỏ/S/cỡ nhỏ, chỉ ánh xạ size được sản phẩm hỗ trợ; yêu cầu ghép nhiều thao tác vẫn qua executor đầy đủ, không bỏ đá/đường hoặc phần chọn ghế còn lại.
+
+Kiểm chứng: `npm run check` đạt; toàn bộ backend đạt 325 ca, 1 skipped; 11 ca Playwright API/UI và 3 ca đơn vị FE (VIP, ghế đôi, alias size) đạt. Một hội thoại trình duyệt qua backend thật + DeepSeek + cinema/FUTA sandbox đạt lần lượt tìm Mẹ Mìn hôm nay → chuyển tuyến xe TP.HCM–Đà Lạt ngày mai → chọn chuyến số 2, chưa chọn chỗ; dùng đúng 4 model completions với trần 4. Evidence local: `artifacts/happy-case-live.json`, ảnh `artifacts/ui/cinema-live-search.png`; các file QA có thể tạo lại và không phải dữ liệu runtime. STT/TTS đã nạp lại, health báo sẵn sàng; đợt hồi quy này nhập text, chưa xác nhận lại mic người thật hoặc bao phủ mọi tổ hợp ngôn ngữ. Không kiểm thanh toán/phát hành vé production.
+
 ## QA voice cinema với sandbox — 02/12/2026
 
 Đã sửa yêu cầu đầu tiên đến trước khi mount UI và tải catalog/showtime/ghế đúng chain trước khi áp dụng nguyên tử. Handler đang tải bị loại nếu người dùng chạm đổi bản nháp, hủy lượt hoặc đổi surface. Thêm `npm run backend:voice` để opt-in chạy PhoWhisper/DeepSeek/d3. Cinestar qua 3 lượt audio tổng hợp/micro ảo với model và UI thật; CGV qua 4 lượt text gồm đổi ngày; LOTTE qua một lượt text sau chỉnh prompt. Raw STT còn sai tên riêng; người dùng đã thử mic thật và xác nhận UI chạy đúng. Đã sửa CINESTAR viết hoa bị d3 đánh vần bằng cách chuẩn hóa riêng text TTS thành Cinestar; chờ nghe duyệt phát âm. Không phải benchmark hoặc xác nhận giao dịch thật. Xem [báo cáo QA và evidence](voice-cinema-qa-2026-12-02.md).

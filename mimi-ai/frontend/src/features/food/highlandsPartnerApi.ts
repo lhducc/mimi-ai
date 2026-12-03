@@ -67,6 +67,12 @@ export type HighlandsCart = {
   issues: { code: string; message: string }[]
 }
 export type CartReply = { cart: HighlandsCart | null; revision: number }
+export function resolveHighlandsSize(value: string, product: HighlandsProduct) {
+  const key = value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+    .replace(/^(?:size|co)\s+/, '')
+  const code = ({ nho: 'S', vua: 'M', lon: 'L' } as Record<string, string>)[key] ?? key.toUpperCase()
+  return product.sizes.find((s) => s.code === code || s.label.toLowerCase() === value.toLowerCase())?.code
+}
 export function cartLines(reply: CartReply): LiveFoodLine[] {
   return (
     reply.cart?.items.map((item) => ({

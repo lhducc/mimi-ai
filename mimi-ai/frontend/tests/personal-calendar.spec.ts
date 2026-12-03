@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 import { registerAndOnboard } from './helpers/account'
 import { captureUi } from './helpers/captureUi'
 import { scheduleConflicts } from '../src/shared/lib/schedule'
+import type { UiPatch } from '../src/shared/lib/uiActions'
 
 test('cinema AI branch and movie choices advance even with repeated IDs and stale theaters step', async ({
   page,
@@ -14,7 +15,7 @@ test('cinema AI branch and movie choices advance even with repeated IDs and stal
   const movies = await (await page.request.get(`${url}/partner-cinema/cinestar/movies`)).json()
   const movie = movies.find((m: { title: string }) => m.title.includes('MẸ MÌN'))
   expect(movie).toBeTruthy()
-  const actions = [
+  const actions: UiPatch[] = [
     { theater: sinhVien.name, step: 'theaters' },
     { step: 'theaters' },
     { theater: sinhVien.name, step: 'theaters' },
@@ -86,6 +87,26 @@ test('cinema AI branch and movie choices advance even with repeated IDs and stal
   await say('Quay lại danh sách rạp', 'branch')
   await say('Chốt lại Mẹ Mìn ở Quốc Thanh', 'time')
   await captureUi(page, { path: '../artifacts/ui/cinema-navigation-times.png' })
+  const date = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date())
+  actions.push({ cinemaSearch: {
+    movie: movie.title, date, complete: true,
+    matches: [{ branchId: `cinestar:${quocThanh.id}`, movieId: `cinestar:${movie.id}`, theater: quocThanh.name, time: '18:15' }],
+  } })
+  await say('Mình muốn xem phim Mẹ Mìn hôm nay. Tìm giúp mình rạp có chiếu hôm nay.', 'time')
+  const result = page.getByRole('region', { name: 'Rạp có suất chiếu phù hợp' })
+  await expect(result).toContainText(movie.title)
+  await expect(result).toContainText(quocThanh.name)
+  await expect(page.getByRole('heading', { name: 'Tìm rạp theo phim', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Chọn ngày xem', exact: true })).toBeHidden()
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 950 })
+    await expect(result).toBeVisible()
+    expect(await result.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
+    await captureUi(page, { path: `../artifacts/ui/cinema-search-${width}.png` })
+  }
+  await result.getByRole('button', { name: new RegExp(quocThanh.name.replace(/[()]/g, '\\$&')) }).click()
+  await expect(result).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Chọn ngày xem', exact: true })).toBeVisible()
 })
 
 test('FUTA restores trip timeline and centers the real one-deck seat map on desktop and mobile', async ({
