@@ -85,6 +85,38 @@ def norm_cgv():
     return cinemas, movies, at
 
 
+# ------------------------------------------------------------------ posters
+
+# One poster URL legitimately covers several *movies* only when they are the same film in another
+# version (LT / PĐ / SUB / Rerun / age suffix) or when the studio published one joint key art for them.
+# Anything else (e.g. CINESTAR's HANIFF festival banner on 29 different films) is not a movie poster:
+# it is dropped so the UI shows that movie's own title card instead of someone else's artwork.
+JOINT_POSTERS = {
+    # Official "Dune: Phần Một & Phần Hai" re-release key art; every chain uses it for both parts.
+    "https://api-website.cinestar.com.vn/media/wysiwyg/Posters/11-2026/dune.png",
+}
+VERSION_TAG = re.compile(r"\((?:P|K|T13|T16|T18|HANIFF|Rerun|Chiếu Lại)\)|\b(?:LT|PĐ|SUB|2D|3D|IMAX)\b", re.I)
+
+
+def base_title(t):
+    return re.sub(r"[^a-z0-9]+", " ", slugify(VERSION_TAG.sub(" ", t))).strip()
+
+
+DROPPED_POSTERS = set()  # URLs found on different movies; seed/refresh also clear them from existing rows
+
+
+def dedupe_posters(movies, issues=None):
+    by = defaultdict(list)
+    for m in movies:
+        if m.get("poster"): by[m["poster"]].append(m)
+    for url, ms in by.items():
+        if url in JOINT_POSTERS or len({base_title(m["title"]) for m in ms}) <= 1: continue
+        for m in ms: m["poster"] = None
+        DROPPED_POSTERS.add(url)
+        if issues is not None: issues["poster_shared_by_different_movies_dropped"] += len(ms)
+    return movies
+
+
 # ------------------------------------------------------------------ simulation
 
 class Gen:
@@ -92,8 +124,9 @@ class Gen:
         self.b, self.cfg, self.start, self.end, self.now, self.ex = brand, BRANDS[brand], start, end, now, existing
         self.scale = SCALE[scale]; self.rnd = random.Random(f"{brand}-20261130"); self.out = out; os.makedirs(out, exist_ok=True)
         self.cinemas, self.movies, self.at = dict(cgv=norm_cgv, lotte=norm_lotte, cinestar=norm_cinestar)[brand]()
+        self.issues = defaultdict(int); dedupe_posters(self.movies, self.issues)
         if city: self.cinemas = [c for c in self.cinemas if c["city"] == city]
-        self.next = dict(existing["max_ids"]); self.rows = defaultdict(list); self.issues = defaultdict(int); self.prov = []
+        self.next = dict(existing["max_ids"]); self.rows = defaultdict(list); self.prov = []
 
     def id(self, t):
         self.next[t] = self.next.get(t, 0) + 1; return self.next[t]

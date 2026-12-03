@@ -14,10 +14,11 @@ def main():
     a = argparse.ArgumentParser(); a.add_argument("--db", default="cinestar_demo"); x = a.add_mutually_exclusive_group(required=True)
     x.add_argument("--dry-run", action="store_true"); x.add_argument("--apply", action="store_true"); o = a.parse_args(); db = o.db
     if not db.endswith("_demo"): sys.exit("REFUSED: only databases named *_demo")
-    cin, mov, at = G.norm_cinestar(); now = dt.datetime.now(G.TZ)
+    cin, mov, at = G.norm_cinestar(); G.dedupe_posters(mov); now = dt.datetime.now(G.TZ)
     halls = json.loads(S.sql(db, "SELECT json_object_agg(c.slug||'|'||h.name,json_build_array(h.id,h.hall_type)) FROM halls h JOIN cinemas c ON c.id=h.cinema_id WHERE h.active AND c.active"))
     movies = json.loads(S.sql(db, "SELECT json_object_agg(source_url,json_build_array(id,duration_minutes)) FROM movies WHERE source_url IS NOT NULL"))
-    tier = {"Hồ Chí Minh": 1.0, "Hà Nội": .95, "Đà Nẵng": .8, "Cần Thơ": .75}; slug = {c["key"]: c for c in cin}; n = dict(known=0, add=0, remove=0, conflict=0, new_movie=0, unknown_hall=0); stm = []
+    tier = {"Hồ Chí Minh": 1.0, "Hà Nội": .95, "Đà Nẵng": .8, "Cần Thơ": .75}; slug = {c["key"]: c for c in cin}; n = dict(known=0, add=0, remove=0, conflict=0, new_movie=0, unknown_hall=0)
+    stm = [f"UPDATE movies SET poster_url=NULL WHERE poster_url IN ({','.join(S.q(u) for u in sorted(G.DROPPED_POSTERS))})"] if G.DROPPED_POSTERS else []
     shows = json.loads(S.sql(db, "SELECT coalesce(json_agg(json_build_array(s.id,s.hall_id,s.movie_id,extract(epoch from s.starts_at)::bigint,extract(epoch from s.ends_at)::bigint,p.source_type,EXISTS(SELECT 1 FROM bookings b WHERE b.showtime_id=s.id))),'[]') FROM showtimes s LEFT JOIN seed_meta.provenance p ON p.entity='showtime' AND p.entity_id=s.id"))
     by = {}
     for s in shows: by.setdefault(s[1], []).append(s)

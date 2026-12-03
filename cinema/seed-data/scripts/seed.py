@@ -59,6 +59,8 @@ def load_sql(b, g, out, now):
                      f"({m['id']},{q(m['title'])},{m['dur'] or 'NULL'},{q(m['release'])},{q(m['rating'])},{q(m['lang'])},{q(m['country'])},{q(m['genres'])},'2D',{hue},{q(m['trailer'])},{q(m['status'])},{q(m['poster'])},{q(m['url'])}{dv}{extra[1]});")
         else:
             L.append(f"UPDATE movies SET status={q(m['status'])}, duration_minutes=coalesce({m['dur'] or 'NULL'},duration_minutes), poster_url=coalesce({q(m['poster'])},poster_url), release_date={q(m['release'])} WHERE id={m['id']};")
+    if G.DROPPED_POSTERS:  # coalesce() above would otherwise keep a shared banner already stored on a movie
+        L.append(f"UPDATE movies SET poster_url=NULL WHERE poster_url IN ({','.join(q(u) for u in sorted(G.DROPPED_POSTERS))});")
     if b == "cgv" or b == "cinestar": L.append("UPDATE movies SET status='ARCHIVED' WHERE source_url IS NULL;")
     if b == "lotte": L.append("UPDATE movies SET status='ARCHIVED' WHERE source_url IS NULL;")
     ids = ",".join(str(c["id"]) for c in g.cinemas)
