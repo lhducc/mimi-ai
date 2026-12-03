@@ -3,6 +3,22 @@
 **MiMi · Quality & Production Readiness**  
 MoMo Tech Contest 2026 · 404 Sleep Not Found
 
+## Cập nhật tích hợp 03/12/2026
+
+Phần dưới giữ phân tích và evidence nền `4302399`. Snapshot tích hợp mới đã nối API tài khoản/hồ sơ/địa chỉ/lịch, kiểm quyền sở hữu và chặn dùng dịch vụ khi chưa đăng nhập; bổ sung hồi quy tra cứu rạp, chọn ghế và chuyển bước Dynamic UI. [Phạm vi lịch](../../mimi-ai/docs/personal-calendar.md) và [trạng thái AI](../../mimi-ai/docs/ai-build-status.md) ghi rõ hành vi nào được kiểm với model thật, provider giả, browser hay API.
+
+| Kiểm tra trên bản hợp nhất | Kết quả/phạm vi |
+| --- | --- |
+| `npm run check` tại `mimi-ai/` | Typecheck, ESLint và production build đạt |
+| `python -m pytest tests -q` tại backend | 306 passed, 1 live opt-in skipped; không gọi LLM trả phí |
+| Browser + API sandbox có tài khoản QA | Điều hướng rạp→phim→suất; ID lặp/step cũ; layout FUTA desktop/mobile và count từ ghế; phạm vi riêng trong tài liệu QA |
+| DeepSeek live QA | Đã kiểm các ca trọng tâm theo [build status](../../mimi-ai/docs/ai-build-status.md); không phải benchmark đầy đủ hoặc mọi tổ hợp hội thoại |
+| CI / EC2 | Giữ workflow/frontend/backend checks và auto-deploy từ `main`; merge không tự chứng minh kết quả deploy |
+
+Các ca mới chưa xác nhận mic người thật, toàn bộ frontend suite, nghiên cứu người dùng đại diện, load/soak hoặc thanh toán production. Hai test fixture UI cũ cần cập nhật đăng nhập vẫn được ghi nhận trong trạng thái kỹ thuật; không coi build đạt là toàn bộ UI test đạt. Lịch riêng chỉ nhắc trong app, chưa có push khi đóng app. Khoảng đệm30 phút không phải thời gian đi đường đo được.
+
+Tài liệu chạy mới: [EC2 deployment](../../deploy/ec2/README.md). Các con số và phát hiện bên dưới là evidence lịch sử, không cộng dồn thành số ca độc lập của bản mới.
+
 ## 1. Không nhận được kết quả không có nghĩa yêu cầu thất bại
 
 Hãy hình dung người dùng đã xác nhận đặt vé xe. MiMi gửi yêu cầu đến sandbox FUTA. Server có thể đã tạo booking, nhưng mạng mất trước khi MiMi nhận được phản hồi.

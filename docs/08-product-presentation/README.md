@@ -74,7 +74,7 @@ Source Remotion, lockfile, recording và media cần thiết nằm trong reposit
 
 ### Các thành phần hồ sơ
 
-Theo [checklist chuẩn bị bài nộp](../SUBMISSION_CHECKLIST.md) do nhóm lưu, hồ sơ gồm hướng dẫn sản phẩm PDF tối đa một trang A4, source ZIP có README và khai báo, mô tả PDF tối đa mười slide, MP4 tối đa ba phút quay sản phẩm thật. Checklist dựa trên ảnh thể lệ nhóm cung cấp; cần đối chiếu bản chính thức trước khi nộp.
+Theo [checklist chuẩn bị bài nộp](#5-khả-năng-tái-dựng-và-bàn-giao) do nhóm lưu, hồ sơ gồm hướng dẫn sản phẩm PDF tối đa một trang A4, source ZIP có README và khai báo, mô tả PDF tối đa mười slide, MP4 tối đa ba phút quay sản phẩm thật. Checklist dựa trên ảnh thể lệ nhóm cung cấp; cần đối chiếu bản chính thức trước khi nộp.
 
 Cần nhóm chốt URL/tài khoản trải nghiệm và bản deploy, bản export MP4 cuối, slide/PDF, quyền tài sản, ZIP và thời điểm freeze. Không đánh dấu các hạng mục này hoàn tất chỉ vì source hoặc kế hoạch tồn tại.
 
@@ -82,6 +82,6 @@ Cần nhóm chốt URL/tài khoản trải nghiệm và bản deploy, bản expo
 
 **Câu chuyện giúp người xem hiểu giá trị; demo giúp nhìn thấy cách tương tác; evidence giúp kiểm chứng điều được trình bày.**
 
-[README sản phẩm](../../README.md) · [Checklist nộp bài](../SUBMISSION_CHECKLIST.md) · [Khai báo nguồn](../../THIRD_PARTY_NOTICES.md)
+[README sản phẩm](../../README.md) · [Checklist nộp bài](#5-khả-năng-tái-dựng-và-bàn-giao) · [Khai báo nguồn](../../THIRD_PARTY_NOTICES.md)
 
 *Phạm vi commit 4302399; chưa xem lại file MP4 xuất cuối, kiểm quyền media hoặc xác nhận hồ sơ nộp hoàn chỉnh trong lượt biên soạn.*

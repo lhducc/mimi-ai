@@ -3,6 +3,18 @@
 **MiMi · Product Innovation / Context-aware Dynamic UI**  
 MoMo Tech Contest 2026 · 404 Sleep Not Found
 
+> **Cập nhật tích hợp 03/12/2026:** các ví dụ/benchmark ghim `4302399` bên dưới giữ nguyên phạm vi lịch sử. Bản hiện tại bổ sung các hành vi sau, không đồng nghĩa đã xử lý mọi tổ hợp hội thoại.
+
+| Tình huống | Hành vi hiện tại | Nguồn hiện hành |
+| --- | --- | --- |
+| Tìm phim hôm nay, rồi tìm rạp khác | Tra nhiều chuỗi bằng đúng phim/ngày; không bị khóa vào lịch rạp đang mở | [Tra cứu cinema](../../../mimi-ai/backend/mimi/cinema_search.py) |
+| Chốt rạp hoặc cả rạp/phim | Áp dụng lựa chọn, chờ UI ACK, mở Phim hoặc Suất; chọn lại cùng ID vẫn chuyển bước | [Điều phối chuyển bước](../../../mimi-ai/backend/mimi/cinema_navigation.py) |
+| Chọn ghế H2 / gợi ý cho cặp đôi | Chọn mã cụ thể không hỏi số người; một ô đôi có capacity=2, không suy số người từ số mã | [Seat policy](../../../mimi-ai/backend/mimi/request_policy.py), [phương án ghế](../../../mimi-ai/frontend/src/features/cinema/cinemaContext.ts) |
+| VIP phía phải, ghế số2 tầng dưới | Lọc inventory theo loại/phía; ghế xe tra theo tầng/mã thực, hỏi lại khi mơ hồ | [Cinema context](../../../mimi-ai/frontend/src/features/cinema/cinemaContext.ts), [bus lookup](../../../mimi-ai/backend/mimi/bus_seats.py) |
+| Suất sát giờ hoặc gần lịch hẹn | Cảnh báo và giữ quyền quyết định; dưới30 phút là khoảng đệm, chưa phải ETA đường đi | [Showtime readiness](../../../mimi-ai/backend/mimi/showtime_readiness.py), [lịch cá nhân](../../../mimi-ai/docs/personal-calendar.md) |
+
+Kiểm chứng và giới hạn mới: [trạng thái kỹ thuật](../../../mimi-ai/docs/ai-build-status.md), [test điều hướng](../../../mimi-ai/backend/tests/test_cinema_navigation.py), [test phạm vi tra cứu](../../../mimi-ai/backend/tests/test_search_scope.py), [test browser/API](../../../mimi-ai/frontend/tests/personal-calendar.spec.ts). Chưa kiểm toàn bộ tổ hợp ngôn ngữ hay micro người thật cho các bản sửa này.
+
 > Không chỉ hiển thị đúng giao diện, mà còn hiển thị đúng thông tin, đúng ngữ cảnh, đúng thời điểm.
 
 ## 1. Xem thêm một lựa chọn không có nghĩa là đổi quyết định
@@ -136,7 +148,7 @@ Nguồn: [protocol V4](https://github.com/lhducc/mimi-ai/blob/43023997d556494641
 | --- | --- |
 | Giao diện theo ngữ cảnh cinema | Đã triển khai, có kiểm thử và QA sandbox/local ở các phạm vi cụ thể. |
 | Highlands và FUTA | Có tích hợp sandbox và các góc nhìn theo ngữ cảnh riêng tại bản main sau PR #12; chuyên đề này không đánh giá đầy đủ hai miền đó. |
-| Hiểu lịch cá nhân, sở thích dài hạn | Định hướng Personal AI Assistant; không suy ra từ context của tác vụ hiện tại. |
+| Lịch cá nhân và sở thích dài hạn | Đã đọc lịch theo tài khoản để tư vấn/cảnh báo trong app; chưa đồng bộ lịch ngoài, push khi đóng app hoặc bộ nhớ sở thích dài hạn. |
 | Hiệu quả với người dùng thực | Chưa đủ nghiên cứu để định lượng giảm thao tác, thời gian hoặc mức độ hài lòng. |
 | Giao dịch và production | Không có bằng chứng về giao dịch tiền thật hoặc vận hành production end-to-end ở bản nền này. |
 

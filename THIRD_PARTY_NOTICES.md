@@ -51,4 +51,4 @@ Nhóm cần bổ sung nếu thành viên đã dùng công cụ/model khác; khô
 - Rà source/SQL/evidence để loại dữ liệu cá nhân và secrets trước khi đóng ZIP toàn sản phẩm.
 - Chốt danh sách AI hỗ trợ phát triển và ghi công của các thành viên.
 
-[Về README](README.md) · [Danh sách chuẩn bị bài nộp](docs/SUBMISSION_CHECKLIST.md)
+[Về README](README.md) · [Chuẩn bị và bàn giao bài nộp](docs/08-product-presentation/README.md)

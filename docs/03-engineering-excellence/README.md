@@ -3,6 +3,8 @@
 **MiMi · Engineering Excellence**  
 MoMo Tech Contest 2026 · 404 Sleep Not Found
 
+> **Cập nhật tích hợp 03/12/2026:** tài khoản/hồ sơ/địa chỉ/lịch đã nối backend API; các nguồn ghim `4302399` trong phần dưới là nền kiến trúc và evidence lịch sử. Xem thêm [trạng thái hiện tại](../../mimi-ai/docs/ai-build-status.md).
+
 ## 1. Từ câu trả lời đúng đến hành động đúng
 
 Bạn yêu cầu MiMi chọn phương án ghế số hai. Model hiểu đúng câu nói. Nhưng nếu phương án đó thuộc suất chiếu trước, hoặc người dùng vừa đổi phim trên màn hình, việc chọn đúng số hai vẫn có thể dẫn đến một lựa chọn sai.
@@ -84,10 +86,11 @@ Nguồn: [Voice architecture](https://github.com/lhducc/mimi-ai/blob/43023997d55
 
 | Miền | Nơi quản lý | Ranh giới |
 | --- | --- | --- |
-| Tài khoản, đơn demo ở FE | localStorage | Chưa nối đầy đủ API account backend |
+| Tài khoản, hồ sơ, địa chỉ, lịch cá nhân | API FastAPI, SQLite, quyền sở hữu theo token | FE đã nối API; số điện thoại chưa xác minh SMS |
+| Bản nháp lựa chọn và vé/đơn theo luồng hiện hữu | State/localStorage và phiên đối tác theo loại nghiệp vụ | Không coi đây là đồng bộ toàn bộ ví/đơn theo tài khoản |
 | Nghiệp vụ local | FastAPI, service/repository, SQLite | Account, reminder, ledger fixture không phải đơn đối tác thật |
 | Phiên Highlands/FUTA | Cookie phiên browser, SQLite, API sandbox | Không phải tài khoản đối tác liên kết hoặc đồng bộ đa thiết bị |
-| Hội thoại | Session và context UI | Không phải bộ nhớ cá nhân dài hạn |
+| Hội thoại | Session, context UI và lịch được phép đọc từ backend | Không phải bộ nhớ sở thích dài hạn; chưa có tool ghi lịch từ lời nói |
 
 Ví dụ: chọn ghế trên giao diện chỉ thay bản nháp. Giữ ghế là thao tác riêng có ảnh hưởng inventory sandbox. Đặt đơn và thanh toán lại là những bước khác.
 

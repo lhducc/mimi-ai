@@ -73,7 +73,7 @@ Giọng nói không chỉ là một cách thao tác thuận tiện. Nó còn m�
 
 ### Tầm nhìn: hiểu yêu cầu, rồi hiểu hoàn cảnh
 
-Trong tương lai, MiMi hướng tới kết nối nhu cầu dịch vụ với lịch trình, sở thích và dữ liệu người dùng cho phép. Ví dụ, khi cân nhắc một suất phim sát giờ hẹn, người dùng có thể được hỗ trợ so sánh ngay trong tác vụ mà không mất quyền lựa chọn.
+MiMi đã có lịch cá nhân theo tài khoản backend: người dùng thêm khoảng hẹn qua form, xem nhắc việc trong app và nhận cảnh báo khi suất phim/chuyến xe gần hoặc trùng lịch. Hội thoại có thể tham khảo lịch đã lưu để tư vấn; người dùng vẫn quyết định lựa chọn. Sở thích dài hạn, đồng bộ lịch bên ngoài và push khi đóng app còn là hướng phát triển. Xem [phạm vi lịch cá nhân](mimi-ai/docs/personal-calendar.md).
 
 Personal Assistant xuyên dịch vụ, đồng bộ lịch và nhắc nhở chủ động chưa được triển khai đầy đủ. Đây là tầm nhìn, không phải tính năng đã hoàn tất.
 
@@ -112,10 +112,10 @@ Không dùng những kết quả này để khẳng định model tương đươ
 
 - **Frontend:** Web/PWA; domain được ghi nhận là [mimi-ai.online](https://mimi-ai.online). Tài liệu deployment xác nhận một bản frontend trước đó; trạng thái bản main sau PR #12 và backend công khai chưa được xác minh trong lượt biên soạn.
 - **Voice:** pipeline local tiếng Việt, half-duplex; DeepSeek Flash mặc định, V4 Pro cho nghiên cứu. Chưa có đánh giá rộng mic người thật, tiếng ồn hoặc nhiều vùng giọng.
-- **Nghiệp vụ:** ba miền sandbox như trên; tài khoản frontend còn localStorage, chưa đồng bộ đầy đủ với backend account API. Không có giao dịch tài chính production.
+- **Nghiệp vụ:** ba miền sandbox như trên; đăng ký/đăng nhập, hồ sơ, địa chỉ và lịch cá nhân đã nối API backend, dữ liệu riêng được kiểm tra quyền sở hữu. Khách chưa đăng nhập xem nội dung công khai; dùng dịch vụ hoặc gọi MiMi cần đăng nhập. Vé/đơn và phiên đối tác vẫn theo phạm vi sandbox, không có giao dịch tài chính production.
 - **Video:** Product Launch + Product Demo khoảng 2 phút 57 giây theo tài liệu video; bản demo ghi nhận voice/UI thực trong môi trường ghi hình, có cắt khoảng chờ, không phải benchmark latency. [Nguồn và hướng dẫn tái dựng](mimi-ai/video/README.md).
 
-Nền kỹ thuật dùng để biên soạn: [4302399 — PR #12](https://github.com/lhducc/mimi-ai/commit/43023997d5564946410685360b7c5133044dc778). Xem [phạm vi readiness](docs/06-quality-production/README.md) và [deployment](mimi-ai/docs/deployment.md) trước khi đánh giá khả năng vận hành.
+Tài liệu giữ cấu trúc tám trụ cột của nhánh `docs/revamp`. Các benchmark và nguồn lịch sử vẫn ghim nền [4302399 — PR #12](https://github.com/lhducc/mimi-ai/commit/43023997d5564946410685360b7c5133044dc778); phần tài khoản/lịch và Dynamic UI có cập nhật ngày 03/12/2026. Xem [phạm vi readiness](docs/06-quality-production/README.md), [trạng thái kỹ thuật hiện tại](mimi-ai/docs/ai-build-status.md) và [triển khai EC2](deploy/ec2/README.md) trước khi đánh giá khả năng vận hành.
 
 ---
 
@@ -168,7 +168,7 @@ npm ci
 npm run dev
 ```
 
-Mở `http://localhost:5173`. Đăng nhập bằng **số điện thoại (username) + mật khẩu**. Chưa có tài khoản thì chọn **Đăng ký**, nhập mật khẩu ít nhất 6 ký tự và xác nhận mật khẩu, rồi hoàn tất hồ sơ. Tài khoản hiện được lưu trên trình duyệt đã tạo; dùng thông tin thử nghiệm khi trải nghiệm. Xem [luồng tài khoản](mimi-ai/docs/account-flow.md).
+Mở `http://localhost:5173` và chạy backend ở bước dưới để dùng tài khoản/dịch vụ. Đăng nhập bằng **số điện thoại (username) + mật khẩu**. Chưa có tài khoản thì chọn **Đăng ký**, nhập mật khẩu ít nhất 6 ký tự và xác nhận mật khẩu, rồi hoàn tất hồ sơ. Tài khoản, hồ sơ và lịch lưu trong backend SQLite; phiên đăng nhập của tab được khôi phục bằng API. Không tự chuyển tài khoản localStorage cũ sang backend. Dùng thông tin thử nghiệm khi trải nghiệm; số điện thoại chưa được xác minh bằng SMS. Xem [luồng tài khoản](mimi-ai/docs/account-flow.md).
 
 ### 2. Backend và voice
 

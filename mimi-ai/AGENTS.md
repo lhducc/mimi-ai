@@ -2,6 +2,9 @@
 
 ## Phạm vi và lựa chọn đã chốt
 
+- Trạng thái hiện hành 03/12/2026: FE tài khoản/hồ sơ/địa chỉ/lịch đã nối API; dịch vụ và mic cần đăng nhập. Cinema/FUTA/Highlands dùng sandbox, Cinestar hold có opt-in; không phải thanh toán hay API đối tác production. Xem [build status](docs/ai-build-status.md), [lịch cá nhân](docs/personal-calendar.md), [QA](docs/personal-calendar-live-qa.md). Các câu “FE chưa nối API” trong mô tả lịch sử bên dưới đã được thay thế cho phạm vi này.
+- Tài liệu chính thức ở `../docs/` theo tám trụ cột của `docs/revamp`; giữ tài liệu kỹ thuật chi tiết trong service và không đổi nghĩa evidence/benchmark cũ thành kết quả của bản mới.
+
 - Cập nhật 02/12/2026: Highlands/FUTA đã có luồng live sandbox dùng chung manual/Calling/Accessibility và UI theo ngữ cảnh. Đã kiểm DeepSeek và voice tổng hợp qua micro ảo; chưa phải voice mic người thật hoặc production. Xem [triển khai và giới hạn kiểm chứng](docs/highlands-futa-integration.md). Dòng trạng thái cũ về đối tác bên dưới không áp dụng cho hai sandbox này; auth MiMi/partner, backend tài khoản FE và thanh toán production vẫn chưa nối.
 
 - Backend nghiệp vụ local đã được người dùng yêu cầu triển khai: xem [backend nghiệp vụ](docs/backend-business.md). Tách Controller → Service → Repository, entity/DTO riêng; MiMi sở hữu tài khoản, địa chỉ, reminder, consent và phiên. Catalog thuộc service đối tác, chỉ đọc qua adapter sandbox; đơn chỉ tạo/xem/hủy theo điều kiện, không sửa/xóa tùy ý. FE hiện vẫn chạy demo local, voice/đối tác/thanh toán chưa tích hợp thật; không trình bày như đã hoàn tất kết nối.

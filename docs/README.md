@@ -26,7 +26,15 @@ Bộ tài liệu tổ chức theo tám trụ cột, từ câu chuyện sản ph�
 
 ## Nguồn và phạm vi
 
-Các chuyên đề lấy nền kỹ thuật [4302399](https://github.com/lhducc/mimi-ai/commit/43023997d5564946410685360b7c5133044dc778) sau PR #12; không gán các benchmark cũ cho snapshot này. Các sơ đồ biên tập không phải screenshot hoặc phép đo mới.
+Giữ cách tổ chức tám trụ cột của `docs/revamp`. Các phân tích và benchmark lịch sử lấy nền kỹ thuật [4302399](https://github.com/lhducc/mimi-ai/commit/43023997d5564946410685360b7c5133044dc778) sau PR #12; các mục cập nhật 03/12/2026 dẫn tới code/test hiện tại, không chạy lại hay gán lại kết quả V3/V4. Các sơ đồ biên tập không phải screenshot hoặc phép đo mới.
+
+### Cập nhật tích hợp 03/12/2026
+
+- [Dynamic UI](02-product-innovation/dynamic-ui/README.md): tìm rạp theo phim/ngày ngoài rạp đang mở, chọn ghế theo sức chứa/loại/phía, chọn rạp/phim chuyển bước sau UI ACK.
+- [Engineering Excellence](03-engineering-excellence/README.md): tài khoản, hồ sơ, địa chỉ và lịch đã nối API; bản nháp UI và phiên đối tác vẫn có ranh giới riêng.
+- [Quality & Production](06-quality-production/README.md): kết quả kiểm tra và giới hạn hiện tại, giữ CI/EC2 từ `main`.
+- [Product Validation](07-product-validation/README.md): hồi quy trình duyệt và API, phân biệt kiểm thử phần mềm với nghiên cứu người dùng.
+- Tài liệu vận hành chi tiết vẫn thuộc service: [lịch cá nhân](../mimi-ai/docs/personal-calendar.md), [trạng thái AI](../mimi-ai/docs/ai-build-status.md), [EC2](../deploy/ec2/README.md).
 
 - [Research evidence](research/README.md) — kho nghiên cứu ban đầu, xem trụ cột 04 để tìm V3/V4.
 - [Trạng thái và readiness cập nhật theo handover](06-quality-production/README.md).

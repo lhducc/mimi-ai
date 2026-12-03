@@ -3,6 +3,10 @@
 **MiMi · Product Validation**  
 MoMo Tech Contest 2026 · 404 Sleep Not Found
 
+> **Cập nhật kiểm chứng 03/12/2026:** bản tích hợp mới có 306 backend test đạt (1 live opt-in skip), build/typecheck/lint đạt và các nhóm browser/API có phạm vi cụ thể. Đây vẫn là verification, không phải số người dùng, tỷ lệ thành công hội thoại tự nhiên hay validation sản phẩm.
+
+Các ca hồi quy mới gồm giữ phim/ngày khi tìm rạp khác, đối chiếu mã ghế theo tầng xe, một ô ghế đôi tính đủ hai người, VIP phía phải, yêu cầu chọn H2 không hỏi lại số người và UI chuyển bước thật sau chốt rạp/phim. [Build status](../../mimi-ai/docs/ai-build-status.md) phân biệt ca dùng DeepSeek thật với provider giả; [QA lịch cá nhân](../../mimi-ai/docs/personal-calendar-live-qa.md) ghi phạm vi ba dịch vụ. Chưa xác nhận mọi tổ hợp lời nói hoặc micro người thật cho các bản sửa mới.
+
 ## 1. Hai câu hỏi không nên đánh đồng
 
 Một ca kiểm thử xác nhận người dùng có thể hỏi giá ngày khác mà không mất suất đang chọn. Điều đó chứng minh một hành vi phần mềm trong điều kiện kiểm thử. Nhưng nó chưa cho biết người dùng thực tế có thấy việc so sánh dễ hơn, hiểu rõ mình đang chọn gì hoặc muốn sử dụng MiMi thường xuyên hơn hay không.
