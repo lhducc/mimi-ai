@@ -10,7 +10,8 @@ log() {
 
 restart_if_exists() {
   local svc="$1"
-  if systemctl list-unit-files | grep -q "^${svc}\.service"; then
+  # Not "list-unit-files | grep -q": grep exits early, systemctl gets SIGPIPE and pipefail turns a match into failure.
+  if systemctl cat "${svc}.service" >/dev/null 2>&1; then
     log "Restarting systemd service: ${svc}"
     sudo systemctl restart "${svc}"
     sudo systemctl is-active --quiet "${svc}"
