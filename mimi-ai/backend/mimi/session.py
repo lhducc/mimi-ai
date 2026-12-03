@@ -30,6 +30,9 @@ from .catalog_entities import EntityError
 from .cinema_response import cinema_response_errors, cinema_calendar, cinema_seating_facts
 from .stt_context import entity_hints
 from .partner_intents import bus_trip_choice, highlands_size_choice
+import logging
+
+log = logging.getLogger('uvicorn.error')
 from .request_policy import (time_preference_only, fried_chicken_request, relative_booking_day,
                              stated_cinema_party_size, cinema_seat_suggestion_request, cinema_party_action_error,
                              cinema_party_needs_confirmation, cinema_selection_error, cinema_couple_outing,
@@ -150,6 +153,8 @@ class Session:
         async with self.send_lock:
             if self.closed or turn is not None and turn != self.current_turn:
                 return
+            if kind == 'error':  # codes only (no user text) so operators can see why a turn failed
+                log.warning('session %s turn %s error %s', self.id[:8], turn, (payload or {}).get('code'))
             self.sequence += 1
             await self.send({**(payload or {}), 'version': 1, 'sessionId': self.id, 'turnId': turn,
                              'sequence': self.sequence, 'type': kind})

@@ -33,11 +33,15 @@ const errorCopy: Record<string, string> = {
   STT_BACKPRESSURE: 'Âm thanh đến nhanh hơn khả năng xử lý. Bạn thử lại nhé.',
   STT_FAILED: 'MiMi chưa nhận được lời nói. Bạn thử lại hoặc nhập chữ nhé.',
   STT_PHOWHISPER_FAILED: 'Chưa xử lý được giọng nói. Bạn thử nói lại hoặc nhắn MiMi nhé.',
+  LLM_STREAM_INTERRUPTED: 'Kết nối tới AI bị gián đoạn. Bạn gửi lại giúp MiMi nhé.',
 }
+// Provider outages (LLM_HTTP_401/429/5xx…) are not something the user caused or can fix by rephrasing.
+const AI_UNAVAILABLE = 'MiMi đang tạm mất kết nối AI. Bạn thử lại sau ít phút nhé.'
 export function aiErrorCopy(code: unknown) {
-  return typeof code === 'string' && errorCopy[code]
-    ? errorCopy[code]
-    : 'MiMi chưa xử lý được yêu cầu. Bạn thử lại nhé.'
+  if (typeof code !== 'string') return 'MiMi chưa xử lý được yêu cầu. Bạn thử lại nhé.'
+  if (errorCopy[code]) return errorCopy[code]
+  if (code.startsWith('LLM_HTTP_') || code === 'LLM_PROVIDER_NOT_ALLOWED') return AI_UNAVAILABLE
+  return 'MiMi chưa xử lý được yêu cầu. Bạn thử lại nhé.'
 }
 
 /** One account session; requests are never replayed automatically after a disconnect. */

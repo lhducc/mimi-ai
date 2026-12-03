@@ -14,6 +14,10 @@ curl -fsSL https://raw.githubusercontent.com/lhducc/mimi-ai/main/deploy/ec2/boot
 
 *(Hoặc `git clone` repo rồi chạy `bash deploy/ec2/bootstrap-ec2.sh`.)*
 
+### Reverse proxy
+
+Nếu EC2 đang chạy Caddy, `deploy.sh` cài [`deploy/ec2/Caddyfile`](Caddyfile) vào `/etc/caddy/Caddyfile` (kiểm tra cú pháp trước, giữ bản sao `Caddyfile.bak.*`, rồi `reload`). Sửa proxy trong repo, không sửa tay trên server. Caddyfile không ghi đè header `Origin`: backend chỉ nhận `/api/session` và POST giữ ghế/đặt vé từ origin trong `MIMI_ALLOWED_ORIGINS`. Truy cập HTTP bằng IP được chuyển sang domain HTTPS.
+
 ## Bước 2 — Thêm Secrets trên GitHub
 
 Vào **GitHub Repository → Settings → Secrets and variables → Actions → Secrets → New repository secret**, thêm các secret sau:
@@ -30,6 +34,7 @@ Vào **GitHub Repository → Settings → Secrets and variables → Actions → 
 - `EC2_APP_DIR`: thư mục code trên EC2 (mặc định `/opt/mimi-ai`).
 - `MIMI_LLM_MODEL`: `deepseek-flash` (mặc định) hoặc `deepseek-v4-pro`.
 - `MIMI_ENABLE_PAID_API`: `1` hoặc `0`.
+- `MIMI_ALLOWED_ORIGINS`: danh sách origin (phân cách bằng dấu phẩy) backend chấp nhận cho `/api/session` và POST giữ ghế/đặt vé, mặc định `https://18-140-56-118.sslip.io`. Khi đổi domain, cập nhật cả biến này và `deploy/ec2/Caddyfile`; origin không có trong danh sách bị từ chối 403 và MiMi báo “Chưa kết nối được MiMi”.
 
 ## Bước 3 — Deploy
 

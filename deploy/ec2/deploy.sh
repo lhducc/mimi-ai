@@ -50,8 +50,59 @@ deploy_mimi() {
     log "Preparing Blaze-d3 TTS model..."
     .venv/bin/python scripts/prepare_models.py --component tts || true
   fi
+  if [ ! -f "artifacts/reference.wav" ]; then
+    mkdir -p artifacts
+    if [ -f "$APP_DIR/mimi-ai/frontend/public/audio/mimi-greeting-helo.wav" ]; then
+      log "Using bundled MiMi greeting voice as artifacts/reference.wav..."
+      cp "$APP_DIR/mimi-ai/frontend/public/audio/mimi-greeting-helo.wav" "artifacts/reference.wav"
+    elif [ -f "$APP_DIR/mimi-ai/video/public/audio/voice/clips/mimi01.wav" ]; then
+      log "Using bundled MiMi clip as artifacts/reference.wav..."
+      cp "$APP_DIR/mimi-ai/video/public/audio/voice/clips/mimi01.wav" "artifacts/reference.wav"
+    fi
+  fi
 
-  restart_if_exists "mimi-backend"
+  # Detect existing MiMi systemd service or install mimi-backend.service
+  local mimi_unit=""
+  mimi_unit="$(systemctl list-unit-files --type=service --no-legend | awk '{print $1}' | grep -E '^mimi(-backend|-ai|-api)?\.service$' | head -n1 || true)"
+  if [ -n "$mimi_unit" ]; then
+    local svc_dir=""
+    svc_dir="$(systemctl show -p WorkingDirectory --value "$mimi_unit" 2>/dev/null || true)"
+    log "Detected systemd service: $mimi_unit (WorkingDirectory=${svc_dir:-unknown})"
+    if [ -n "$svc_dir" ] && [ "$svc_dir" != "$APP_DIR/mimi-ai/backend" ] && [ -d "$svc_dir" ]; then
+      log "Syncing .env.local, models, and reference.wav into $svc_dir..."
+      cp -f "$APP_DIR/mimi-ai/backend/.env.local" "$svc_dir/.env.local" 2>/dev/null || true
+      mkdir -p "$svc_dir/models" "$svc_dir/artifacts" "$svc_dir/.cache"
+      cp -rn "$APP_DIR/mimi-ai/backend/models/." "$svc_dir/models/" 2>/dev/null || true
+      cp -rn "$APP_DIR/mimi-ai/backend/.cache/." "$svc_dir/.cache/" 2>/dev/null || true
+      cp -f "$APP_DIR/mimi-ai/backend/artifacts/reference.wav" "$svc_dir/artifacts/reference.wav" 2>/dev/null || true
+    fi
+    sudo systemctl restart "$mimi_unit"
+    sudo systemctl is-active --quiet "$mimi_unit"
+  else
+    log "No existing mimi systemd unit found; checking processes on port 8765..."
+    ps -ef | grep -E 'uvicorn|mimi\.app' | grep -v grep || true
+    sudo fuser -k 8765/tcp 2>/dev/null || true
+    sleep 1
+    sudo tee /etc/systemd/system/mimi-backend.service >/dev/null <<EOF
+[Unit]
+Description=MiMi AI FastAPI Backend
+After=network.target
+
+[Service]
+Type=simple
+User=${USER}
+WorkingDirectory=${APP_DIR}/mimi-ai/backend
+Environment=PYTHONIOENCODING=utf-8
+ExecStart=${APP_DIR}/mimi-ai/backend/.venv/bin/python -m uvicorn mimi.app:app --host 127.0.0.1 --port 8765 --ws-max-size 20000 --ws-max-queue 4 --no-access-log
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+EOF
+    sudo systemctl daemon-reload
+    sudo systemctl enable --now mimi-backend.service
+  fi
 }
 
 deploy_cinema() {
@@ -111,6 +162,16 @@ case "$DEPLOY_TARGET" in
     exit 1
     ;;
 esac
+
+if command -v caddy >/dev/null 2>&1 && systemctl is-active --quiet caddy 2>/dev/null && [ -f "$APP_DIR/deploy/ec2/Caddyfile" ]; then
+  if ! sudo cmp -s "$APP_DIR/deploy/ec2/Caddyfile" /etc/caddy/Caddyfile; then
+    log "Validating and installing Caddyfile from the repo..."
+    sudo caddy validate --adapter caddyfile --config "$APP_DIR/deploy/ec2/Caddyfile"
+    sudo cp /etc/caddy/Caddyfile "/etc/caddy/Caddyfile.bak.$(date +%Y%m%d%H%M%S)"
+    sudo install -m 644 "$APP_DIR/deploy/ec2/Caddyfile" /etc/caddy/Caddyfile
+    sudo systemctl reload caddy
+  fi
+fi
 
 if command -v nginx >/dev/null 2>&1 && systemctl is-active --quiet nginx 2>/dev/null; then
   log "Testing and reloading Nginx..."
