@@ -1,33 +1,42 @@
-# Tài liệu MiMi
+# MiMi · Product & Engineering Documentation
 
-Tầng này giúp người đọc chọn phần cần tìm hiểu. Các chuyên đề là bản tổng hợp ban đầu để nhóm rà soát; tài liệu gốc, source và kết quả đo được dẫn ngay tại từng phần. Không cần đọc tuần tự.
+MoMo Tech Contest 2026 · 404 Sleep Not Found
 
-## Bắt đầu từ câu hỏi
+> Thay vì yêu cầu người dùng thích nghi với công nghệ, MiMi hướng tới việc giúp công nghệ thích nghi với người dùng.
 
-| Bạn muốn biết | Điểm bắt đầu |
+Bộ tài liệu tổ chức theo tám trụ cột, từ câu chuyện sản phẩm đến cách hiện thực hóa, nghiên cứu và giới hạn. Không cần đọc tuần tự: chọn câu hỏi bạn quan tâm, rồi theo đường dẫn đến source, test hoặc báo cáo gốc.
+
+## Tám trụ cột
+
+| Trụ cột | Câu hỏi dẫn đường |
 | --- | --- |
-| MiMi giải quyết vấn đề gì? | [01. Sản phẩm](01-PRODUCT-STRATEGY.md) |
-| AI, UI và dịch vụ chia việc ra sao? | [02. Kiến trúc](02-SYSTEM-ARCHITECTURE.md) |
-| Một câu nói đi qua những bước nào? | [03. AI và voice](03-AI-VOICE-PIPELINE.md) |
-| Vì sao hỏi giá khác với chọn suất? | [04. Dynamic UI](04-DYNAMIC-UI.md) |
-| Trợ năng đã tới đâu? | [05. Accessibility](05-ACCESSIBILITY.md) |
-| Sandbox khác đối tác thật như thế nào? | [06. Hệ thống dịch vụ](06-PARTNER-ECOSYSTEM.md) |
-| Đã đo được gì, chưa chứng minh điều gì? | [07. Nghiên cứu](07-RESEARCH-BENCHMARK.md) |
-| Lệnh sai, trạng thái cũ, trùng ghế được xử lý ra sao? | [08. Chất lượng và độ tin cậy](08-QUALITY-SECURITY.md) |
+| [01 · Product Strategy](01-product-strategy/README.md) | Vì sao một hệ sinh thái nhiều dịch vụ cần một phương thức tương tác mới? |
+| [02 · Product Innovation](02-product-innovation/README.md) | Giọng nói, Dynamic UI và thao tác chạm bổ trợ nhau thế nào? |
+| [03 · Engineering Excellence](03-engineering-excellence/README.md) | Vì sao AI hiểu đúng vẫn chưa đủ để hệ thống hoạt động đúng? |
+| [04 · Research & Benchmark](04-research-benchmark/README.md) | Một model thông minh hơn có luôn tạo ra trải nghiệm tốt hơn? |
+| [05 · Compliance & Responsible AI](05-compliance-responsible-ai/README.md) | AI được phép làm gì, và quyền quyết định thuộc về ai? |
+| [06 · Quality & Production Readiness](06-quality-production/README.md) | Hệ thống phản ứng thế nào khi kết quả chưa rõ hoặc kết nối lỗi? |
+| [07 · Product Validation](07-product-validation/README.md) | Những bằng chứng nào xác nhận hành vi, và còn cần đo giá trị gì? |
+| [08 · Product Presentation](08-product-presentation/README.md) | Launch, demo, tài liệu và evidence bổ trợ nhau ra sao? |
 
-## Đọc theo mức độ quan tâm
+### Hai chuyên đề trải nghiệm
 
-1. [README sản phẩm](../README.md): giới thiệu, cách chạy, khai báo chính.
-2. [Engineering Highlights](ENGINEERING_HIGHLIGHTS.md): những bài toán kỹ thuật đáng khám phá.
-3. Tám chuyên đề phía trên: cách tiếp cận và tài liệu nguồn.
-4. [Nghiên cứu](research/README.md): phương pháp, kết quả, giới hạn.
-5. Source, tests và evidence: kiểm tra cách triển khai và dữ liệu gốc.
+- [Context-aware Dynamic UI](02-product-innovation/dynamic-ui/README.md) — xem thông tin ngày khác mà giữ nguyên lựa chọn.
+- [Accessibility](02-product-innovation/accessibility/README.md) — nghe, kiểm tra, sửa và xác nhận trên cùng nghiệp vụ.
 
-## Phạm vi và đóng gói
+## Nguồn và phạm vi
 
-- [Trạng thái thực tế](IMPLEMENTATION_STATUS.md): “có code” khác với “đã đánh giá”.
-- [Tổ chức repository](REPOSITORY_GUIDE.md): vị trí tài liệu gốc và kiểm tra liên kết.
-- [Chuẩn bị bài nộp](SUBMISSION_CHECKLIST.md): phần bắt buộc và phần chờ nhóm chốt.
-- [Tài sản, dữ liệu, thư viện](../THIRD_PARTY_NOTICES.md): nguồn khai báo và phần chưa xác minh.
+Các chuyên đề lấy nền kỹ thuật [4302399](https://github.com/lhducc/mimi-ai/commit/43023997d5564946410685360b7c5133044dc778) sau PR #12; không gán các benchmark cũ cho snapshot này. Các sơ đồ biên tập không phải screenshot hoặc phép đo mới.
 
-Tài liệu cũ có thể ghi trạng thái trước khi có adapter hoặc giữ ghế. Khi thông tin khác nhau, xem ngày/phạm vi và bằng chứng trong bảng trạng thái; không coi báo cáo local là xác nhận production.
+- [Research evidence](research/README.md) — kho nghiên cứu ban đầu, xem trụ cột 04 để tìm V3/V4.
+- [Trạng thái và readiness cập nhật theo handover](06-quality-production/README.md).
+- [Tài sản, dữ liệu, thư viện và AI](../THIRD_PARTY_NOTICES.md).
+- [Hướng dẫn repository](REPOSITORY_GUIDE.md) và [checklist bài nộp](SUBMISSION_CHECKLIST.md).
+
+## Tài liệu tổng hợp trước PR #12
+
+Giữ các đường dẫn cũ để tra cứu lịch sử và đối chiếu evidence. Một số ghi nhận trạng thái trước tích hợp Highlands/FUTA và V3/V4; không dùng chúng làm snapshot cuối.
+
+[Product Strategy](01-PRODUCT-STRATEGY.md) · [Architecture](02-SYSTEM-ARCHITECTURE.md) · [Voice Pipeline](03-AI-VOICE-PIPELINE.md) · [Dynamic UI](04-DYNAMIC-UI.md) · [Accessibility](05-ACCESSIBILITY.md) · [Partner Ecosystem](06-PARTNER-ECOSYSTEM.md) · [Research](07-RESEARCH-BENCHMARK.md) · [Quality](08-QUALITY-SECURITY.md) · [Engineering Highlights](ENGINEERING_HIGHLIGHTS.md) · [Implementation Status (02/12)](IMPLEMENTATION_STATUS.md).
+
+[Về README sản phẩm](../README.md)
