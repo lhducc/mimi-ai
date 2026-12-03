@@ -77,6 +77,7 @@ export class AiSession {
   private sources = new Set<AudioBufferSourceNode>()
   private audioTail = 0
   private pendingAudio: AiEvent[] = []
+  private pendingTurnEnd: AiEvent | undefined
   private resumingAudio = false
   private closed = false
   private ready = false
@@ -149,18 +150,7 @@ export class AiSession {
         if (event.type === 'turn.end' && event.turnId === this.turn) {
           this.releaseMicrophone()
           clearTimeout(this.turnTimer)
-          // Server generation can finish while PCM is still queued in the browser.
-          // Keep the turn busy until playback ends so reopening the mic cannot cut it off.
-          const finish = () => {
-            if (event.turnId !== this.turn || this.closed) return
-            this.turn = null
-            this.callbacks.onEvent(event)
-          }
-          const remaining = this.audioContext
-            ? Math.max(0, this.audioTail - this.audioContext.currentTime) * 1000
-            : 0
-          if (remaining > 0) this.playbackTimer = setTimeout(finish, remaining + 30)
-          else finish()
+          this.finishAfterPlayback(event)
           return
         }
         this.callbacks.onEvent(event)
@@ -327,6 +317,30 @@ export class AiSession {
     if (!this.audioContext || this.audioContext.state !== 'running') return
     const queued = this.pendingAudio.splice(0)
     for (const item of queued) this.scheduleAudio(item)
+    if (this.pendingTurnEnd) this.finishAfterPlayback(this.pendingTurnEnd)
+  }
+
+  private finishAfterPlayback(event: AiEvent) {
+    clearTimeout(this.playbackTimer)
+    const finish = () => {
+      if (event.turnId !== this.turn || this.closed) return
+      this.pendingAudio = []
+      this.pendingTurnEnd = undefined
+      this.turn = null
+      this.callbacks.onEvent(event)
+    }
+    // The server can finish before the browser unlocks a queued short reply.
+    if (this.pendingAudio.length) {
+      this.pendingTurnEnd = event
+      this.playbackTimer = setTimeout(finish, 1000)
+      return
+    }
+    this.pendingTurnEnd = undefined
+    const remaining = this.audioContext
+      ? Math.max(0, this.audioTail - this.audioContext.currentTime) * 1000
+      : 0
+    if (remaining > 0) this.playbackTimer = setTimeout(finish, remaining + 30)
+    else finish()
   }
 
   private play(event: AiEvent) {
@@ -378,8 +392,10 @@ export class AiSession {
       const value = raw.charCodeAt(i * 2) | (raw.charCodeAt(i * 2 + 1) << 8)
       samples[i] = (value >= 32768 ? value - 65536 : value) / 32768
     }
-    const when = Math.max(context.currentTime, this.audioTail)
-    if (when - context.currentTime > 4) throw Error('audio backlog')
+    const now = context.currentTime
+    // Let chunks arriving slightly late join the audio already scheduled on the same clock.
+    const when = this.audioTail > now ? this.audioTail : now + 0.18
+    if (when - now > 4) throw Error('audio backlog')
     const source = context.createBufferSource()
     source.buffer = buffer
     source.connect(context.destination)
@@ -397,6 +413,7 @@ export class AiSession {
       this.socket.send(JSON.stringify({ version: 1, type: 'turn.cancel', turnId: this.turn }))
     this.turn = null
     this.pendingAudio = []
+    this.pendingTurnEnd = undefined
     this.resumingAudio = false
     this.sources.forEach((source) => {
       source.stop()

@@ -39,7 +39,7 @@ async function gateAudio(page: Page) {
   })
 }
 
-async function fakeSession(page: Page, chunks: number, endAfterMs: number) {
+async function fakeSession(page: Page, chunks: number, endAfterMs: number, spacingMs = 0) {
   const cancels: string[] = []
   await page.routeWebSocket('**/api/session', (socket) => {
     let sequence = 0
@@ -52,7 +52,7 @@ async function fakeSession(page: Page, chunks: number, endAfterMs: number) {
       if (packet.type !== 'turn.text') return
       emit('assistant.final', packet.turnId, { text: 'Dạ, MiMi nghe đây.' })
       emit('state', packet.turnId, { state: 'speaking' })
-      for (let i = 0; i < chunks; i++)
+      const sendChunk = (i: number) =>
         emit('audio.chunk', packet.turnId, {
           format: 'pcm_s16le',
           sampleRate: 48000,
@@ -60,6 +60,10 @@ async function fakeSession(page: Page, chunks: number, endAfterMs: number) {
           audioSequence: i,
           data: Buffer.alloc(4800).toString('base64'),
         })
+      for (let i = 0; i < chunks; i++) {
+        if (spacingMs && i) setTimeout(() => sendChunk(i), i * spacingMs)
+        else sendChunk(i)
+      }
       setTimeout(() => emit('turn.end', packet.turnId), endAfterMs)
     })
   })
@@ -84,15 +88,35 @@ const played = (page: Page) => page.evaluate(() => (window as unknown as { mimiP
 test('audio that arrives while the browser keeps sound suspended plays once sound is allowed', async ({ page }) => {
   test.skip(!process.env.MIMI_CALENDAR_E2E_URL)
   await gateAudio(page)
-  await fakeSession(page, 3, 4000)
+  await fakeSession(page, 3, 100)
   const card = await ask(page)
   await expect(card.getByRole('region', { name: 'Nội dung cuộc nói chuyện' })).toContainText('Dạ, MiMi nghe đây.')
-  // All three chunks have arrived, but nothing can play yet.
-  await page.waitForTimeout(500)
+  // The server can finish before the browser lets the queued chunks play.
+  await page.waitForTimeout(250)
   expect(await played(page)).toBe(0)
   await page.evaluate(() => ((window as unknown as { mimiAudioAllowed: boolean }).mimiAudioAllowed = true))
   await expect.poll(() => played(page)).toBe(3)
   await expect(card).not.toContainText('Trình duyệt chưa cho phát tiếng')
+})
+
+test('short delays between PCM chunks do not leave gaps in playback', async ({ page }) => {
+  test.skip(!process.env.MIMI_CALENDAR_E2E_URL)
+  await page.addInitScript(() => {
+    const w = window as unknown as { mimiAudioStarts: number[] }
+    w.mimiAudioStarts = []
+    const start = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      w.mimiAudioStarts.push(args[0] ?? 0)
+      return start.apply(this, args)
+    }
+  })
+  await fakeSession(page, 3, 235, 100)
+  await ask(page)
+  const starts = () => page.evaluate(() => (window as unknown as { mimiAudioStarts: number[] }).mimiAudioStarts)
+  await expect.poll(async () => (await starts()).length).toBe(3)
+  const [first, second, third] = await starts()
+  expect(second - first).toBeCloseTo(0.05, 5)
+  expect(third - second).toBeCloseTo(0.05, 5)
 })
 
 test('ending the conversation drops audio still waiting for the browser', async ({ page }) => {

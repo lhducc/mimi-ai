@@ -403,7 +403,16 @@ class Session:
         started = time.monotonic()
         metrics = {}
         speech_stream = None
+        audio_tail = started
         async def emit(kind, payload):
+            nonlocal audio_tail
+            if kind == 'audio.chunk':
+                # Keep a short lead across sentences so network jitter does not leave the player empty.
+                delay = audio_tail - time.monotonic() - 0.25
+                if delay > 0:
+                    await asyncio.sleep(delay)
+                duration = len(base64.b64decode(payload['data'])) / 96_000
+                audio_tail = max(audio_tail, time.monotonic()) + duration
             if kind in ('assistant.delta', 'audio.chunk'):
                 key = 'firstTextMs' if kind == 'assistant.delta' else 'firstAudioMs'
                 metrics.setdefault(key, round((time.monotonic() - started) * 1000))

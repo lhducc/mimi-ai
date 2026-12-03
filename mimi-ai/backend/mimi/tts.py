@@ -105,7 +105,6 @@ class SpeechSynthesizer:
                 for count, data in enumerate(cached):
                     await emit('audio.chunk', {'format': 'pcm_s16le', 'sampleRate': 48000,
                                               'channels': 1, 'audioSequence': count, 'data': data})
-                    await asyncio.sleep(len(base64.b64decode(data)) / 96000)
                 await emit('audio.end', {})
                 return
             pending = [] if text in CACHEABLE_PHRASES else None
@@ -138,8 +137,6 @@ class SpeechSynthesizer:
                     count += 1
                     if count > 6000:
                         raise TtsUnavailable('TTS_OUTPUT_TOO_LONG')
-                    # Match playback speed, keeping the browser queue bounded.
-                    await asyncio.sleep(len(raw) / 96000)
                 if not count:
                     raise TtsUnavailable('TTS_FAILED')
                 await emit('audio.end', {})

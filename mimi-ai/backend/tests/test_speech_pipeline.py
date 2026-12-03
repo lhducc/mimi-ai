@@ -1,7 +1,9 @@
 import asyncio
+import base64
 import json
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -12,15 +14,24 @@ from mimi.tts import SpeechSynthesizer
 from mimi.stt import VietAsr
 
 
-def test_audio_starts_before_llm_finishes_and_sequence_spans_sentences():
+def test_audio_starts_before_llm_finishes_and_stays_paced_across_sentences(monkeypatch):
     async def scenario():
         audible = asyncio.Event()
         events, spoken = [], []
+        audio_times = []
+        now = 0.0
+        async def sleep(delay):
+            nonlocal now
+            now += delay
+        monkeypatch.setattr('mimi.session.time', SimpleNamespace(monotonic=lambda: now))
+        monkeypatch.setattr('mimi.session.asyncio.sleep', sleep)
+        pcm = base64.b64encode(bytes(19_200)).decode()
         class Tts:
             ready = True
             async def stream(self, text, emit):
                 spoken.append(text)
-                await emit('audio.chunk', {'audioSequence': 0, 'data': 'AAA='})
+                for sequence in range(2):
+                    await emit('audio.chunk', {'audioSequence': sequence, 'data': pcm})
                 audible.set()
                 await emit('audio.end', {})
         class Provider:
@@ -30,14 +41,18 @@ def test_audio_starts_before_llm_finishes_and_sequence_spans_sentences():
                 await asyncio.wait_for(audible.wait(), 1)
                 await emit('assistant.delta', {'text': 'Bạn cần mình giúp gì?'})
                 return Completion('Chào bạn, MiMi đây. Bạn cần mình giúp gì?', [], 'fixture', {})
-        async def send(event): events.append(event)
+        async def send(event):
+            events.append(event)
+            if event['type'] == 'audio.chunk':
+                audio_times.append(now)
         session = Session(send, Provider(), Tts(), Settings())
         await session.receive(json.dumps({'version': 1, 'type': 'turn.text', 'turnId': 'a', 'text': 'Chào MiMi'}))
         await session.task
         kinds = [e['type'] for e in events]
         assert kinds.index('audio.chunk') < kinds.index('assistant.final')
         assert spoken == ['Chào bạn, MiMi đây.', 'Bạn cần mình giúp gì?']
-        assert [e['audioSequence'] for e in events if e['type'] == 'audio.chunk'] == [0, 1]
+        assert [e['audioSequence'] for e in events if e['type'] == 'audio.chunk'] == [0, 1, 2, 3]
+        assert audio_times == pytest.approx([0, 0, 0.15, 0.35])
         assert kinds.count('audio.end') == 1 and kinds[-1] == 'turn.end'
         assert events[-1]['metrics']['firstAudioMs'] <= events[-1]['metrics']['llmCompleteMs']
     asyncio.run(scenario())
