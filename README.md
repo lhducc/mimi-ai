@@ -1,69 +1,149 @@
-# MiMi
+# MiMi — Your Everyday AI Companion
 
 <p align="center">
   <img src="docs/assets/readme/cover.svg" width="100%" alt="MiMi — Bạn cứ nói, MiMi lo! Trợ lý AI cho những nhu cầu mỗi ngày." />
 </p>
 
-MiMi khám phá cách đặt vé và sử dụng dịch vụ bằng hội thoại: người dùng nói yêu cầu, xem thông tin phù hợp trên màn hình rồi tiếp tục lựa chọn bằng giọng nói hoặc thao tác chạm.
-
 <p align="center"><strong>MoMo Tech Contest 2026</strong> &nbsp; · &nbsp; 404 Sleep Not Found</p>
 
-[Tài liệu](docs/README.md) · [Điểm nhấn kỹ thuật](docs/ENGINEERING_HIGHLIGHTS.md) · [Nghiên cứu](docs/research/README.md) · [Chạy local](#chạy-local) · [Phạm vi đã kiểm chứng](docs/IMPLEMENTATION_STATUS.md)
+<p align="center">
+  <a href="docs/README.md"><strong>Khám phá sản phẩm</strong></a> &nbsp; · &nbsp;
+  <a href="docs/03-engineering-excellence/README.md">Kiến trúc</a> &nbsp; · &nbsp;
+  <a href="docs/04-research-benchmark/README.md">Nghiên cứu</a> &nbsp; · &nbsp;
+  <a href="#chạy-local">Chạy local</a>
+</p>
 
-<details>
-<summary><strong>Mục lục</strong></summary>
+## Khi công nghệ thích nghi với người dùng
 
-- [Bài toán và cách tiếp cận](#bài-toán-và-cách-tiếp-cận)
-- [Những gì đã quan sát được](#những-gì-đã-quan-sát-được)
-- [Cấu trúc repository](#cấu-trúc-repository)
-- [Công nghệ sử dụng](#công-nghệ-sử-dụng)
-- [Chạy local](#chạy-local)
-- [Tài sản, thư viện và công cụ AI](#tài-sản-có-sẵn-thư-viện-và-công-cụ-ai)
-- [Phạm vi hiện tại và bài nộp](#phạm-vi-hiện-tại-và-bài-nộp)
-- [Nhóm và tài liệu chuyên sâu](#nhóm-và-tài-liệu-chuyên-sâu)
+Một hệ sinh thái dịch vụ số có thể cung cấp rất nhiều tiện ích. Nhưng khi muốn xem phim, tìm chuyến xe hay đặt một ly nước, người dùng vẫn thường phải tìm đúng tính năng, đi qua nhiều màn hình, đọc và kết nối thông tin trước khi đưa ra quyết định.
 
-</details>
+**Ứng dụng có đầy đủ dữ liệu, nhưng người dùng phải tự tìm kiếm, xử lý và kết nối những dữ liệu đó.**
 
-## Bài toán và cách tiếp cận
+MiMi đề xuất một phương thức tương tác khác: người dùng nói điều mình cần, giao diện đưa thông tin phù hợp đến ngay trong tác vụ, rồi người dùng tiếp tục bằng giọng nói hoặc thao tác chạm.
 
-Một yêu cầu như “trong tuần suất nào rẻ nhất?” không chỉ cần một câu trả lời. Người dùng cần nhìn thấy các suất phù hợp, đối chiếu giá và giữ được lựa chọn trước đó. Nếu vừa chạm đổi ghế vừa trò chuyện, trợ lý cũng cần biết trạng thái mới nhất.
+![Hai cách tiếp cận cùng một nhu cầu](docs/01-product-strategy/assets/interaction-journey.svg)
 
-MiMi chia trách nhiệm giữa model, nghiệp vụ và giao diện. Model hiểu yêu cầu và đề xuất lệnh; ứng dụng kiểm tra lệnh, lấy thông tin từ dữ liệu dịch vụ và xác nhận kết quả thực tế trước khi trợ lý trả lời.
+*Minh họa nguyên lý tương tác, không phải phép đo số thao tác hoặc thời gian.*
 
-| Trải nghiệm | Cách tiếp cận | Đọc thêm |
-| --- | --- | --- |
-| Hội thoại tiếng Việt | Ghép VAD, STT, LLM và TTS qua WebSocket | [AI và voice](docs/03-AI-VOICE-PIPELINE.md) |
-| Giao diện theo câu hỏi | Hiện giá, lịch hoặc phương án ghế theo ngữ cảnh cinema | [Dynamic UI](docs/04-DYNAMIC-UI.md) |
-| Kết hợp nói và chạm | Dùng chung bản nháp, gửi trạng thái UI mới về phiên AI | [Đồng bộ trạng thái](docs/ENGINEERING_HIGHLIGHTS.md) |
-| Quyền quyết định | Gợi ý tách khỏi lựa chọn; giữ ghế cần xác nhận riêng | [Kiểm tra hành động](docs/08-QUALITY-SECURITY.md) |
-| Khả năng tiếp cận | Chế độ trợ năng, bàn phím và lối thao tác thay thế voice | [Accessibility](docs/05-ACCESSIBILITY.md) |
+> Thay vì người dùng đi tìm tính năng, tính năng được đưa đến người dùng.
 
-## Những gì đã quan sát được
+MiMi hướng tới vai trò **Your Everyday AI Companion** — trợ lý đồng hành trong những nhu cầu thường ngày, thay vì chỉ là chatbot hỏi đáp hay công cụ đặt một loại dịch vụ.
 
-Lượt đánh giá sơ bộ cinema thứ hai ghi nhận Flash và Pro cùng đạt kết quả cuối **8/8 lượt nhập chữ**. Phần thoại tổng hợp: Flash **2/2**, Pro **1/2**. Có lệnh bị hệ thống từ chối rồi model mới hỏi lại, và có ca Pro chưa phục hồi được. Mẫu nhỏ này chưa chứng minh hai model tương đương hoặc xác định được riêng đóng góp của kiến trúc.
+## Một trải nghiệm, nhiều cách tương tác
 
-[Kết quả và giới hạn](docs/research/01-llm-interchangeability/README.md). Hai lượt đo được giữ riêng; nghiên cứu có đối chứng chưa có kết quả mới.
+| Năng lực | Vai trò |
+| --- | --- |
+| **Voice-first** | Diễn đạt nhu cầu và điều kiện bằng ngôn ngữ tự nhiên. |
+| **Context-aware Dynamic UI** | Đưa đúng thông tin vào đúng ngữ cảnh của tác vụ. |
+| **Voice + Touch** | Xem, so sánh, sửa và quyết định bằng cách tương tác phù hợp. |
+
+### Khi một câu hỏi không có nghĩa là đổi quyết định
+
+Bạn đã chọn một suất phim tối thứ Bảy, nhưng muốn hỏi: “Thứ Hai có suất nào rẻ hơn không?”
+
+MiMi có thể hiển thị các suất thứ Hai để tham khảo mà vẫn giữ suất thứ Bảy trong bản nháp. Chỉ khi bạn chọn suất mới, ứng dụng mới cập nhật lựa chọn.
+
+![Phân biệt lựa chọn đang giữ và thông tin tham khảo](docs/02-product-innovation/dynamic-ui/assets/two-states.svg)
+
+*Minh họa trạng thái; ca kiểm thử thực tế và giới hạn được giải thích trong chuyên đề bên dưới.*
+
+**Không chỉ hiển thị đúng giao diện, mà còn hiển thị đúng thông tin, đúng ngữ cảnh, đúng thời điểm.**
+
+[Đọc chuyên đề Dynamic UI →](docs/02-product-innovation/dynamic-ui/README.md)
+
+## Từ trải nghiệm đến giá trị
+
+### Nhiều nhu cầu, cùng một cách tiếp cận
+
+| Miền dịch vụ | Phạm vi hiện có trong sandbox |
+| --- | --- |
+| Cinema — Cinestar / CGV / Lotte | Catalog, lịch, ghế, so sánh giá và phương án; giữ ghế Cinestar local opt-in. |
+| Highlands Coffee | Catalog, tùy chọn món, giỏ server, xác nhận đơn và checkout mô phỏng. |
+| FUTA — Phương Trang | Tìm chuyến, chọn chỗ, hold, quote, guest booking và checkout mô phỏng. |
+
+Ba miền nghiệp vụ giúp nhóm hiện thực hóa và kiểm tra cách tương tác trên các loại dữ liệu, trạng thái và quyết định khác nhau. Đây là sandbox do nhóm chuẩn bị, không phải API thương mại chính thức hay bằng chứng hợp tác với các thương hiệu. Chưa có thanh toán tiền thật hoặc phát hành vé thật.
+
+### Công nghệ cần có nhiều đường tiếp cận
+
+Giọng nói không chỉ là một cách thao tác thuận tiện. Nó còn mở ra hướng hỗ trợ người gặp khó khăn với giao diện trực quan. MiMi xây dựng Accessibility Mode trên cùng nghiệp vụ, bổ sung điều khiển hội thoại, nhãn truy cập, đọc lại từ bản nháp và đường tìm vé trực tiếp khi không dùng AI.
+
+Đây là hướng thiết kế đã triển khai một phần và có kiểm thử frontend, chưa được xác nhận bằng nghiên cứu người khiếm thị, VoiceOver/TalkBack hay chứng nhận WCAG.
+
+[Khám phá Accessibility →](docs/02-product-innovation/accessibility/README.md)
+
+### Tầm nhìn: hiểu yêu cầu, rồi hiểu hoàn cảnh
+
+Trong tương lai, MiMi hướng tới kết nối nhu cầu dịch vụ với lịch trình, sở thích và dữ liệu người dùng cho phép. Ví dụ, khi cân nhắc một suất phim sát giờ hẹn, người dùng có thể được hỗ trợ so sánh ngay trong tác vụ mà không mất quyền lựa chọn.
+
+Personal Assistant xuyên dịch vụ, đồng bộ lịch và nhắc nhở chủ động chưa được triển khai đầy đủ. Đây là tầm nhìn, không phải tính năng đã hoàn tất.
+
+[Product Strategy →](docs/01-product-strategy/README.md)
+
+## Đằng sau trải nghiệm
+
+MiMi không để model tự tạo giá, ghế trống hay kết quả thanh toán. Model đề xuất lệnh; hệ thống kiểm tra, áp dụng vào nghiệp vụ, nhận ACK và trạng thái mới trước khi phản hồi theo phạm vi kiểm chứng.
+
+![Kiến trúc logic MiMi](docs/03-engineering-excellence/assets/architecture.svg)
+
+*Kiến trúc logic local/sandbox; không phải sơ đồ triển khai production.*
+
+Nhóm nghiên cứu khả năng thay đổi model, tác động của feedback lỗi, độ chính xác STT và tính nhất quán giữa UI và lời đáp. V1–V4 sử dụng các phạm vi/harness khác nhau. V2 ghi nhận cả hai model đạt 8/8 tác vụ chữ theo bộ chấm của phiên đó; V4 tách thêm tiêu chí UI, lời đáp và giữ trạng thái, đồng thời phát hiện các lỗi còn cần xử lý.
+
+Không dùng những kết quả này để khẳng định model tương đương, xếp hạng chung hoặc hiệu quả nhân quả của kiến trúc. Báo cáo, CSV và evidence nguyên bản được giữ riêng.
+
+[Engineering Excellence](docs/03-engineering-excellence/README.md) · [Research & Benchmark](docs/04-research-benchmark/README.md)
+
+## Khám phá bộ tài liệu MiMi
+
+| Trụ cột | Câu hỏi dẫn đường |
+| --- | --- |
+| [01 · Product Strategy](docs/01-product-strategy/README.md) | Vì sao MiMi cần tồn tại? |
+| [02 · Product Innovation](docs/02-product-innovation/README.md) | Voice, Dynamic UI và Touch bổ trợ nhau thế nào? |
+| [03 · Engineering Excellence](docs/03-engineering-excellence/README.md) | Vì sao AI hiểu đúng vẫn chưa đủ? |
+| [04 · Research & Benchmark](docs/04-research-benchmark/README.md) | Model tốt hơn có luôn tạo trải nghiệm tốt hơn? |
+| [05 · Compliance & Responsible AI](docs/05-compliance-responsible-ai/README.md) | AI được phép làm gì, ai có quyền quyết định? |
+| [06 · Quality & Production Readiness](docs/06-quality-production/README.md) | Điều gì xảy ra khi kết quả giao dịch chưa rõ? |
+| [07 · Product Validation](docs/07-product-validation/README.md) | Đã kiểm chứng được điều gì, còn cần đánh giá gì? |
+| [08 · Product Presentation](docs/08-product-presentation/README.md) | Launch, demo và evidence bổ trợ nhau ra sao? |
+
+[Tới mục lục đầy đủ](docs/README.md). Mỗi chuyên đề dẫn tới source, test hoặc báo cáo tương ứng; các tài liệu kỹ thuật cũ vẫn được bảo toàn để tra cứu theo mốc phiên bản.
+
+## Phạm vi hiện tại và trải nghiệm
+
+- **Frontend:** Web/PWA; domain được ghi nhận là [mimi-ai.online](https://mimi-ai.online). Tài liệu deployment xác nhận một bản frontend trước đó; trạng thái bản main sau PR #12 và backend công khai chưa được xác minh trong lượt biên soạn.
+- **Voice:** pipeline local tiếng Việt, half-duplex; DeepSeek Flash mặc định, V4 Pro cho nghiên cứu. Chưa có đánh giá rộng mic người thật, tiếng ồn hoặc nhiều vùng giọng.
+- **Nghiệp vụ:** ba miền sandbox như trên; tài khoản frontend còn localStorage, chưa đồng bộ đầy đủ với backend account API. Không có giao dịch tài chính production.
+- **Video:** Product Launch + Product Demo khoảng 2 phút 57 giây theo tài liệu video; bản demo ghi nhận voice/UI thực trong môi trường ghi hình, có cắt khoảng chờ, không phải benchmark latency. [Nguồn và hướng dẫn tái dựng](mimi-ai/video/README.md).
+
+Nền kỹ thuật dùng để biên soạn: [4302399 — PR #12](https://github.com/lhducc/mimi-ai/commit/43023997d5564946410685360b7c5133044dc778). Xem [phạm vi readiness](docs/06-quality-production/README.md) và [deployment](mimi-ai/docs/deployment.md) trước khi đánh giá khả năng vận hành.
+
+---
 
 ## Cấu trúc repository
 
 ```text
 repo/
-├── README.md                  # Giới thiệu và cách bắt đầu
-├── THIRD_PARTY_NOTICES.md      # Tài sản, dữ liệu, dependencies và phần cần rà soát
-├── docs/                      # Tầng tổng hợp dành cho người đọc bài dự thi
-│   ├── README.md              # Mục lục theo nhu cầu đọc
-│   ├── ENGINEERING_HIGHLIGHTS.md
-│   ├── 01-…08-….md            # Tám chuyên đề dẫn đến tài liệu gốc
-│   ├── IMPLEMENTATION_STATUS.md
-│   └── research/              # Báo cáo và bằng chứng được chọn
-├── mimi-ai/                   # MiMi: frontend, backend, tài liệu và video
-├── cinema/                    # Sandbox CGV/Cinestar/Lotte và dữ liệu cinema
-├── highland/                  # Sandbox đồ uống Highlands Coffee
-├── futa-bus/                  # Sandbox vé xe FUTA
-└── vercel.json                # Build frontend từ gốc repository
+├── README.md
+├── THIRD_PARTY_NOTICES.md
+├── docs/                      # Tám trụ cột, chuyên đề và evidence
+│   ├── README.md              # Mục lục
+│   ├── 01-product-strategy/
+│   ├── 02-product-innovation/
+│   ├── 03-engineering-excellence/
+│   ├── 04-research-benchmark/
+│   ├── 05-compliance-responsible-ai/
+│   ├── 06-quality-production/
+│   ├── 07-product-validation/
+│   ├── 08-product-presentation/
+│   └── research/              # Báo cáo gốc và evidence đã lưu
+├── mimi-ai/                   # Frontend, backend, tài liệu và video
+├── cinema/                    # Sandbox CGV/Cinestar/Lotte
+├── highland/                  # Sandbox Highlands Coffee
+├── futa-bus/                  # Sandbox FUTA
+└── vercel.json                # Cấu hình build frontend
 ```
 
-Mỗi service sở hữu dependencies, lockfile, cấu hình và tài liệu riêng. `docs/` ở gốc tổng hợp và dẫn chiếu; tài liệu gốc vẫn ở cạnh service. Xem [quy ước tổ chức](docs/REPOSITORY_GUIDE.md).
+Mỗi service sở hữu dependencies, lockfile, cấu hình và tài liệu riêng. Xem [quy ước tổ chức](docs/REPOSITORY_GUIDE.md).
 
 ## Công nghệ sử dụng
 
@@ -112,7 +192,7 @@ Voice cần STT/TTS sẵn sàng cùng key, quota và opt-in DeepSeek. `npm run b
 | Highlands Coffee | `8080` | [README service](highland/README.md) |
 | FUTA | `8081` | [Cách chạy](futa-bus/RUN.md) |
 
-Chỉ trải nghiệm MiMi thì không cần mở frontend quản trị của mọi sandbox. Các frontend độc lập có thể trùng cổng `5173/5174`; đổi cổng khi chạy cùng lúc. API cinema đã nối local; không suy ra FUTA/Highlands đã tích hợp end-to-end với MiMi.
+Chỉ trải nghiệm MiMi thì không cần mở frontend quản trị của mọi sandbox. MiMi đọc API cinema và đã tích hợp Highlands/FUTA sandbox theo PR #12. Khi chạy đồng thời, dùng MiMi `5173`, Highlands `5175`, FUTA `5174`. Backend và các sandbox cần chạy cùng phiên bản contract. Xem [hướng dẫn tích hợp, cấu hình và checkout](mimi-ai/docs/highlands-futa-integration.md). Chế độ fixture cần cấu hình chủ động; live không tự fallback sang fixture khi API lỗi.
 
 ### 4. Kiểm tra
 
@@ -135,16 +215,14 @@ Frontend tests dùng Chrome qua Playwright. Scripts QA/benchmark có `--live` c�
 
 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md) tập hợp nguồn khai báo và quyền/giấy phép cần xác nhận. Không suy ra quyền sử dụng thương mại chỉ từ việc có file hoặc tải được model.
 
-## Phạm vi hiện tại và bài nộp
+## Hồ sơ dự thi
 
-Cinema có đọc API sandbox, điều khiển UI và thử giữ/hủy/hết hạn ghế **Cinestar local** có phạm vi. Chưa có thanh toán/vé rạp thật. API tài khoản/đơn local đã có nhưng FE nghiệp vụ vẫn dùng localStorage. Trợ năng đã có UI, chưa kiểm chứng với người khiếm thị hoặc chứng nhận WCAG. [Bảng trạng thái](docs/IMPLEMENTATION_STATUS.md) tách phần đã triển khai, đã đánh giá và định hướng.
+Theo [checklist nhóm lưu](docs/SUBMISSION_CHECKLIST.md), thành phần bài nộp gồm hướng dẫn PDF tối đa một trang A4, mã nguồn ZIP có README, mô tả PDF tối đa mười slide và video MP4 tối đa ba phút. Nghiên cứu và evidence trong repository là phần bổ sung, không thay thế các thành phần bắt buộc.
 
-[Deployment](mimi-ai/docs/deployment.md) ghi domain frontend và cấu hình Vercel. Build frontend không tự triển khai backend voice/model/API đối tác; tầng tài liệu mới chưa xác nhận lại production.
+URL/tài khoản trải nghiệm, bản video cuối, quyền tài sản và danh sách AI cần được nhóm xác nhận trước khi đóng gói. Danh sách thành viên và phần đóng góp của **404 Sleep Not Found** cần nhóm bổ sung.
 
-Bài nộp gồm hướng dẫn PDF tối đa một trang A4, mã nguồn ZIP có README, slide PDF tối đa mười trang và video MP4 tối đa ba phút theo yêu cầu nhóm cung cấp. Nghiên cứu trong ZIP là phần bổ sung. Xem [danh sách chuẩn bị](docs/SUBMISSION_CHECKLIST.md); tài liệu tổng hợp đang ở bước để nhóm rà nội dung.
+---
 
-## Nhóm và tài liệu chuyên sâu
+<p align="center"><strong>MiMi — Your Everyday AI Companion</strong></p>
 
-**404 Sleep Not Found** — danh sách thành viên và phần đóng góp chờ nhóm bổ sung trước khi chốt bài nộp.
-
-[Tám chuyên đề](docs/README.md) · [Tài liệu ứng dụng](mimi-ai/README.md) · [Sandbox](docs/06-PARTNER-ECOSYSTEM.md) · [Nguồn thiết kế](mimi-ai/docs/design/ui-ux-standard.md)
+<p align="center">Thay vì yêu cầu người dùng thích nghi với công nghệ,<br/>MiMi hướng tới việc giúp công nghệ thích nghi với người dùng.</p>
