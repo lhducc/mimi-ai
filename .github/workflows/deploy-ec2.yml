@@ -135,4 +135,4 @@ jobs:
           MIMI_ENABLE_PAID_API: ${{ vars.MIMI_ENABLE_PAID_API || '1' }}
           # Browser origins the backend accepts for /api/session and booking/hold POSTs. deploy/ec2/Caddyfile passes the
           # real Origin through, so list every public URL of the app here (comma-separated).
-          MIMI_ALLOWED_ORIGINS: ${{ vars.MIMI_ALLOWED_ORIGINS || 'https://18-140-56-118.sslip.io' }}
+          MIMI_ALLOWED_ORIGINS: ${{ vars.MIMI_ALLOWED_ORIGINS || 'https://mimi-ai.online,https://www.mimi-ai.online,https://18-140-56-118.sslip.io' }}
