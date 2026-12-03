@@ -43,7 +43,7 @@ Type=simple
 User=${RUN_USER}
 WorkingDirectory=${APP_DIR}/mimi-ai/backend
 Environment=PYTHONIOENCODING=utf-8
-ExecStart=${APP_DIR}/mimi-ai/backend/.venv/bin/python -m uvicorn mimi.app:app --host 127.0.0.1 --port 8765 --ws-max-size 20000 --ws-max-queue 4 --no-access-log
+ExecStart=${APP_DIR}/mimi-ai/backend/.venv/bin/python -m uvicorn mimi.app:app --host 127.0.0.1 --port 8765 --ws-max-size 128000 --ws-max-queue 4 --no-access-log
 Restart=always
 RestartSec=3
 

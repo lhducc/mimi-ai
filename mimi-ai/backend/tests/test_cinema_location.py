@@ -1,4 +1,5 @@
 from mimi import partner_cinema
+from mimi.protocol import DeviceLocation
 
 
 def test_area_search_includes_all_chains_and_uses_actual_addresses(monkeypatch):
@@ -32,3 +33,48 @@ def test_catalog_keeps_all_branches_instead_of_truncating_later_chains(monkeypat
     result = partner_cinema.live_cinema_summary()
     assert len(result['theaters']) == len(result['cinemas']) == 36
     assert 'LOTTE Thủ Đức' in result['theaters']
+
+
+def test_nearby_requires_remaining_showtimes_and_uses_device_position(monkeypatch):
+    cinemas = [
+        {'id': f'cgv:{i}', 'rawId': i, 'partner': 'cgv', 'name': f'Rạp {i}', 'city': 'Hồ Chí Minh',
+         'address': '', 'latitude': 10.8 + i / 100, 'longitude': 106.7, 'locationVerified': i != 0}
+        for i in range(4)
+    ]
+    monkeypatch.setattr(partner_cinema, 'live_cinemas', lambda: cinemas)
+    monkeypatch.setattr(partner_cinema, 'live_movies', lambda: [
+        {'id': 'cgv:10', 'title': 'Phim thử', 'status': 'NOW_SHOWING'},
+    ])
+    monkeypatch.setattr(partner_cinema, 'live_showtimes', lambda _, branch: [
+        {'date': '2026-12-12', 'time': time, 'movieId': 'cgv:10', 'soldOut': False, 'available': seats}
+        for time, seats in [('19:30', 3), ('20:45', 0 if branch == 1 else 3)]
+    ])
+    request = 'Tìm rạp gần đây ngày 12/12/2026 sau tám giờ tối'
+    result = partner_cinema.location_query_context(
+        request, DeviceLocation(latitude=10.8, longitude=106.7, accuracy=25),
+    )
+    assert result['after'] == '20:00'
+    assert [item['id'] for item in result['candidates']] == ['cgv:2', 'cgv:3']
+    assert result['candidates'][0]['showtimes'] == [{'time': '20:45', 'title': 'Phim thử', 'available': 3}]
+    area_fallback = partner_cinema.location_query_context(
+        request, DeviceLocation(latitude=10.8, longitude=106.7, accuracy=5000),
+    )
+    assert area_fallback['distanceKnown'] is False
+
+
+def test_nearest_branch_does_not_require_remaining_showtimes(monkeypatch):
+    branch = {'id': 'cinestar:1', 'rawId': 1, 'partner': 'cinestar', 'name': 'Cinestar Hiệp Phú',
+              'address': '2 Trương Thị Hoa', 'city': 'Hồ Chí Minh', 'latitude': 10.8633,
+              'longitude': 106.6477, 'locationVerified': True}
+    monkeypatch.setattr(partner_cinema, 'live_cinemas', lambda: [branch])
+    def unexpected_showtime_lookup(*_):
+        raise AssertionError('A request for the nearest branch should use the directory')
+    monkeypatch.setattr(partner_cinema, 'live_showtimes', unexpected_showtime_lookup)
+    query = 'tìm giúp tôi rạp gần tôi nhất'
+    context = partner_cinema.location_query_context(
+        query, DeviceLocation(latitude=10.86, longitude=106.65, accuracy=20),
+    )
+    assert context['kind'] == 'branch'
+    assert context['candidates'][0]['id'] == branch['id']
+    assert 'Cinestar Hiệp Phú' in partner_cinema.nearby_reply(context)
+    assert partner_cinema.location_query_context(query)['distanceKnown'] is False

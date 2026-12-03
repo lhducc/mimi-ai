@@ -19,7 +19,7 @@ from .business.services import AuthService, ReminderService
 from .business.entities import BusinessError
 from .personal_calendar import calendar_conflicts
 from .showtime_readiness import ShowtimeReadiness
-from .partner_cinema import location_query_context
+from .partner_cinema import location_query_context, nearby_reply
 from .cinema_search import search_request, find_showtimes, response_errors as cinema_search_response_errors
 from .cinema_navigation import navigation_request, navigation_error, navigation_reply
 from .bus_seats import seat_request, lookup_seat, selection_error as bus_seat_selection_error
@@ -283,7 +283,7 @@ class Session:
                 await self.emit('turn.end', {}, message.turnId)
                 self.current_turn = None
                 return
-            self.recording = {'sequence': 0, 'audio': bytearray(), 'started': time.monotonic()}
+            self.recording = {'sequence': 0, 'audio': bytearray(), 'started': time.monotonic(), 'location': message.location}
             if hasattr(self.transcriber, 'stream'):
                 self.recording.update(queue=asyncio.Queue(maxsize=64), size=0)
                 self.task = asyncio.create_task(self.stream_transcription(message.turnId, self.recording))
@@ -319,7 +319,7 @@ class Session:
                 await self.emit('turn.end', {}, message.turnId)
                 self.current_turn = None
                 return
-            self.task = asyncio.create_task(self.transcribe_turn(message.turnId, audio))
+            self.task = asyncio.create_task(self.transcribe_turn(message.turnId, audio, recording['location']))
             return
         try:
             pcm = base64.b64decode(message.data, validate=True)
@@ -368,7 +368,7 @@ class Session:
                 await emit('conversation.end', {'reason': 'voice-command'})
                 await emit('turn.end', {})
                 return
-            await self.run_turn(TextTurn(version=1, type='turn.text', turnId=turn, text=text))
+            await self.run_turn(TextTurn(version=1, type='turn.text', turnId=turn, text=text, location=recording.get('location')))
         except asyncio.CancelledError:
             raise
         except SttUnavailable as exc:
@@ -382,13 +382,13 @@ class Session:
                 self.current_turn = None
                 self.recording = None
 
-    async def transcribe_turn(self, turn, audio):
+    async def transcribe_turn(self, turn, audio, location=None):
         try:
             async with asyncio.timeout(self.settings.turn_timeout):
                 await self.emit('state', {'state': 'transcribing'}, turn)
                 text = await self.transcriber.transcribe(audio)
             await self.emit('transcript.final', {'text': text}, turn)
-            await self.run_turn(TextTurn(version=1, type='turn.text', turnId=turn, text=text))
+            await self.run_turn(TextTurn(version=1, type='turn.text', turnId=turn, text=text, location=location))
         except asyncio.CancelledError:
             raise
         except Exception:
@@ -522,9 +522,11 @@ class Session:
                     if live_services_enabled():
                         messages[0]['content'] += '\nHighlands/FUTA lấy dữ liệu sandbox đang chạy, không dùng món/chuyến fixture cũ. Highlands: gọi highlands_product trước tùy chỉnh, gửi options bằng ID đúng option_groups; thiếu quán thì mở receive/hỏi quán trước. Xe: count là số khách (1–5), khác số ghế đã chọn; pickup/dropoff dùng ID điểm đón/trả từ UI. update_ui chỉ sửa nháp/giỏ/giữ chỗ theo bước, không tạo đơn hay thanh toán. Người dùng xác nhận gửi đơn trên màn hình. Chỉ nói đã thanh toán khi trạng thái đối tác xác nhận, không suy từ việc chọn hoặc lưu.'
                         messages[0]['content'] += '\nContext aware Highlands/FUTA: partnerView chỉ so sánh, không chọn. Xe price/duration/arrival lọc departAfter, arriveBefore (đến trong cùng ngày đi), maxPrice; giữ đầy đủ phương án đồng hạng. Dùng referenceIndex theo số Chuyến trong availableTrips đang hiển thị, không tự đánh lại số. partnerView=seats tạo tối đa3 phương án cùng hàng từ inventory, seatOptionIndex chỉ nhận sau khách chốt phương án; gợi ý không chọn/giữ chỗ. Highlands partnerView=sizes + focusProductId đọc giá size; partnerView=cart + lineIndex tham chiếu giỏ, lineIndex đánh số từ1 theo lines. Dòng thứ hai dùng lineIndex=2. Ly thứ hai dùng unitIndex=2 theo firstUnit/lastUnit, chỉ sửa một ly và tách dòng nếu đang gộp nhiều ly; không dùng lineIndex để đổi toàn bộ một dòng khi khách chỉ nói một ly. Giữ các dòng khác và quantity nếu không đổi; không mượn productId để sửa tất cả cấu hình. Mọi câu hỏi so sánh/gợi ý giữ draft nguyên vẹn. Nếu không có ID/phương án hiện hành thì hỏi lại.'
-                    location_context = await asyncio.to_thread(location_query_context, message.text)
+                    location_context = await asyncio.to_thread(
+                        location_query_context, message.text, message.location, cinema_search_result,
+                    )
                     if location_context is not None:
-                        messages[0]['content'] += '\nCinemaLocation (địa chỉ thật từ catalog cả ba chuỗi, không giới hạn theo rạp đang chọn): ' + json.dumps(location_context, ensure_ascii=False) + '\nChỉ biết khu vực rộng như Thủ Đức thì nói rạp trong khu vực, không khẳng định gần nhất hoặc xếp theo khoảng cách. Nêu địa chỉ giúp phân biệt và hỏi phường/đường/mốc. Không ưu tiên Cinestar, CGV hay LOTTE mặc định. Giữ lựa chọn UI.'
+                        messages[0]['content'] += '\nCinemaLocation (kết quả hệ thống cho yêu cầu tìm gần): ' + json.dumps(location_context, ensure_ascii=False) + '\nƯu tiên kết quả này khi gợi ý rạp gần. Không ưu tiên chuỗi mặc định. Giữ lựa chọn UI.'
                     hints = entity_hints(message.text, {**CATALOG, **catalog}, requested_service or self.ui_context['service'])
                     clarify = any(hint['requiresConfirmation'] for hint in hints)
                     preference_only = time_preference_only(message.text)
@@ -550,7 +552,10 @@ class Session:
                         messages[0]['content'] += '\nĐã mở dịch vụ theo yêu cầu và nhận UI context. Hỏi thông tin còn thiếu ngay trên màn hình này; không đòi đủ thông tin rồi mới mở, không đặt lại các lựa chọn đang có.'
                     navigation_applied = False
                     resolved_reply = None
-                    if cinema_search_result is not None and not clarify:
+                    if (location_context and location_context['distanceKnown']
+                            and not clarify and not fried_chicken and not requested_navigation):
+                        resolved_reply = nearby_reply(location_context)
+                    elif cinema_search_result is not None and not clarify:
                         if self.ui_context['service'] != 'cinema':
                             self.ui_context_changed.clear()
                             await emit('ui.proposal', {'catalogVersion': CATALOG['version'], 'service': 'cinema', 'surface': 'theaters'})

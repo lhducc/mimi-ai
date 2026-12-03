@@ -81,6 +81,15 @@ deploy_mimi() {
       cp -rn "$APP_DIR/mimi-ai/backend/.cache/." "$svc_dir/.cache/" 2>/dev/null || true
       cp -f "$APP_DIR/mimi-ai/backend/artifacts/reference.wav" "$svc_dir/artifacts/reference.wav" 2>/dev/null || true
     fi
+    # Older units reject cinema context at 20 kB before the application can
+    # enforce its own 128 kB message limit.
+    local unit_path=""
+    unit_path="$(systemctl show -p FragmentPath --value "$mimi_unit")"
+    if [[ "$unit_path" == "/etc/systemd/system/$mimi_unit" ]] &&
+       sudo grep -Eq '^ExecStart=.*uvicorn mimi\.app:app .*--ws-max-size 20000([[:space:]]|$)' "$unit_path"; then
+      sudo sed -Ei.bak '/^ExecStart=.*uvicorn mimi\.app:app /s/--ws-max-size 20000([[:space:]]|$)/--ws-max-size 128000\1/' "$unit_path"
+      sudo systemctl daemon-reload
+    fi
     sudo systemctl restart "$mimi_unit"
     sudo systemctl is-active --quiet "$mimi_unit"
   else
@@ -98,7 +107,7 @@ Type=simple
 User=${USER}
 WorkingDirectory=${APP_DIR}/mimi-ai/backend
 Environment=PYTHONIOENCODING=utf-8
-ExecStart=${APP_DIR}/mimi-ai/backend/.venv/bin/python -m uvicorn mimi.app:app --host 127.0.0.1 --port 8765 --ws-max-size 20000 --ws-max-queue 4 --no-access-log
+ExecStart=${APP_DIR}/mimi-ai/backend/.venv/bin/python -m uvicorn mimi.app:app --host 127.0.0.1 --port 8765 --ws-max-size 128000 --ws-max-queue 4 --no-access-log
 Restart=always
 RestartSec=3
 

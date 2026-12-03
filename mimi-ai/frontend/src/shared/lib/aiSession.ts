@@ -20,6 +20,31 @@ type Callbacks = {
   onRecording?: (recording: boolean) => void
 }
 
+async function currentPosition(allowPermissionPrompt = true) {
+  if (!allowPermissionPrompt) {
+    const permission = await navigator.permissions?.query({ name: 'geolocation' }).catch(() => undefined)
+    if (permission?.state !== 'granted') return undefined
+  }
+  return new Promise<{ latitude: number; longitude: number; accuracy: number } | undefined>(
+    (resolve) => {
+      if (!navigator.geolocation) return resolve(undefined)
+      // Bound the wait even if the system permission dialog remains open.
+      const timeout = setTimeout(() => resolve(undefined), 3800)
+      navigator.geolocation.getCurrentPosition(
+        ({ coords: { latitude, longitude, accuracy } }) => {
+          clearTimeout(timeout)
+          resolve({ latitude, longitude, accuracy })
+        },
+        () => {
+          clearTimeout(timeout)
+          resolve(undefined)
+        },
+        { maximumAge: 10000, timeout: 3500, enableHighAccuracy: true },
+      )
+    },
+  ).catch(() => undefined)
+}
+
 const errorCopy: Record<string, string> = {
   UNAUTHORIZED: 'Bạn đăng nhập để sử dụng MiMi nhé.',
   LLM_DISABLED: 'AI chưa được bật hoặc đã hết giới hạn lượt thử. Bạn thử lại sau nhé.',
@@ -183,7 +208,19 @@ export class AiSession {
     this.cancel()
     this.turn = crypto.randomUUID()
     this.audioSequence = 0
-    this.socket.send(JSON.stringify({ version: 1, type, turnId: this.turn, text }))
+    const turnId = this.turn
+    const send = (location?: Awaited<ReturnType<typeof currentPosition>>) => {
+      if (this.isCurrentTurn(turnId) && this.socket?.readyState === WebSocket.OPEN)
+        this.socket.send(JSON.stringify({ version: 1, type, turnId, text, location }))
+    }
+    const query = text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd')
+    if (
+      type === 'turn.text' &&
+      /\b(rap|xem phim|ve phim|suat chieu)\b/.test(query) &&
+      /\b(gan|quanh)\s+(day|toi|minh|vi tri|nhat)\b/.test(query)
+    )
+      void currentPosition().then(send)
+    else send()
     this.turnTimer = setTimeout(() => {
       this.cancel()
       this.notice(aiErrorCopy('TURN_TIMEOUT'))
@@ -216,14 +253,15 @@ export class AiSession {
     }
   }
 
-  async startRecording() {
+  async startRecording(allowLocationPrompt = false) {
     if (!this.ready || !this.speechReady || this.socket?.readyState !== WebSocket.OPEN) return false
     this.cancel()
     this.enableAudio()
     const microphone = new Microphone()
     this.microphone = microphone
     try {
-      if (!(await microphone.open()) || this.microphone !== microphone || this.closed) return false
+      const [opened, location] = await Promise.all([microphone.open(), currentPosition(allowLocationPrompt)])
+      if (!opened || this.microphone !== microphone || this.closed) return false
       this.turn = crypto.randomUUID()
       const turn = this.turn
       let sequence = 0
@@ -236,6 +274,7 @@ export class AiSession {
           sampleRate: 16000,
           format: 'pcm_s16le',
           channels: 1,
+          location,
         }),
       )
       microphone.start(

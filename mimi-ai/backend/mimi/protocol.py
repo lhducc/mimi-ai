@@ -14,10 +14,18 @@ class SessionAuth(Message):
     token: Annotated[str, Field(min_length=1, max_length=256)]
 
 
+class DeviceLocation(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True, allow_inf_nan=False)
+    latitude: Annotated[float, Field(ge=-90, le=90)]
+    longitude: Annotated[float, Field(ge=-180, le=180)]
+    accuracy: Annotated[float, Field(ge=0)]
+
+
 class TextTurn(Message):
     type: Literal['turn.text']
     turnId: TurnId
     text: Annotated[str, Field(min_length=1, max_length=2000)]
+    location: DeviceLocation | None = None
 
 
 class CancelTurn(Message):
@@ -37,6 +45,7 @@ class AudioStart(Message):
     sampleRate: Literal[16000]
     format: Literal['pcm_s16le']
     channels: Literal[1]
+    location: DeviceLocation | None = None
 
 
 class AudioChunk(Message):

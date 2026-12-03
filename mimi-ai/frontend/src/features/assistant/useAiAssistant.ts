@@ -343,7 +343,7 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks, authent
     setSessionGeneration((generation) => generation + 1)
   }
 
-  async function startRecording() {
+  async function startRecording(allowLocationPrompt = false) {
     if (startingMic || !connected || !capabilities.stt || !capabilities.llm) return
     const client = session.current
     if (!client) return
@@ -359,7 +359,7 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks, authent
     setStartingMic(true)
     setMicrophoneBlocked(false)
     const attempt = ++microphoneAttempt.current
-    const started = await client.startRecording()
+    const started = await client.startRecording(allowLocationPrompt)
     if (session.current !== client || microphoneAttempt.current !== attempt) return
     setStartingMic(false)
     if (started) latest.current.onReply('MiMi đang nghe bạn.')
@@ -377,7 +377,7 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks, authent
     setHeard('')
     setResponse('')
     setConversationActive(true)
-    void startRecording()
+    void startRecording(true)
   }
 
   function pauseMicrophone() {
