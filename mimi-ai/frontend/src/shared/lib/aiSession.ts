@@ -76,6 +76,8 @@ export class AiSession {
   private audioContext: AudioContext | null = null
   private sources = new Set<AudioBufferSourceNode>()
   private audioTail = 0
+  private pendingAudio: AiEvent[] = []
+  private resumingAudio = false
   private closed = false
   private ready = false
   private turnTimer: ReturnType<typeof setTimeout> | undefined
@@ -203,10 +205,22 @@ export class AiSession {
     if (!this.speechOutput) return
     // Called only from the user's send gesture; a suspended browser context stays optional.
     try {
-      this.audioContext ??= new AudioContext({ sampleRate: 48000 })
-      void this.audioContext.resume().catch(() => {
-        this.notice('Trình duyệt chưa cho phát tiếng. Bạn vẫn có thể đọc câu trả lời.')
-      })
+      if (!this.audioContext) {
+        try {
+          this.audioContext = new AudioContext({ sampleRate: 48000 })
+        } catch {
+          this.audioContext = new AudioContext()
+        }
+      }
+      if (this.audioContext.state === 'suspended') {
+        void this.audioContext
+          .resume()
+          .then(() => this.flushPendingAudio())
+          .catch(() => {
+            this.pendingAudio = []
+            this.notice('Trình duyệt chưa cho phát tiếng. Bạn vẫn có thể đọc câu trả lời.')
+          })
+      }
     } catch {
       this.notice('Thiết bị chưa phát được tiếng. Bạn vẫn có thể đọc câu trả lời.')
     }
@@ -309,6 +323,12 @@ export class AiSession {
     ;(this.callbacks.onNotice ?? this.callbacks.onError)(message)
   }
 
+  private flushPendingAudio() {
+    if (!this.audioContext || this.audioContext.state !== 'running') return
+    const queued = this.pendingAudio.splice(0)
+    for (const item of queued) this.scheduleAudio(item)
+  }
+
   private play(event: AiEvent) {
     if (
       event.format !== 'pcm_s16le' ||
@@ -323,8 +343,35 @@ export class AiSession {
     if (event.audioSequence !== this.audioSequence++) throw Error('audio sequence')
     const raw = atob(event.data)
     if (!raw.length || raw.length % 2 || raw.length > 96000) throw Error('audio size')
+    if (!this.speechOutput) return
+    this.enableAudio()
+    const context = this.audioContext
+    if (!context) return
+    if (context.state !== 'running') {
+      if (this.pendingAudio.length < 64) this.pendingAudio.push(event)
+      if (!this.resumingAudio) {
+        this.resumingAudio = true
+        void context
+          .resume()
+          .then(() => {
+            this.resumingAudio = false
+            this.flushPendingAudio()
+          })
+          .catch(() => {
+            this.resumingAudio = false
+            this.pendingAudio = []
+          })
+      }
+      return
+    }
+    this.flushPendingAudio()
+    this.scheduleAudio(event)
+  }
+
+  private scheduleAudio(event: AiEvent) {
     const context = this.audioContext
     if (!this.speechOutput || !context || context.state !== 'running') return
+    const raw = atob(event.data as string)
     const buffer = context.createBuffer(1, raw.length / 2, 48000)
     const samples = buffer.getChannelData(0)
     for (let i = 0; i < samples.length; i++) {
@@ -349,6 +396,8 @@ export class AiSession {
     if (this.turn && this.socket?.readyState === WebSocket.OPEN)
       this.socket.send(JSON.stringify({ version: 1, type: 'turn.cancel', turnId: this.turn }))
     this.turn = null
+    this.pendingAudio = []
+    this.resumingAudio = false
     this.sources.forEach((source) => {
       source.stop()
       source.disconnect()
