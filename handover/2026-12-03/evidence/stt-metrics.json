@@ -1,0 +1,93 @@
+{
+  "dataset-report": {
+    "status": "data-prepared-not-trained",
+    "scope": "Phrase-heldout starter set. Same speaker across splits is personal adaptation, not unseen-speaker evidence.",
+    "counts": {
+      "train": 59,
+      "dev": 12,
+      "test": 12
+    },
+    "seconds": {
+      "train": 231.82,
+      "dev": 52.34,
+      "test": 58.02
+    },
+    "source": "mimi-ai/backend/data/stt-training/export/dataset-report.json",
+    "sourceSha256": "b7b83625d3acf3dbf68314fc3451a5fb76616356faa451021214f8bf06378e7d"
+  },
+  "phowhisper-evaluation": {
+    "status": "model-comparison-not-finetuned",
+    "engine": "PhoWhisper-small",
+    "device": "cuda",
+    "computeType": "int8_float16",
+    "testEvaluated": false,
+    "scope": "Actual persistent worker + Silero; WAV fed faster than realtime. After-endpoint time excludes human pause, LLM and TTS. Same speaker, small dataset; raw WER includes number-format differences.",
+    "splits": {
+      "train": {
+        "utterances": 59,
+        "werNormalized": 0.19721577726218098,
+        "namesRecognized": 6,
+        "expectedNames": 17,
+        "falseNames": 0,
+        "meanAfterEndpointMs": 271.06
+      },
+      "dev": {
+        "utterances": 12,
+        "werNormalized": 0.23275862068965517,
+        "namesRecognized": 2,
+        "expectedNames": 3,
+        "falseNames": 0,
+        "meanAfterEndpointMs": 291.31
+      }
+    },
+    "source": "mimi-ai/backend/data/stt-training/export/phowhisper-evaluation.json",
+    "sourceSha256": "83e6ed68865b590cb87ed0f9fe6c86af9c0a2dc85b508be68490d55a2d9a112f"
+  },
+  "vietasr-evaluation": {
+    "status": "model-comparison-not-finetuned",
+    "engine": "VietASR",
+    "device": "cpu",
+    "computeType": "int8",
+    "testEvaluated": false,
+    "scope": "Actual persistent worker + Silero; WAV fed faster than realtime. After-endpoint time excludes human pause, LLM and TTS. Same speaker, small dataset; raw WER includes number-format differences.",
+    "splits": {
+      "dev": {
+        "utterances": 12,
+        "werNormalized": 0.25862068965517243,
+        "namesRecognized": 0,
+        "expectedNames": 3,
+        "falseNames": 0,
+        "meanAfterEndpointMs": 102.9
+      }
+    },
+    "source": "mimi-ai/backend/data/stt-training/export/vietasr-evaluation.json",
+    "sourceSha256": "ed1e748ba43f161bc6f85917b67c72b8b9724de784878937ba7fc5c56de869ac"
+  },
+  "context-evaluation": {
+    "status": "context-hints-not-weight-finetuning",
+    "testEvaluated": false,
+    "scope": "Catalog-name candidate coverage, including negated mentions; not WER improvement, user intent accuracy or confirmed UI actions. Same speaker, small dataset. Reference mentions use exact current catalog variants only.",
+    "splits": {
+      "train": {
+        "utterances": 59,
+        "expectedCatalogMentions": 39,
+        "rawExactMatches": 12,
+        "mentionsCoveredByHints": 20,
+        "unexpectedCandidates": 0,
+        "meanHintMs": 0.263,
+        "maxHintMs": 1.482
+      },
+      "dev": {
+        "utterances": 12,
+        "expectedCatalogMentions": 13,
+        "rawExactMatches": 3,
+        "mentionsCoveredByHints": 7,
+        "unexpectedCandidates": 0,
+        "meanHintMs": 0.449,
+        "maxHintMs": 2.441
+      }
+    },
+    "source": "mimi-ai/backend/data/stt-training/export/context-evaluation.json",
+    "sourceSha256": "9adff0ede7911835b44e6bb98364bca3ba4be95e795bf2a9203e1268ea73acfa"
+  }
+}

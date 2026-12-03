@@ -1,3 +1,4 @@
+import { businessSessionToken } from '@/shared/lib/businessApi'
 export type PartnerOrder = {
   partner: 'highlands' | 'futa'
   id: string
@@ -27,6 +28,7 @@ export class PartnerApiError extends Error {
 }
 export function partnerMessage(code: string) {
   const messages: Record<string, string> = {
+    UNAUTHORIZED: 'Bạn đăng nhập để sử dụng dịch vụ nhé.',
     PARTNER_UNAVAILABLE: 'Chưa kết nối được dịch vụ. Bạn thử lại nhé.',
     PARTNER_SESSION_EXPIRED: 'Phiên đặt dịch vụ đã hết hạn. Bạn mở lại dịch vụ nhé.',
     STALE_REVISION: 'Lựa chọn đã thay đổi ở phiên khác. Bạn mở lại dịch vụ để kiểm tra nhé.',
@@ -62,7 +64,10 @@ export async function partnerRequest<T>(
     const reply = await fetch(`/api/v1/partners${path}`, {
       method,
       credentials: 'same-origin',
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      headers: {
+        Authorization: `Bearer ${businessSessionToken()}`,
+        ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+      },
       body: body === undefined ? undefined : JSON.stringify(body),
       signal: signal
         ? AbortSignal.any([signal, AbortSignal.timeout(30000)])
@@ -71,7 +76,8 @@ export async function partnerRequest<T>(
     const data = await reply.json()
     if (started !== generation) throw new DOMException('Session changed', 'AbortError')
     if (!reply.ok) {
-      const code = typeof data.detail === 'string' ? data.detail : 'PARTNER_REJECTED'
+      const code =
+        typeof data.detail === 'string' ? data.detail : (data.error?.code ?? 'PARTNER_REJECTED')
       // Reopening may establish a new session; never replay the failed mutation.
       if (reply.status === 401 && code === 'PARTNER_SESSION_EXPIRED') sessionPromise = undefined
       throw new PartnerApiError(code)

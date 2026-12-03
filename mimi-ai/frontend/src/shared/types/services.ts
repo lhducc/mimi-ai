@@ -14,7 +14,7 @@ export type DemoOrder = {
   contact?: string
   partner?: { service: 'highlands' | 'futa'; requestId: string; remoteId: string; code: string }
 }
-export type Reminder = { id: string; text: string; at: string; done: boolean }
+export type Reminder = { id: string; text: string; at: string; endAt?: string; done: boolean }
 export const serviceNames: Record<Service, string> = {
   cinema: 'Vé xem phim',
   bus: 'Vé xe khách',

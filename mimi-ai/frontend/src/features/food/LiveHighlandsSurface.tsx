@@ -73,6 +73,8 @@ export function LiveHighlandsSurface(props: HighlandsSurfaceProps) {
     latitude: null,
     longitude: null,
   })
+  const [addressExtra, setAddressExtra] = useState('')
+  const [savedAddressId, setSavedAddressId] = useState('')
   const [lines, setLines] = useState<LiveFoodLine[]>([])
   const [cartReply, setCartReply] = useState<CartReply>({ cart: null, revision: 0 })
   const [step, setStep] = useState<Step>('receive')
@@ -215,7 +217,7 @@ export function LiveHighlandsSurface(props: HighlandsSurfaceProps) {
       ...(nextReceipt.method === 'delivery'
         ? {
             address: {
-              address_line: nextReceipt.address,
+              address_line: [nextReceipt.address, addressExtra.trim()].filter(Boolean).join(', '),
               latitude: nextReceipt.latitude,
               longitude: nextReceipt.longitude,
             },
@@ -416,7 +418,7 @@ export function LiveHighlandsSurface(props: HighlandsSurfaceProps) {
       fulfillment: receipt.method,
       location:
         receipt.method === 'delivery'
-          ? receipt.address
+          ? [receipt.address, addressExtra.trim()].filter(Boolean).join(', ')
           : catalog?.stores.find((s) => s.id === receipt.storeId)?.name,
       partner: { service: 'highlands', requestId, remoteId: value.id, code: value.code },
     })
@@ -554,7 +556,20 @@ export function LiveHighlandsSurface(props: HighlandsSurfaceProps) {
                   type="button"
                   key={method}
                   aria-pressed={receipt.method === method}
-                  onClick={() => editReceipt({ method })}
+                  onClick={() => {
+                    const address =
+                      profile.addresses?.find((item) => item.id === profile.defaultAddressId) ??
+                      profile.addresses?.[0]
+                    if (method === 'delivery' && !receipt.address && address) {
+                      setSavedAddressId(address.id)
+                      editReceipt({
+                        method,
+                        address: `${address.detail}, ${address.area}`,
+                        latitude: address.location?.latitude ?? null,
+                        longitude: address.location?.longitude ?? null,
+                      })
+                    } else editReceipt({ method })
+                  }}
                 >
                   {method === 'pickup' ? 'Nhận tại quán' : 'Giao hàng'}
                 </button>
@@ -563,18 +578,21 @@ export function LiveHighlandsSurface(props: HighlandsSurfaceProps) {
             {receipt.method === 'delivery' && (
               <>
                 <label className={ui.field}>
-                  Địa chỉ đã lưu
+                  Địa chỉ nhận món
                   <select
                     name="savedAddress"
-                    defaultValue=""
+                    value={savedAddressId}
                     onChange={(e) => {
                       const a = profile.addresses?.find((address) => address.id === e.target.value)
+                      setSavedAddressId(e.target.value)
+                      setAddressExtra('')
                       if (a)
                         editReceipt({
                           address: `${a.detail}, ${a.area}`,
                           latitude: a.location?.latitude ?? null,
                           longitude: a.location?.longitude ?? null,
                         })
+                      else editReceipt({ address: '', latitude: null, longitude: null })
                     }}
                   >
                     <option value="">Chọn địa chỉ</option>
@@ -586,52 +604,23 @@ export function LiveHighlandsSurface(props: HighlandsSurfaceProps) {
                   </select>
                 </label>
                 <label className={ui.field}>
-                  Địa chỉ nhận món
+                  Thông tin bổ sung
                   <input
-                    name="address"
-                    required
-                    minLength={8}
-                    maxLength={500}
-                    value={receipt.address}
-                    onChange={(e) =>
-                      editReceipt({ address: e.target.value, latitude: null, longitude: null })
-                    }
+                    name="addressExtra"
+                    maxLength={150}
+                    placeholder="Số phòng, tầng, hướng dẫn giao hàng…"
+                    value={addressExtra}
+                    onChange={(event) => {
+                      operation.current += 1
+                      setAddressExtra(event.target.value)
+                      setError('')
+                    }}
                   />
-                  <FieldError name="address" />
                 </label>
-                <button
-                  className="soft-button"
-                  type="button"
-                  onClick={() => {
-                    if (!navigator.geolocation) {
-                      setError(
-                        'Thiết bị chưa hỗ trợ vị trí. Bạn dùng địa chỉ đã lưu có vị trí hoặc nhận tại quán nhé.',
-                      )
-                      return
-                    }
-                    const serial = ++operation.current
-                    navigator.geolocation.getCurrentPosition(
-                      (position) => {
-                        if (serial !== operation.current) return
-                        editReceipt({
-                          latitude: position.coords.latitude,
-                          longitude: position.coords.longitude,
-                        })
-                      },
-                      () => {
-                        if (serial === operation.current)
-                          setError('Chưa lấy được vị trí. Bạn kiểm tra quyền vị trí nhé.')
-                      },
-                    )
-                  }}
-                >
-                  Dùng vị trí hiện tại cho địa chỉ này
-                </button>
-                {receipt.latitude !== null ? (
-                  <p role="status">Đã chọn vị trí giao hàng. Bạn kiểm tra địa chỉ phía trên nhé.</p>
-                ) : (
+                {receipt.latitude === null && (
                   <p className={ui.note}>
-                    Chọn địa chỉ đã lưu có vị trí hoặc dùng vị trí hiện tại để kiểm tra vùng giao.
+                    Địa chỉ này chưa có vị trí để kiểm tra vùng giao. Bạn cập nhật địa chỉ trong mục
+                    Cá nhân hoặc chọn nhận tại quán nhé.
                   </p>
                 )}
               </>
@@ -696,12 +685,7 @@ export function LiveHighlandsSurface(props: HighlandsSurfaceProps) {
                 key={p.id}
               >
                 <div className={styles.productArt}>
-                  <img
-                    src={partnerImage('highlands', p.image_url)}
-                    alt=""
-                    loading="lazy"
-                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                  />
+                  <img src={partnerImage('highlands', p.image_url)} alt="" loading="lazy" />
                 </div>
                 <div className={styles.productInfo}>
                   <h2>{p.name}</h2>

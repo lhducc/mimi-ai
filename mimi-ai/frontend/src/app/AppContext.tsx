@@ -17,6 +17,7 @@ export type Page =
   | 'accessibility'
   | 'voice'
   | 'tickets'
+  | 'calendar'
   | 'history'
   | 'profile'
   | 'login'
@@ -32,11 +33,11 @@ export type AppState = {
   page: Page
   go: (page: Page) => void
   profile: Profile
-  saveProfile: (profile: Profile) => void
+  saveProfile: (profile: Profile) => Promise<void>
   signedIn: boolean
   signIn: (phone: string, password: string, registration?: boolean) => Promise<boolean>
   hasAccount: (phone: string) => boolean
-  deleteAccount: () => void
+  deleteAccount: (password: string) => Promise<void>
   signOut: () => void
   booking: Booking
   setBooking: (booking: Booking) => void
@@ -44,7 +45,7 @@ export type AppState = {
   addOrder: (order: DemoOrder) => void
   updateOrder: (order: DemoOrder) => void
   reminders: Reminder[]
-  saveReminders: (reminders: Reminder[]) => void
+  saveReminders: (reminders: Reminder[]) => Promise<void>
   voiceService: Service | null
   setVoiceService: (service: Service | null) => void
   voiceRequest: string

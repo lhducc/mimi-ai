@@ -78,7 +78,7 @@ export function resolveRequest(raw: string, context: Context): RequestResult {
     if (/nhac (toi|minh|nho)|them viec/.test(text))
       return {
         kind: 'answer',
-        text: 'Mình giúp bạn lưu việc nhé. Bạn kiểm tra nội dung và chọn thời gian ở bên dưới. Nhắc việc hiện chỉ lưu trên thiết bị, chưa có thông báo nền.',
+        text: 'Mình giúp bạn lưu việc nhé. Bạn kiểm tra nội dung và chọn thời gian ở bên dưới. Lịch được lưu theo tài khoản.',
         addReminder: true,
       }
     const pending = context.reminders
@@ -86,7 +86,7 @@ export function resolveRequest(raw: string, context: Context): RequestResult {
       .sort((a, b) => a.at.localeCompare(b.at))
     return answer(
       pending.length
-        ? `Bạn còn ${pending.length} việc: ${pending.map((item) => `${item.text} (${new Date(item.at).toLocaleString('vi-VN')})`).join('; ')}. Các việc được lưu local, chưa có thông báo nền.`
+        ? `Bạn còn ${pending.length} việc: ${pending.map((item) => `${item.text} (${new Date(item.at).toLocaleString('vi-VN')})`).join('; ')}.`
         : 'Danh sách việc của bạn đang trống. Thêm một việc nhỏ để MiMi giữ giúp nhé.',
     )
   }

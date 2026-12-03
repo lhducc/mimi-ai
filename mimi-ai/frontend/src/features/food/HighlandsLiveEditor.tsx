@@ -22,7 +22,7 @@ export function HighlandsLiveEditor({
   const [error, setError] = useState('')
   return (
     <Form
-      className={`${ui.panel} ${styles.editor}`}
+      className={`${ui.panel} ${styles.editor} ${styles.liveEditor}`}
       onSubmit={(e) => {
         e.preventDefault()
         if (!validOptions(product, line)) {

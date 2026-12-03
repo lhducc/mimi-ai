@@ -7,6 +7,7 @@ import json
 import os
 import re
 import time
+import unicodedata
 import urllib.request
 
 VIETNAM = timezone(timedelta(hours=7))
@@ -189,14 +190,44 @@ def live_cinema_summary(active_partner: str | None = None) -> dict | None:
     movies = [m for m in live_movies(active_partner) if m['status'] == 'NOW_SHOWING']
     if not cinemas and not movies:
         return None
-    # Keep prompt/catalog compact by picking up to 30 cinemas (prioritizing active partner / HCM) and 40 movies.
-    hcm = [c for c in cinemas if 'hồ chí minh' in c['city'].lower() or 'hcm' in c['name'].lower()]
-    others = [c for c in cinemas if c not in hcm]
-    selected_cinemas = (hcm + others)[:30]
+    # A directory is not a proximity ranking. Keep every branch and its address.
+    selected_cinemas = sorted(cinemas, key=lambda cinema: cinema['name'].casefold())
     return {
         'chains': ['Cinestar', 'CGV', 'Lotte Cinema'],
         'theaters': [c['name'] for c in selected_cinemas],
         'totalTheaters': len(cinemas),
+        'cinemas': selected_cinemas,
+        'theaterOrder': 'alphabetical, not distance or recommendation',
         'movies': [{'id': m['id'], 'title': m['title'], 'chain': m['chain']} for m in movies[:40]],
         'totalMovies': len(movies),
     }
+
+
+def location_query_context(text):
+    """Match the stated area to catalog addresses, without inventing a GPS position."""
+    def normalize(value):
+        value = ''.join(c for c in unicodedata.normalize('NFD', value.lower())
+                        if unicodedata.category(c) != 'Mn').replace('đ', 'd')
+        return re.sub(r'[^a-z0-9]+', ' ', value).strip()
+
+    query = normalize(text)
+    if 'rap' not in query or not re.search(r'\b(gan|khu vuc|minh o|toi o|dia chi)\b', query):
+        return None
+    cinemas = live_cinemas()
+    ignored = set('minh toi ban dang o thi rap nao gan nhat quanh khu vuc cho giup xem phim co la cac voi va cua den muon tim mot nay ho chi minh thanh pho tp hcm sai gon'.split())
+    words = [word for word in query.split() if word not in ignored]
+    phrases = [' '.join(words[i:i + size]) for size in (3, 2) for i in range(len(words) - size + 1)]
+    matches = []
+    for cinema in cinemas:
+        address = normalize(cinema['name'] + ' ' + cinema['address'] + ' ' + cinema['city'])
+        matched = [phrase for phrase in phrases if re.search(r'\b' + re.escape(phrase) + r'\b', address)]
+        if matched:
+            matches.append({**cinema, 'matchedArea': max(matched, key=len)})
+    return {'source': 'live partner cinema addresses', 'allChainsChecked': list(PARTNER_PORTS),
+            'candidates': sorted(matches, key=lambda item: item['name'].casefold()),
+            'distanceKnown': False, 'ordering': 'alphabetical, not nearest first',
+            'instruction': 'Use only these verified catalog names and addresses for area suggestions. '
+                'Never favor a chain or treat catalog order as distance. The stated district is not a precise origin. '
+                'Do not claim closest, kilometers, travel time, or that no other cinema exists. '
+                'Ask for a ward, street or landmark to narrow the origin. If no address matches, ask for more location detail. '
+                'Do not change the selected chain, branch or booking from this question.'}

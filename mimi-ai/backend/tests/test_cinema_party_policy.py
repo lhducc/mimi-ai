@@ -4,7 +4,7 @@ import pytest
 from mimi.config import Settings
 from mimi.providers import Completion
 from mimi.request_policy import (stated_cinema_party_size, cinema_party_action_error,
-                                 cinema_seat_suggestion_request)
+                                 cinema_seat_suggestion_request, cinema_seat_preferences)
 from mimi.session import Session
 
 
@@ -19,6 +19,11 @@ from mimi.session import Session
     ('Gợi ý cho 0 người',None),('Gợi ý cho 9 người',None),
     ('Còn hai ghế trống không?',None),('Có hai ghế giá bao nhiêu?',None),
     ('Không còn hai người, đổi thành ba người',3),
+    ('Mình đi với người yêu',2),('Mình và bạn gái đi xem phim',2),
+    ('Tôi đi cùng vợ, gợi ý ghế giúp mình',2),
+    ('Mình đi với người yêu, tổng cộng ba người',3),
+    ('Mình không đi với người yêu',None),('Nếu mình đi với người yêu thì sao?',None),
+    ('Mình đi với người yêu và thêm bạn',None),
 ])
 def test_explicit_user_counts_not_dates_options_or_model_defaults(text,expected):
     assert stated_cinema_party_size(text)==expected
@@ -41,6 +46,59 @@ def test_rejects_hallucinated_quantity_on_both_suggestion_paths():
 
 class Tts:
     ready=False
+
+
+def test_vip_right_preferences_ignore_negated_middle_and_can_change():
+    text = 'Hãy cho mình phương án khác mình không thích ngồi giữa phòng mình thích ngồi ghế vip nhưng hướng về phía bên phải'
+    assert cinema_seat_preferences(text) == {'seatKind': 'vip', 'seatSide': 'right'}
+    assert cinema_seat_suggestion_request(text)
+    assert cinema_seat_preferences('Mình không thích ghế VIP, chọn ghế thường phía trái') == {'seatKind': 'standard', 'seatSide': 'left'}
+    assert cinema_seat_preferences('Bên nào cũng được, loại ghế nào cũng được') == {'seatKind': 'any', 'seatSide': 'any'}
+
+
+@pytest.mark.parametrize('text', ['Chọn giúp mình ghế H2', 'Chọn hộ ghế H2 và H3', 'Chọn giúp mình H 2', 'Chọn giúp mình ghế H2 được không?'])
+def test_named_seat_is_a_selection_not_a_group_suggestion(text):
+    assert not cinema_seat_suggestion_request(text)
+    assert stated_cinema_party_size(text) is None
+
+
+@pytest.mark.parametrize('size', [None, 5])
+def test_select_named_seat_without_requesting_or_overwriting_party_size(monkeypatch, size):
+    monkeypatch.setenv('MIMI_LIVE_PARTNER_CINEMA', '0')
+    async def scenario():
+        events = []
+        class Provider:
+            async def complete(self, messages, tools, emit):
+                if messages[-1]['role'] == 'tool':
+                    assert json.loads(messages[-1]['content'])['applied']
+                    return Completion('Đã chọn H2 trên sơ đồ.', [], 'fixture', {})
+                return Completion('', [{'id': 'pick', 'function': {'name': 'update_ui',
+                    'arguments': '{"service":"cinema","seats":["H2"]}'}}], 'fixture', {})
+        async def send(event):
+            events.append(event)
+            if event['type'] == 'ui.action':
+                assert event['patch'] == {'seats': ['H2']}
+                await session.receive(json.dumps({'version': 1, 'type': 'ui.result',
+                    'turnId': event['turnId'], 'actionId': event['actionId'], 'ok': True}))
+        session = Session(send, Provider(), Tts(), Settings())
+        session.ui_context = {'service': 'cinema', 'revision': 1, 'state': {}}
+        session.cinema_party_size = size
+        session.awaiting_cinema_party_size = True
+        await session.receive(json.dumps({'version': 1, 'type': 'turn.text', 'turnId': 'seat',
+            'text': 'Chọn giúp mình ghế H2'}))
+        await session.task
+        assert session.cinema_party_size == size
+        assert not session.awaiting_cinema_party_size
+        assert any(e['type'] == 'ui.action' for e in events)
+        assert not any('bao nhiêu người' in e.get('text', '') for e in events)
+    asyncio.run(scenario())
+
+
+def test_exact_seat_rejects_group_tool_with_actionable_correction():
+    raw = '{"service":"cinema","contextView":"seats","partySize":2}'
+    assert cinema_party_action_error('update_ui', raw, None, text='Chọn giúp mình ghế H2')['error'] == 'EXPLICIT_SEAT_SELECTION_REQUIRED'
+    assert cinema_party_action_error('update_ui', '{"service":"cinema","seats":["H2"]}', None, text='Chọn giúp mình ghế H2') is None
+    assert cinema_seat_suggestion_request('Gợi ý ghế H2 có đẹp không?')
 
 
 def test_unknown_count_asks_without_model_or_new_seat_suggestions():
@@ -90,6 +148,39 @@ def test_option_number_does_not_authorize_an_old_two_person_group():
     assert cinema_party_action_error('update_ui',raw,2,context) is None
     assert cinema_party_action_error('update_ui',
         '{"service":"cinema","contextView":"seats","partySize":2,"suggestedSeats":["E6","E7","E8"]}',3)['error']=='PARTY_SIZE_NOT_CONFIRMED'
+
+
+def test_couple_option_counts_people_rather_than_map_cells():
+    context = {'state': {'cinemaContext': {'options': [
+        {'index': 1, 'seats': ['H2'], 'kind': 'couple', 'capacity': 2}]}}}
+    raw = '{"service":"cinema","optionIndex":1}'
+    assert cinema_party_action_error('update_ui', raw, 2, context) is None
+    assert cinema_party_action_error('update_ui', raw, 1, context)['error'] == 'PARTY_SIZE_NOT_CONFIRMED'
+
+
+def test_relationship_inference_reaches_suggestions_without_selecting_seats(monkeypatch):
+    monkeypatch.setenv('MIMI_LIVE_PARTNER_CINEMA', '0')
+    async def scenario():
+        actions = []
+        class Provider:
+            async def complete(self, messages, tools, emit):
+                if messages[-1]['role'] == 'tool':
+                    assert json.loads(messages[-1]['content'])['applied']
+                    return Completion('Mình đang gợi ý ghế cho hai người.', [], 'fake', {})
+                return Completion('', [{'id': 'couple', 'function': {'name': 'update_ui',
+                    'arguments': '{"service":"cinema","contextView":"seats","partySize":2}'}}], 'fake', {})
+        async def send(event):
+            if event['type'] == 'ui.action':
+                actions.append(event['patch'])
+                await session.receive(json.dumps({'version': 1, 'type': 'ui.result', 'turnId': event['turnId'], 'actionId': event['actionId'], 'ok': True}))
+        session = Session(send, Provider(), Tts(), Settings())
+        session.ui_context = {'service': 'cinema', 'revision': 1, 'state': {}}
+        await session.receive(json.dumps({'version': 1, 'type': 'turn.text', 'turnId': 'pair',
+            'text': 'Mình đi với người yêu, gợi ý ghế nhé, chưa chọn ghế.'}))
+        await session.task
+        assert session.cinema_party_size == 2
+        assert actions == [{'contextView': 'seats', 'partySize': 2, 'seatPreference': 'couple'}]
+    asyncio.run(scenario())
 
 
 def test_followup_explicit_size_persists_but_model_cannot_replace_it(monkeypatch):

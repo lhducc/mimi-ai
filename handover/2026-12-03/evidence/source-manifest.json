@@ -1,0 +1,1885 @@
+{
+  "baseCommit": "43023997d5564946410685360b7c5133044dc778",
+  "handoverDate": "2026-12-03",
+  "timezone": "Asia/Saigon",
+  "scope": "Reference inventory of source, tests, docs and selected historical evidence. Listing a file is not a claim every test or line was independently audited. No new model measurement. SHA-256 uses local file bytes (may include CRLF), gitBlobAtBase identifies committed content.",
+  "excluded": "Secrets, environment files, account databases, personal audio/transcripts, model weights, temp QA screenshots. Local evidence only summarized, originals untouched.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 1736,
+      "workingTreeSha256": "e20b63b3e9b8c8694aaafa8025b039899cec423e237516f9b4c46428af658c9c",
+      "gitBlobAtBase": "a1c071714be543404125cadee1bbe9cadade53a0",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "cinema/README.md",
+      "bytes": 2981,
+      "workingTreeSha256": "d8899752add7cc8885877dd81bca9fe54390f7a28ccd022655dd6348b3bb0f21",
+      "gitBlobAtBase": "ec0cef9cf894edb4043644fc567336d4cec3e616",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "docs/research/01-llm-interchangeability/README.md",
+      "bytes": 2418,
+      "workingTreeSha256": "850977df06763952adb554029bae9921dead8b1423ad265a78b9277443f19888",
+      "gitBlobAtBase": "82374ae2dcb7b365ad767eaea4b414e896bbaef8",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "docs/research/01-llm-interchangeability/methodology.md",
+      "bytes": 2718,
+      "workingTreeSha256": "f36999e4820ab3cacebe3f3d55aefe977d9ebe5a1e38b6353bd6554b12ef7f49",
+      "gitBlobAtBase": "b0df86a9534b9e22a84be1d41ea0b6314f76a800",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "docs/research/01-llm-interchangeability/preliminary/v1/evidence.zip",
+      "bytes": 3016557,
+      "workingTreeSha256": "127228b1dbf43b4984eb17867fee616d17b68dea91eaf120e0b4790c4f188a3e",
+      "gitBlobAtBase": "6f66753acdff79f0cb56c641f5a60aaad0f7b781",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "docs/research/01-llm-interchangeability/preliminary/v1/report.pdf",
+      "bytes": 105053,
+      "workingTreeSha256": "a59d52b7df1ecfdd4650ee8b59234cc541829f297bc5cd8c380e81ce173ad8bb",
+      "gitBlobAtBase": "259ef5d241510f843cd95371fd73d0f36b05fc98",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "docs/research/01-llm-interchangeability/preliminary/v2/evidence.zip",
+      "bytes": 1012901,
+      "workingTreeSha256": "08407a5484ac9235fe395f83432f03e308653321c9e37e22a274cd077d479ad3",
+      "gitBlobAtBase": "b78d87e5a83af305bc7febe9aef4468e89d28064",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "docs/research/01-llm-interchangeability/preliminary/v2/report.pdf",
+      "bytes": 97022,
+      "workingTreeSha256": "a9c889e5bbbfa33876d0a1b3003e7a9fddb76356ef23335040f412977dc8f716",
+      "gitBlobAtBase": "e0b3c77bf0e79488f8521d5de97bef570f19023c",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "docs/research/01-llm-interchangeability/preliminary/v2/results.csv",
+      "bytes": 8366,
+      "workingTreeSha256": "ade0f03194dcba5a19bc7df723d8d8ef4fd5e2ecfaa2c814966c1866f0e3e22d",
+      "gitBlobAtBase": "b37320e944bdb328ab5f174b3079cf25d650094e",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "docs/research/02-voice-pipeline/README.md",
+      "bytes": 1336,
+      "workingTreeSha256": "b1bcfb23e4f3de6ac4fd52c41fe18d891456103fde6b9cc84baba7caa0d79edb",
+      "gitBlobAtBase": "0625809323c371bb004c7c7fe90257e9448b93e5",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "docs/research/03-context-aware-dynamic-ui/README.md",
+      "bytes": 1187,
+      "workingTreeSha256": "88194652e0491af12634766f04dd445d27423e4e58085ad77ffe4652e08ac177",
+      "gitBlobAtBase": "da6d0a0706eaf42bdc651be534febe90a9f4e4af",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "docs/research/04-ai-reliability/README.md",
+      "bytes": 1736,
+      "workingTreeSha256": "fd5d2556447cc4dfaf40c7b10a1764978781251d9fd3ed0df297ba9a06a23a34",
+      "gitBlobAtBase": "3c253f65437d28909ccb124799e7a05fb0184a85",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "docs/research/04-ai-reliability/evidence/cinestar-holds.json",
+      "bytes": 758,
+      "workingTreeSha256": "4e19f038a72c866bbdf8136c2dcc5f27cbf5a9225063073f97b333880c619a4e",
+      "gitBlobAtBase": "a3836e1b9c32e1a251210ac22870465a71c8b8d0",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "docs/research/04-ai-reliability/evidence/idle-65s.json",
+      "bytes": 94,
+      "workingTreeSha256": "ce0b18ca30c4df0de8f27fe3eb94caab5b2d7403dd804d829bc3950c989f4662",
+      "gitBlobAtBase": "7a146eb5590f5f21944fe36db0dbd53599b46fda",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "docs/research/README.md",
+      "bytes": 1898,
+      "workingTreeSha256": "ae268ff0720e2fd8448dea47d4b2353ca396b0b790ba8f2699c376e499c50a7e",
+      "gitBlobAtBase": "50f78845d0ff82b68cbcab859c69c2c7a59248f8",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "docs/research/evidence-manifest.json",
+      "bytes": 1961,
+      "workingTreeSha256": "a16717d37ecb55a5fa894bab7aa8156deb1b912934c89af1ac482787086535eb",
+      "gitBlobAtBase": "a01f29d29f74e4f10ab719c66ea31ffd0764614a",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "futa-bus/README.md",
+      "bytes": 7099,
+      "workingTreeSha256": "4969f2db4d4e9339cae6923662a9971d2779786cf84e0f09604b69c7c4398f05",
+      "gitBlobAtBase": "cf4f9c40f18e6172f74402c7be588d9a6ad27ef5",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "futa-bus/docs/MIMI-API.md",
+      "bytes": 32313,
+      "workingTreeSha256": "7b194b13b07ccac591c4bdaeaed142304b9493009ce3de00018615dae6d88626",
+      "gitBlobAtBase": "2110dd1a67a833498a8508216f29425292f93a6b",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "highland/README.md",
+      "bytes": 5092,
+      "workingTreeSha256": "7510bcb9024a2d3e6cd90943f31983da644d0c56d07f5a8a5c5b6d09370bff02",
+      "gitBlobAtBase": "91a9e07e4e0c2aa7b0ef45e6f2d48b2b64162ee1",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "highland/backend/src/main/resources/application.yml",
+      "bytes": 3694,
+      "workingTreeSha256": "708d258e06a063235320b792311a549449575be3c985c4809a56267338013d7d",
+      "gitBlobAtBase": "48e198cec79b8b827c5b9796c1bdbbb0b149e1a6",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "highland/backend/src/main/resources/db/migration/V8__highlands_display_names.sql",
+      "bytes": 628,
+      "workingTreeSha256": "5fe400e68ae2bb7efe1680ad050902ded6cf5f8f8f3aa22f56f389d4cd3cc069",
+      "gitBlobAtBase": "bcc1ae762b0b089589090670d25c24dc41952a8b",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "highland/frontend/vite.config.ts",
+      "bytes": 3124,
+      "workingTreeSha256": "d535010c32f798fca94e695e4a40fffe1dbdd98020e5c41442b1efe4f2c27f63",
+      "gitBlobAtBase": "18d15437d9130f65d0113584ee440516caf6e382",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/AGENTS.md",
+      "bytes": 9441,
+      "workingTreeSha256": "48ea59c88ceec5f20d78d0863f8e176a7b17192dc3835b3d6e566590a41374ca",
+      "gitBlobAtBase": "0d8ecd8f645a7aa60e31657b2892a666f3c7f24f",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v3-2026-12-02/analysis.json",
+      "bytes": 94567,
+      "workingTreeSha256": "fc11c55ff65fe012d3511a7dc195edbc045cd8bcddaf08a1bffcab28205beef5",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v3-2026-12-02/audit-notes.json",
+      "bytes": 2610,
+      "workingTreeSha256": "21042defb8fe5259aaa6cff47571015b3fb6dd3ece9cd7aec2aac923e1b6464e",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v3-2026-12-02/declaration.json",
+      "bytes": 4535,
+      "workingTreeSha256": "e580abf5217a6f1f40098cf3c82e4616cd33c83b34e059a25ea415900b297c63",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v3-2026-12-02/pilot-decision.json",
+      "bytes": 648,
+      "workingTreeSha256": "3477a819b967b7b6379edf37dca24afa23e03f4a0f1a3d5dcc54ecc2a3ae0785",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v3-2026-12-02/results-fault.json",
+      "bytes": 3731955,
+      "workingTreeSha256": "a3be03e8f40ea2c3b56ef4fecb4db7fea345e8ca21fdf02e725ab616130f01a0",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v3-2026-12-02/results-main.json",
+      "bytes": 12471755,
+      "workingTreeSha256": "28f1060e0eeb3dd48bea68f3b77e7cb96720270d76fee412d45132ec6ebc4bcf",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v3-2026-12-02/results-pilot.json",
+      "bytes": 1038146,
+      "workingTreeSha256": "1711add586a905a00ba5c72e9dcfa4066fd928674b4e51724953cecbacb0fc33",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v3-2026-12-02/semantic-review.json",
+      "bytes": 6254,
+      "workingTreeSha256": "d67bd629c5a85d5144040d3eff9c8d0a5a58a36cf45fb521f4624552bfd74ee0",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v3-2026-12-02/snapshot.json",
+      "bytes": 419948,
+      "workingTreeSha256": "8a83796e54033cbb32a1fd860b998bd35bf717164479bfd50c05a6b0c52a0564",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v3-2026-12-02/source-manifest.json",
+      "bytes": 12365,
+      "workingTreeSha256": "a1acc712b0fbee1d7aec80eca2f82fee16a8fdce8daa9676cee0b58072e19b24",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v4-2026-12-02/analysis.json",
+      "bytes": 205198,
+      "workingTreeSha256": "b0067902f90b23b7258ffbe47d8e138bcce96904f96f98da6c1b7338cfbc549e",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v4-2026-12-02/audit-notes.json",
+      "bytes": 3412,
+      "workingTreeSha256": "84e6347b42048becde4b4eb2cc878af2d183844ea47230749f7feeeb3c0c413e",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v4-2026-12-02/declaration.json",
+      "bytes": 6412,
+      "workingTreeSha256": "baab36be375aeb024fabb5260be34c0ee494f3689bbabc47eb065e6f26b37cba",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v4-2026-12-02/oracle.json",
+      "bytes": 18233,
+      "workingTreeSha256": "d667c381be0d0de15589c334ab1726cdde2cf6ba4e04ba50f8351823cc388222",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v4-2026-12-02/pilot-decision.json",
+      "bytes": 635,
+      "workingTreeSha256": "c9aaec580138c8a26561697619ccfec998f9c3e864a4e8206dec03f3c1907b0b",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v4-2026-12-02/protocol-deviations.json",
+      "bytes": 1218,
+      "workingTreeSha256": "9159318b6bf0f80f7e65497d9332cf2de7e98b483b31b52cf7860c6b60d21f11",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v4-2026-12-02/results-fault.json",
+      "bytes": 7056907,
+      "workingTreeSha256": "b64bf62bd03458c175e99394b4f6c9a02c9082bd106246424673f257d6e0a085",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v4-2026-12-02/results-main.json",
+      "bytes": 17547662,
+      "workingTreeSha256": "90fddedc2ce4e801afedc60bddd9f73ae2fd3cc38ddb7d9f99d6479dcec39c9b",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v4-2026-12-02/results-pilot.json",
+      "bytes": 1437284,
+      "workingTreeSha256": "86fa162e00f7db4d7347598b97f92cc0744250f05d277e188dae2ecb4c62f050",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v4-2026-12-02/semantic-review.json",
+      "bytes": 30380,
+      "workingTreeSha256": "65ef82f0bb1299ee25a3632ad799d7a7481433b956dfecc1537d0d08882ba75e",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v4-2026-12-02/snapshot.json",
+      "bytes": 420784,
+      "workingTreeSha256": "1d8b0709c261f59663da5c4b9e505d6577e6b3c18025002c1e7c44b60d8d2164",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/artifacts/benchmark-v4-2026-12-02/source-manifest.json",
+      "bytes": 12682,
+      "workingTreeSha256": "39b14305d53f517294cfef1047729b9534ff43103721b267b34b77f1d52e195b",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/config.example.env",
+      "bytes": 1502,
+      "workingTreeSha256": "b77fb04559bd1c1a3dbf1753d7375a82246d5f907f9b3644816b16aa628057a1",
+      "gitBlobAtBase": "a2f2ecb9c189de516844a09c546f29f92f541128",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/data/stt-training/export/context-evaluation.json",
+      "bytes": 24307,
+      "workingTreeSha256": "9adff0ede7911835b44e6bb98364bca3ba4be95e795bf2a9203e1268ea73acfa",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/data/stt-training/export/dataset-report.json",
+      "bytes": 451,
+      "workingTreeSha256": "b7b83625d3acf3dbf68314fc3451a5fb76616356faa451021214f8bf06378e7d",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/data/stt-training/export/phowhisper-evaluation.json",
+      "bytes": 25852,
+      "workingTreeSha256": "83e6ed68865b590cb87ed0f9fe6c86af9c0a2dc85b508be68490d55a2d9a112f",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/data/stt-training/export/vietasr-evaluation.json",
+      "bytes": 5040,
+      "workingTreeSha256": "ed1e748ba43f161bc6f85917b67c72b8b9724de784878937ba7fc5c56de869ac",
+      "gitBlobAtBase": null,
+      "availability": "local-ignored-not-copied"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/__init__.py",
+      "bytes": 51,
+      "workingTreeSha256": "d35cac85a78d26023e5a9710d37314ab719a34a5513db78c49af682bc0c01cf9",
+      "gitBlobAtBase": "7a8f34256f88ae16b134c0186c93a2a7a201e475",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/app.py",
+      "bytes": 5190,
+      "workingTreeSha256": "992d85c44104d879384740ad848fd1517c79dc3a736dc96ae6010930fa04f4cd",
+      "gitBlobAtBase": "9dbfb7f2a9408b528655763c12219c91fba583ff",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/benchmark_budget.py",
+      "bytes": 5144,
+      "workingTreeSha256": "55c94c1eb5fa29a54eac70e5add809ee9bbf5fa4ea153d4b139bba57490a97aa",
+      "gitBlobAtBase": "b46644111fcde908eb7dceb5a60b30af42166723",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/benchmark_v2.py",
+      "bytes": 7118,
+      "workingTreeSha256": "84bc11e546c5ddc651e95fb8f8ae97f7eed17a28f96f80f0f2a19cc9733d4156",
+      "gitBlobAtBase": "d9ee5aad3e85bd473760ca36ec5c340d34b74b0c",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/benchmark_v3.py",
+      "bytes": 7266,
+      "workingTreeSha256": "b20a3e5e2a9c117c18019116e0a4a85848c51b1fd86f0664a058e24aa86e996f",
+      "gitBlobAtBase": "3c615aef7a195bc24d5c6c6ab38f635bb6bc58c5",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/benchmark_v4.py",
+      "bytes": 3805,
+      "workingTreeSha256": "19fe84c1f681503bfac20669e6eebeb364b2585bab4b08323eb36cf8523ad070",
+      "gitBlobAtBase": "bc4a3cbed88e437033f0d22ea0d2b2fae3191fa8",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/benchmark_v4_live.py",
+      "bytes": 1080,
+      "workingTreeSha256": "87261e89cb3c2e1143edb6a687747f31be496eaf2c314a05fdcfafc9eb273a0d",
+      "gitBlobAtBase": "02e5915b745fd683207d52790deadf0615894186",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/business/__init__.py",
+      "bytes": 149,
+      "workingTreeSha256": "3a413913cce7098544b60f5c183ec484085519d2c06c5f6549c6df2baef88a1a",
+      "gitBlobAtBase": "ecf25218293d189403f8cec4e3bbb680ca44d31f",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/business/api.py",
+      "bytes": 9794,
+      "workingTreeSha256": "7fefd109b52e32957c284e718ed5f5b86c3169e2634aeb4a3337c3132e39fbd8",
+      "gitBlobAtBase": "379fad88428af8b452aaace1c11a173a22bbe6c5",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/business/database.py",
+      "bytes": 2335,
+      "workingTreeSha256": "69de7e874dd77f6be6420225fbf50011da17734ead8798f8fbb9511e2e3f5030",
+      "gitBlobAtBase": "462ed0225d0359a3216ba7236c20e4950a067f23",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/business/dto.py",
+      "bytes": 5706,
+      "workingTreeSha256": "206e9840793f9feda3c56bf6be7ee9212e69125a8c751ecbb362901d21f1af44",
+      "gitBlobAtBase": "83a03679000fad30d11e5cee1427a9f9755bea72",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/business/entities.py",
+      "bytes": 1247,
+      "workingTreeSha256": "1c9dda5737ca1668cf41a648ba4621d0c418cc5058382e54d20ce2e9a8653ecf",
+      "gitBlobAtBase": "5609cae7286c777611e037fc8d9d1831a9b48302",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/business/migrations/001_initial.sql",
+      "bytes": 2243,
+      "workingTreeSha256": "a347cc3293253ca10849727e7ad35580ad815b26374defcf2e126f910a481025",
+      "gitBlobAtBase": "efa5e3cfdb674a53f66236b19a78194ccffd55b0",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/business/migrations/002_partner_sessions.sql",
+      "bytes": 435,
+      "workingTreeSha256": "c043216e8a5f9535711dfa8376f91d54cfa7c270cefe6ce493135fb5c7b153fa",
+      "gitBlobAtBase": "206db14514f788999edbd1ce6b7e9c97ea51508d",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/business/repositories.py",
+      "bytes": 7546,
+      "workingTreeSha256": "ab8c9052d0d9f4570e4b80fefc358511b621da66acb0bddc2ea4e96d303b6e47",
+      "gitBlobAtBase": "309bd88b787e3982d135945bbab4fc4698977e51",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/business/sandbox.py",
+      "bytes": 6378,
+      "workingTreeSha256": "5c0f0b26a764499cdd82bdfe0eb7fecd059eb3dce16e664426a19f8c64afef88",
+      "gitBlobAtBase": "432c32e918d2e0fd13b3d6fcdf367b7b67fa84fb",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/business/security.py",
+      "bytes": 867,
+      "workingTreeSha256": "f8e5d7432c99c1fc2b0c4add144c918a32a3dde146b44b7731e4c47932f6a9ca",
+      "gitBlobAtBase": "13a899ee934719bdf9f30c350c0a136fbb4fa103",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/business/services.py",
+      "bytes": 14734,
+      "workingTreeSha256": "fd55b80a5e587f399dfdfcfcce87a68357fef8f821e378d5c86331dc3a031267",
+      "gitBlobAtBase": "9a042cb8edb967bf74b301a7a9627caac4193065",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/catalog_entities.py",
+      "bytes": 1727,
+      "workingTreeSha256": "8e4bf2998e7db821ef9d5c2489d889dd3f937cc19598665f19addd916d2a53ce",
+      "gitBlobAtBase": "a51ba382bdf21c917897fe60ef81bea3be8167ba",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/cinema_holds.py",
+      "bytes": 9086,
+      "workingTreeSha256": "a9ee2d853ed5cc94305443d70115acf5089226c97efbf08c9d7c8d930f4dc1b0",
+      "gitBlobAtBase": "b9179100a67bc68cb545b228a1b3afb028b78c3a",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/cinema_response.py",
+      "bytes": 6194,
+      "workingTreeSha256": "a942e63ca38517586d78324dd658bec24743b623ad0be9a684d7b013fdc315ea",
+      "gitBlobAtBase": "eedd1d66a62f7b19f6aa2e8d2d1f269bfbf46d00",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/config.py",
+      "bytes": 4067,
+      "workingTreeSha256": "91455d6a86dd7ed65754d3256d303632d05d195271c35f45d6f8a70cdfd96b81",
+      "gitBlobAtBase": "9cf5098bf326269e7b38f5b8199314e2de689480",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/partner_booking.py",
+      "bytes": 25465,
+      "workingTreeSha256": "66d81fb345568d40eb61de7ffe1b1e4b7c5a09775801cc27e6067790f38c3d31",
+      "gitBlobAtBase": "ed99e79c6555e8bc791414e52d95a2e089006b42",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/partner_cinema.py",
+      "bytes": 7409,
+      "workingTreeSha256": "6f01df0e76cc631cac79e1139f6d737bf603b2f06ec9c81316336c5b39fdf8a3",
+      "gitBlobAtBase": "ec3e2916a3da34440ca8a7f470255d621b7ed959",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/partner_policy.py",
+      "bytes": 4992,
+      "workingTreeSha256": "85c9c9cb0e0df661b42abc4451957b945cd5bdf26d3dfffae95dde85c81f9e78",
+      "gitBlobAtBase": "0a35d74642d4e776ea5652abe37621d712f75020",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/partner_services.py",
+      "bytes": 6517,
+      "workingTreeSha256": "f7e44db0bfb2c42b76c3067a757cb771a56f591a6b1c9806d289a469180347f1",
+      "gitBlobAtBase": "c913a0e99bce331dceda0c983c11502e80b238c7",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/phowhisper_worker.py",
+      "bytes": 4662,
+      "workingTreeSha256": "bb68a1f39ba83a463c9a0372b58456d8bb1e2f0bb62d4c6fccc72bff4450fa36",
+      "gitBlobAtBase": "55562c732254eb91ec537639d4ca774ad7271927",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/protocol.py",
+      "bytes": 1796,
+      "workingTreeSha256": "ec0cdaa9786ee949bd9c9576bf23da077118a50a2721985642817369a2b683dc",
+      "gitBlobAtBase": "add8005c7304e38d576f1dc3c99d38de1d3235d5",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/providers.py",
+      "bytes": 4757,
+      "workingTreeSha256": "59a3c244f2c1a50ef1b8391be71c854fdf9bda0dd8a2580b0f6e328f996e4e32",
+      "gitBlobAtBase": "67895845d7d531bd272f619b4f494db27cabed20",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/request_policy.py",
+      "bytes": 9762,
+      "workingTreeSha256": "b37679ac109308e292823257d2b96a589cd2931a96591b559a6bed98671a94b1",
+      "gitBlobAtBase": "ed5ef6a65f51c580a1b13e0f45b09aea3bd6b72f",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/seat_suggestions.py",
+      "bytes": 947,
+      "workingTreeSha256": "7a20c9596dc9a15177023193b34905e2e0f2a0da7542c9f1a784be7ba89c9073",
+      "gitBlobAtBase": "a8dbb79b15858c0eb386739123789d4aa1bc188f",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/session.py",
+      "bytes": 57799,
+      "workingTreeSha256": "c2e7c508671ccd8e8b95a4e8d4ce52cdb3954d60dd4ff70fe549d0d121aab878",
+      "gitBlobAtBase": "85becf4eac4ccf537f4a7ac6b670ad7e666ab446",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/speech.py",
+      "bytes": 2478,
+      "workingTreeSha256": "d18aef07297a754906edf25ffd188ac401c033eb93f2259a5b619bd33e7134d7",
+      "gitBlobAtBase": "2f53f79bfbbd050a040e5bbfcc3dbe593dfa2e5a",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/stt.py",
+      "bytes": 6135,
+      "workingTreeSha256": "d663cc373cee874165d9ae4bd831364a3a828740b9f2e4f90bf0fbe9bd4f320c",
+      "gitBlobAtBase": "3e8034f22ce64fb6d33a62f3be27d4340c55a5cc",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/stt_context.py",
+      "bytes": 5897,
+      "workingTreeSha256": "1d123dd2f386d7fcbb2bb74883ee6b34aa83768a1e4af5b8756287d3b7c054cd",
+      "gitBlobAtBase": "02823e54175413a15bff17ddc7b9e257dba598af",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/stt_worker.py",
+      "bytes": 2550,
+      "workingTreeSha256": "b4b64d708f1c377dc5ae0851be0ce90682573999324100651bd33a6019e8b98f",
+      "gitBlobAtBase": "75d446c9d77acb08866c62b1d85b7dda5886f56c",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/tools.py",
+      "bytes": 16728,
+      "workingTreeSha256": "48bcf7d0455f2dbe9b1187ad32f31d611a35076fcb31e296b63b056808a07f71",
+      "gitBlobAtBase": "53006d127361ab2b7ea1a005bad85433de4a87c0",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/tts.py",
+      "bytes": 7746,
+      "workingTreeSha256": "ce66b095bf1fcd60f7e1eeb55f99c832338614509066e8ab067f4f5d93104361",
+      "gitBlobAtBase": "309cb49bc509c5da6c5cbcbad836cc332d7a7011",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/tts_worker.py",
+      "bytes": 2241,
+      "workingTreeSha256": "f48d427ad44c51b96dd96fd53854e81bfa0d4a150738709527ccefff4eecc368",
+      "gitBlobAtBase": "100282bb2a0339861b1bbba926e656995e276be5",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/ui_actions.py",
+      "bytes": 13064,
+      "workingTreeSha256": "091291af1aaa07bbbc76bcfef51f415a7a0820d0cc71804cc80a54535e330b7a",
+      "gitBlobAtBase": "0451c25b8a2af2edc0f4eb1974d8290f9689ac5c",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/vad.py",
+      "bytes": 2339,
+      "workingTreeSha256": "15b49b68e86d27d3a6c82214bcfbcb8314922ead6905067329dd349865ef59ea",
+      "gitBlobAtBase": "4d29b09fcf4cc603c0e08d57de4131d0709b6cbd",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/mimi/worker.py",
+      "bytes": 3096,
+      "workingTreeSha256": "5625f19067db39c112afeb63ab2f667d96eef885be4e7aebbea7829265beb2e6",
+      "gitBlobAtBase": "15bc96ff22ce875191d07db1d2fa2a1a7e8831e0",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/model-manifest.json",
+      "bytes": 3392,
+      "workingTreeSha256": "a9c68d2e95465af9d9162b12a641fa23565adff1c9ceec65eaaa0302556aed20",
+      "gitBlobAtBase": "3f11f7750e4f76c0a1e3e585d80b3789bed41cab",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/requirements-phowhisper.lock.txt",
+      "bytes": 764,
+      "workingTreeSha256": "32bceed3710dc1eb17118cc07affa9e1270efe8403d40e63362971f52322264f",
+      "gitBlobAtBase": "c94b6d4a91014900d8972bf5b2a6f7dc60c56aef",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/requirements-phowhisper.txt",
+      "bytes": 597,
+      "workingTreeSha256": "374d44559c245292219ba9da34e6e0ab6ec4b55637fa22289c3defe42ca94db0",
+      "gitBlobAtBase": "3596bfcde78be3b94e5729a3d30fd9295e2999d8",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/requirements.lock.txt",
+      "bytes": 1577,
+      "workingTreeSha256": "0c9f1ae52ca03fc3f8e2b2f6b0a5980c7ae32c459384264a8fb9e7de461a7a0f",
+      "gitBlobAtBase": "f66d9b0ceace3d3626c770cbb84b89fe5bccb679",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/requirements.txt",
+      "bytes": 115,
+      "workingTreeSha256": "747e4acc027fb4a0aeac97820030a38c9879e004cb1a6a17cea19155e2435324",
+      "gitBlobAtBase": "581f58b87b5aa3035b9013b20cdecca454e76483",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/run.mjs",
+      "bytes": 2287,
+      "workingTreeSha256": "ad1ebdeb8d717e017caade1eec0ac2bdb332b86c587b82f89adec7b54f0990c3",
+      "gitBlobAtBase": "adcad65c055058494674cde293f4e9fa8beb3d1c",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_active_ui_inventory.py",
+      "bytes": 3752,
+      "workingTreeSha256": "1ec522924eceea60d2a82a818b878ec312a5393c3e7f8d0c625dcdfa31ca812c",
+      "gitBlobAtBase": "62dfcb0895ebea2c3419e4137e55661e19aafd43",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_benchmark.py",
+      "bytes": 2389,
+      "workingTreeSha256": "fdac9fe0a6187a81f038cccce028e4760093415b45ab195b58518d67e17e33d7",
+      "gitBlobAtBase": "de925dfa8a6d3aaf5535796c0d7c6cc9393a2e88",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_benchmark_budget.py",
+      "bytes": 2113,
+      "workingTreeSha256": "006118a52970feb8ac6abb97333d74d40755e62eb57470c548ca66625ba4a4fc",
+      "gitBlobAtBase": "1bdef799def835ad89488e377771fdccee010819",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_benchmark_v2.py",
+      "bytes": 2669,
+      "workingTreeSha256": "aac9ae8419fad97f20a4110b9179b77a2d1baee0e0ccb100cd44d12685c50b0f",
+      "gitBlobAtBase": "94abd551fe51ab3da42f4440bfce5de8e2e143b0",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_benchmark_v3.py",
+      "bytes": 2164,
+      "workingTreeSha256": "7a62ec6acffb742c3a325466f075ae9bcc16e091bd753e96cc2969eab7174ca6",
+      "gitBlobAtBase": "14ba6aee81e2bec50bb398bcba88645ff11204df",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_benchmark_v4.py",
+      "bytes": 3068,
+      "workingTreeSha256": "ea8d2fc9bb55684b0dee6c7fef272fbf8cb0d8a962432a357e5296c6d29253ae",
+      "gitBlobAtBase": "0d9f83199f927d6104ef1be0088ffd18226bcf4c",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_business.py",
+      "bytes": 16259,
+      "workingTreeSha256": "81c5df2879d585183580e122b3eabf0fc26fd72bb008e0a0563d4e97b37c80c5",
+      "gitBlobAtBase": "96ac7f6c125e48f9ef5d896945e071aae322a372",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_cinema_context.py",
+      "bytes": 1859,
+      "workingTreeSha256": "0123512f242c3483fbf1f26cab8056a8ffd5b745a380594e6e4f7d83ab075049",
+      "gitBlobAtBase": "4c8a98436dc4c00548713fa6101b87336e93b29e",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_cinema_holds.py",
+      "bytes": 4565,
+      "workingTreeSha256": "08fc3cc5e6c96d60bef793de063df279bd3a5195080fd3f340df44cb4e498cfb",
+      "gitBlobAtBase": "dba06f6d6d671b34a1d7ad98c6cdc1ec09f67b5c",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_cinema_party_policy.py",
+      "bytes": 9551,
+      "workingTreeSha256": "88436efd9d82c3df121bb9573a83755fbdcbd18f3263f84279e0ea08ca0bdc9d",
+      "gitBlobAtBase": "cc3f9bccc78a07f198fa16a42ffb086f89a590e0",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_cinema_response.py",
+      "bytes": 8308,
+      "workingTreeSha256": "8c6f2e2eee06b8f803bb5a35b39e20136cc8d597577a6f1aa7b633d92e241771",
+      "gitBlobAtBase": "1770c0241f42d49fd7a86d1ea7e2d287460231a2",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_decoder_bias.py",
+      "bytes": 900,
+      "workingTreeSha256": "228045ef8ef13cb02474eac7b96df69eb4499de7f813e9d256f5bb9c3ca88d42",
+      "gitBlobAtBase": "d04e5c08ea9830d18516012c00b52ff03274fca3",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_partner_booking.py",
+      "bytes": 19660,
+      "workingTreeSha256": "e37d45271df9f5f580722c852a3041f2ab2cac5fbd723a19361988e86800d31b",
+      "gitBlobAtBase": "4a56a98c6b46d570ad44637c8a1b032380d92fdd",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_partner_cinema.py",
+      "bytes": 7281,
+      "workingTreeSha256": "3057c9da3c2978bbd80f0e19e622c1a84779c5abd965ade0864a9671df7df973",
+      "gitBlobAtBase": "a2a957917d8d9f0b8332ee9e27677d9783f2f6b5",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_partner_context.py",
+      "bytes": 5010,
+      "workingTreeSha256": "76df99876e8ee83a00105568f29883784f0904ed04d149711d1d1e9c3e8f1877",
+      "gitBlobAtBase": "a9266ffef9dd3a242cffa3a221f7179a10c57357",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_phowhisper.py",
+      "bytes": 5425,
+      "workingTreeSha256": "888f233645a53f39b58774135c3baf9eb6a50384e142aa2ad76b359566728fdc",
+      "gitBlobAtBase": "cda53ab1a582aed8ebdef63bcc277ee9883c03e0",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_request_policy.py",
+      "bytes": 6477,
+      "workingTreeSha256": "6574e0de9e7a591b9183b20e06ba98a44e4e90580d0efd55f340fe6e9eabda78",
+      "gitBlobAtBase": "b232d985f1f96371f1d4a529761644ab75bdb246",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_runtime.py",
+      "bytes": 22892,
+      "workingTreeSha256": "b0214faee3c86ebbb845f699fda5e647ef0e7e7399969cf4b73a3dcaca0f3979",
+      "gitBlobAtBase": "4b97256d5756d28c388f08c0792b3160d6c17a3e",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_speech_pipeline.py",
+      "bytes": 6492,
+      "workingTreeSha256": "6232e7807d9fd00e51a78ea5000e55d85f4a7f1ccd529a58739278aa1a6332fd",
+      "gitBlobAtBase": "5f27856221468577b2af0ee2bc109326f387b70c",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_stt.py",
+      "bytes": 9867,
+      "workingTreeSha256": "f3b7f73160113c746d9f6f305a7dfddedbae32ae65c09c614ffd8bf8534a301d",
+      "gitBlobAtBase": "8b96708236e2ca337f7ff608279b0b8445b842a9",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_stt_context.py",
+      "bytes": 4683,
+      "workingTreeSha256": "07236ea0c81a486eb184466a930fa03e6f864dcf533b90cdeb378ea98771bed2",
+      "gitBlobAtBase": "bc1c174278bbcc913710c50fb4ce2747c676e565",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_stt_dataset.py",
+      "bytes": 4491,
+      "workingTreeSha256": "07705ce86bb234ee46d21528a2ff56780260ee4e2d3222bfcb16562a97ede574",
+      "gitBlobAtBase": "bf5fdf37dbd71cfba137ce38c2e1d927496fb570",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_tts_cache.py",
+      "bytes": 5063,
+      "workingTreeSha256": "6fc4fb04217d78c4309a0f99307e6bbe22ba5b3ccd092e7b50762d0b3849ecfb",
+      "gitBlobAtBase": "dd74e720c116b00cfe1c705dc4f9e148fc873dc2",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/tests/test_ui_actions.py",
+      "bytes": 13037,
+      "workingTreeSha256": "5c3c978ff4450696fdea82279755ab49b02063a0eb99bdc2e0613373755c7c08",
+      "gitBlobAtBase": "64554e9111922c8c94e066149e06dda1ebf4a99d",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/training/README.md",
+      "bytes": 9843,
+      "workingTreeSha256": "3008e9117d690c99cd79985ac3b0f58c3f1cdd364bca995430518aed81325670",
+      "gitBlobAtBase": "073cb30114a9f262a9eeba988826a46be57a98a5",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/training/__init__.py",
+      "bytes": 86,
+      "workingTreeSha256": "d4dc044ec916d33bd53718c42d34dc4152731d3653d55f0b7959e2b75a7cedb6",
+      "gitBlobAtBase": "1e88c7cf9fae0ce9fc758d22cf9d039cd711a9e7",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/training/collect.py",
+      "bytes": 7252,
+      "workingTreeSha256": "54630c560fbc0ef443652353d20456af300e4306ec89849696bd525dc319b24b",
+      "gitBlobAtBase": "e2ff6fdf370b343d464496cfdfb43a2c22dca431",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/training/context_eval.py",
+      "bytes": 3016,
+      "workingTreeSha256": "246c1776c87ed1e63486cfa756529d0686ba789284919948db21c2d6b30fe6cd",
+      "gitBlobAtBase": "b07835a969a4137665f5a217a259eb8fb5a8ef5b",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/training/dataset.py",
+      "bytes": 7159,
+      "workingTreeSha256": "b4b93a179a7cc9aff98069b61496c32c094677d2c9601600a607b325c61cdaa9",
+      "gitBlobAtBase": "9cb2d5b73731a298b0b45f1932a7cef009527286",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/training/decoder_bias.py",
+      "bytes": 8179,
+      "workingTreeSha256": "463f7125dbb9d19dbc81ac7aa61e58339309dae2dff2de9bcc1882b08fab2833",
+      "gitBlobAtBase": "4ed392aaf65338ad4acd55e1b6d5afc07a873322",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/training/phowhisper_eval.py",
+      "bytes": 4286,
+      "workingTreeSha256": "ef0b8f838de48c41bc881ba66783e52b2baed5fd851c1e8c38e6b248ab6a7bc5",
+      "gitBlobAtBase": "0819601b0486101e2e470f89282ac9c94af63489",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/backend/training/prompts.py",
+      "bytes": 5712,
+      "workingTreeSha256": "7bd65adb6cca5aa718612479e7f8972fe2e2d9dd861e30b3078909cc069c7db8",
+      "gitBlobAtBase": "ad3acc73b38ab23e3dab6f284905fac0cde76505",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/accessibility-mode.md",
+      "bytes": 8174,
+      "workingTreeSha256": "20d9502a1626c457c9e432921aff0df4a414c371882c428e9a1d788f0bc85320",
+      "gitBlobAtBase": "14cd51552d1f79d3df386ed5069ada79e688ddf7",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/account-flow.md",
+      "bytes": 11036,
+      "workingTreeSha256": "7b4bf9f76930640c666eeaed4cbac0c0c4e6c7c379295906f695d3fb0bef3c5f",
+      "gitBlobAtBase": "13e23624472d016f80dcfbc0f1ab439fb194b01f",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/ai-build-plan.md",
+      "bytes": 12903,
+      "workingTreeSha256": "d8974e2bc209bcd4b94885882427ffb9c2d877a2c52b29e0fd31df5dfa1f6bbb",
+      "gitBlobAtBase": "a2a099f61f8e7cd2f1c6a33f80de0f84e6121911",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/ai-build-status.md",
+      "bytes": 39666,
+      "workingTreeSha256": "be4615dd46ef1a98cbdcf252364f1ea99e2f0110667faa7a1bbd35e77bab48ba",
+      "gitBlobAtBase": "a10585f3c17c1624b9cc51416a6cf341b4aed199",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/architecture.md",
+      "bytes": 36832,
+      "workingTreeSha256": "102a6f70b1ddb56302f2aa1d293fa887712cc296c707cde5da0e666cd2c9acb5",
+      "gitBlobAtBase": "bb3cb4c9ee03e354988afcb293ac9e9004604d54",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/backend-business.md",
+      "bytes": 12387,
+      "workingTreeSha256": "f76d05d942c7b5c227ea31ba970b046d1d74e50e424843c15cd2de75129273b5",
+      "gitBlobAtBase": "a046788a8f8d80df632cd9072ca4166d9fe316f0",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/benchmark-v4-protocol.md",
+      "bytes": 8180,
+      "workingTreeSha256": "df6b2f9f7d57b670c0ef7781d9241b174e584389fef03d107425c3184361c75c",
+      "gitBlobAtBase": "41ad911bfef83ef0285c0e7678f3543572cbb604",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/booking-flow-research.md",
+      "bytes": 25720,
+      "workingTreeSha256": "403a0014a964f1d0134f5a624aed5759a54e21ccec5e4fc4a4a6e0149944f82a",
+      "gitBlobAtBase": "f5d39d48cadbe19985ec338de980b454b6b98e30",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/cinema-context-aware.md",
+      "bytes": 8643,
+      "workingTreeSha256": "87cabb3353e7b82beb35aec8e222e758aafe8db2c02de94fdf039211e53f79a8",
+      "gitBlobAtBase": "a88e2ba7cbc9480184b17f1b57faeeaccef9bae9",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/deployment.md",
+      "bytes": 6400,
+      "workingTreeSha256": "d9c9b292f4a4ac7e033b554b5a22910504d0a0c1c8b1992af69ddb5e1086a042",
+      "gitBlobAtBase": "7491e4ce82b0b184ab44f5d30e5960f295e1454d",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/assets.md",
+      "bytes": 23639,
+      "workingTreeSha256": "19b7b65c250bdba8709567f2fec607a697cd932bff0139482e7b11ae582473cc",
+      "gitBlobAtBase": "d0a0585859dad5b20615ddf6f08924e15560b77f",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/brand-direction.md",
+      "bytes": 4604,
+      "workingTreeSha256": "920c5a685fcbd043d34b7c702e3a994eafc0385dd635c2c9bb85ee84bcca38dc",
+      "gitBlobAtBase": "ae73ac7928cf98a047257256e345aad6be2a7df5",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/brand-expansion-prompts.json",
+      "bytes": 248,
+      "workingTreeSha256": "aff66669b2d0c714585c6eefabbf051eb3d24bba0b390fe2b4075009f3b4533e",
+      "gitBlobAtBase": "929fe9497f553c2ff7eec369d4b983bbad96b10b",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/hero-orbit-prompts.json",
+      "bytes": 5981,
+      "workingTreeSha256": "a2786e46de055c088b3c51f4123cd94a37052d1106b1e7426373fa296be284be",
+      "gitBlobAtBase": "9af6bafddf42332be7b343855f391e738ff87758",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/landing-plan.md",
+      "bytes": 1797,
+      "workingTreeSha256": "5adb85c31ac8057d5c7a91568ca905c75d8a1794cc886a7f6fc1c6b78e19f90f",
+      "gitBlobAtBase": "774374f53f3e394236059c29b5a2390af1435997",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/landing-review.md",
+      "bytes": 3762,
+      "workingTreeSha256": "ff62fcf7fb9734dd112d8ba8eac6d37deb3f605d63ed028a11a21a8c7d00f787",
+      "gitBlobAtBase": "701d9aa6e0d9ceb54fe43de80d77ded9bf6dfce9",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/partner-module-prompts.json",
+      "bytes": 2108,
+      "workingTreeSha256": "78c0e15d5fa4ea7e2597661345559a851a52c4d1d9f1ee41392df7e97a1d2cb1",
+      "gitBlobAtBase": "025d7b0edab8acc2eb77f966428894e2eea2ae6c",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/references/approved-seat-selection.png",
+      "bytes": 697909,
+      "workingTreeSha256": "dbeff2fead2c18924ab3a1834778e2a9a4ee2762071b3ce7619f49194bbc3ff9",
+      "gitBlobAtBase": "fba54f8630e0c9e2ed7c1f8230d367a00f023838",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/references/partner-ecosystem-reference.png",
+      "bytes": 389489,
+      "workingTreeSha256": "6750cb51c8ca62a3d25bb5136ced218e6bf984e92606b41fd9c649578a077506",
+      "gitBlobAtBase": "f88c6ee8cc01c594b4baa1728e3c60805331903d",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/references/pwa-home-chat-seats-reference.png",
+      "bytes": 2150591,
+      "workingTreeSha256": "d4242889bfd72bb78d7a1392720d50a8d904cf9fe6fee6b40c9826fc314e3c25",
+      "gitBlobAtBase": "ebe7620d8284fb647510196a23ff06a4342b1549",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/references/pwa-voice-reference.png",
+      "bytes": 2126798,
+      "workingTreeSha256": "a4ac552b48e70964ef1963da3edf0222ce4875f7bd5e8671f8dde045f37a3d0c",
+      "gitBlobAtBase": "af39037257f07f3ee7b067dbf758b2d62356625f",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/references/services-plan2-reference.png",
+      "bytes": 389489,
+      "workingTreeSha256": "6750cb51c8ca62a3d25bb5136ced218e6bf984e92606b41fd9c649578a077506",
+      "gitBlobAtBase": "f88c6ee8cc01c594b4baa1728e3c60805331903d",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/references/voice-energy-reference.png",
+      "bytes": 2066505,
+      "workingTreeSha256": "6912014c3c9c91b537478ab2c7a39ae11bf782015370753d908c48cfe7b143f1",
+      "gitBlobAtBase": "43c78d695f70874aab99efb361ee22ea02e9d45a",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/references/voice-mobile-card-approved.png",
+      "bytes": 560158,
+      "workingTreeSha256": "f3c4be4bb79cdc9fcc5c14acc235961213a7f0bc5491d7cad64fb24b59a72afd",
+      "gitBlobAtBase": "08112937f3a15c339e3d651219b27c8eb9b2614f",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/service-module-prompts.json",
+      "bytes": 10324,
+      "workingTreeSha256": "f066af9812ba301295d4833663fbbfa5061ec7327971887851f74a1d0460d87b",
+      "gitBlobAtBase": "a9f12aa3e1953a94747526cc3fce6bfbbeb079b6",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/showcase-prompts.md",
+      "bytes": 3228,
+      "workingTreeSha256": "b046f26fab4ebcbf0df3d6d9d87bbdfa4fe3f0f36e5cf978f33406189e63ff78",
+      "gitBlobAtBase": "f8d637062aeb21f51d4f8648d26be1bb4a56cb00",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/ui-review.md",
+      "bytes": 222624,
+      "workingTreeSha256": "56b83437008194150f56f8e734073c8cf2215f812cfd27644dae90c7e1d3cc97",
+      "gitBlobAtBase": "adf2814a0127d20d824c4239afe56467baeb47ce",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/ui-ux-standard.md",
+      "bytes": 48487,
+      "workingTreeSha256": "60fdd074d15c2499ce6148b63fb420be442cd846c642b75727260c13ba0310ac",
+      "gitBlobAtBase": "1bb52d4b40c850c7aad4d6a1e2556f42a1080775",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/voice-asset-prompts.json",
+      "bytes": 6445,
+      "workingTreeSha256": "3735928c25b7dbc193339fe2a07b495bb18bb66e4915a2b6c0861b90d719f7e5",
+      "gitBlobAtBase": "f23011dad8d02aa0f6a8dfb65c12cb0a3108ab6e",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/voice-asset-v2-prompts.json",
+      "bytes": 8753,
+      "workingTreeSha256": "5c5a1f342be908af9910ab74e1c4af9b305040f13e3ef0cc99197d8108b3382e",
+      "gitBlobAtBase": "1d14f5f0937c36bd43d5963907b191828965dc6b",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/voice-asset-v3-prompts.json",
+      "bytes": 7962,
+      "workingTreeSha256": "d8b85ae2f1b65504199ee2d2e4d2cf1c1aabb1f856bb8dd24ff3b6a461544c1b",
+      "gitBlobAtBase": "e58e968de994047deb287560598597f4470c7fe5",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/design/voice-interaction.md",
+      "bytes": 3834,
+      "workingTreeSha256": "3ab4cf46d56743ab31eab4dfcc05759de37c16122dcacb5ab9ddec32e96835a6",
+      "gitBlobAtBase": "cfc53423ad8c2e899c08c56225e5b4d5656122ca",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/final-ui-cleanup.md",
+      "bytes": 4398,
+      "workingTreeSha256": "26683536caea65cacec01b8034a02ee2c86e4b754440e8cbf0522802ab6cc6fe",
+      "gitBlobAtBase": "c1e2e27b503eaeca8b55de7e0845554429f3a6cb",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/handoff-2026-12-01.md",
+      "bytes": 3919,
+      "workingTreeSha256": "ab585c12bd30ff3f8c5dcbc99a051675f9b4d8fa63a0e211c1b3c9d13450b84c",
+      "gitBlobAtBase": "088380f0c4cd042df6750f9e36394e661c3acb59",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/highlands-futa-hardening-2026-12-03.md",
+      "bytes": 6627,
+      "workingTreeSha256": "3baa94931eac6d334c77af995a861d11dc37c2f4c415002c4a3a221a14a7f067",
+      "gitBlobAtBase": "678ee2dfe27b99e62a2839bcda4e02688dc8ac24",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/highlands-futa-integration-plan.md",
+      "bytes": 15946,
+      "workingTreeSha256": "32f54b1dc10ca0aeb3d98c48fcf7c80663957c8ac03c81cf1b305d5991eb0b0d",
+      "gitBlobAtBase": "3217d99967fedd1981f40f28bbafb534d7c0da97",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/highlands-futa-integration.md",
+      "bytes": 13223,
+      "workingTreeSha256": "5f4073aa4447fe400d7ee2a41a5521238af8933edcab220296b728156daaf4e3",
+      "gitBlobAtBase": "1e75f7c225d3ea26a87b1b4be47e92c8a4b6c58c",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/highlands-ordering-research.md",
+      "bytes": 19391,
+      "workingTreeSha256": "75c6dc3bf5ffcb32a58926b21e4b58f04885f70e9c1ac53874b68b132aa976ee",
+      "gitBlobAtBase": "d92ac56f7d362df0f3e40062d97f79205099be8d",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/multi-service-demo.md",
+      "bytes": 3107,
+      "workingTreeSha256": "6a6ade756b0a32398acb46231b3e3c06bd3a5b669a6cc786e831c564d4523216",
+      "gitBlobAtBase": "601f9339b95af3074631c74bd8c6566faf9aa5d8",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/partner-modules.md",
+      "bytes": 3872,
+      "workingTreeSha256": "9b88f97511332a551d2dbf8bad7493615d1fd826b4a738380724e93f389eced5",
+      "gitBlobAtBase": "13cdc9637ca6d8c2e467aec924e0ec7c28e4f31c",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/personal-assistant-vision.md",
+      "bytes": 38140,
+      "workingTreeSha256": "e88beca3d3873e2102299c178adff4da5f41d8d3905b1ae73fe4ef1d23729591",
+      "gitBlobAtBase": "341c4fb24286ae0812371829d8adb696a6d7b05f",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/product-direction.md",
+      "bytes": 7994,
+      "workingTreeSha256": "e00ec1ca9064507bb860bca7be7b60332989f354fba1dbcc77b304919be01d37",
+      "gitBlobAtBase": "fc09d355dcd301137631b5c0b3ee7253c163e9ae",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/pwa.md",
+      "bytes": 7504,
+      "workingTreeSha256": "69852d5a2bf4487dc9d6c227d69e010d68e19c1206d6c41896bef01ac1654a3e",
+      "gitBlobAtBase": "d9e9d7f1836f301b031a002c6521fb31ebbc613a",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/voice-architecture.md",
+      "bytes": 7035,
+      "workingTreeSha256": "40e93de40b720c7b6fb4269242040ae0b511065dc3ebca68007da45a5ecc774c",
+      "gitBlobAtBase": "f39f4579d569709872b24665fcdd86fc2eee41b3",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/docs/voice-cinema-qa-2026-12-02.md",
+      "bytes": 9510,
+      "workingTreeSha256": "6944ce0e50b383537ba43971ce54d9e434a3ad662470e915d5f810f85cb60e33",
+      "gitBlobAtBase": "2a17a7624e82aa38a6753642159855ea52b8ea84",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/package.json",
+      "bytes": 1299,
+      "workingTreeSha256": "8ec68ba5ca9e6dcfa001224258b1429cc21787cef97baeb106da249ef6844a2a",
+      "gitBlobAtBase": "6093e7e72b6d30919953c07b00727c03efc48cd2",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/app/App.tsx",
+      "bytes": 17914,
+      "workingTreeSha256": "c4a803c3034557046259356ff82c21de298aece17c96cd6ea21eb41b0caac79a",
+      "gitBlobAtBase": "a65b1af292a38e6c484399ea243595dd765b1893",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/assistant/PersonalAssistant.tsx",
+      "bytes": 14468,
+      "workingTreeSha256": "a0b77c7dff4c8294a410d59484c27a6525d15071daa15deff3ca8f8da86f19a8",
+      "gitBlobAtBase": "dbfe90fb596d2cefa3d78816b4ee543c228e975e",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/assistant/resolveRequest.ts",
+      "bytes": 7179,
+      "workingTreeSha256": "9aa06786a9dbc8236e77ffe6c239a213687acc0ad6616b975fd01ccd38b776c6",
+      "gitBlobAtBase": "4e4e04cc51f3adbaeca2c4934aac3d0b3026e9b3",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/assistant/useAiAssistant.ts",
+      "bytes": 16295,
+      "workingTreeSha256": "3484f044c728395e26c7c061c7307cb5f9ad19efa22d04c52eed16153c718b60",
+      "gitBlobAtBase": "ae4b01ccc4ef4338a8709d1290222fbcc28644bc",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/bus/BusTaskSurface.tsx",
+      "bytes": 36961,
+      "workingTreeSha256": "e2be781bc3a720982338bbfc026c548ef721f9bf0708245f3f861a45af3c29b6",
+      "gitBlobAtBase": "7f617e7b49ffe21d49e6606c5bcf30bdf0803ae4",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/bus/LiveBusSurface.tsx",
+      "bytes": 45408,
+      "workingTreeSha256": "b31bda4c1cef0ae4ee9f42a598a96efaf5d8a56a69c496ebc9fdf2af9c7d8fea",
+      "gitBlobAtBase": "2670309e1dfdb81c1d2afab61f842a51738b248a",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/bus/busContext.ts",
+      "bytes": 3970,
+      "workingTreeSha256": "ed24e62668318d6d4971cd9a46fcbbe848ea7b6a13d7a502592d7291a685edc1",
+      "gitBlobAtBase": "a208bc9759bc33a861482460cc1afbc84d38319a",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/bus/futaPartnerApi.ts",
+      "bytes": 1437,
+      "workingTreeSha256": "c2e50cdc250d0c31b0ff12276b209ab7aa7aa6cc77f7ec904908600af78b2ede",
+      "gitBlobAtBase": "237b10dcecaede07e5b1561445c2e255260ffda1",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/cinema/CinemaBookingSurface.tsx",
+      "bytes": 63325,
+      "workingTreeSha256": "ee03917d5282777207b998178ad20fc52b78cd68e0bd9285eee8fb8b2ad16b03",
+      "gitBlobAtBase": "f0561c5b068041a91cf7afadaf3d5beea2e56a56",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/cinema/CinemaHoldPanel.tsx",
+      "bytes": 6534,
+      "workingTreeSha256": "a9ed420ea5df1010fed3c6347ab8cfe0d1f51985e781f0788abaf7af43c777c2",
+      "gitBlobAtBase": "0c4819505693c7a2fe42db502b1184a4af8b9af8",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/cinema/CinemaMoviePicker.tsx",
+      "bytes": 7086,
+      "workingTreeSha256": "9df9fb55d03d4ad7d743a6e7697df62a09041446695eadfe9ed975639ba1930b",
+      "gitBlobAtBase": "311a4076b6b6d4a613b2acc6100ec3d67de4ebbc",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/cinema/MovieCard.tsx",
+      "bytes": 1356,
+      "workingTreeSha256": "2fbc6446a879eae849e28555c673e31d8351dc2d7cd1d6df6eabe5662dbe4fe7",
+      "gitBlobAtBase": "576dd20e09a14ccd4e2f099fcbf549f6483ca916",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/cinema/cinemaContext.ts",
+      "bytes": 4702,
+      "workingTreeSha256": "ac69527817e90547540e2159dd3a502d962508f6e53ae3d783659b2ad3de2e5d",
+      "gitBlobAtBase": "6b43efcab32df1953439929dbc460f438b2c2ccc",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/cinema/cinemaPartnerApi.ts",
+      "bytes": 8877,
+      "workingTreeSha256": "027c41030d53a008ecdf6c9adca1529ba2c74d8f589000881915664f680b5abb",
+      "gitBlobAtBase": "faed3e446f195fc36533eaddc40bf2b7d598e22b",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/cinema/seatSelection.ts",
+      "bytes": 932,
+      "workingTreeSha256": "e8cecc229442d83064f8e208694bddfb186d9abbc99d9d97cb7d200c02017fbb",
+      "gitBlobAtBase": "31e82ecdf5bafaaf95a8f8725d090c5c7c9daff7",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/cinema/types.ts",
+      "bytes": 253,
+      "workingTreeSha256": "e42e24e48f177758b6b9743b1026c81686e3b878daf0895d7b92578b44f271f2",
+      "gitBlobAtBase": "455ffb4f5744bc84b9395025d09a6843e5bf9465",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/food/HighlandsItemEditor.tsx",
+      "bytes": 4287,
+      "workingTreeSha256": "4c9e2b332867ae3f2a657a16059df08d853da38fbdd303949d0fa2e5c818189f",
+      "gitBlobAtBase": "3b009007c831268e0861fefd3861df5a07542a16",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/food/HighlandsLiveEditor.tsx",
+      "bytes": 4475,
+      "workingTreeSha256": "99d553ca2c9497de108037b2de8b5b1979d2cc8f34b0a3f09c491de4d06f647a",
+      "gitBlobAtBase": "ba2ae1f345e598ff438e0bdee1bcf60459df27d9",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/food/HighlandsOverlay.tsx",
+      "bytes": 1413,
+      "workingTreeSha256": "36a2e2739f9c5e06243024cfd10a4ae8b2417d28b02ffbcdc2da04d1b5503544",
+      "gitBlobAtBase": "2ebbeabcc417dce09a3acd1783ca19fe3e86f2fd",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/food/HighlandsTaskSurface.tsx",
+      "bytes": 31079,
+      "workingTreeSha256": "4c0c950a5b21d308a71eb3e679177cf6c82674022cb8d92be6ba0af5b43a66fc",
+      "gitBlobAtBase": "53bbf3b784dc5dfe86c66cc8bc23c08aad9ddcc1",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/food/LiveHighlandsSurface.tsx",
+      "bytes": 35875,
+      "workingTreeSha256": "a872459aed92920185e2b4eb1cf3f94870f30fe8051b6ff3ad5ad9511fa166b8",
+      "gitBlobAtBase": "e470d64adb96cf3887826148a905c2da7d9df947",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/food/highlandsContext.ts",
+      "bytes": 1652,
+      "workingTreeSha256": "4b4365c3ac88e64f3d66a0241c867f5a630556add03b5a74703072e0c05bc039",
+      "gitBlobAtBase": "15a578bde8e8ce02fef81701f857b7b024a06e70",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/features/food/highlandsPartnerApi.ts",
+      "bytes": 3099,
+      "workingTreeSha256": "acd0615f3ac6787d3da2ccd7484c113b70518638490a59031cd9c73a2c4fe100",
+      "gitBlobAtBase": "868e7e49e80a18bb7a8885140ede57df8c896b3c",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/pages/accessibility/AccessibilityPage.tsx",
+      "bytes": 14867,
+      "workingTreeSha256": "289dfa58ae6d3e277265a9f22024bb2bb1486260ce70b74c06179c611761b7e6",
+      "gitBlobAtBase": "8bf7e867c02f947205f64548346704aa4c245edb",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/pages/accessibility/AccessibilityShell.tsx",
+      "bytes": 6055,
+      "workingTreeSha256": "64520421756aaa19744a2670b68dc01361a4c5ac4ffcc9ef402ddabae76e6b30",
+      "gitBlobAtBase": "aeffe6021a2643fd1a5ca9493dac12ccb68a449d",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/pages/accessibility/AccessibilityTickets.tsx",
+      "bytes": 10280,
+      "workingTreeSha256": "d4ec1245bdbcca9e2bb77d83d112eb9af21e976b178850671a7dac235e5c01a2",
+      "gitBlobAtBase": "7b469d14f03f8491fffcbcf1b697be58a58ece75",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/pages/accessibility/useReadout.ts",
+      "bytes": 1531,
+      "workingTreeSha256": "a322c3e97565995a97b69f60e1836c4b4657d15513aed4eab6e82659f053adbb",
+      "gitBlobAtBase": "a6c4ee0b53195127f92e3d3602866e0d1bf98596",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/shared/lib/aiSession.ts",
+      "bytes": 13898,
+      "workingTreeSha256": "d79bfd363cc765ca23733e635216a50326b2b540129561caae599cfbbcf9e7c4",
+      "gitBlobAtBase": "20ffc4d515b9b9255ece9b2433d2cfa952f8f17e",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/shared/lib/bookingDate.ts",
+      "bytes": 466,
+      "workingTreeSha256": "026944875de3a40c7879c44377145daaf8085bdb3a1c105d8c65cd90e7cb0216",
+      "gitBlobAtBase": "d19bc5b9e66bb5a43ec92c3bfd892dc1b476dc61",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/shared/lib/microphone.ts",
+      "bytes": 2575,
+      "workingTreeSha256": "48b468776f51008717f9bf65dc133631fec52b312cd99f09383d4963471d01ed",
+      "gitBlobAtBase": "2f84b87fc011ca799babbba94dfcee1a6b6073f8",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/shared/lib/orderProgress.ts",
+      "bytes": 769,
+      "workingTreeSha256": "c23c2b6b428a921d2a8f37018d270246bab3e071112d6ebc7853af6f109ec873",
+      "gitBlobAtBase": "a41893e8a2fcb6d61d035567208d5e499f979a1f",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/shared/lib/partnerApi.ts",
+      "bytes": 6227,
+      "workingTreeSha256": "8761ce8a1eeb367d5d93db16001692c12441aed106f4b6d3c9431ff4bdd6e783",
+      "gitBlobAtBase": "7115466d53508a00b7d69d43ec0a28021144453e",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/shared/lib/requestIntent.ts",
+      "bytes": 1112,
+      "workingTreeSha256": "328f1abad835701431d44245ab0b3b788c5606137e6ffabcb2c5de5e95c28361",
+      "gitBlobAtBase": "61f0869903616a1d5e96779ac5e743d494e0ef47",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/shared/lib/uiActions.ts",
+      "bytes": 8547,
+      "workingTreeSha256": "7ce0b48756f4f8383d67d8538a7deb1bdd60bc973a5ee75fe5cb393aeff93e4f",
+      "gitBlobAtBase": "10b5557e02b28061ea3a57f0feb20abe94ad2558",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/src/shared/ui/PartnerOrderPanel.tsx",
+      "bytes": 3539,
+      "workingTreeSha256": "d5b877b11cad902265ad2392335fa4537cf640fc596ab503df9b58e37022c4c6",
+      "gitBlobAtBase": "e25ad2b959a6d866207110b0b39b399391239e3b",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/accessibility-mode.spec.ts",
+      "bytes": 24082,
+      "workingTreeSha256": "d5be70d326448665ac42a5552d794f0c3a0295d7ad75b34d5fcc98f26c730fe5",
+      "gitBlobAtBase": "964b322b3daad346a9e84c7f73ca149c046f21ea",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/account.spec.ts",
+      "bytes": 26832,
+      "workingTreeSha256": "65690027f4e2fec4cf7e836180f7559d9e614d94a552b60ed3ad08e908a38bfe",
+      "gitBlobAtBase": "d9e42ee3b61fda8eb947053b7b430f3be371d0a9",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/ai-session.spec.ts",
+      "bytes": 14515,
+      "workingTreeSha256": "0ed2eae2fdc0e9f67a1f8a4f739c084719779f78e7162b8804b0ee7c9ab1c12a",
+      "gitBlobAtBase": "daaa8245baf9d760941e7f1fa6a1939f138eb65b",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/ai-ui-actions.spec.ts",
+      "bytes": 46047,
+      "workingTreeSha256": "71faed8e8e47dea4f3944b10520f7da8a963dcb57ee1aac66d49db4a6820ed16",
+      "gitBlobAtBase": "aa977e17326b922a16b9764d5a5dc1dbd9ced5d7",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/ai-voice.spec.ts",
+      "bytes": 22194,
+      "workingTreeSha256": "26a161f2d1c04978e68e198102d811c6efc167c6b4518c72f73bba1fbf9f8155",
+      "gitBlobAtBase": "1bedc821fd1bbca912c6150725373a87c32ab52b",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/assistant-access.spec.ts",
+      "bytes": 6667,
+      "workingTreeSha256": "2334d451f4690b32e8be156499e522712131516f77804cac9f41bdd94169e294",
+      "gitBlobAtBase": "1862c2cdebc0af58ae226a38c39ce0ec8a30579e",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/booking-layout.spec.ts",
+      "bytes": 3697,
+      "workingTreeSha256": "acb3329c0798a0e42643f91c67caa205d03e58ca51899fd849c9632b32e8ac4d",
+      "gitBlobAtBase": "b7aef49e490aff9e7df3b272c9ab79d415eeca20",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/booking-v2.spec.ts",
+      "bytes": 23008,
+      "workingTreeSha256": "2ad5be0ef232dc2efa42e4963f283cb39230b9c3e52de77bcda48a9bc81361d4",
+      "gitBlobAtBase": "c552074bb0ba81a5b4f25a43a08748c398b2781f",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/calling-booking.spec.ts",
+      "bytes": 8373,
+      "workingTreeSha256": "9ce28193c275dd4f35a270d23eade364aafcfec9cdf6ad6247e76c22356962a4",
+      "gitBlobAtBase": "c49c425ea3d3f37aac3e477937b2c898304d2484",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/dialog-focus.spec.ts",
+      "bytes": 2109,
+      "workingTreeSha256": "38dc3656e8fc71724049714fae6480b5ae9ac01c61c6a9defd3379d6640494e9",
+      "gitBlobAtBase": "9eef46bf94c8849620df1561f330c50c6c9d7e70",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/flows.spec.ts",
+      "bytes": 2437,
+      "workingTreeSha256": "adaed334ea717bd2e9fe40ecd37b7ebeaf3ee06bc4ab4b2de8cbf12a44a77fbf",
+      "gitBlobAtBase": "f56fec4dcca5db51f83eb9f1d6378769e6d41454",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/form-feedback.spec.ts",
+      "bytes": 6415,
+      "workingTreeSha256": "b31f7342093992391b31026a1f4ae740fe2c98caf321373a8f03ae2650374b3b",
+      "gitBlobAtBase": "71ce5377332016c0e606694230bae628b39bf059",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/global-assistant-input.spec.ts",
+      "bytes": 905,
+      "workingTreeSha256": "d91bed32809ed5a96d46223554de06c63ac93870bafd10e35bd5b66267659b8c",
+      "gitBlobAtBase": "c7b6ac91acad118ecf6313b874b525a535c26bb8",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/global-assistant.spec.ts",
+      "bytes": 6741,
+      "workingTreeSha256": "8f0830317e42a8b164a7119e77f4683d3a1237df266218c66df63953e6c5f0c1",
+      "gitBlobAtBase": "c48423ad18cd3347f46244fed06a92e13e72457a",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/helpers/account.ts",
+      "bytes": 1989,
+      "workingTreeSha256": "8606ea8e075cee8c4dd869c7e09d9b28138782519a902b2cc6947ce3fc89ae32",
+      "gitBlobAtBase": "64d0eb1cc314e4e69297948623278eddac672d3f",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/helpers/captureUi.ts",
+      "bytes": 307,
+      "workingTreeSha256": "abdbc9fa596ac78553dac3a44a65c049a4b7221aae19717de1f7897a53d08ea3",
+      "gitBlobAtBase": "d45d1157f307a07991cd7b297b0b4bcf02284a20",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/highlands-v2.spec.ts",
+      "bytes": 10956,
+      "workingTreeSha256": "03d260e29c4f11d519fd8f51bcd0897811b97a8d77d6ef95882ba34881724d90",
+      "gitBlobAtBase": "eec99cc4f9f6e125b3a7fc8b7efc0c732b5dd209",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/home-orbit.spec.ts",
+      "bytes": 4755,
+      "workingTreeSha256": "e28480eb4fb10cfbf34653090558cf09f67b7b9e79ca124bb58e90c5c27a00ec",
+      "gitBlobAtBase": "6d828d44a277460a6f5e79d24f78aa879d44af6d",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/landing-auth.spec.ts",
+      "bytes": 3557,
+      "workingTreeSha256": "7445a550285df8d2877f46fde238b0e7d83a111b2ee6576de9974caa1d67ec74",
+      "gitBlobAtBase": "1b5c4d9716c598bb9df9c1862d16d52ae2bbfdfb",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/landing-install.spec.ts",
+      "bytes": 4158,
+      "workingTreeSha256": "b96e9694336496ad5f5ad29321f3ae0cd4e7e66a4d4101da1cfcde9a00a17775",
+      "gitBlobAtBase": "d2345ca3ac40269d6a6866ded5fe7cf000b3aee3",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/landing.spec.ts",
+      "bytes": 14584,
+      "workingTreeSha256": "431a10fddafb619212d153e6a8d099b3fd52b01af2d27210d09cc827eb219c3c",
+      "gitBlobAtBase": "31c154880dfa2448ff55e1fb846c0d04f1960abc",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/manual-services.spec.ts",
+      "bytes": 4155,
+      "workingTreeSha256": "d986f872728d88d68ea37baf52e7aab335ef463a5408f22846adc01dc227b317",
+      "gitBlobAtBase": "f96161683abb9b67771bbd8e367d794aa5cbdb86",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/mobile-inputs.spec.ts",
+      "bytes": 3221,
+      "workingTreeSha256": "594cb33a42b06ebd3c0a291db02c5cbf2204bff7ae4c79833ee31381aee49402",
+      "gitBlobAtBase": "668c463dbd8f06637c37ecca79f979d4d2d60f22",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/multi-service.spec.ts",
+      "bytes": 14839,
+      "workingTreeSha256": "fde7019f01596b76535d0f6e8ccaf89d1e1a4434f831d555e3c080da25ba07a7",
+      "gitBlobAtBase": "f15348ae45c1caea1336a3d642a149016ac56e61",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/partner-context.spec.ts",
+      "bytes": 5848,
+      "workingTreeSha256": "f4fb002a3f77732cc6120f60f0e7df8ccce3cda0fc54a37bb0c1aaf25f2c80e7",
+      "gitBlobAtBase": "7c029673a0061b381ada662e141706a692048013",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/partner-modules.spec.ts",
+      "bytes": 3319,
+      "workingTreeSha256": "39cbcffdb41a27e9bb78a3ece6287e8f344b8efedf06d0082e0f4f99fe38cd08",
+      "gitBlobAtBase": "2b756cf96a5fb0200e975e2f5da773438b87843f",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/partner-readout.spec.ts",
+      "bytes": 2779,
+      "workingTreeSha256": "d999ab063fc4e8935fea0a0dc68eceba5d44bfb1ac5bdbd7e39bb47ce1f614f0",
+      "gitBlobAtBase": "2e2271a6c644c3d519f19412c6ff6b92fe1e99f2",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/partners-live.spec.ts",
+      "bytes": 34458,
+      "workingTreeSha256": "1ccbbcf41139e8ccc5095fe11f3ac7622d6b6613fb49f9affc1073fb53d37622",
+      "gitBlobAtBase": "8ed214c84fbb84f4452899f90086bd18de2e6fad",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/partners-session.spec.ts",
+      "bytes": 2515,
+      "workingTreeSha256": "d2e6ccf0204ebc147ebf476969727c27e0f440eb5fa75de6a31bde7ba0677e55",
+      "gitBlobAtBase": "fc4f10db777dec45a353a00280955f1a93b09c61",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/password-auth.spec.ts",
+      "bytes": 4096,
+      "workingTreeSha256": "b66d1f9633029a94714065f45ebc61a5dd7aa6b3bcaa4b3e8221496064518a3f",
+      "gitBlobAtBase": "e97b4b41e4d904996f5bb183829960a39bfb4f35",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/photon.spec.ts",
+      "bytes": 9495,
+      "workingTreeSha256": "28713d86e35638153262b794310424011d224cfbcc755b5f94108762e6fcd485",
+      "gitBlobAtBase": "7342da707775e99916c1b5541f43852463b7c7d4",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/pwa-polish.spec.ts",
+      "bytes": 4671,
+      "workingTreeSha256": "89ce35591908288e89a3a7a61721390f349d86e704e7136927a455d5077de56b",
+      "gitBlobAtBase": "19fc492456dbce58cb7ae5f357cef24b67d49361",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/pwa.spec.ts",
+      "bytes": 3778,
+      "workingTreeSha256": "eff904d04771bf901ccef330c0fc8ba74b56e0604bec45b68d404a2540e32045",
+      "gitBlobAtBase": "6a00e5f800809c682dd2c0f04b1ff7aed88e9fc2",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/seatSelection.spec.ts",
+      "bytes": 1045,
+      "workingTreeSha256": "537cd8115638094bebc86779232e65bc38487eb58d987154576b76bc9c7c0cb8",
+      "gitBlobAtBase": "df291de6db0f7878a1bbe494b219db9ed3809de9",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/service-directory.spec.ts",
+      "bytes": 3112,
+      "workingTreeSha256": "6db9d68a1085a489b6edddb6b128a2d353ffcb5282564cf7f1947584259d9558",
+      "gitBlobAtBase": "743bf4e3503d2e8714c246f85b680ab774f5796a",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/stt-recorder.spec.ts",
+      "bytes": 2627,
+      "workingTreeSha256": "adefe4ac475a52df1bfceff7ca8479af78e87dd6719d9349c505e2e857d4dadb",
+      "gitBlobAtBase": "2fad8ebd006b5faed72b3327f3fb623f80b98d77",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/ui-layout-review.spec.ts",
+      "bytes": 4653,
+      "workingTreeSha256": "ad40bc1991b54175f33e3f093557165af29e9b697f02c042f901250aaad4f065",
+      "gitBlobAtBase": "6b67d453063155586a96e865a255a9c36f75f1f2",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/viewport.spec.ts",
+      "bytes": 4738,
+      "workingTreeSha256": "2bd88524f0fe19dc5be6cb8e1587db49092cce12cf7812f39f77fd2fdb1bab4c",
+      "gitBlobAtBase": "ae92c89838cfe528a9dd8528dfe3ad1c9bc18435",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/tests/voice-interaction.spec.ts",
+      "bytes": 19078,
+      "workingTreeSha256": "3ddecd3a7902eb13dedf29debcfe6102dd054ae3cd05971ed993ba2309e98fa8",
+      "gitBlobAtBase": "51db05f020ab232b1987302f716354e9fca88e5c",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/frontend/vite.config.ts",
+      "bytes": 2973,
+      "workingTreeSha256": "41e5955b701ad09c929d22657ed80a5df3fd066746100886ec90d6df18668ee0",
+      "gitBlobAtBase": "0945cc9b112f01b0de8c06e2a71bdfa131568eba",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/output/benchmark-v3/MiMi-Benchmark-v3-Bao-cao.pdf",
+      "bytes": 105112,
+      "workingTreeSha256": "5c1ece6935573db56682505760c755aacee87747cc4aafcd8a1db39f6867426e",
+      "gitBlobAtBase": "eb74685b18c6981538bfdc28585cab171cc97a22",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/output/benchmark-v3/MiMi-Benchmark-v3-Minh-chung.zip",
+      "bytes": 2372708,
+      "workingTreeSha256": "ec0a1c85f50ebcdb44a0e663731caf15e96ee8a12f4187d63eaf4b0362284e5c",
+      "gitBlobAtBase": "01ba2fb1dece0f6d400ef52e6311e5925d6a118e",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/output/benchmark-v3/MiMi-Benchmark-v3-tung-luot.csv",
+      "bytes": 21954,
+      "workingTreeSha256": "1a0208bf5a5324726db190e904ee6ed4cc09eef111c5353e41236b5902fa9625",
+      "gitBlobAtBase": "696c1db3868421eb7e8e40c27655b16ecabefe53",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/output/benchmark-v4/MiMi-Benchmark-v4-Bao-cao.pdf",
+      "bytes": 94945,
+      "workingTreeSha256": "bee746ec2d9ef59e27ac1fda73362415daaf89c7861130df407528572b685b03",
+      "gitBlobAtBase": "897f77af384abf2f288c638e0b76b62c0b749492",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/output/benchmark-v4/MiMi-Benchmark-v4-Minh-chung.zip",
+      "bytes": 3169478,
+      "workingTreeSha256": "7a2fe34f9eb0995f16543325ded32631ccf148ac1f520b649cc8511fa6fa2cde",
+      "gitBlobAtBase": "54005e87c25adbefad5097fdfed7d4f4bc1a9078",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/output/benchmark-v4/MiMi-Benchmark-v4-tung-luot.csv",
+      "bytes": 43270,
+      "workingTreeSha256": "2810c7734cf7d0254dd33c36bf40e2a0be8ce7e3c102f6b77607a7bd499ce73f",
+      "gitBlobAtBase": "1b94fefb78b028ca1d825e80d6433255d82ccc11",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/output/pdf/MiMi-benchmark-Flash-Pro-2026-12-02.pdf",
+      "bytes": 105053,
+      "workingTreeSha256": "a59d52b7df1ecfdd4650ee8b59234cc541829f297bc5cd8c380e81ce173ad8bb",
+      "gitBlobAtBase": "259ef5d241510f843cd95371fd73d0f36b05fc98",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/output/pdf/MiMi-benchmark-Flash-Pro-luot-moi-2026-12-02.pdf",
+      "bytes": 97022,
+      "workingTreeSha256": "a9c889e5bbbfa33876d0a1b3003e7a9fddb76356ef23335040f412977dc8f716",
+      "gitBlobAtBase": "e0b3c77bf0e79488f8521d5de97bef570f19023c",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/output/pdf/MiMi-benchmark-evidence-2026-12-02.zip",
+      "bytes": 3016557,
+      "workingTreeSha256": "127228b1dbf43b4984eb17867fee616d17b68dea91eaf120e0b4790c4f188a3e",
+      "gitBlobAtBase": "6f66753acdff79f0cb56c641f5a60aaad0f7b781",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/output/pdf/MiMi-benchmark-ket-qua-tung-luot-2026-12-02.csv",
+      "bytes": 8384,
+      "workingTreeSha256": "adc8accc7e6caaba4497014ecba6d718f264cca670bdb7dec59b79dd3a71fffd",
+      "gitBlobAtBase": "62b93d455843b3a3f1247dbdbb1ba0ffcaa9e9a1",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/output/pdf/MiMi-benchmark-minh-chung-luot-moi-2026-12-02.zip",
+      "bytes": 1012901,
+      "workingTreeSha256": "08407a5484ac9235fe395f83432f03e308653321c9e37e22a274cd077d479ad3",
+      "gitBlobAtBase": "b78d87e5a83af305bc7febe9aef4468e89d28064",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/package-lock.json",
+      "bytes": 281694,
+      "workingTreeSha256": "310d81ba2e8c22cf4f39c01a83778afccbab91ff865a49b04a05a07057a9b745",
+      "gitBlobAtBase": "08387c3ad29b25d255d7888f4e743861070fd482",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/package.json",
+      "bytes": 1520,
+      "workingTreeSha256": "8f1b36ad23461dbba2bb7f91b1eb140719c0d286463b2f58a43d2e0aa3dba81f",
+      "gitBlobAtBase": "46ac171d4b610feb09bf3c4e1b5bb6ba57e410be",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/vercel.json",
+      "bytes": 473,
+      "workingTreeSha256": "c93e57fa20feb80fde87193cc35f659cbe8ca0e114323be629adff27ac0ea8e3",
+      "gitBlobAtBase": "c95cd31da3810d1e962bfa8bfb5ee3df6e6b74cf",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/video/README.md",
+      "bytes": 3656,
+      "workingTreeSha256": "33c33481445b9425d2873fb221ec98ab8a5425113cb0e71a9dc2bd323016700e",
+      "gitBlobAtBase": "b8f0e2bb56abb7e6afc3cae34cc13de273fee607",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "mimi-ai/video/studio/src/voiceDemoEdit.json",
+      "bytes": 3995,
+      "workingTreeSha256": "9208f852c3d405c710faaae7b0962b6734aba09c4f9558e8d0b9388b271e6173",
+      "gitBlobAtBase": "84c666e776e7f46ba09ae70df4c4dfdd3ebd1e76",
+      "availability": "tracked-at-base"
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 515,
+      "workingTreeSha256": "9a5159e408ca7a809e7cf37a638392c305926eac3c3d5d8502aab27f2cef26b3",
+      "gitBlobAtBase": "45ff7f3a213bc8a10dc9f3b8ce0b6c8bbf5f573c",
+      "availability": "tracked-at-base"
+    }
+  ]
+}

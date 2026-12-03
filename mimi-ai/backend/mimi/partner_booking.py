@@ -4,6 +4,7 @@ No partner mutation is exposed as an LLM tool. A browser confirmation creates an
 attempt tied to a server snapshot. FUTA attempts with an uncertain outcome are
 never replayed: that partner does not implement creation idempotency.
 """
+from .business.access import require_account
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
 import hashlib
@@ -348,6 +349,8 @@ def install_partner_bookings(app, origins, partners=PARTNERS):
         return JSONResponse({'detail': error.code}, error.status)
 
     def key(request, response):
+        if not (request.method == 'DELETE' and request.url.path.endswith('/session')):
+            require_account(request)
         if request.method not in ('GET', 'HEAD') and request.headers.get('origin') not in origins:
             raise HTTPException(403, detail='UNTRUSTED_ORIGIN')
         return service.session(request, response, create=request.method == 'POST' and request.url.path.endswith('/session'))

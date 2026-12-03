@@ -6,6 +6,8 @@ from .business.sandbox import Sandbox
 from .business.entities import BusinessError
 from .catalog_entities import resolve_entity
 from .seat_suggestions import suggest_seats
+from .cinema_search import find_showtimes
+from .bus_seats import lookup_seat
 from .partner_cinema import live_cinema_summary, live_cinemas, live_movies, live_seats, live_showtimes, parse_partner_id, live_enabled
 from .partner_services import PARTNERS, service_catalog, live_services_enabled, MAX_BUS_PASSENGERS
 
@@ -34,6 +36,18 @@ class SessionArgs(Arguments):
     theater: str
 
 
+class CinemaSearchArgs(Arguments):
+    movie: str
+    date: Annotated[str, Field(pattern=r'^\d{4}-\d{2}-\d{2}$')]
+    excludeTheater: str | None = None
+
+
+class BusSeatArgs(Arguments):
+    label: Annotated[str, Field(min_length=1, max_length=20)]
+    deck: str | None = None
+    row: Annotated[int, Field(ge=1, le=100)] | None = None
+
+
 class CalendarArgs(Arguments):
     movieId: str
     dates: Annotated[list[Annotated[str, Field(pattern=r'^\d{4}-\d{2}-\d{2}$')]], Field(min_length=1, max_length=7)]
@@ -56,9 +70,11 @@ class SurfaceArgs(Arguments):
     surface: Literal['theaters', 'movies', 'times', 'seats', 'search', 'trips', 'stops', 'receive', 'menu', 'review']
 
 
-MODELS = {'catalog': CatalogArgs, 'highlands_product': HighlandsProductArgs, 'cinema_sessions': SessionArgs, 'cinema_schedule': CalendarArgs,
+MODELS = {'cinema_find_showtimes': CinemaSearchArgs, 'bus_lookup_seat': BusSeatArgs, 'catalog': CatalogArgs, 'highlands_product': HighlandsProductArgs, 'cinema_sessions': SessionArgs, 'cinema_schedule': CalendarArgs,
           'cinema_adjacent_seats': SeatsArgs, 'bus_search': BusArgs, 'show_service': SurfaceArgs}
 DESCRIPTIONS = {
+    'cinema_find_showtimes': 'Search ALL partner cinemas for a movie title or movie ID on one exact Vietnam date, independent of the current branch/chain. Use for find a cinema showing this movie today and another cinema follow-ups; preserve movie/date. Returns only verified bookable sessions with correct cross-chain movie IDs. Does not select or reserve.',
+    'bus_lookup_seat': 'Resolve a seat number/code using the currently selected trip inventory. deck is an exact label from seatDecks (e.g. Tầng dưới/Tầng trên), not an assumed A/B prefix. Use for seat number 2 / A2 / lower deck. Ambiguity must be clarified, not guessed. Read only; select returned exact IDs via update_ui after user requests.',
     'highlands_product': 'Read exact sizes and option_groups for a Highlands product ID. Call before customizing ice, sugar or toppings. Use only available option IDs; some products have no ice/sugar options.',
     'cinema_schedule': 'Read date-specific showtimes from the current cinema UI calendar for the selected branch. Query all candidate dates together (up to 7); filter returned times by the user preference. Does not select a date/time or reserve seats. Prefer this over cinema_sessions when dates matter.',
     'catalog': 'Read the demo catalog. For what movies are available/now showing, list cinema movies first; no movie or theater is needed. Only these IDs and prices exist; no real transactions.',
@@ -163,6 +179,10 @@ def execute_tool(name: str, raw: str, ui_context=None):
     result, ui = {}, None
     if isinstance(args, CatalogArgs):
         result = cinema_catalog(ui_context) if args.service == 'cinema' else service_catalog(args.service, ui_context) if live_services_enabled() else PARTNER.read(args.service)
+    elif isinstance(args, CinemaSearchArgs):
+        result = find_showtimes(args.movie, args.date, args.excludeTheater)
+    elif isinstance(args, BusSeatArgs):
+        result = lookup_seat(ui_context or {}, args.label, args.deck, args.row)
     elif isinstance(args, HighlandsProductArgs):
         if not live_services_enabled():
             raise ValueError('LIVE_PARTNER_REQUIRED')

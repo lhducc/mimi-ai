@@ -4,6 +4,7 @@ An opt-in browser session owns a synthetic sandbox customer and its own partner
 cookie jar. No profile/contact/password is forwarded from MiMi or sent to an LLM.
 The opaque HttpOnly cookie binds reads/cancellations to that browser session.
 """
+from .business.access import require_account
 import asyncio
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -142,11 +143,12 @@ class CinestarHolds:
         await asyncio.gather(*(state.client.aclose() for state in self.sessions.values()))
 
 
-def install_cinema_holds(app, origins, enabled=False, transport=None):
+def install_cinema_holds(app, origins, enabled=False, transport=None, authenticate=require_account):
     gateway = CinestarHolds(enabled, transport)
     app.state.cinema_holds = gateway
 
     def trusted(request):
+        authenticate(request)
         if request.headers.get('origin') not in origins:
             raise HTTPException(403, detail='UNTRUSTED_ORIGIN')
 
@@ -169,6 +171,7 @@ def install_cinema_holds(app, origins, enabled=False, transport=None):
 
     @app.get('/api/cinema/holds/current')
     async def current(request: Request, response: Response):
+        authenticate(request)
         state = await gateway.browser(request, response)
         if not state:
             return None

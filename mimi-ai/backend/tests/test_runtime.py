@@ -186,10 +186,39 @@ def test_wrong_service_proposal_is_rejected_and_llm_can_correct_it():
     ('Đặt vé xem phim', 'cinema'), ('Mình muốn xem phim', 'cinema'),
     ('Đặt vé xe đi xem phim', 'bus'), ('Đặt Highlands trước khi xem phim', 'highlands'),
     ('Không đặt vé xe, mình muốn xem phim', None), ('Đặt vé xe rồi đặt vé phim', None),
+    ('Đặt nước', 'highlands'), ('Đặt đồ uống', 'highlands'),
+    ('Đặt cho mình vé xe', 'bus'), ('Mình muốn đặt vé phim, chưa chọn rạp', 'cinema'),
+    ('Đặt vé xe mà chưa biết đi đâu', 'bus'), ('Không đặt nước', None),
 ])
 def test_explicit_service_check_does_not_guess_ambiguous_or_negated_requests(text, expected):
     from mimi.session import explicit_service_request
     assert explicit_service_request(text) == expected
+
+
+@pytest.mark.parametrize('text,service,surface', [
+    ('Đặt vé xe', 'bus', 'search'), ('Đặt vé phim', 'cinema', 'theaters'),
+    ('Đặt nước', 'highlands', 'menu'),
+])
+def test_service_opens_before_model_can_ask_for_missing_fields(text, service, surface):
+    async def scenario():
+        events = []
+        class Provider:
+            async def complete(self, messages, tools, emit):
+                assert any(e['type'] == 'ui.proposal' and e['service'] == service for e in events)
+                assert f'"service": "{service}"' in messages[0]['content']
+                return Completion('Bạn muốn chọn gì?', [], 'fixture', {})
+        async def send(event):
+            events.append(event)
+            if event['type'] == 'ui.proposal':
+                assert event['surface'] == surface
+                await session.receive(json.dumps({'version': 1, 'type': 'ui.context', 'service': service,
+                    'revision': 1, 'state': {'catalogReady': True}}))
+        session = Session(send, Provider(), SilentTts(), Settings())
+        await session.receive(json.dumps({'version': 1, 'type': 'turn.text', 'turnId': 'open', 'text': text}))
+        await session.task
+        assert not any(e['type'] == 'error' for e in events)
+        assert next(i for i,e in enumerate(events) if e['type'] == 'ui.proposal') < next(i for i,e in enumerate(events) if e['type'] == 'assistant.final')
+    run(scenario())
 
 
 def test_provider_interrupted_stream_is_not_committed():
@@ -325,8 +354,7 @@ def test_websocket_origin_and_capability_honesty():
             hello = socket.receive_json()
             assert hello['type'] == 'session.ready' and not hello['capabilities']['llm']
             socket.send_json({'version': 1, 'type': 'turn.text', 'turnId': 'a', 'text': 'Hello'})
-            assert socket.receive_json()['type'] == 'state'
-            assert socket.receive_json()['code'] == 'LLM_DISABLED'
+            assert socket.receive_json()['code'] == 'UNAUTHORIZED'
             assert socket.receive_json()['type'] == 'turn.end'
 
 
@@ -346,8 +374,10 @@ def test_idle_socket_survives_recording_deadline(monkeypatch, tmp_path):
     import mimi.app as app_module
     monkeypatch.setattr(app_module, 'RECORDING_PACKET_TIMEOUT', 0.02)
     with TestClient(create_app(Settings(), database_path=tmp_path / 'idle.sqlite')) as client:
+        token = client.post('/api/v1/auth/register', json={'phone': '0901234567', 'password': 'test password'}).json()['accessToken']
         with client.websocket_connect('/api/session', headers={'origin': 'http://localhost:5173'}) as socket:
             socket.receive_json()
+            socket.send_json({'version': 1, 'type': 'session.auth', 'token': token})
             time.sleep(0.07)
             socket.send_json({'version': 1, 'type': 'turn.text', 'turnId': 'still-open', 'text': 'Chào'})
             assert socket.receive_json()['type'] == 'state'

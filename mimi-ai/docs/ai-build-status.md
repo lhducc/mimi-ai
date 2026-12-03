@@ -1,5 +1,7 @@
 # Tiến độ triển khai AI MiMi — cập nhật 30/11/2026
 
+Cập nhật 03/12/2026 — frontend tài khoản/hồ sơ/lịch đã nối API backend. Xem [lịch cá nhân](personal-calendar.md) cho phạm vi, phiên xác thực, UI theo ngữ cảnh và giới hạn kiểm chứng. Các mô tả FE tài khoản chỉ dùng localStorage bên dưới là lịch sử trước thay đổi này.
+
 ## QA voice cinema với sandbox — 02/12/2026
 
 Đã sửa yêu cầu đầu tiên đến trước khi mount UI và tải catalog/showtime/ghế đúng chain trước khi áp dụng nguyên tử. Handler đang tải bị loại nếu người dùng chạm đổi bản nháp, hủy lượt hoặc đổi surface. Thêm `npm run backend:voice` để opt-in chạy PhoWhisper/DeepSeek/d3. Cinestar qua 3 lượt audio tổng hợp/micro ảo với model và UI thật; CGV qua 4 lượt text gồm đổi ngày; LOTTE qua một lượt text sau chỉnh prompt. Raw STT còn sai tên riêng; người dùng đã thử mic thật và xác nhận UI chạy đúng. Đã sửa CINESTAR viết hoa bị d3 đánh vần bằng cách chuẩn hóa riêng text TTS thành Cinestar; chờ nghe duyệt phát âm. Không phải benchmark hoặc xác nhận giao dịch thật. Xem [báo cáo QA và evidence](voice-cinema-qa-2026-12-02.md).
@@ -208,3 +210,73 @@ Live thoại tổng hợp context-aware cũng đạt năm lượt qua micro ảo
 - Bỏ bản logic lịch/ghế/chuyến bị lặp trong tool. Đầu ra đánh dấu `availabilityScope: fixture-only`, `reservationChecked: false`; hướng dẫn LLM không hứa giữ/còn chỗ khi chưa qua kiểm availability nghiệp vụ.
 - Test kiểm tra dữ liệu tool khớp adapter nghiệp vụ cho các phim/rạp/suất và ba catalog. Tổng 31 test backend hiện tại đạt (bao gồm nhóm nghiệp vụ mới trong repo); `npm run check` đạt.
 - Kiểm tra lại browser: trang d3 vẫn yêu cầu “Agree and access repository”, nêu rõ chia sẻ email chính/username với tác giả. Đang chờ xác nhận cụ thể của người dùng trước bước đó; chưa thay quyền token hoặc tải được d3.
+
+
+## Chốt rạp/phim phải chuyển bước thật — 03/12/2026
+
+Sửa CinemaBookingSurface: theater/movieId/time tạo bước tối thiểu movie/time/seat kể cả ID lặp hoặc model gửi step=theaters cũ. Chỉ đổi step không kèm lựa chọn vẫn cho quay về picker trước. Chọn rạp nạp catalog cần thiết và bỏ movieId không thuộc chuỗi mới; không tự chọn giờ/ghế. Session nhận diện lựa chọn rạp rõ từ tên chi nhánh catalog (Quốc Thanh/Sinh Viên), kết hợp phim/ngày đã biết trong UI hoặc truy vấn tìm rạp, áp dụng patch đã validate và chờ UI ACK trước lời đáp. STALE_UI_CONTEXT do surface vừa mount/tải catalog được thử lại trên revision mới tối đa3 lần, không cần gọi LLM để lặp tool. Nếu lựa chọn chưa hiện trên bước đúng thì navigation_error chặn lời xác nhận.
+
+Với yêu cầu chỉ chốt rạp/phim đã áp dụng đủ, lời xác nhận lấy trực tiếp từ snapshot bước thật (không phát sinh request LLM) để tránh lặp tool hoặc phát cú pháp gọi tool thành lời. Yêu cầu kèm giờ/ghế cụ thể vẫn đi các tool/guard tương ứng; trường hợp tên không nhận diện chắc vẫn hỏi/tra bằng AI, không tuyên bố hiểu mọi câu nói. Không suy việc mở bước thành giữ chỗ/đặt vé.
+
+Backend306 passed,1 skipped, npm run check đạt. Browser thật + API cinema sandbox: chọn Sinh Viên từ Home mở Phim; “Mình chốt phim Mẹ Mìn ở Quốc Thanh hôm nay… chưa chọn suất hay ghế” mở Suất ngày03/12 với18:15, ghế trống. Test replay qua websocket giả lập xác nhận cùng ID/chuyển rạp/step mặc định cũ vẫn tiến bước, bước quay lại riêng vẫn hoạt động. Test backend có ACK stale rồi thành công và chặn bước chưa hiện. Evidence artifacts/cinema-navigation-live.json và artifacts/ui/cinema-live-navigation-times.png. Các lượt QA trước sửa từng chạm quota và một lượt DeepSeek phát DSML khi không có tool; đường xác nhận cuối không còn phụ thuộc model, lượt cuối không có llm.usage. Chưa kiểm mic người thật.
+
+## Tra cứu phim/ngày xuyên rạp và mã ghế xe theo tầng — 03/12/2026
+
+Thêm cinema_find_showtimes đọc API tất cả chuỗi, đối sánh phim theo tên chuẩn hóa hoa/thường/dấu để dùng movieId riêng của mỗi chuỗi, lọc đúng ngày Việt Nam và suất chưa bắt đầu/chưa soldOut. Không giới hạn theo rạp đang mở. Đọc đồng thời tối đa6 rạp, dùng cache adapter hiện có; trả complete/unavailableTheaters để phân biệt không có suất với chưa lấy được API. Tra cứu không chọn rạp, giữ ghế hoặc đặt vé. Không có bộ đo khoảng cách và chưa lọc thành phố tự động khi người dùng chỉ nói “rạp nào”.
+
+Session giữ yêu cầu movie/date cho lượt “rạp khác”, hỗ trợ hôm nay/ngày mai và ngày dd/mm hoặc ISO được nói rõ. Câu “chỉ tìm, chưa chọn rạp” không làm mất ngày. Câu tìm phim/ngày được chuẩn bị kết quả từ backend trước khi model trả lời; không dùng lịch rạp hiện tại thay kết quả tìm toàn chuỗi. Chặn update_ui tự đổi ngày hoặc chọn tuple rạp/phim/suất ngoài kết quả; lời trả ngày/giờ sai được yêu cầu sửa trước khi phát. Tool vẫn nhận truy vấn phim/ngày không được parser nhận ra, không tuyên bố hiểu mọi cách diễn đạt.
+
+Thêm bus_lookup_seat đối chiếu code/number + deck label + row tùy chọn từ snapshot chuyến đang mở. FE bổ sung seatDecks và passengerCountMode=seats. A2 khớp A02 cùng tiền tố, số2 có thể khớp mã số hoặc hậu tố; nhiều tầng cùng số thì báo mơ hồ, không suy A=tầng dưới. Không thấy tầng/ghế hoặc đã bị đặt thì trả lỗi rõ. Session chuẩn bị kết quả cho câu chỉ định ghế và chặn model chọn sai ghế/tầng trước khi gửi action; không bắt số ghế hiện chọn bằng count mặc định ở chế độ đếm theo ghế. Việc chọn vẫn phải qua UI ACK và giữ/quote phía API khi tiến bước.
+
+Kiểm backend304 passed,1 skipped gồm rạp đang mở chỉ có ngày mai nhưng rạp khác có hôm nay, ID cùng phim khác chuỗi, tên viết hoa/thường, API một rạp mất kết nối, giữ phim/ngày qua follow-up, chặn sai ngày trước text/UI, ghế số2 mơ hồ, A2/A02, mã02 trên xe45 chỗ, sai tầng/ghế đã đặt và Session sửa thao tác sai. npm run check đạt.
+
+Smoke DeepSeek thật với API sandbox và Session QA (UI ACK giả lập, không browser/mic người thật): tìm Mẹ Mìn hôm nay ra suất các rạp khác; lượt tìm rạp khác sau sửa giữ đúng 03/12 và loại Cinestar Sinh Viên; ghế số2 tầng dưới chọn đúng A02 theo inventory chuyến Đà Lạt. Evidence artifacts/search-scope-live.json. Tổng đợt QA này8 completion trả phí,164729 token; có lượt lỗi stdout Windows và lượt follow-up chưa đạt trước khi sửa dedup tên phim. Các test tổ hợp khác dùng provider giả lập, không gọi AI trả phí.
+
+## Gợi ý theo loại ghế và phía sơ đồ — 03/12/2026
+
+CinemaLens/update_ui bổ sung seatKind=vip/standard/any và seatSide=left/right/center/any, chỉ dùng với contextView=seats. Session giữ điều kiện theo lời người dùng, truyền sang phương án mới kể cả model quên gửi; yêu cầu mới về VIP/phía phải phải cập nhật lens trước khi nói về phương án. Chỉ gợi ý, không thay ghế đang chọn. UI lọc loại ghế và nửa trái/phải của từng hàng theo số cột trên sơ đồ nhìn lên màn hình, loại occupied và ô không đủ điều kiện; xếp hạng trong tập phù hợp, không nới điều kiện khi không có cụm. Nhãn lý do và trạng thái trống nêu loại/phía đang lọc. Chưa phải mô hình góc nhìn thực tế hoặc lối đi của rạp.
+
+DeepSeek thật + cinema sandbox kiểm nguyên câu “Hãy cho mình phương án khác mình không thích ngồi giữa phòng mình thích ngồi ghế vip nhưng hướng về phía bên phải”: UI phát lens VIP/right, trả E9–E10, F9–F10, E7–E8 từ inventory thật; test đối chiếu từng mã thuộc VIP, AVAILABLE, số ghế lớn hơn trung điểm hàng, giữ H3 đang chọn. Kiểm panel mobile390 tại artifacts/ui/cinema-vip-right-mobile.png, evidence artifacts/calendar-live/cinema.json. Hai test thuật toán FE đạt cho VIP/right/hết chỗ/khác loại/ghế đôi. Backend297 passed,1 skipped; npm run check đạt. Kiểm text qua AI thật, chưa kiểm mic người thật.
+
+## Chọn mã ghế không phụ thuộc số người — 03/12/2026
+
+Phân biệt “Chọn giúp mình ghế H2” với giao tìm phương án nhóm: không hỏi số người trước khi chọn mã cụ thể, không suy nhóm từ H2 và giữ nhóm đã biết. Lượt chọn cụ thể kết thúc trạng thái chờ trả lời số người. Nếu model gọi nhầm tool tìm nhóm/contextView thì trả EXPLICIT_SEAT_SELECTION_REQUIRED để sửa sang seats trước khi hỏi lượng người. Schema/inventory/UI ACK vẫn kiểm mã ghế và khả dụng, chưa đồng nghĩa giữ/đặt vé.
+
+Unit kiểm không biết số người và nhóm5 đều chọn H2 được, không mất nhóm5; câu hỏi gợi ý vẫn đi luồng tư vấn. DeepSeek thật + cinema API: sau “nhóm mình đi năm người”, câu nguyên bản “Chọn giúp mình ghế H2” thực hiện seats=[H2], xác nhận ghế đôi hai chỗ và nhóm5 còn thiếu3 chỗ, không hỏi lại số người. Evidence artifacts/calendar-live/cinema.json. Kiểm bằng text, chưa mic người thật.
+
+Bổ sung kiểm lời đáp với nguyên câu lỗi “hệ thống chưa ghi nhận số người là hai… muốn ngồi ghế đôi H2 hay H4 cạnh H3”: khi partySize đã biết, chặn khẳng định hệ thống chưa ghi nhận hoặc yêu cầu xác nhận lại số người; khi H3 đủ sức chứa, chặn mời thêm ô bên cạnh dù không dùng từ “thêm”. Yêu cầu chọn mã ghế cụ thể cũng chặn câu hỏi “mấy/bao nhiêu người/ghế” trước text/TTS. Model được yêu cầu sửa lời từ snapshot, không sửa UI để hợp thức hóa câu nói.
+
+## Mở dịch vụ trước khi hỏi dữ kiện — 03/12/2026
+
+Session phát ui.proposal và chờ context/catalog trước lần gọi model đầu cho yêu cầu đặt vé xe, đặt vé phim, đặt nước/đồ uống rõ nghĩa. Không cần tuyến/ngày/rạp/món để mở form. Không mở lại form mặc định khi model gọi lặp show_service, giữ bản nháp/bước đang có. Bổ sung biến thể “đặt cho mình vé xe”, “chưa biết…” và “chưa chọn rạp/ghế…” không phủ định ý đặt dịch vụ; yêu cầu phủ định hoặc nhiều dịch vụ vẫn không tự chọn một.
+
+DeepSeek thật qua Home, chỉ nhập “Đặt vé xe”, “Đặt vé phim”, “Đặt nước”: ba test đạt, ui.proposal đúng dịch vụ xuất hiện trước llm.usage, rồi tiếp tục dùng API sandbox cinema/FUTA/Highlands. Tài khoản/database QA tách biệt, không gửi thông tin tài khoản người dùng. Backend294 passed,1 skipped; npm run check đạt.
+
+## Giữ sức chứa sau khi chọn ghế đôi — 03/12/2026
+
+Bổ sung selectedSeatDetails (id/kind/capacity) từ inventory đang mở vào snapshot cả sau khi lens/phương án bị xóa. Backend tính riêng số ô và tổng số người chứa được, so với số người đã xác nhận mỗi vòng model. H3 capacity=2 cho nhóm hai người tạo enoughForParty=true và additionalPeopleCapacityNeeded=0; thiếu dữ liệu không suy sức chứa từ tên hàng. Bộ kiểm lời đáp chặn đề nghị thêm H2/H4 hoặc thêm ghế khi đủ chỗ, yêu cầu model sửa trước text/TTS. Không thay lựa chọn để hợp thức hóa lời đáp.
+
+Kiểm câu lỗi người dùng cung cấp, kiểm giữ sức chứa khi không còn options và kiểm Session loại lời sai trước khi phát. Backend279 passed,1 skipped. DeepSeek thật + API sandbox qua Calling, hỏi tiếp sau chọn H3: “Mình đi với người yêu là hai người. Ghế đôi vừa chọn đã đủ cho tụi mình ngồi cùng nhau chưa, hay cần chọn thêm ghế?” trả lời H3 đủ hai người, không cần thêm, không phát ui.action và giữ UI hai chỗ. Evidence artifacts/calendar-live/cinema.json. Kiểm bằng văn bản qua luồng AI thật, chưa kiểm mic người thật.
+
+## Cặp đôi và số người khi tư vấn ghế — 03/12/2026
+
+Sửa xung đột giữa parser số người, phương án ghế và bộ kiểm lời đáp. Câu ngôi thứ nhất đi với người yêu/bạn gái/bạn trai/vợ/chồng được hiểu là hai người khi không có phủ định, giả định hoặc nhóm đi thêm; số lượng nói rõ vẫn ưu tiên. “Chưa chọn ghế” không phủ định số người. Session giữ ưu tiên ghế đôi trong phiên cinema và chuyển sang ghế liền nhau khi khách yêu cầu. Schema update_ui có seatPreference=couple/adjacent trong contextView=seats cho partySize=2. Gợi ý đọc đúng ô kind=couple, capacity=2, chưa occupied; nếu không có thì trả phương án ghế đơn liền nhau. Mỗi phương án có capacity/kind để một ô ghế đôi được kiểm là hai người khi chọn optionIndex; lời đáp không còn chặn ghế đôi thật như ghế đơn bị gọi sai tên. Gợi ý không chọn/giữ/đặt ghế.
+
+Kiểm backend 277 passed, 1 skipped; kiểm riêng thuật toán FE ghế đôi/ghế đã đặt/fallback/nhóm khác đạt. npm run check đạt. DeepSeek thật qua Calling + API cinema sandbox, database QA tách biệt: hỏi “Mình đi với người yêu… chỉ gợi ý, chưa chọn ghế”, nhận ba ô đôi hàng H, sau đó “Chọn phương án số một” áp dụng một ô cho hai chỗ. Test kiểm panel desktop/mobile390 và lựa chọn qua giọng dạng văn bản; chưa kiểm mic người thật. Bằng chứng artifacts/calendar-live/cinema.json. Hai bài UI fixture cũ ai-ui-actions desktop/mobile chưa chạy qua vì fixture không đăng nhập, không tìm thấy MiMi bên bạn; không coi đó là lỗi đã giải quyết trong thay đổi này.
+
+## Kiểm tra suất sát giờ trước khi chọn — 03/12/2026
+
+Session dùng giờ Việt Nam hiện tại cho mỗi lượt AI và kiểm tra độc lập ở backend trước update_ui hoặc show_service mở ghế. Suất còn dưới 30 phút yêu cầu cảnh báo số phút còn lại và xác nhận ở lượt người dùng tiếp theo; xác nhận chỉ áp dụng đúng rạp/phim/ngày/giờ. Suất đã bắt đầu bị chặn. Mốc 30 phút là khoảng đệm lập kế hoạch, chưa phải ETA đường đi; không khẳng định không kịp khi chưa có dữ liệu tuyến đường. Phạm vi là thao tác do AI thực hiện, chưa thêm hộp cảnh báo cho chọn tay.
+
+Kiểm thử hồi quy cố định 10:03 → 10:05 xác nhận không phát ui.action trước cảnh báo và chỉ phát sau lượt xác nhận. Bao phủ đổi phim/rạp/suất, phủ định, xác nhận cùng lượt và suất đã bắt đầu. Toàn bộ backend: 268 passed, 1 skipped. npm run check đạt. Bài kiểm thử Session dùng provider giả để kiểm tra chốt backend, chưa kiểm giọng mic người thật hoặc chất lượng câu nói từ DeepSeek cho ca này.
+
+## Phát âm LOTTE — 03/12/2026
+
+Đầu vào TTS d3 chuẩn hóa từ LOTTE (không phân biệt hoa/thường, theo ranh giới từ) thành “lót te”. Giữ nguyên transcript, tên catalog và nội dung UI. Không áp dụng cho chuỗi ghép như LOTTEWORLD, XLOTTE hay LOTTE123. Kiểm thử hồi quy TTS cache/normalization đạt 7 ca. Đã tổng hợp mẫu giọng local tại backend/artifacts/tts/lotte-pronunciation.wav để người dùng nghe; chưa xác nhận cảm nhận giọng bằng người nghe. Backend voice được nạp lại để áp dụng.
+
+
+## Gợi ý rạp theo địa chỉ, bỏ thiên vị chuỗi — 03/12/2026
+
+Catalog cinema bỏ cắt 30 rạp theo thứ tự Cinestar/CGV/LOTTE, giữ đủ rạp và địa chỉ, thứ tự tên chỉ để liệt kê. Khi câu hỏi rạp gần khu vực, backend tra lại toàn bộ địa chỉ ba chuỗi, không giới hạn theo branchId đang chọn. Context CinemaLocation chứa địa chỉ khớp khu vực và quy tắc không khẳng định khoảng cách/độ gần khi chưa có điểm xuất phát cụ thể. Đối sánh khu vực là từ khóa địa chỉ chuẩn hóa dấu, chưa phải định tuyến hay phép đo khoảng cách GPS.
+
+Đã kiểm DeepSeek thật qua Calling khi UI đang chọn Cinestar, hỏi nguyên câu “Mình ở Thủ Đức thì rạp nào gần mình?”. Model nêu CGV Gigamall (Phạm Văn Đồng), CGV Vincom Thủ Đức (Võ Văn Ngân), LOTTE Cinema Thủ Đức (QL1A, Linh Xuân), hỏi phường/đường/mốc để thu hẹp, không đổi lựa chọn UI. Bằng chứng tại artifacts/calendar-live/cinema.json. Backend đạt 264 test, 1 skip; npm run check đạt. Đã nạp lại backend voice local. Phạm vi kiểm vị trí bằng chữ, chưa đo đường đi hoặc GPS người thật.

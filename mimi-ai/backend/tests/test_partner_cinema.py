@@ -120,7 +120,7 @@ def test_first_valid_action_mounts_surface_before_applying():
     asyncio.run(scenario())
 
 
-def test_service_open_claim_is_discarded_until_surface_is_mounted():
+def test_explicit_service_is_mounted_before_the_first_model_response():
     async def scenario():
         events = []
         class Tts: ready = False
@@ -128,9 +128,9 @@ def test_service_open_claim_is_discarded_until_surface_is_mounted():
             calls = 0
             async def complete(self, messages, tools, emit):
                 self.calls += 1
+                assert '"service": "cinema"' in messages[0]['content']
                 if self.calls == 1:
-                    await emit('assistant.delta', {'text': 'Phần đặt vé đang mở sẵn rồi.'})
-                    return Completion('Phần đặt vé đang mở sẵn rồi.', [], 'fixture', {})
+                    return Completion('Bạn chọn hệ thống rạp nhé.', [], 'fixture', {})
                 if self.calls == 2:
                     assert '"service": "cinema"' in messages[0]['content']
                 return Completion('Bạn chọn hệ thống rạp nhé.', [], 'fixture', {})
@@ -142,7 +142,7 @@ def test_service_open_claim_is_discarded_until_surface_is_mounted():
         session = Session(send, provider, Tts(), Settings())
         await session.receive('{"version":1,"type":"turn.text","turnId":"open","text":"Mình muốn đặt vé xem phim"}')
         await session.task
-        assert provider.calls == 2
+        assert provider.calls == 1
         assert any(e['type'] == 'ui.proposal' for e in events)
         assert not any('mở sẵn' in e.get('text', '') for e in events)
         assert any(e['type'] == 'assistant.final' and e['text'] == 'Bạn chọn hệ thống rạp nhé.' for e in events)

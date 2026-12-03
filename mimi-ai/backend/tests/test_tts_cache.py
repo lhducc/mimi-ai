@@ -127,3 +127,17 @@ def test_invalid_audio_is_not_cached():
             await engine.stream(sorted(CACHEABLE_PHRASES)[0], emit)
         assert not engine.audio_cache and engine.cache_bytes == 0
     asyncio.run(scenario())
+
+
+def test_lotte_is_pronounced_as_a_name_for_all_letter_cases():
+    async def scenario():
+        engine = SpeechSynthesizer(Settings(tts_enabled=True))
+        engine.worker = worker = Worker()
+        original = 'LOTTE Cinema Thủ Đức, Lotte, lotte, LoTtE. CGV và LOTTEWORLD, XLOTTE, LOTTE123.'
+        async def emit(kind, payload):
+            pass
+        await engine.stream(original, emit)
+        assert worker.writes == [{'text': 'lót te Cinema Thủ Đức, lót te, lót te, lót te. CGV và LOTTEWORLD, XLOTTE, LOTTE123.'}]
+        assert original.startswith('LOTTE Cinema')
+        assert not engine.audio_cache
+    asyncio.run(scenario())

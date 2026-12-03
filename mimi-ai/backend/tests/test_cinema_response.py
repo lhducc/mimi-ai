@@ -2,7 +2,7 @@ import asyncio
 import json
 from copy import deepcopy
 import pytest
-from mimi.cinema_response import cinema_response_errors, cinema_calendar
+from mimi.cinema_response import cinema_response_errors, cinema_calendar, cinema_seating_facts
 from mimi.request_policy import cinema_selection_error
 from mimi.config import Settings
 from mimi.providers import Completion
@@ -15,6 +15,63 @@ def context():
             {'id':'a','date':'2026-12-07','time':'13:20','price':75000,'known':True,'recommended':True},
             {'id':'b','date':'2026-12-08','time':'15:05','price':75000,'known':True,'recommended':True},
             {'id':'c','date':'2026-12-08','time':'10:50','price':90000,'known':True,'recommended':False}], 'options':[]}}}
+
+
+def test_selected_couple_capacity_survives_cleared_suggestions():
+    c = {'service': 'cinema', 'state': {'seats': ['H3'], 'cinemaContext': None,
+         'selectedSeatDetails': [{'id': 'H3', 'kind': 'couple', 'capacity': 2}]}}
+    assert cinema_seating_facts(c, 2) == {'selectedCells': 1, 'selectedPeopleCapacity': 2,
+        'partySize': 2, 'enoughForParty': True, 'additionalPeopleCapacityNeeded': 0}
+    bad = 'Bạn nói đúng, hàng H là hàng ghế đôi nên H3 tính là hai chỗ. Bạn có muốn mình thêm H2 hoặc H4 để hai người ngồi cạnh nhau không, hay giữ riêng H3?'
+    assert 'EXTRA_SEATS_WHEN_PARTY_ALREADY_FITS' in cinema_response_errors(bad, c, 2)
+    latest = 'Mình chưa lấy được gợi ý ghế vì hệ thống chưa ghi nhận số người là hai, nên hiện chỉ có H3 trong lựa chọn. Bạn xác nhận giúp mình là đi hai người, và muốn ngồi ghế đôi H2 hay H4 cạnh H3?'
+    assert 'KNOWN_PARTY_SIZE_MUST_NOT_BE_REQUESTED_AGAIN' in cinema_response_errors(latest, c, 2)
+    assert 'EXTRA_SEATS_WHEN_PARTY_ALREADY_FITS' in cinema_response_errors(latest, c, 2)
+    assert 'EXACT_SEAT_SELECTION_DOES_NOT_REQUIRE_PARTY_SIZE' in cinema_response_errors('Bạn cần mấy ghế?', c, None, 'Chọn giúp mình ghế H2')
+    assert cinema_response_errors('Ghế đôi H3 đủ cho hai người, không cần chọn thêm ghế.', c, 2) == []
+    c['state']['cinemaContext'] = {'options': [{'index': 1, 'seats': ['E1', 'E2', 'E3', 'E4', 'E5'], 'kind': 'adjacent', 'capacity': 5}]}
+    assert cinema_response_errors('Ghế đôi H3 vẫn đang chọn. Phương án E1 và E2 là ghế đơn.', c, 5) == []
+    assert cinema_seating_facts(c, 4)['additionalPeopleCapacityNeeded'] == 2
+    assert 'EXTRA_SEATS_WHEN_PARTY_ALREADY_FITS' not in cinema_response_errors('Bạn có muốn thêm H2 không?', c, 4)
+    c['state']['selectedSeatDetails'] = []
+    assert cinema_seating_facts(c, 2)['selectedPeopleCapacity'] is None
+
+
+def test_changed_seat_constraints_must_be_applied_before_explaining_old_options():
+    c = {'service': 'cinema', 'state': {'sessionId': 'cinestar:123',
+         'cinemaContext': {'view': 'seats', 'partySize': 2}}}
+    constraints = {'seatKind': 'vip', 'seatSide': 'right'}
+    assert 'SEAT_PREFERENCE_NOT_APPLIED_TO_CURRENT_OPTIONS' in cinema_response_errors('Bạn chọn phương án ở giữa nhé.', c, 2, seat_constraints=constraints)
+    c['state']['cinemaContext'].update(constraints)
+    assert cinema_response_errors('Chưa tìm được ghế VIP phía phải.', c, 2, seat_constraints=constraints) == []
+
+
+def test_session_retries_extra_couple_seat_offer_before_speech(monkeypatch):
+    monkeypatch.setenv('MIMI_LIVE_PARTNER_CINEMA', '0')
+    async def scenario():
+        class Provider:
+            calls = 0
+            async def complete(self, messages, *args):
+                self.calls += 1
+                assert '"selectedPeopleCapacity": 2' in messages[0]['content']
+                if self.calls == 1:
+                    return Completion('Bạn có muốn mình thêm H2 hoặc H4 để hai người ngồi cạnh nhau không?', [], 'fake', {})
+                return Completion('Ghế đôi H3 đủ cho hai người, không cần thêm ghế.', [], 'fake', {})
+        class Tts:
+            ready = False
+        events = []
+        async def send(event): events.append(event)
+        p = Provider()
+        session = Session(send, p, Tts(), Settings())
+        session.ui_context = {'service': 'cinema', 'revision': 1, 'state': {'seats': ['H3'],
+            'selectedSeatDetails': [{'id': 'H3', 'kind': 'couple', 'capacity': 2}]}}
+        await session.receive(json.dumps({'version': 1, 'type': 'turn.text', 'turnId': 'pair',
+            'text': 'Mình đi với người yêu, ghế vừa chọn đủ chưa?'}))
+        await session.task
+        assert p.calls == 2
+        assert any(e['type'] == 'assistant.final' and 'đủ cho hai người' in e['text'] for e in events)
+        assert not any('thêm H2' in e.get('text', '') for e in events if e['type'] in ('assistant.final', 'assistant.delta'))
+    asyncio.run(scenario())
 
 
 @pytest.mark.parametrize('text,error',[
@@ -40,6 +97,10 @@ def test_options_and_hold_are_checked_against_current_evidence():
     c=context();c['state']['cinemaContext']={'view':'seats','options':[{'index':1,'seats':['E6','E7']}]}
     assert cinema_response_errors('Có một phương án E6 và E7.',c)==[]
     assert 'ADJACENT_IS_NOT_COUPLE' in cinema_response_errors('Ghế đôi E6 và E7.',c)
+    assert cinema_response_errors('Không còn ghế đôi, mình gợi ý E6 và E7.',c) == []
+    couple = deepcopy(c)
+    couple['state']['cinemaContext']['options'] = [{'index': 1, 'seats': ['H2'], 'kind': 'couple', 'capacity': 2}]
+    assert cinema_response_errors('Mình gợi ý ghế đôi H2 cho hai người.',couple) == []
     assert 'SEAT_NOT_IN_CURRENT_SELECTION_OR_OPTIONS' in cinema_response_errors('Phương án F6 và F7.',c)
     c['state']['reservation']={'status':'PENDING_PAYMENT','expiresAt':'2099-12-03T18:00:00+07:00'}
     assert cinema_response_errors('Mình đã giữ ghế.',c)==[]

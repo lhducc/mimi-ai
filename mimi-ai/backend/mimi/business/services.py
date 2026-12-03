@@ -5,7 +5,7 @@ import hashlib
 import json
 import secrets
 import sqlite3
-from uuid import uuid4
+from uuid import uuid4, uuid5, NAMESPACE_URL
 from . import repositories as repo
 from .dto import POLICY_VERSION
 from .entities import Account, Address, Reminder, Order, BusinessError, now
@@ -37,7 +37,7 @@ def profile_view(connection, owner):
 
 
 def reminder_view(item):
-    return {'id': item.id, 'text': item.text, 'at': item.at, 'done': item.done}
+    return {'id': item.id, 'text': item.text, 'at': item.at, 'endAt': item.end_at, 'done': item.done}
 
 
 def order_view(item):
@@ -118,6 +118,34 @@ class AccountService:
             repo.Accounts(connection).profile(owner, data.name, data.email)
             return profile_view(connection, owner)
 
+    def setup(self, owner, data):
+        with self.db.transaction(write=True) as connection:
+            accounts = repo.Accounts(connection)
+            account = required(accounts.get(owner))
+            addresses = repo.Addresses(connection)
+            ids = [item.id for item in data.addresses]
+            if len(ids) != len(set(ids)) or (data.defaultAddressId and data.defaultAddressId not in ids):
+                raise BusinessError('INVALID_ADDRESSES', 'Kiểm tra địa chỉ mặc định.', 422)
+            if account.consent_version and not ids:
+                raise BusinessError('LAST_ADDRESS', 'Cần giữ ít nhất một địa chỉ.', 422)
+            accounts.profile(owner, data.name, data.email)
+            for item in data.addresses:
+                if addresses.belongs_to_other(owner, item.id):
+                    raise BusinessError('INVALID_ADDRESSES', 'Địa chỉ không hợp lệ.', 422)
+                location = item.location
+                addresses.save(Address(item.id, owner, item.label, item.detail, item.area,
+                    location.latitude if location else None, location.longitude if location else None,
+                    location.accuracy if location else None))
+            accounts.default_address(owner, data.defaultAddressId or (ids[0] if ids else None))
+            for old in addresses.list(owner):
+                if old.id not in ids:
+                    addresses.delete(owner, old.id)
+            if data.acceptedPolicy and account.consent_version != POLICY_VERSION:
+                if not ids:
+                    raise BusinessError('ONBOARDING_INCOMPLETE', 'Cần thêm địa chỉ.', 422)
+                accounts.consent(owner, POLICY_VERSION, now().isoformat())
+            return profile_view(connection, owner)
+
     def consent(self, owner, data):
         with self.db.transaction(write=True) as connection:
             profile = profile_view(connection, owner)
@@ -179,6 +207,20 @@ class ReminderService:
         with self.db.transaction() as connection:
             return [reminder_view(r) for r in repo.Reminders(connection).list(owner, limit, offset)]
 
+    def assistant_context(self, owner):
+        since = (now() - timedelta(minutes=30)).isoformat()
+        with self.db.transaction() as connection:
+            result = []
+            vietnam = timezone(timedelta(hours=7))
+            for item in repo.Reminders(connection).upcoming(owner, since):
+                start = datetime.fromisoformat(item.at).astimezone(vietnam)
+                end = datetime.fromisoformat(item.end_at).astimezone(vietnam) if item.end_at else None
+                result.append({'id': item.id, 'text': item.text, 'at': start.isoformat(),
+                    'endAt': end.isoformat() if end else None, 'timeZone': 'Asia/Ho_Chi_Minh',
+                    'atLocal': start.strftime('%H:%M ngày %d/%m/%Y'),
+                    'endLocal': end.strftime('%H:%M ngày %d/%m/%Y') if end else None})
+            return result
+
     def get(self, owner, item_id):
         with self.db.transaction() as connection:
             return reminder_view(required(repo.Reminders(connection).get(owner, item_id)))
@@ -188,12 +230,27 @@ class ReminderService:
             if not profile_view(connection, owner)['ready']:
                 raise BusinessError('ONBOARDING_REQUIRED', 'Vui lòng hoàn tất hồ sơ.', 403)
             repository = repo.Reminders(connection)
+            if not item_id and data.clientId:
+                retry_id = str(uuid5(NAMESPACE_URL, owner + ':' + data.clientId))
+                existing = repository.get(owner, retry_id)
+                if existing:
+                    same = (existing.text == data.text and existing.at == data.at.astimezone(timezone.utc).isoformat()
+                            and existing.end_at == (data.endAt.astimezone(timezone.utc).isoformat() if data.endAt else None))
+                    if not same:
+                        raise BusinessError('IDEMPOTENCY_CONFLICT', 'Yêu cầu này đã được lưu với nội dung khác.')
+                    return reminder_view(existing)
+            else:
+                retry_id = None
             old = required(repository.get(owner, item_id)) if item_id else None
             at = data.at.astimezone(timezone.utc)
             # Allow completing an overdue reminder without rescheduling it.
             if (not old or old.at != at.isoformat()) and at <= now():
                 raise BusinessError('PAST_REMINDER', 'Thời gian nhắc phải ở tương lai.', 422)
-            item = Reminder(item_id or str(uuid4()), owner, data.text, at.isoformat(), data.done if old else False)
+            end = data.endAt.astimezone(timezone.utc) if data.endAt else None
+            if end and end <= at:
+                raise BusinessError('INVALID_INTERVAL', 'Giờ kết thúc phải sau giờ bắt đầu.', 422)
+            item = Reminder(item_id or retry_id or str(uuid4()), owner, data.text, at.isoformat(),
+                            data.done if old else False, end.isoformat() if end else None)
             repository.save(item)
             return reminder_view(item)
 

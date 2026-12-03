@@ -69,7 +69,7 @@ def create_app(settings=None, provider=None, tts=None, transcriber=None, databas
         if len(sessions) >= settings.max_sessions:
             await socket.close(code=1013)
             return
-        session = Session(socket.send_json, provider, tts, settings, transcriber=transcriber)
+        session = Session(socket.send_json, provider, tts, settings, transcriber=transcriber, business_database=app.state.business_database)
         # Reserve before the accept await, so simultaneous handshakes cannot exceed the cap.
         sessions.add(session)
         try:

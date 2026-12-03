@@ -1,5 +1,7 @@
 # Backend nghiệp vụ MiMi
 
+Cập nhật 03/12/2026 — frontend tài khoản/hồ sơ/lịch đã nối API backend. Xem [lịch cá nhân](personal-calendar.md) cho phạm vi, phiên xác thực, UI theo ngữ cảnh và giới hạn kiểm chứng. Các mô tả FE tài khoản chỉ dùng localStorage bên dưới là lịch sử trước thay đổi này.
+
 ## Highlands/FUTA sandbox — cập nhật 02/12/2026
 
 Luồng mới dùng `/api/v1/partners` qua PartnerBookings/PartnerServices, giỏ/hold/quote/đơn nằm ở sandbox. Migration `002_partner_sessions.sql` lưu phiên browser và attempt để ràng buộc quyền truy cập/chống gửi trùng; chưa liên kết auth đối tác hoặc đồng bộ account qua thiết bị. Catalog công khai Highlands/bus chuyển sang nguồn live khi bật mode live. `/me/orders` và ledger được mô tả bên dưới vẫn là nghiệp vụ local, không dùng để phát hành đơn đối tác. FE tài khoản vẫn localStorage; xem [cách chạy và phạm vi kiểm chứng](highlands-futa-integration.md).

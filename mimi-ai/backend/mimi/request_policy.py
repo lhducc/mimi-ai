@@ -42,22 +42,65 @@ def stated_cinema_party_size(text, *, answering=False):
         match = re.fullmatch(rf'({_PARTY_NUMBER})(?:\s+(?:a|nhe|nha|thoi))?[.!?]*', value)
         if match:
             raw = match.group(1); values.append(int(raw) if raw.isdigit() else _PARTY_WORDS[raw])
+    if not values and cinema_couple_outing(text):
+        return 2
     return values[0] if values and len(set(values)) == 1 and 1 <= values[0] <= 8 else None
+
+
+def cinema_couple_outing(text):
+    value = normalized(text)
+    # Only a first-person pair, not a hypothetical, negated or extended group.
+    match = re.search(r'\b(?:minh|toi|tui)\s+(?:(?:di\s+)?(?:voi|cung)|va)\s+(?:nguoi yeu|ban gai|ban trai|vo|chong)\b', value)
+    if not match:
+        return False
+    if re.search(r'\b(?:khong|chua|dung|neu|gia su|co the)\b', value[:match.end()]):
+        return False
+    return not bool(re.search(r'\b(?:them|cung ban|ca nhom|va ban|va gia dinh)\b', value[match.end():]))
 
 
 def cinema_seat_suggestion_request(text):
     value = normalized(text)
+    # "Chọn giúp mình ghế H2" delegates an exact selection, not a search for a group.
+    if explicit_cinema_seat_choice(text):
+        return False
     return bool(re.search(r'\b(?:goi y|de xuat|tim|chon giup|chon ho|tu van)\b.{0,90}\b(?:ghe|cho ngoi)\b', value)
-                or re.search(r'\bghe\b.{0,40}\b(?:lien nhau|gan giua|giua phong)\b', value))
+                or re.search(r'\bghe\b.{0,40}\b(?:lien nhau|gan giua|giua phong)\b', value)
+                or re.search(r'\bphuong an khac\b', value))
+
+
+def cinema_seat_preferences(text):
+    value = normalized(text)
+    positive = re.sub(r'\b(?:khong|chua|dung)(?:\s+(?:thich|muon|can))?\s+(?:ngoi\s+)?(?:ghe\s+)?(?:vip|thuong|ben phai|ben trai|giua(?: phong|hang)?)\b', '', value)
+    result = {}
+    for match in re.finditer(r'\b(?:ghe\s+)?(vip|thuong)\b', positive):
+        result['seatKind'] = 'vip' if match[1] == 'vip' else 'standard'
+    for match in re.finditer(r'\b(?:ben|phia)\s+(phai|trai)\b|\bgiua\s+(?:phong|hang)\b', positive):
+        result['seatSide'] = {'phai': 'right', 'trai': 'left'}.get(match[1], 'center')
+    if re.search(r'\bloai (?:ghe )?nao cung duoc\b', value): result['seatKind'] = 'any'
+    if re.search(r'\bben nao cung duoc\b', value): result['seatSide'] = 'any'
+    return result
+
+
+def explicit_cinema_seat_choice(text):
+    value = normalized(text)
+    if not re.search(r'\b[a-z]\s*\d{1,3}\b', value):
+        return False
+    if re.search(r'\b(?:goi y|de xuat|tu van|nen chon|co nen|hay khong)\b', value):
+        return False
+    if re.search(r'\b[a-z]\s*\d{1,3}\s+hay\s+(?:ghe\s+)?[a-z]\s*\d{1,3}\b', value):
+        return False
+    return bool(re.search(r'\b(?:chon|lay|dat|doi)\b.{0,60}\b[a-z]\s*\d{1,3}\b', value)
+                and not re.search(r'\b(?:khong|chua|dung)\b.{0,20}\b(?:chon|lay|dat|doi)\b', value))
 
 
 def cinema_party_needs_confirmation(text):
     value = normalized(text)
     return bool(re.search(rf'\b{_PARTY_NUMBER}\s*(?:nguoi|ghe|cho|ve)\b', value)
+                or re.search(r'\b(?:nguoi yeu|ban gai|ban trai|vo|chong)\b', value)
                 or re.search(r'\b(?:chua biet|chua ro|chua chot|chua quyet|chua xac dinh|khong chac)\b.{0,35}\b(?:nguoi|ghe|so luong)\b', value))
 
 
-def cinema_party_action_error(name, raw, trusted_size, context=None):
+def cinema_party_action_error(name, raw, trusted_size, context=None, text=None):
     """Authorize quantities in model-origin group actions from user evidence only."""
     try:
         args = json.loads(raw)
@@ -65,13 +108,18 @@ def cinema_party_action_error(name, raw, trusted_size, context=None):
         return None  # Existing schema validator reports malformed arguments.
     if not isinstance(args, dict):
         return None
+    if text and explicit_cinema_seat_choice(text) and (name == 'cinema_adjacent_seats' or
+            name == 'update_ui' and args.get('service') == 'cinema' and
+            (args.get('contextView') in ('seats', 'adjacent') or 'suggestedSeats' in args or 'optionIndex' in args)):
+        return {'applied': False, 'error': 'EXPLICIT_SEAT_SELECTION_REQUIRED',
+                'instruction': 'The user specified seat labels to select, not a request for group recommendations. Use update_ui seats with those labels, not contextView/partySize/options. No party size is required for exact seat selection; preserve any known group size.'}
     if name == 'cinema_adjacent_seats':
         counts = [args.get('count')]
     elif name == 'update_ui' and args.get('service') == 'cinema' and 'optionIndex' in args:
         options = ((context or {}).get('state', {}).get('cinemaContext') or {}).get('options', [])
         option = next((o for o in options if o.get('index') == args['optionIndex']), None)
         # Missing/stale options are handled by the surface's existing validator.
-        counts = [len(option.get('seats', []))] if option else [trusted_size]
+        counts = [option.get('capacity', len(option.get('seats', [])))] if option else [trusted_size]
     elif name == 'update_ui' and args.get('service') == 'cinema' and (
             args.get('contextView') in ('seats', 'adjacent') or 'partySize' in args or 'suggestedSeats' in args):
         counts = [args.get('partySize')] if 'partySize' in args or args.get('contextView') in ('seats', 'adjacent') else []

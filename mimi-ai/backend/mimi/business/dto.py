@@ -4,7 +4,7 @@ import re
 from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-POLICY_VERSION = '2026-11-23'
+POLICY_VERSION = '2026-12-03'
 Text = Annotated[str, Field(min_length=1, max_length=250)]
 Name = Annotated[str, Field(min_length=1, max_length=60)]
 Password = Annotated[str, Field(min_length=6, max_length=128)]
@@ -66,8 +66,18 @@ class AddressInput(Input):
     location: Location | None = None
 
 
+class SavedAddressInput(AddressInput):
+    id: Annotated[str, Field(min_length=1, max_length=100)]
+
+
+class AccountSetup(ProfileUpdate):
+    addresses: Annotated[list[SavedAddressInput], Field(max_length=20)]
+    defaultAddressId: str | None = None
+    acceptedPolicy: bool = False
+
+
 class ConsentInput(Input):
-    version: Literal['2026-11-23']
+    version: Literal['2026-12-03']
     accepted: Literal[True]
 
     @field_validator('accepted', mode='before')
@@ -79,12 +89,16 @@ class ConsentInput(Input):
 
 
 class ReminderInput(Input):
+    clientId: Annotated[str, Field(min_length=1, max_length=100)] | None = None
     text: Annotated[str, Field(min_length=1, max_length=500)]
     at: datetime
+    endAt: datetime | None = None
 
-    @field_validator('at', mode='before')
+    @field_validator('at', 'endAt', mode='before')
     @classmethod
     def timestamp(cls, value):
+        if value is None:
+            return value
         if isinstance(value, str):
             value = datetime.fromisoformat(value.replace('Z', '+00:00'))
         if not isinstance(value, datetime) or value.tzinfo is None or value.utcoffset() is None:
@@ -190,6 +204,7 @@ class ReminderView(BaseModel):
     id: str
     text: str
     at: str
+    endAt: str | None = None
     done: bool
 
 

@@ -1,4 +1,12 @@
-import { digestPassword } from '@/features/account/password'
+import { CalendarPage } from '@/pages/library/CalendarPage'
+import { ScheduleContext } from '@/shared/lib/schedule'
+import {
+  authenticateBusiness,
+  businessRequest,
+  clearBusinessSession,
+  hasBusinessSession,
+  loadReminders,
+} from '@/shared/lib/businessApi'
 import type { Profile } from '@/features/account/types'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { HomePage } from '@/pages/home/HomePage'
@@ -25,7 +33,7 @@ import { AppContext } from './AppContext'
 import type { Page, Message } from './AppContext'
 import type { VoiceTaskState } from '@/features/voice/useVoiceTask'
 import { AppShell } from './AppShell'
-import { canUseAssistant } from './assistantAccess'
+import { canUseAssistant, requiresAccount } from './assistantAccess'
 import { useStoredState } from '@/shared/hooks/useStoredState'
 import type { Booking } from '@/features/cinema/types'
 import { emptyProfile, isOnboarded, validPhone } from '@/features/account/types'
@@ -52,6 +60,7 @@ const pages: Page[] = [
   'voice',
   'accessibility',
   'tickets',
+  'calendar',
   'history',
   'profile',
   'login',
@@ -95,7 +104,7 @@ export function App() {
   })
   useEffect(() => persistMode(), [accessibilityMode])
   const [page, setPage] = useState<Page>(readPage)
-  const [signedIn, setSignedIn] = useStoredState('mimi.demo.signedIn', false)
+  const [signedIn, setSignedIn] = useState(false)
   const [profile, setProfile] = useStoredState<Profile>('mimi.demo.profile', emptyProfile)
   const [accounts, setAccounts] = useStoredState<
     Record<
@@ -104,7 +113,7 @@ export function App() {
     >
   >('mimi.demo.accounts', {})
   const [orders, setOrders] = useStoredState<DemoOrder[]>('mimi.demo.orders', [])
-  const [reminders, setReminders] = useStoredState<Reminder[]>('mimi.demo.reminders', [])
+  const [reminders, setReminders] = useState<Reminder[]>([])
   const [voiceService, setVoiceService] = useState<Service | null>(null)
   const [voiceRequest, setVoiceRequest] = useState('')
   const [assistantOpen, setAssistantOpen] = useState(false)
@@ -113,20 +122,24 @@ export function App() {
   useEffect(() => () => transitionTimers.current.forEach(window.clearTimeout), [])
   const [messages, setMessages] = useState<Message[]>([])
   const [aiReply, setAiReply] = useState('MiMi đây! Bạn cứ nói nhé.')
-  const ai = useAiAssistant(`${signedIn}:${profile.phone}`, {
-    onReply: setAiReply,
-    onExchange: (user, reply) =>
-      setMessages((previous) => [
-        ...previous,
-        { role: 'user', text: user },
-        { role: 'assistant', text: reply },
-      ]),
-    onService: (service, request) => {
-      if ((page === 'voice' || page === 'accessibility') && voiceService === service) return false
-      startService(service, request)
-      return true
+  const ai = useAiAssistant(
+    `${signedIn}:${profile.phone}`,
+    {
+      onReply: setAiReply,
+      onExchange: (user, reply) =>
+        setMessages((previous) => [
+          ...previous,
+          { role: 'user', text: user },
+          { role: 'assistant', text: reply },
+        ]),
+      onService: (service, request) => {
+        if ((page === 'voice' || page === 'accessibility') && voiceService === service) return false
+        startService(service, request)
+        return true
+      },
     },
-  })
+    signedIn && isOnboarded(profile),
+  )
   const setSpeechOutputEnabled = ai.setSpeechOutputEnabled
   useEffect(() => {
     setSpeechOutputEnabled(
@@ -145,12 +158,54 @@ export function App() {
     seats: [],
   })
   const [toast, setToast] = useState('')
+  const expireSession = useEffectEvent(() => {
+    signOut()
+    setToast('Phiên đã hết hạn. Bạn đăng nhập lại nhé.')
+  })
+  useEffect(() => {
+    const expire = () => expireSession()
+    window.addEventListener('mimi-session-expired', expire)
+    return () => window.removeEventListener('mimi-session-expired', expire)
+  }, [])
+  const accountGeneration = useRef(0)
+  const reminderSaving = useRef(false)
+  useEffect(() => {
+    if (!hasBusinessSession()) return
+    const generation = accountGeneration.current
+    void Promise.all([businessRequest<Profile>('/me'), loadReminders()])
+      .then(([savedProfile, savedReminders]) => {
+        if (generation !== accountGeneration.current) return
+        setProfile(savedProfile)
+        setReminders(savedReminders)
+        setSignedIn(true)
+      })
+      .catch(() => {
+        if (generation === accountGeneration.current) clearBusinessSession()
+      })
+  }, [setProfile])
+  useEffect(() => {
+    if (!signedIn) return
+    const generation = accountGeneration.current
+    const timer = window.setInterval(() => {
+      if (reminderSaving.current) return
+      void loadReminders()
+        .then((items) => {
+          if (generation === accountGeneration.current && !reminderSaving.current)
+            setReminders(items)
+        })
+        .catch(() => undefined)
+    }, 30_000)
+    return () => window.clearInterval(timer)
+  }, [signedIn])
   const [nextPage, setNextPage] = useStoredState<Page>('mimi.demo.returnTo', 'home')
+  useEffect(() => {
+    if (!signedIn && requiresAccount(page)) setNextPage(page)
+  }, [page, signedIn, setNextPage])
   function effectivePage(next: Page): Page {
     if (next === 'landing' || next === 'login') return next
     if (signedIn && !validPhone(profile.phone)) return 'login'
     if (signedIn && !isOnboarded(profile)) return 'onboarding'
-    if (['seats', 'checkout', 'onboarding'].includes(next) && !signedIn) return 'login'
+    if (!signedIn && requiresAccount(next)) return 'login'
     return next === 'onboarding' ? 'profile' : next
   }
   const navigateFromHash = useEffectEvent(() => {
@@ -174,6 +229,13 @@ export function App() {
     return () => window.clearTimeout(timer)
   }, [toast])
   function go(next: Page) {
+    if (!signedIn && requiresAccount(next)) {
+      setNextPage(next)
+      next = 'login'
+    }
+    navigate(next)
+  }
+  function navigate(next: Page) {
     if (accessibilityMode && (next === 'home' || next === 'voice')) next = 'accessibility'
 
     setAssistantOpen(false)
@@ -186,6 +248,10 @@ export function App() {
     }
   }
   function setAccessibilityMode(enabled: boolean) {
+    if (!signedIn) {
+      requireLogin('accessibility')
+      return
+    }
     ai.endConversation()
     storeAccessibilityMode(enabled)
     setAssistantOpen(false)
@@ -204,6 +270,10 @@ export function App() {
     }
   }
   function startService(service: Service, text = '') {
+    if (!signedIn || !isOnboarded(profile)) {
+      requireLogin('voice')
+      return
+    }
     if (transition) return
     setAssistantOpen(false)
     setVoiceService(service)
@@ -227,25 +297,18 @@ export function App() {
     return Boolean(accounts[phone])
   }
   async function signIn(phone: string, password: string, registration = false) {
-    const existing = accounts[phone]
+    accountGeneration.current += 1
     if (!validPhone(phone) || !password.trim()) return false
-    if (registration ? Boolean(existing) || password.length < 6 : !existing) return false
-    const passwordHash = await digestPassword(password)
-    // Existing OTP demo accounts keep their data and use the old demo code as password.
-    if (
-      !registration &&
-      passwordHash !== (existing?.passwordHash ?? (await digestPassword('123456')))
-    )
-      return false
-    const next = existing?.profile ?? { ...emptyProfile, phone }
-    setAccounts({
-      ...accounts,
-      [phone]: { ...existing, profile: next, orders: existing?.orders ?? [], passwordHash },
-    })
+    let next: Profile
+    try {
+      next = await authenticateBusiness(phone, password, registration)
+    } catch (error) {
+      throw new Error(error instanceof Error ? error.message : 'Đăng nhập chưa thành công.')
+    }
     setAssistantOpen(false)
     setProfile(next)
-    setOrders(existing?.orders ?? [])
-    setReminders(existing?.reminders ?? [])
+    setOrders(accounts[next.phone]?.orders ?? [])
+    setReminders(await loadReminders())
     setSignedIn(true)
     setMessages([])
     setVoiceTask({ step: 'welcome', count: 2 })
@@ -275,10 +338,28 @@ export function App() {
       }
       setBooking({ movieId: 'dune', theater: 'Cinestar Quốc Thanh', time: '20:30', seats: [] })
     }
-    go(isOnboarded(next) ? nextPage : 'onboarding')
+    navigate(isOnboarded(next) ? nextPage : 'onboarding')
     return true
   }
-  function saveProfile(next: Profile) {
+  async function saveProfile(next: Profile) {
+    const generation = accountGeneration.current
+    try {
+      const saved = await businessRequest<Profile>('/me/setup', 'PUT', {
+        name: next.name,
+        email: next.email,
+        addresses: (next.addresses ?? []).map((item) => ({
+          ...item,
+          location: item.location ?? null,
+        })),
+        defaultAddressId: next.defaultAddressId ?? null,
+        acceptedPolicy: Boolean(next.consent),
+      })
+      if (generation !== accountGeneration.current) return
+      next = saved
+    } catch (error) {
+      setToast(error instanceof Error ? error.message : 'Chưa lưu được hồ sơ.')
+      throw error
+    }
     setProfile(next)
     setAccounts({
       ...accounts,
@@ -307,21 +388,54 @@ export function App() {
         [profile.phone]: { ...accounts[profile.phone], profile, orders: nextOrders, reminders },
       })
   }
-  function saveReminders(next: Reminder[]) {
-    if (!signedIn) return
-    setReminders(next)
-    setAccounts({
-      ...accounts,
-      [profile.phone]: { ...accounts[profile.phone], profile, orders, reminders: next },
-    })
+  async function saveReminders(next: Reminder[]) {
+    if (!signedIn) throw new Error('Vui lòng đăng nhập.')
+    if (reminderSaving.current) throw new Error('Đang lưu lịch. Bạn chờ một chút nhé.')
+    const generation = accountGeneration.current
+    reminderSaving.current = true
+    const ensureCurrent = () => {
+      if (generation !== accountGeneration.current) throw new Error('Phiên đã thay đổi.')
+    }
+    try {
+      const previous = new Map(reminders.map((item) => [item.id, item]))
+      for (const item of next) {
+        ensureCurrent()
+        const old = previous.get(item.id)
+        if (JSON.stringify(old) === JSON.stringify(item)) continue
+        await businessRequest(
+          old ? `/me/reminders/${item.id}` : '/me/reminders',
+          old ? 'PUT' : 'POST',
+          {
+            text: item.text,
+            at: item.at,
+            endAt: item.endAt ?? null,
+            ...(old ? { done: item.done } : { clientId: item.id }),
+          },
+        )
+      }
+      for (const item of reminders) {
+        ensureCurrent()
+        if (!next.some((value) => value.id === item.id))
+          await businessRequest(`/me/reminders/${item.id}`, 'DELETE')
+      }
+      ensureCurrent()
+      const saved = await loadReminders()
+      if (generation === accountGeneration.current) setReminders(saved)
+    } catch (error) {
+      setToast(error instanceof Error ? error.message : 'Chưa lưu được lịch.')
+      throw error
+    } finally {
+      reminderSaving.current = false
+    }
   }
-  function deleteAccount() {
-    const remaining = { ...accounts }
-    delete remaining[profile.phone]
-    setAccounts(remaining)
+  async function deleteAccount(password: string) {
+    await businessRequest('/me', 'DELETE', { password })
     signOut()
   }
   function signOut() {
+    accountGeneration.current += 1
+    void businessRequest('/auth/logout', 'POST').catch(() => undefined)
+    clearBusinessSession()
     if (livePartners) void endPartnerSession()
     try {
       localStorage.removeItem('mimi.demo.cart')
@@ -357,7 +471,7 @@ export function App() {
     go('landing')
   }
   const current = effectivePage(page)
-  const assistantAvailable = canUseAssistant(current)
+  const assistantAvailable = signedIn && isOnboarded(profile) && canUseAssistant(current)
   let content
   switch (current) {
     case 'landing':
@@ -391,6 +505,9 @@ export function App() {
       break
     case 'history':
       content = <HistoryPage />
+      break
+    case 'calendar':
+      content = <CalendarPage />
       break
     case 'profile':
       content = <ProfileForm />
@@ -428,82 +545,88 @@ export function App() {
     />
   )
   return (
-    <AppContext
-      value={{
-        page,
-        accessibilityMode,
-        setAccessibilityMode,
-        accessibilityPreferences,
-        setAccessibilityPreferences,
-        ai,
-        aiReply,
-        go,
-        profile,
-        saveProfile,
-        signedIn,
-        signIn,
-        hasAccount,
-        deleteAccount,
-        signOut,
-        booking,
-        setBooking,
-        orders,
-        addOrder,
-        updateOrder,
-        reminders,
-        saveReminders,
-        voiceService,
-        setVoiceService,
-        voiceRequest,
-        setVoiceRequest,
-        startService,
-        openAssistant: () => {
-          if (!assistantAvailable) return
-          if (window.matchMedia('(max-width: 1050px)').matches || current === 'voice') go('voice')
-          else setAssistantOpen(true)
-        },
-        messages,
-        setMessages,
-        voiceTask,
-        setVoiceTask,
-        notify: setToast,
-        requireLogin,
-      }}
-    >
-      <div className={assistantLayout.experience}>
-        <div className={assistantLayout.screen}>
-          {(accessibilityMode || current === 'accessibility') &&
-          !['login', 'landing', 'onboarding'].includes(current) ? (
-            <AccessibilityShell>{content}</AccessibilityShell>
-          ) : current === 'login' || current === 'landing' || current === 'onboarding' ? (
-            content
-          ) : (
-            <AppShell
-              assistant={assistant}
-              assistantActive={assistantOpen}
-              assistantAvailable={assistantAvailable}
-            >
-              {content}
-            </AppShell>
-          )}
-          {toast && (
-            <div className="toast" role="status">
-              <Icon name="sparkles" size={20} />
-              <span>{toast}</span>
-              <button aria-label="Đóng thông báo" onClick={() => setToast('')}>
-                <Icon name="close" size={17} />
-              </button>
-            </div>
-          )}
+    <ScheduleContext value={signedIn ? reminders : []}>
+      <AppContext
+        value={{
+          page,
+          accessibilityMode,
+          setAccessibilityMode,
+          accessibilityPreferences,
+          setAccessibilityPreferences,
+          ai,
+          aiReply,
+          go,
+          profile,
+          saveProfile,
+          signedIn,
+          signIn,
+          hasAccount,
+          deleteAccount,
+          signOut,
+          booking,
+          setBooking,
+          orders,
+          addOrder,
+          updateOrder,
+          reminders,
+          saveReminders,
+          voiceService,
+          setVoiceService,
+          voiceRequest,
+          setVoiceRequest,
+          startService,
+          openAssistant: () => {
+            if (!signedIn || !isOnboarded(profile)) {
+              requireLogin('voice')
+              return
+            }
+            if (!assistantAvailable) return
+            if (window.matchMedia('(max-width: 1050px)').matches || current === 'voice') go('voice')
+            else setAssistantOpen(true)
+          },
+          messages,
+          setMessages,
+          voiceTask,
+          setVoiceTask,
+          notify: setToast,
+          requireLogin,
+        }}
+      >
+        <div className={assistantLayout.experience}>
+          <div className={assistantLayout.screen}>
+            {(accessibilityMode || current === 'accessibility') &&
+            !['login', 'landing', 'onboarding'].includes(current) ? (
+              <AccessibilityShell>{content}</AccessibilityShell>
+            ) : current === 'login' || current === 'landing' || current === 'onboarding' ? (
+              content
+            ) : (
+              <AppShell
+                assistant={assistant}
+                assistantActive={assistantOpen}
+                assistantAvailable={assistantAvailable}
+              >
+                {content}
+              </AppShell>
+            )}
+            {toast && (
+              <div className="toast" role="status">
+                <Icon name="sparkles" size={20} />
+                <span>{toast}</span>
+                <button aria-label="Đóng thông báo" onClick={() => setToast('')}>
+                  <Icon name="close" size={17} />
+                </button>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-      {transition && (
-        <div className={transitionStyles.stinger} role="status">
-          <Mascot pose="welcome" />
-          <strong>Cùng MiMi nhé!</strong>
-          <span>Đang mở {serviceNames[transition]}</span>
-        </div>
-      )}
-    </AppContext>
+        {transition && (
+          <div className={transitionStyles.stinger} role="status">
+            <Mascot pose="welcome" />
+            <strong>Cùng MiMi nhé!</strong>
+            <span>Đang mở {serviceNames[transition]}</span>
+          </div>
+        )}
+      </AppContext>
+    </ScheduleContext>
   )
 }

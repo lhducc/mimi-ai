@@ -44,6 +44,7 @@ class Reminder:
     text: str
     at: str
     done: bool
+    end_at: str | None = None
 
 
 @dataclass(frozen=True)

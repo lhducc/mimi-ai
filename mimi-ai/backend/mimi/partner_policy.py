@@ -65,6 +65,6 @@ def partner_selection_error(text, raw, ui_context):
     state = (ui_context or {}).get('state', {}) if (ui_context or {}).get('service') == service else {}
     if service == 'bus' and state.get('passengerCountMode') == 'seats' and 'count' in args:
         return {'error': 'PASSENGERS_DERIVED_FROM_SEATS', 'instruction': 'This fixture surface derives passenger count from selected seats. Do not claim to fill a passenger field or retry count. Ask the user to choose seats, or select only the seats explicitly requested.'}
-    if service == 'bus' and state.get('source') == 'partner-sandbox' and isinstance(args.get('seats'), list) and len(args['seats']) != state.get('count', len(args['seats'])):
+    if service == 'bus' and state.get('passengerCountMode') != 'seats' and state.get('source') == 'partner-sandbox' and isinstance(args.get('seats'), list) and len(args['seats']) != state.get('count', len(args['seats'])):
         return {'error': 'PASSENGER_SEAT_COUNT_MISMATCH', 'instruction': 'Select exactly the passenger count explicitly recorded in the active form. Do not change count to fit your suggestion.'}
     return None

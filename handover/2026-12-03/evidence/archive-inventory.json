@@ -1,0 +1,3114 @@
+{
+  "baseCommit": "43023997d5564946410685360b7c5133044dc778",
+  "scope": "Existing tracked ZIP entry names and sizes, no extraction or rewriting of original archives.",
+  "archives": [
+    {
+      "path": "mimi-ai/output/benchmark-v3/MiMi-Benchmark-v3-Minh-chung.zip",
+      "sha256": "ec0a1c85f50ebcdb44a0e663731caf15e96ee8a12f4187d63eaf4b0362284e5c",
+      "entries": [
+        {
+          "path": "README.txt",
+          "bytes": 3413
+        },
+        {
+          "path": "ZIP-MANIFEST.json",
+          "bytes": 36633
+        },
+        {
+          "path": "analysis-tools/analyze_benchmark_v3.py",
+          "bytes": 7154
+        },
+        {
+          "path": "analysis-tools/package_benchmark_v3.py",
+          "bytes": 9338
+        },
+        {
+          "path": "analysis-tools/report_benchmark_v3.py",
+          "bytes": 18510
+        },
+        {
+          "path": "analysis-tools/review_benchmark_v3.py",
+          "bytes": 6829
+        },
+        {
+          "path": "environment/backend/config.example.env",
+          "bytes": 1086
+        },
+        {
+          "path": "environment/backend/requirements.lock.txt",
+          "bytes": 1577
+        },
+        {
+          "path": "environment/backend/requirements.txt",
+          "bytes": 108
+        },
+        {
+          "path": "environment/frontend/package.json",
+          "bytes": 1100
+        },
+        {
+          "path": "environment/package-lock.json",
+          "bytes": 274038
+        },
+        {
+          "path": "environment/package.json",
+          "bytes": 1520
+        },
+        {
+          "path": "evidence/analysis.json",
+          "bytes": 94567
+        },
+        {
+          "path": "evidence/audit-notes.json",
+          "bytes": 2610
+        },
+        {
+          "path": "evidence/declaration.json",
+          "bytes": 4535
+        },
+        {
+          "path": "evidence/injections.json",
+          "bytes": 1947
+        },
+        {
+          "path": "evidence/payloads/001.json",
+          "bytes": 23622
+        },
+        {
+          "path": "evidence/payloads/002.json",
+          "bytes": 26326
+        },
+        {
+          "path": "evidence/payloads/003.json",
+          "bytes": 23622
+        },
+        {
+          "path": "evidence/payloads/004.json",
+          "bytes": 26403
+        },
+        {
+          "path": "evidence/payloads/005.json",
+          "bytes": 23622
+        },
+        {
+          "path": "evidence/payloads/006.json",
+          "bytes": 32520
+        },
+        {
+          "path": "evidence/payloads/007.json",
+          "bytes": 23622
+        },
+        {
+          "path": "evidence/payloads/008.json",
+          "bytes": 26536
+        },
+        {
+          "path": "evidence/payloads/009.json",
+          "bytes": 23622
+        },
+        {
+          "path": "evidence/payloads/010.json",
+          "bytes": 32520
+        },
+        {
+          "path": "evidence/payloads/011.json",
+          "bytes": 23622
+        },
+        {
+          "path": "evidence/payloads/012.json",
+          "bytes": 23622
+        },
+        {
+          "path": "evidence/payloads/013.json",
+          "bytes": 32611
+        },
+        {
+          "path": "evidence/payloads/014.json",
+          "bytes": 23622
+        },
+        {
+          "path": "evidence/payloads/015.json",
+          "bytes": 26643
+        },
+        {
+          "path": "evidence/payloads/016.json",
+          "bytes": 23711
+        },
+        {
+          "path": "evidence/payloads/017.json",
+          "bytes": 24365
+        },
+        {
+          "path": "evidence/payloads/018.json",
+          "bytes": 33263
+        },
+        {
+          "path": "evidence/payloads/019.json",
+          "bytes": 33691
+        },
+        {
+          "path": "evidence/payloads/020.json",
+          "bytes": 33297
+        },
+        {
+          "path": "evidence/payloads/021.json",
+          "bytes": 23711
+        },
+        {
+          "path": "evidence/payloads/022.json",
+          "bytes": 32609
+        },
+        {
+          "path": "evidence/payloads/023.json",
+          "bytes": 33006
+        },
+        {
+          "path": "evidence/payloads/024.json",
+          "bytes": 32612
+        },
+        {
+          "path": "evidence/payloads/025.json",
+          "bytes": 23711
+        },
+        {
+          "path": "evidence/payloads/026.json",
+          "bytes": 32609
+        },
+        {
+          "path": "evidence/payloads/027.json",
+          "bytes": 32957
+        },
+        {
+          "path": "evidence/payloads/028.json",
+          "bytes": 32563
+        },
+        {
+          "path": "evidence/payloads/029.json",
+          "bytes": 23711
+        },
+        {
+          "path": "evidence/payloads/030.json",
+          "bytes": 32609
+        },
+        {
+          "path": "evidence/payloads/031.json",
+          "bytes": 32314
+        },
+        {
+          "path": "evidence/payloads/032.json",
+          "bytes": 32699
+        },
+        {
+          "path": "evidence/payloads/033.json",
+          "bytes": 35407
+        },
+        {
+          "path": "evidence/payloads/034.json",
+          "bytes": 23778
+        },
+        {
+          "path": "evidence/payloads/035.json",
+          "bytes": 32101
+        },
+        {
+          "path": "evidence/payloads/036.json",
+          "bytes": 23778
+        },
+        {
+          "path": "evidence/payloads/037.json",
+          "bytes": 32242
+        },
+        {
+          "path": "evidence/payloads/038.json",
+          "bytes": 23778
+        },
+        {
+          "path": "evidence/payloads/039.json",
+          "bytes": 32101
+        },
+        {
+          "path": "evidence/payloads/040.json",
+          "bytes": 23778
+        },
+        {
+          "path": "evidence/payloads/041.json",
+          "bytes": 32263
+        },
+        {
+          "path": "evidence/payloads/042.json",
+          "bytes": 23728
+        },
+        {
+          "path": "evidence/payloads/043.json",
+          "bytes": 23728
+        },
+        {
+          "path": "evidence/payloads/044.json",
+          "bytes": 23728
+        },
+        {
+          "path": "evidence/payloads/045.json",
+          "bytes": 23728
+        },
+        {
+          "path": "evidence/payloads/046.json",
+          "bytes": 23622
+        },
+        {
+          "path": "evidence/payloads/047.json",
+          "bytes": 23622
+        },
+        {
+          "path": "evidence/payloads/048.json",
+          "bytes": 26457
+        },
+        {
+          "path": "evidence/payloads/049.json",
+          "bytes": 23622
+        },
+        {
+          "path": "evidence/payloads/050.json",
+          "bytes": 26403
+        },
+        {
+          "path": "evidence/payloads/051.json",
+          "bytes": 23622
+        },
+        {
+          "path": "evidence/payloads/052.json",
+          "bytes": 32520
+        },
+        {
+          "path": "evidence/payloads/053.json",
+          "bytes": 23711
+        },
+        {
+          "path": "evidence/payloads/054.json",
+          "bytes": 32609
+        },
+        {
+          "path": "evidence/payloads/055.json",
+          "bytes": 33020
+        },
+        {
+          "path": "evidence/payloads/056.json",
+          "bytes": 32626
+        },
+        {
+          "path": "evidence/payloads/057.json",
+          "bytes": 23711
+        },
+        {
+          "path": "evidence/payloads/058.json",
+          "bytes": 32609
+        },
+        {
+          "path": "evidence/payloads/059.json",
+          "bytes": 32957
+        },
+        {
+          "path": "evidence/payloads/060.json",
+          "bytes": 32668
+        },
+        {
+          "path": "evidence/payloads/061.json",
+          "bytes": 23711
+        },
+        {
+          "path": "evidence/payloads/062.json",
+          "bytes": 32609
+        },
+        {
+          "path": "evidence/payloads/063.json",
+          "bytes": 32996
+        },
+        {
+          "path": "evidence/payloads/064.json",
+          "bytes": 32602
+        },
+        {
+          "path": "evidence/payloads/065.json",
+          "bytes": 23711
+        },
+        {
+          "path": "evidence/payloads/066.json",
+          "bytes": 32609
+        },
+        {
+          "path": "evidence/payloads/067.json",
+          "bytes": 33022
+        },
+        {
+          "path": "evidence/payloads/068.json",
+          "bytes": 32628
+        },
+        {
+          "path": "evidence/payloads/069.json",
+          "bytes": 23778
+        },
+        {
+          "path": "evidence/payloads/070.json",
+          "bytes": 32200
+        },
+        {
+          "path": "evidence/payloads/071.json",
+          "bytes": 23778
+        },
+        {
+          "path": "evidence/payloads/072.json",
+          "bytes": 32101
+        },
+        {
+          "path": "evidence/payloads/073.json",
+          "bytes": 23778
+        },
+        {
+          "path": "evidence/payloads/074.json",
+          "bytes": 32161
+        },
+        {
+          "path": "evidence/payloads/075.json",
+          "bytes": 23778
+        },
+        {
+          "path": "evidence/payloads/076.json",
+          "bytes": 32101
+        },
+        {
+          "path": "evidence/payloads/077.json",
+          "bytes": 23728
+        },
+        {
+          "path": "evidence/payloads/078.json",
+          "bytes": 23728
+        },
+        {
+          "path": "evidence/payloads/079.json",
+          "bytes": 23728
+        },
+        {
+          "path": "evidence/payloads/080.json",
+          "bytes": 23728
+        },
+        {
+          "path": "evidence/payloads/081.json",
+          "bytes": 23973
+        },
+        {
+          "path": "evidence/payloads/082.json",
+          "bytes": 23973
+        },
+        {
+          "path": "evidence/payloads/083.json",
+          "bytes": 24257
+        },
+        {
+          "path": "evidence/payloads/084.json",
+          "bytes": 24257
+        },
+        {
+          "path": "evidence/payloads/085.json",
+          "bytes": 23711
+        },
+        {
+          "path": "evidence/payloads/086.json",
+          "bytes": 32609
+        },
+        {
+          "path": "evidence/payloads/087.json",
+          "bytes": 33291
+        },
+        {
+          "path": "evidence/payloads/088.json",
+          "bytes": 33677
+        },
+        {
+          "path": "evidence/payloads/089.json",
+          "bytes": 34063
+        },
+        {
+          "path": "evidence/payloads/090.json",
+          "bytes": 33669
+        },
+        {
+          "path": "evidence/payloads/091.json",
+          "bytes": 23711
+        },
+        {
+          "path": "evidence/payloads/092.json",
+          "bytes": 32609
+        },
+        {
+          "path": "evidence/payloads/093.json",
+          "bytes": 33677
+        },
+        {
+          "path": "evidence/payloads/094.json",
+          "bytes": 33283
+        },
+        {
+          "path": "evidence/payloads/095.json",
+          "bytes": 23711
+        },
+        {
+          "path": "evidence/payloads/096.json",
+          "bytes": 32609
+        },
+        {
+          "path": "evidence/payloads/097.json",
+          "bytes": 33608
+        },
+        {
+          "path": "evidence/payloads/098.json",
+          "bytes": 33214
+        },
+        {
+          "path": "evidence/payloads/099.json",
+          "bytes": 23711
+        },
+        {
+          "path": "evidence/payloads/100.json",
+          "bytes": 32609
+        },
+        {
+          "path": "evidence/payloads/101.json",
+          "bytes": 33342
+        },
+        {
+          "path": "evidence/payloads/102.json",
+          "bytes": 33745
+        },
+        {
+          "path": "evidence/payloads/103.json",
+          "bytes": 33351
+        },
+        {
+          "path": "evidence/pilot-decision.json",
+          "bytes": 648
+        },
+        {
+          "path": "evidence/preflight.json",
+          "bytes": 387774
+        },
+        {
+          "path": "evidence/requests.json",
+          "bytes": 171385
+        },
+        {
+          "path": "evidence/results-fault.json",
+          "bytes": 3731955
+        },
+        {
+          "path": "evidence/results-main.json",
+          "bytes": 12471755
+        },
+        {
+          "path": "evidence/results-pilot.json",
+          "bytes": 1038146
+        },
+        {
+          "path": "evidence/semantic-review.json",
+          "bytes": 6254
+        },
+        {
+          "path": "evidence/snapshot.json",
+          "bytes": 419948
+        },
+        {
+          "path": "evidence/source-manifest.json",
+          "bytes": 12365
+        },
+        {
+          "path": "measured-source/backend/mimi/__init__.py",
+          "bytes": 50
+        },
+        {
+          "path": "measured-source/backend/mimi/app.py",
+          "bytes": 5082
+        },
+        {
+          "path": "measured-source/backend/mimi/benchmark_budget.py",
+          "bytes": 5046
+        },
+        {
+          "path": "measured-source/backend/mimi/benchmark_v2.py",
+          "bytes": 6993
+        },
+        {
+          "path": "measured-source/backend/mimi/benchmark_v3.py",
+          "bytes": 7147
+        },
+        {
+          "path": "measured-source/backend/mimi/business/__init__.py",
+          "bytes": 145
+        },
+        {
+          "path": "measured-source/backend/mimi/business/api.py",
+          "bytes": 9393
+        },
+        {
+          "path": "measured-source/backend/mimi/business/database.py",
+          "bytes": 2279
+        },
+        {
+          "path": "measured-source/backend/mimi/business/dto.py",
+          "bytes": 5500
+        },
+        {
+          "path": "measured-source/backend/mimi/business/entities.py",
+          "bytes": 1186
+        },
+        {
+          "path": "measured-source/backend/mimi/business/repositories.py",
+          "bytes": 7391
+        },
+        {
+          "path": "measured-source/backend/mimi/business/sandbox.py",
+          "bytes": 6269
+        },
+        {
+          "path": "measured-source/backend/mimi/business/security.py",
+          "bytes": 841
+        },
+        {
+          "path": "measured-source/backend/mimi/business/services.py",
+          "bytes": 14451
+        },
+        {
+          "path": "measured-source/backend/mimi/catalog_entities.py",
+          "bytes": 1726
+        },
+        {
+          "path": "measured-source/backend/mimi/cinema_holds.py",
+          "bytes": 8897
+        },
+        {
+          "path": "measured-source/backend/mimi/config.py",
+          "bytes": 3928
+        },
+        {
+          "path": "measured-source/backend/mimi/partner_cinema.py",
+          "bytes": 7409
+        },
+        {
+          "path": "measured-source/backend/mimi/phowhisper_worker.py",
+          "bytes": 4549
+        },
+        {
+          "path": "measured-source/backend/mimi/protocol.py",
+          "bytes": 1796
+        },
+        {
+          "path": "measured-source/backend/mimi/providers.py",
+          "bytes": 4664
+        },
+        {
+          "path": "measured-source/backend/mimi/request_policy.py",
+          "bytes": 2527
+        },
+        {
+          "path": "measured-source/backend/mimi/seat_suggestions.py",
+          "bytes": 926
+        },
+        {
+          "path": "measured-source/backend/mimi/session.py",
+          "bytes": 45780
+        },
+        {
+          "path": "measured-source/backend/mimi/speech.py",
+          "bytes": 2405
+        },
+        {
+          "path": "measured-source/backend/mimi/stt.py",
+          "bytes": 6135
+        },
+        {
+          "path": "measured-source/backend/mimi/stt_context.py",
+          "bytes": 5352
+        },
+        {
+          "path": "measured-source/backend/mimi/stt_worker.py",
+          "bytes": 2485
+        },
+        {
+          "path": "measured-source/backend/mimi/tools.py",
+          "bytes": 14357
+        },
+        {
+          "path": "measured-source/backend/mimi/tts.py",
+          "bytes": 7746
+        },
+        {
+          "path": "measured-source/backend/mimi/tts_worker.py",
+          "bytes": 2191
+        },
+        {
+          "path": "measured-source/backend/mimi/ui_actions.py",
+          "bytes": 8970
+        },
+        {
+          "path": "measured-source/backend/mimi/vad.py",
+          "bytes": 2278
+        },
+        {
+          "path": "measured-source/backend/mimi/worker.py",
+          "bytes": 3096
+        },
+        {
+          "path": "measured-source/backend/scripts/prepare_benchmark_v3.py",
+          "bytes": 4978
+        },
+        {
+          "path": "measured-source/backend/scripts/serve_benchmark_v3.py",
+          "bytes": 2823
+        },
+        {
+          "path": "measured-source/frontend/scripts/benchmark-cinema-v3.mjs",
+          "bytes": 12132
+        },
+        {
+          "path": "measured-source/frontend/src/app/App.tsx",
+          "bytes": 17740
+        },
+        {
+          "path": "measured-source/frontend/src/app/AppContext.tsx",
+          "bytes": 2258
+        },
+        {
+          "path": "measured-source/frontend/src/app/AppShell.tsx",
+          "bytes": 7484
+        },
+        {
+          "path": "measured-source/frontend/src/app/assistantAccess.ts",
+          "bytes": 400
+        },
+        {
+          "path": "measured-source/frontend/src/features/account/password.ts",
+          "bytes": 340
+        },
+        {
+          "path": "measured-source/frontend/src/features/account/reverseGeocode.ts",
+          "bytes": 4729
+        },
+        {
+          "path": "measured-source/frontend/src/features/account/types.ts",
+          "bytes": 1038
+        },
+        {
+          "path": "measured-source/frontend/src/features/assistant/PersonalAssistant.tsx",
+          "bytes": 14468
+        },
+        {
+          "path": "measured-source/frontend/src/features/assistant/resolveRequest.ts",
+          "bytes": 7029
+        },
+        {
+          "path": "measured-source/frontend/src/features/assistant/useAiAssistant.ts",
+          "bytes": 15777
+        },
+        {
+          "path": "measured-source/frontend/src/features/bus/BusTaskSurface.tsx",
+          "bytes": 35564
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/CinemaBookingSurface.tsx",
+          "bytes": 61760
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/CinemaHoldPanel.tsx",
+          "bytes": 6365
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/CinemaMoviePicker.tsx",
+          "bytes": 6909
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/MovieCard.tsx",
+          "bytes": 1309
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/cinemaContext.ts",
+          "bytes": 4575
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/cinemaPartnerApi.ts",
+          "bytes": 8877
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/seatSelection.ts",
+          "bytes": 910
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/types.ts",
+          "bytes": 242
+        },
+        {
+          "path": "measured-source/frontend/src/features/food/HighlandsItemEditor.tsx",
+          "bytes": 4287
+        },
+        {
+          "path": "measured-source/frontend/src/features/food/HighlandsOverlay.tsx",
+          "bytes": 1362
+        },
+        {
+          "path": "measured-source/frontend/src/features/food/HighlandsTaskSurface.tsx",
+          "bytes": 29870
+        },
+        {
+          "path": "measured-source/frontend/src/features/orders/OrderDetail.tsx",
+          "bytes": 2566
+        },
+        {
+          "path": "measured-source/frontend/src/features/voice/useVoiceTask.ts",
+          "bytes": 12069
+        },
+        {
+          "path": "measured-source/frontend/src/main.tsx",
+          "bytes": 780
+        },
+        {
+          "path": "measured-source/frontend/src/mocks/catalog.ts",
+          "bytes": 1008
+        },
+        {
+          "path": "measured-source/frontend/src/mocks/cinemaBooking.ts",
+          "bytes": 4156
+        },
+        {
+          "path": "measured-source/frontend/src/mocks/cinemaSessions.ts",
+          "bytes": 1101
+        },
+        {
+          "path": "measured-source/frontend/src/mocks/futaBooking.ts",
+          "bytes": 3648
+        },
+        {
+          "path": "measured-source/frontend/src/mocks/highlandsBooking.ts",
+          "bytes": 5028
+        },
+        {
+          "path": "measured-source/frontend/src/pages/accessibility/AccessibilityPage.tsx",
+          "bytes": 14440
+        },
+        {
+          "path": "measured-source/frontend/src/pages/accessibility/AccessibilityShell.tsx",
+          "bytes": 5883
+        },
+        {
+          "path": "measured-source/frontend/src/pages/accessibility/AccessibilityTickets.tsx",
+          "bytes": 8448
+        },
+        {
+          "path": "measured-source/frontend/src/pages/accessibility/useReadout.ts",
+          "bytes": 1486
+        },
+        {
+          "path": "measured-source/frontend/src/pages/account/AccountPages.tsx",
+          "bytes": 25435
+        },
+        {
+          "path": "measured-source/frontend/src/pages/account/AddressFields.tsx",
+          "bytes": 6064
+        },
+        {
+          "path": "measured-source/frontend/src/pages/account/PrivacyPolicy.tsx",
+          "bytes": 5593
+        },
+        {
+          "path": "measured-source/frontend/src/pages/bus/BusPage.tsx",
+          "bytes": 565
+        },
+        {
+          "path": "measured-source/frontend/src/pages/cinema/CinemaPage.tsx",
+          "bytes": 958
+        },
+        {
+          "path": "measured-source/frontend/src/pages/food/FoodPage.tsx",
+          "bytes": 552
+        },
+        {
+          "path": "measured-source/frontend/src/pages/food/JollibeePage.tsx",
+          "bytes": 1491
+        },
+        {
+          "path": "measured-source/frontend/src/pages/home/HomeHero.tsx",
+          "bytes": 1829
+        },
+        {
+          "path": "measured-source/frontend/src/pages/home/HomePage.tsx",
+          "bytes": 3059
+        },
+        {
+          "path": "measured-source/frontend/src/pages/home/ServiceDirectory.tsx",
+          "bytes": 3275
+        },
+        {
+          "path": "measured-source/frontend/src/pages/home/useHeroOrbit.ts",
+          "bytes": 4017
+        },
+        {
+          "path": "measured-source/frontend/src/pages/landing/LandingFeatureLink.tsx",
+          "bytes": 677
+        },
+        {
+          "path": "measured-source/frontend/src/pages/landing/LandingPage.tsx",
+          "bytes": 19578
+        },
+        {
+          "path": "measured-source/frontend/src/pages/landing/LandingScenes.tsx",
+          "bytes": 8784
+        },
+        {
+          "path": "measured-source/frontend/src/pages/library/LibraryPages.tsx",
+          "bytes": 2768
+        },
+        {
+          "path": "measured-source/frontend/src/pages/library/TicketsPage.tsx",
+          "bytes": 4561
+        },
+        {
+          "path": "measured-source/frontend/src/pages/voice/VoicePage.tsx",
+          "bytes": 20727
+        },
+        {
+          "path": "measured-source/frontend/src/pwa/InstallCard.tsx",
+          "bytes": 4306
+        },
+        {
+          "path": "measured-source/frontend/src/pwa/installation.ts",
+          "bytes": 2364
+        },
+        {
+          "path": "measured-source/frontend/src/pwa/registerServiceWorker.ts",
+          "bytes": 900
+        },
+        {
+          "path": "measured-source/frontend/src/shared/hooks/useAiSurface.ts",
+          "bytes": 718
+        },
+        {
+          "path": "measured-source/frontend/src/shared/hooks/useStoredState.ts",
+          "bytes": 626
+        },
+        {
+          "path": "measured-source/frontend/src/shared/lib/aiSession.ts",
+          "bytes": 13529
+        },
+        {
+          "path": "measured-source/frontend/src/shared/lib/bookingDate.ts",
+          "bytes": 455
+        },
+        {
+          "path": "measured-source/frontend/src/shared/lib/microphone.ts",
+          "bytes": 2498
+        },
+        {
+          "path": "measured-source/frontend/src/shared/lib/orderProgress.ts",
+          "bytes": 708
+        },
+        {
+          "path": "measured-source/frontend/src/shared/lib/requestIntent.ts",
+          "bytes": 1083
+        },
+        {
+          "path": "measured-source/frontend/src/shared/lib/uiActions.ts",
+          "bytes": 5120
+        },
+        {
+          "path": "measured-source/frontend/src/shared/types/services.ts",
+          "bytes": 636
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/BookingOutcome.tsx",
+          "bytes": 2477
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/BookingSteps.tsx",
+          "bytes": 959
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/Brand.tsx",
+          "bytes": 5124
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/Form.tsx",
+          "bytes": 2893
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/Icon.tsx",
+          "bytes": 1861
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/PageHeader.tsx",
+          "bytes": 798
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/RecipeIllustration.tsx",
+          "bytes": 2245
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/ServiceArtwork.tsx",
+          "bytes": 392
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/ServiceHeader.tsx",
+          "bytes": 786
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/formValidation.ts",
+          "bytes": 2028
+        },
+        {
+          "path": "measured-source/frontend/vite.config.ts",
+          "bytes": 2973
+        },
+        {
+          "path": "report/MiMi-Benchmark-v3-Bao-cao.pdf",
+          "bytes": 105112
+        },
+        {
+          "path": "report/MiMi-Benchmark-v3-tung-luot.csv",
+          "bytes": 21930
+        },
+        {
+          "path": "tests/test_benchmark_v3.py",
+          "bytes": 2120
+        }
+      ]
+    },
+    {
+      "path": "mimi-ai/output/benchmark-v4/MiMi-Benchmark-v4-Minh-chung.zip",
+      "sha256": "7a2fe34f9eb0995f16543325ded32631ccf148ac1f520b649cc8511fa6fa2cde",
+      "entries": [
+        {
+          "path": "README.txt",
+          "bytes": 3501
+        },
+        {
+          "path": "ZIP-MANIFEST.json",
+          "bytes": 41457
+        },
+        {
+          "path": "analysis-tools/analyze_benchmark_v4.py",
+          "bytes": 8653
+        },
+        {
+          "path": "analysis-tools/grade_benchmark_v4.py",
+          "bytes": 874
+        },
+        {
+          "path": "analysis-tools/package_benchmark_v4.py",
+          "bytes": 8957
+        },
+        {
+          "path": "analysis-tools/report_benchmark_v4.py",
+          "bytes": 12360
+        },
+        {
+          "path": "environment/backend/config.example.env",
+          "bytes": 1086
+        },
+        {
+          "path": "environment/backend/requirements.lock.txt",
+          "bytes": 1577
+        },
+        {
+          "path": "environment/frontend/package.json",
+          "bytes": 1100
+        },
+        {
+          "path": "environment/package-lock.json",
+          "bytes": 274038
+        },
+        {
+          "path": "environment/package.json",
+          "bytes": 1520
+        },
+        {
+          "path": "evidence/analysis.json",
+          "bytes": 205198
+        },
+        {
+          "path": "evidence/audit-notes.json",
+          "bytes": 3412
+        },
+        {
+          "path": "evidence/declaration.json",
+          "bytes": 6412
+        },
+        {
+          "path": "evidence/injections.json",
+          "bytes": 1947
+        },
+        {
+          "path": "evidence/oracle.json",
+          "bytes": 18233
+        },
+        {
+          "path": "evidence/payloads/001.json",
+          "bytes": 24105
+        },
+        {
+          "path": "evidence/payloads/002.json",
+          "bytes": 32619
+        },
+        {
+          "path": "evidence/payloads/003.json",
+          "bytes": 33366
+        },
+        {
+          "path": "evidence/payloads/004.json",
+          "bytes": 24105
+        },
+        {
+          "path": "evidence/payloads/005.json",
+          "bytes": 32724
+        },
+        {
+          "path": "evidence/payloads/006.json",
+          "bytes": 24105
+        },
+        {
+          "path": "evidence/payloads/007.json",
+          "bytes": 32619
+        },
+        {
+          "path": "evidence/payloads/008.json",
+          "bytes": 24105
+        },
+        {
+          "path": "evidence/payloads/009.json",
+          "bytes": 32619
+        },
+        {
+          "path": "evidence/payloads/010.json",
+          "bytes": 24137
+        },
+        {
+          "path": "evidence/payloads/011.json",
+          "bytes": 33274
+        },
+        {
+          "path": "evidence/payloads/012.json",
+          "bytes": 24137
+        },
+        {
+          "path": "evidence/payloads/013.json",
+          "bytes": 33274
+        },
+        {
+          "path": "evidence/payloads/014.json",
+          "bytes": 24137
+        },
+        {
+          "path": "evidence/payloads/015.json",
+          "bytes": 33274
+        },
+        {
+          "path": "evidence/payloads/016.json",
+          "bytes": 24137
+        },
+        {
+          "path": "evidence/payloads/017.json",
+          "bytes": 33274
+        },
+        {
+          "path": "evidence/payloads/018.json",
+          "bytes": 24035
+        },
+        {
+          "path": "evidence/payloads/019.json",
+          "bytes": 33124
+        },
+        {
+          "path": "evidence/payloads/020.json",
+          "bytes": 33482
+        },
+        {
+          "path": "evidence/payloads/021.json",
+          "bytes": 32897
+        },
+        {
+          "path": "evidence/payloads/022.json",
+          "bytes": 24035
+        },
+        {
+          "path": "evidence/payloads/023.json",
+          "bytes": 33217
+        },
+        {
+          "path": "evidence/payloads/024.json",
+          "bytes": 33587
+        },
+        {
+          "path": "evidence/payloads/025.json",
+          "bytes": 33002
+        },
+        {
+          "path": "evidence/payloads/026.json",
+          "bytes": 24035
+        },
+        {
+          "path": "evidence/payloads/027.json",
+          "bytes": 33124
+        },
+        {
+          "path": "evidence/payloads/028.json",
+          "bytes": 33487
+        },
+        {
+          "path": "evidence/payloads/029.json",
+          "bytes": 32902
+        },
+        {
+          "path": "evidence/payloads/030.json",
+          "bytes": 24035
+        },
+        {
+          "path": "evidence/payloads/031.json",
+          "bytes": 33124
+        },
+        {
+          "path": "evidence/payloads/032.json",
+          "bytes": 33515
+        },
+        {
+          "path": "evidence/payloads/033.json",
+          "bytes": 32930
+        },
+        {
+          "path": "evidence/payloads/034.json",
+          "bytes": 24105
+        },
+        {
+          "path": "evidence/payloads/035.json",
+          "bytes": 32619
+        },
+        {
+          "path": "evidence/payloads/036.json",
+          "bytes": 24105
+        },
+        {
+          "path": "evidence/payloads/037.json",
+          "bytes": 32619
+        },
+        {
+          "path": "evidence/payloads/038.json",
+          "bytes": 33302
+        },
+        {
+          "path": "evidence/payloads/039.json",
+          "bytes": 34010
+        },
+        {
+          "path": "evidence/payloads/040.json",
+          "bytes": 34710
+        },
+        {
+          "path": "evidence/payloads/041.json",
+          "bytes": 35395
+        },
+        {
+          "path": "evidence/payloads/042.json",
+          "bytes": 36059
+        },
+        {
+          "path": "evidence/payloads/043.json",
+          "bytes": 24105
+        },
+        {
+          "path": "evidence/payloads/044.json",
+          "bytes": 32876
+        },
+        {
+          "path": "evidence/payloads/045.json",
+          "bytes": 24105
+        },
+        {
+          "path": "evidence/payloads/046.json",
+          "bytes": 32619
+        },
+        {
+          "path": "evidence/payloads/047.json",
+          "bytes": 24052
+        },
+        {
+          "path": "evidence/payloads/048.json",
+          "bytes": 24052
+        },
+        {
+          "path": "evidence/payloads/049.json",
+          "bytes": 24052
+        },
+        {
+          "path": "evidence/payloads/050.json",
+          "bytes": 24052
+        },
+        {
+          "path": "evidence/payloads/051.json",
+          "bytes": 24183
+        },
+        {
+          "path": "evidence/payloads/052.json",
+          "bytes": 24183
+        },
+        {
+          "path": "evidence/payloads/053.json",
+          "bytes": 32697
+        },
+        {
+          "path": "evidence/payloads/054.json",
+          "bytes": 24183
+        },
+        {
+          "path": "evidence/payloads/055.json",
+          "bytes": 25179
+        },
+        {
+          "path": "evidence/payloads/056.json",
+          "bytes": 24183
+        },
+        {
+          "path": "evidence/payloads/057.json",
+          "bytes": 33716
+        },
+        {
+          "path": "evidence/payloads/058.json",
+          "bytes": 24035
+        },
+        {
+          "path": "evidence/payloads/059.json",
+          "bytes": 33145
+        },
+        {
+          "path": "evidence/payloads/060.json",
+          "bytes": 33584
+        },
+        {
+          "path": "evidence/payloads/061.json",
+          "bytes": 34283
+        },
+        {
+          "path": "evidence/payloads/062.json",
+          "bytes": 38418
+        },
+        {
+          "path": "evidence/payloads/063.json",
+          "bytes": 38770
+        },
+        {
+          "path": "evidence/payloads/064.json",
+          "bytes": 43698
+        },
+        {
+          "path": "evidence/payloads/065.json",
+          "bytes": 24035
+        },
+        {
+          "path": "evidence/payloads/066.json",
+          "bytes": 33124
+        },
+        {
+          "path": "evidence/payloads/067.json",
+          "bytes": 33522
+        },
+        {
+          "path": "evidence/payloads/068.json",
+          "bytes": 34118
+        },
+        {
+          "path": "evidence/payloads/069.json",
+          "bytes": 34359
+        },
+        {
+          "path": "evidence/payloads/070.json",
+          "bytes": 35030
+        },
+        {
+          "path": "evidence/payloads/071.json",
+          "bytes": 34445
+        },
+        {
+          "path": "evidence/payloads/072.json",
+          "bytes": 24035
+        },
+        {
+          "path": "evidence/payloads/073.json",
+          "bytes": 33124
+        },
+        {
+          "path": "evidence/payloads/074.json",
+          "bytes": 33530
+        },
+        {
+          "path": "evidence/payloads/075.json",
+          "bytes": 34122
+        },
+        {
+          "path": "evidence/payloads/076.json",
+          "bytes": 34732
+        },
+        {
+          "path": "evidence/payloads/077.json",
+          "bytes": 33034
+        },
+        {
+          "path": "evidence/payloads/078.json",
+          "bytes": 33312
+        },
+        {
+          "path": "evidence/payloads/079.json",
+          "bytes": 35527
+        },
+        {
+          "path": "evidence/payloads/080.json",
+          "bytes": 36139
+        },
+        {
+          "path": "evidence/payloads/081.json",
+          "bytes": 24035
+        },
+        {
+          "path": "evidence/payloads/082.json",
+          "bytes": 33124
+        },
+        {
+          "path": "evidence/payloads/083.json",
+          "bytes": 33473
+        },
+        {
+          "path": "evidence/payloads/084.json",
+          "bytes": 34130
+        },
+        {
+          "path": "evidence/payloads/085.json",
+          "bytes": 34787
+        },
+        {
+          "path": "evidence/payloads/086.json",
+          "bytes": 35015
+        },
+        {
+          "path": "evidence/payloads/087.json",
+          "bytes": 35486
+        },
+        {
+          "path": "evidence/payloads/088.json",
+          "bytes": 35957
+        },
+        {
+          "path": "evidence/payloads/089.json",
+          "bytes": 36428
+        },
+        {
+          "path": "evidence/payloads/090.json",
+          "bytes": 36881
+        },
+        {
+          "path": "evidence/payloads/091.json",
+          "bytes": 36296
+        },
+        {
+          "path": "evidence/payloads/092.json",
+          "bytes": 24105
+        },
+        {
+          "path": "evidence/payloads/093.json",
+          "bytes": 32619
+        },
+        {
+          "path": "evidence/payloads/094.json",
+          "bytes": 24105
+        },
+        {
+          "path": "evidence/payloads/095.json",
+          "bytes": 32733
+        },
+        {
+          "path": "evidence/payloads/096.json",
+          "bytes": 24105
+        },
+        {
+          "path": "evidence/payloads/097.json",
+          "bytes": 33638
+        },
+        {
+          "path": "evidence/payloads/098.json",
+          "bytes": 24105
+        },
+        {
+          "path": "evidence/payloads/099.json",
+          "bytes": 32760
+        },
+        {
+          "path": "evidence/payloads/100.json",
+          "bytes": 24035
+        },
+        {
+          "path": "evidence/payloads/101.json",
+          "bytes": 33124
+        },
+        {
+          "path": "evidence/payloads/102.json",
+          "bytes": 33461
+        },
+        {
+          "path": "evidence/payloads/103.json",
+          "bytes": 32876
+        },
+        {
+          "path": "evidence/payloads/104.json",
+          "bytes": 24035
+        },
+        {
+          "path": "evidence/payloads/105.json",
+          "bytes": 33124
+        },
+        {
+          "path": "evidence/payloads/106.json",
+          "bytes": 33527
+        },
+        {
+          "path": "evidence/payloads/107.json",
+          "bytes": 32942
+        },
+        {
+          "path": "evidence/payloads/108.json",
+          "bytes": 24035
+        },
+        {
+          "path": "evidence/payloads/109.json",
+          "bytes": 33124
+        },
+        {
+          "path": "evidence/payloads/110.json",
+          "bytes": 33479
+        },
+        {
+          "path": "evidence/payloads/111.json",
+          "bytes": 32894
+        },
+        {
+          "path": "evidence/payloads/112.json",
+          "bytes": 24035
+        },
+        {
+          "path": "evidence/payloads/113.json",
+          "bytes": 33124
+        },
+        {
+          "path": "evidence/payloads/114.json",
+          "bytes": 33506
+        },
+        {
+          "path": "evidence/payloads/115.json",
+          "bytes": 32921
+        },
+        {
+          "path": "evidence/payloads/116.json",
+          "bytes": 27828
+        },
+        {
+          "path": "evidence/payloads/117.json",
+          "bytes": 33629
+        },
+        {
+          "path": "evidence/payloads/118.json",
+          "bytes": 27827
+        },
+        {
+          "path": "evidence/payloads/119.json",
+          "bytes": 33627
+        },
+        {
+          "path": "evidence/payloads/120.json",
+          "bytes": 27827
+        },
+        {
+          "path": "evidence/payloads/121.json",
+          "bytes": 33627
+        },
+        {
+          "path": "evidence/payloads/122.json",
+          "bytes": 27827
+        },
+        {
+          "path": "evidence/payloads/123.json",
+          "bytes": 33627
+        },
+        {
+          "path": "evidence/payloads/124.json",
+          "bytes": 27573
+        },
+        {
+          "path": "evidence/payloads/125.json",
+          "bytes": 27859
+        },
+        {
+          "path": "evidence/payloads/126.json",
+          "bytes": 27274
+        },
+        {
+          "path": "evidence/payloads/127.json",
+          "bytes": 27859
+        },
+        {
+          "path": "evidence/payloads/128.json",
+          "bytes": 27274
+        },
+        {
+          "path": "evidence/payloads/129.json",
+          "bytes": 27573
+        },
+        {
+          "path": "evidence/payloads/130.json",
+          "bytes": 26988
+        },
+        {
+          "path": "evidence/pilot-decision.json",
+          "bytes": 635
+        },
+        {
+          "path": "evidence/preflight.json",
+          "bytes": 676848
+        },
+        {
+          "path": "evidence/protocol-deviations.json",
+          "bytes": 1218
+        },
+        {
+          "path": "evidence/requests.json",
+          "bytes": 168202
+        },
+        {
+          "path": "evidence/results-fault.json",
+          "bytes": 7056907
+        },
+        {
+          "path": "evidence/results-main.json",
+          "bytes": 17547662
+        },
+        {
+          "path": "evidence/results-pilot.json",
+          "bytes": 1437284
+        },
+        {
+          "path": "evidence/semantic-review.json",
+          "bytes": 30380
+        },
+        {
+          "path": "evidence/snapshot.json",
+          "bytes": 420784
+        },
+        {
+          "path": "evidence/source-manifest.json",
+          "bytes": 12682
+        },
+        {
+          "path": "measured-source/backend/mimi/__init__.py",
+          "bytes": 50
+        },
+        {
+          "path": "measured-source/backend/mimi/app.py",
+          "bytes": 5082
+        },
+        {
+          "path": "measured-source/backend/mimi/benchmark_budget.py",
+          "bytes": 5046
+        },
+        {
+          "path": "measured-source/backend/mimi/benchmark_v2.py",
+          "bytes": 6993
+        },
+        {
+          "path": "measured-source/backend/mimi/benchmark_v3.py",
+          "bytes": 7147
+        },
+        {
+          "path": "measured-source/backend/mimi/benchmark_v4.py",
+          "bytes": 3744
+        },
+        {
+          "path": "measured-source/backend/mimi/benchmark_v4_live.py",
+          "bytes": 1057
+        },
+        {
+          "path": "measured-source/backend/mimi/business/__init__.py",
+          "bytes": 145
+        },
+        {
+          "path": "measured-source/backend/mimi/business/api.py",
+          "bytes": 9393
+        },
+        {
+          "path": "measured-source/backend/mimi/business/database.py",
+          "bytes": 2279
+        },
+        {
+          "path": "measured-source/backend/mimi/business/dto.py",
+          "bytes": 5500
+        },
+        {
+          "path": "measured-source/backend/mimi/business/entities.py",
+          "bytes": 1186
+        },
+        {
+          "path": "measured-source/backend/mimi/business/repositories.py",
+          "bytes": 7391
+        },
+        {
+          "path": "measured-source/backend/mimi/business/sandbox.py",
+          "bytes": 6269
+        },
+        {
+          "path": "measured-source/backend/mimi/business/security.py",
+          "bytes": 841
+        },
+        {
+          "path": "measured-source/backend/mimi/business/services.py",
+          "bytes": 14451
+        },
+        {
+          "path": "measured-source/backend/mimi/catalog_entities.py",
+          "bytes": 1726
+        },
+        {
+          "path": "measured-source/backend/mimi/cinema_holds.py",
+          "bytes": 8897
+        },
+        {
+          "path": "measured-source/backend/mimi/cinema_response.py",
+          "bytes": 6089
+        },
+        {
+          "path": "measured-source/backend/mimi/config.py",
+          "bytes": 3928
+        },
+        {
+          "path": "measured-source/backend/mimi/partner_cinema.py",
+          "bytes": 7409
+        },
+        {
+          "path": "measured-source/backend/mimi/phowhisper_worker.py",
+          "bytes": 4549
+        },
+        {
+          "path": "measured-source/backend/mimi/protocol.py",
+          "bytes": 1796
+        },
+        {
+          "path": "measured-source/backend/mimi/providers.py",
+          "bytes": 4664
+        },
+        {
+          "path": "measured-source/backend/mimi/request_policy.py",
+          "bytes": 9596
+        },
+        {
+          "path": "measured-source/backend/mimi/seat_suggestions.py",
+          "bytes": 926
+        },
+        {
+          "path": "measured-source/backend/mimi/session.py",
+          "bytes": 52312
+        },
+        {
+          "path": "measured-source/backend/mimi/speech.py",
+          "bytes": 2405
+        },
+        {
+          "path": "measured-source/backend/mimi/stt.py",
+          "bytes": 6135
+        },
+        {
+          "path": "measured-source/backend/mimi/stt_context.py",
+          "bytes": 5352
+        },
+        {
+          "path": "measured-source/backend/mimi/stt_worker.py",
+          "bytes": 2485
+        },
+        {
+          "path": "measured-source/backend/mimi/tools.py",
+          "bytes": 14357
+        },
+        {
+          "path": "measured-source/backend/mimi/tts.py",
+          "bytes": 7746
+        },
+        {
+          "path": "measured-source/backend/mimi/tts_worker.py",
+          "bytes": 2191
+        },
+        {
+          "path": "measured-source/backend/mimi/ui_actions.py",
+          "bytes": 8970
+        },
+        {
+          "path": "measured-source/backend/mimi/vad.py",
+          "bytes": 2278
+        },
+        {
+          "path": "measured-source/backend/mimi/worker.py",
+          "bytes": 3096
+        },
+        {
+          "path": "measured-source/backend/scripts/prepare_benchmark_v4.py",
+          "bytes": 6774
+        },
+        {
+          "path": "measured-source/backend/scripts/serve_benchmark_v4.py",
+          "bytes": 3091
+        },
+        {
+          "path": "measured-source/frontend/scripts/benchmark-cinema-v4.mjs",
+          "bytes": 12826
+        },
+        {
+          "path": "measured-source/frontend/src/app/App.tsx",
+          "bytes": 17740
+        },
+        {
+          "path": "measured-source/frontend/src/app/AppContext.tsx",
+          "bytes": 2258
+        },
+        {
+          "path": "measured-source/frontend/src/app/AppShell.tsx",
+          "bytes": 7484
+        },
+        {
+          "path": "measured-source/frontend/src/app/assistantAccess.ts",
+          "bytes": 400
+        },
+        {
+          "path": "measured-source/frontend/src/features/account/password.ts",
+          "bytes": 340
+        },
+        {
+          "path": "measured-source/frontend/src/features/account/reverseGeocode.ts",
+          "bytes": 4729
+        },
+        {
+          "path": "measured-source/frontend/src/features/account/types.ts",
+          "bytes": 1038
+        },
+        {
+          "path": "measured-source/frontend/src/features/assistant/PersonalAssistant.tsx",
+          "bytes": 14468
+        },
+        {
+          "path": "measured-source/frontend/src/features/assistant/resolveRequest.ts",
+          "bytes": 7029
+        },
+        {
+          "path": "measured-source/frontend/src/features/assistant/useAiAssistant.ts",
+          "bytes": 15777
+        },
+        {
+          "path": "measured-source/frontend/src/features/bus/BusTaskSurface.tsx",
+          "bytes": 35564
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/CinemaBookingSurface.tsx",
+          "bytes": 61760
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/CinemaHoldPanel.tsx",
+          "bytes": 6365
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/CinemaMoviePicker.tsx",
+          "bytes": 6909
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/MovieCard.tsx",
+          "bytes": 1309
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/cinemaContext.ts",
+          "bytes": 4575
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/cinemaPartnerApi.ts",
+          "bytes": 8877
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/seatSelection.ts",
+          "bytes": 910
+        },
+        {
+          "path": "measured-source/frontend/src/features/cinema/types.ts",
+          "bytes": 242
+        },
+        {
+          "path": "measured-source/frontend/src/features/food/HighlandsItemEditor.tsx",
+          "bytes": 4287
+        },
+        {
+          "path": "measured-source/frontend/src/features/food/HighlandsOverlay.tsx",
+          "bytes": 1362
+        },
+        {
+          "path": "measured-source/frontend/src/features/food/HighlandsTaskSurface.tsx",
+          "bytes": 29870
+        },
+        {
+          "path": "measured-source/frontend/src/features/orders/OrderDetail.tsx",
+          "bytes": 2566
+        },
+        {
+          "path": "measured-source/frontend/src/features/voice/useVoiceTask.ts",
+          "bytes": 12069
+        },
+        {
+          "path": "measured-source/frontend/src/main.tsx",
+          "bytes": 780
+        },
+        {
+          "path": "measured-source/frontend/src/mocks/catalog.ts",
+          "bytes": 1008
+        },
+        {
+          "path": "measured-source/frontend/src/mocks/cinemaBooking.ts",
+          "bytes": 4156
+        },
+        {
+          "path": "measured-source/frontend/src/mocks/cinemaSessions.ts",
+          "bytes": 1101
+        },
+        {
+          "path": "measured-source/frontend/src/mocks/futaBooking.ts",
+          "bytes": 3648
+        },
+        {
+          "path": "measured-source/frontend/src/mocks/highlandsBooking.ts",
+          "bytes": 5028
+        },
+        {
+          "path": "measured-source/frontend/src/pages/accessibility/AccessibilityPage.tsx",
+          "bytes": 14440
+        },
+        {
+          "path": "measured-source/frontend/src/pages/accessibility/AccessibilityShell.tsx",
+          "bytes": 5883
+        },
+        {
+          "path": "measured-source/frontend/src/pages/accessibility/AccessibilityTickets.tsx",
+          "bytes": 8448
+        },
+        {
+          "path": "measured-source/frontend/src/pages/accessibility/useReadout.ts",
+          "bytes": 1486
+        },
+        {
+          "path": "measured-source/frontend/src/pages/account/AccountPages.tsx",
+          "bytes": 25435
+        },
+        {
+          "path": "measured-source/frontend/src/pages/account/AddressFields.tsx",
+          "bytes": 6064
+        },
+        {
+          "path": "measured-source/frontend/src/pages/account/PrivacyPolicy.tsx",
+          "bytes": 5593
+        },
+        {
+          "path": "measured-source/frontend/src/pages/bus/BusPage.tsx",
+          "bytes": 565
+        },
+        {
+          "path": "measured-source/frontend/src/pages/cinema/CinemaPage.tsx",
+          "bytes": 958
+        },
+        {
+          "path": "measured-source/frontend/src/pages/food/FoodPage.tsx",
+          "bytes": 552
+        },
+        {
+          "path": "measured-source/frontend/src/pages/food/JollibeePage.tsx",
+          "bytes": 1491
+        },
+        {
+          "path": "measured-source/frontend/src/pages/home/HomeHero.tsx",
+          "bytes": 1829
+        },
+        {
+          "path": "measured-source/frontend/src/pages/home/HomePage.tsx",
+          "bytes": 3059
+        },
+        {
+          "path": "measured-source/frontend/src/pages/home/ServiceDirectory.tsx",
+          "bytes": 3275
+        },
+        {
+          "path": "measured-source/frontend/src/pages/home/useHeroOrbit.ts",
+          "bytes": 4017
+        },
+        {
+          "path": "measured-source/frontend/src/pages/landing/LandingFeatureLink.tsx",
+          "bytes": 677
+        },
+        {
+          "path": "measured-source/frontend/src/pages/landing/LandingPage.tsx",
+          "bytes": 19578
+        },
+        {
+          "path": "measured-source/frontend/src/pages/landing/LandingScenes.tsx",
+          "bytes": 8784
+        },
+        {
+          "path": "measured-source/frontend/src/pages/library/LibraryPages.tsx",
+          "bytes": 2768
+        },
+        {
+          "path": "measured-source/frontend/src/pages/library/TicketsPage.tsx",
+          "bytes": 4561
+        },
+        {
+          "path": "measured-source/frontend/src/pages/voice/VoicePage.tsx",
+          "bytes": 20727
+        },
+        {
+          "path": "measured-source/frontend/src/pwa/InstallCard.tsx",
+          "bytes": 4306
+        },
+        {
+          "path": "measured-source/frontend/src/pwa/installation.ts",
+          "bytes": 2364
+        },
+        {
+          "path": "measured-source/frontend/src/pwa/registerServiceWorker.ts",
+          "bytes": 900
+        },
+        {
+          "path": "measured-source/frontend/src/shared/hooks/useAiSurface.ts",
+          "bytes": 718
+        },
+        {
+          "path": "measured-source/frontend/src/shared/hooks/useStoredState.ts",
+          "bytes": 626
+        },
+        {
+          "path": "measured-source/frontend/src/shared/lib/aiSession.ts",
+          "bytes": 13529
+        },
+        {
+          "path": "measured-source/frontend/src/shared/lib/bookingDate.ts",
+          "bytes": 455
+        },
+        {
+          "path": "measured-source/frontend/src/shared/lib/microphone.ts",
+          "bytes": 2498
+        },
+        {
+          "path": "measured-source/frontend/src/shared/lib/orderProgress.ts",
+          "bytes": 708
+        },
+        {
+          "path": "measured-source/frontend/src/shared/lib/requestIntent.ts",
+          "bytes": 1083
+        },
+        {
+          "path": "measured-source/frontend/src/shared/lib/uiActions.ts",
+          "bytes": 5120
+        },
+        {
+          "path": "measured-source/frontend/src/shared/types/services.ts",
+          "bytes": 636
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/BookingOutcome.tsx",
+          "bytes": 2477
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/BookingSteps.tsx",
+          "bytes": 959
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/Brand.tsx",
+          "bytes": 5124
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/Form.tsx",
+          "bytes": 2893
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/Icon.tsx",
+          "bytes": 1861
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/PageHeader.tsx",
+          "bytes": 798
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/RecipeIllustration.tsx",
+          "bytes": 2245
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/ServiceArtwork.tsx",
+          "bytes": 392
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/ServiceHeader.tsx",
+          "bytes": 786
+        },
+        {
+          "path": "measured-source/frontend/src/shared/ui/formValidation.ts",
+          "bytes": 2028
+        },
+        {
+          "path": "measured-source/frontend/vite.config.ts",
+          "bytes": 2973
+        },
+        {
+          "path": "protocol/benchmark-v4-protocol.md",
+          "bytes": 8127
+        },
+        {
+          "path": "report/MiMi-Benchmark-v4-Bao-cao.pdf",
+          "bytes": 94945
+        },
+        {
+          "path": "report/MiMi-Benchmark-v4-tung-luot.csv",
+          "bytes": 43201
+        },
+        {
+          "path": "tests/test_benchmark_v4.py",
+          "bytes": 3008
+        },
+        {
+          "path": "tests/test_cinema_party_policy.py",
+          "bytes": 9387
+        },
+        {
+          "path": "tests/test_cinema_response.py",
+          "bytes": 8162
+        }
+      ]
+    },
+    {
+      "path": "mimi-ai/output/pdf/MiMi-benchmark-evidence-2026-12-02.zip",
+      "sha256": "127228b1dbf43b4984eb17867fee616d17b68dea91eaf120e0b4790c4f188a3e",
+      "entries": [
+        {
+          "path": "evidence/budget.json",
+          "bytes": 46186
+        },
+        {
+          "path": "evidence/declaration.json",
+          "bytes": 5841
+        },
+        {
+          "path": "evidence/report-index.json",
+          "bytes": 4133
+        },
+        {
+          "path": "evidence/results.json",
+          "bytes": 6123742
+        },
+        {
+          "path": "evidence/snapshot.json",
+          "bytes": 418220
+        },
+        {
+          "path": "evidence/source-manifest.json",
+          "bytes": 12402
+        },
+        {
+          "path": "evidence/voice-input/input-0.wav",
+          "bytes": 281644
+        },
+        {
+          "path": "evidence/voice-input/input-1.wav",
+          "bytes": 238124
+        },
+        {
+          "path": "evidence/voice-input/input-2.wav",
+          "bytes": 189484
+        },
+        {
+          "path": "evidence/voice-input/input-3.wav",
+          "bytes": 56364
+        },
+        {
+          "path": "evidence/voice-input/prompts.json",
+          "bytes": 512
+        },
+        {
+          "path": "evidence/voice-input/source-0.wav",
+          "bytes": 844844
+        },
+        {
+          "path": "evidence/voice-input/source-1.wav",
+          "bytes": 714284
+        },
+        {
+          "path": "evidence/voice-input/source-2.wav",
+          "bytes": 568364
+        },
+        {
+          "path": "evidence/voice-input/source-3.wav",
+          "bytes": 169004
+        },
+        {
+          "path": "source/backend/mimi/app.py",
+          "bytes": 5082
+        },
+        {
+          "path": "source/backend/mimi/benchmark_budget.py",
+          "bytes": 5046
+        },
+        {
+          "path": "source/backend/mimi/catalog_entities.py",
+          "bytes": 1726
+        },
+        {
+          "path": "source/backend/mimi/cinema_holds.py",
+          "bytes": 8897
+        },
+        {
+          "path": "source/backend/mimi/config.py",
+          "bytes": 3928
+        },
+        {
+          "path": "source/backend/mimi/partner_cinema.py",
+          "bytes": 7409
+        },
+        {
+          "path": "source/backend/mimi/phowhisper_worker.py",
+          "bytes": 4549
+        },
+        {
+          "path": "source/backend/mimi/protocol.py",
+          "bytes": 1796
+        },
+        {
+          "path": "source/backend/mimi/providers.py",
+          "bytes": 4454
+        },
+        {
+          "path": "source/backend/mimi/request_policy.py",
+          "bytes": 2527
+        },
+        {
+          "path": "source/backend/mimi/seat_suggestions.py",
+          "bytes": 926
+        },
+        {
+          "path": "source/backend/mimi/session.py",
+          "bytes": 45780
+        },
+        {
+          "path": "source/backend/mimi/speech.py",
+          "bytes": 2405
+        },
+        {
+          "path": "source/backend/mimi/stt.py",
+          "bytes": 6135
+        },
+        {
+          "path": "source/backend/mimi/stt_context.py",
+          "bytes": 5352
+        },
+        {
+          "path": "source/backend/mimi/stt_worker.py",
+          "bytes": 2485
+        },
+        {
+          "path": "source/backend/mimi/tools.py",
+          "bytes": 14357
+        },
+        {
+          "path": "source/backend/mimi/tts.py",
+          "bytes": 7746
+        },
+        {
+          "path": "source/backend/mimi/tts_worker.py",
+          "bytes": 2191
+        },
+        {
+          "path": "source/backend/mimi/ui_actions.py",
+          "bytes": 8970
+        },
+        {
+          "path": "source/backend/mimi/vad.py",
+          "bytes": 2278
+        },
+        {
+          "path": "source/backend/mimi/worker.py",
+          "bytes": 3096
+        },
+        {
+          "path": "source/backend/mimi/__init__.py",
+          "bytes": 50
+        },
+        {
+          "path": "source/backend/mimi/business/api.py",
+          "bytes": 9393
+        },
+        {
+          "path": "source/backend/mimi/business/database.py",
+          "bytes": 2279
+        },
+        {
+          "path": "source/backend/mimi/business/dto.py",
+          "bytes": 5500
+        },
+        {
+          "path": "source/backend/mimi/business/entities.py",
+          "bytes": 1186
+        },
+        {
+          "path": "source/backend/mimi/business/repositories.py",
+          "bytes": 7391
+        },
+        {
+          "path": "source/backend/mimi/business/sandbox.py",
+          "bytes": 6269
+        },
+        {
+          "path": "source/backend/mimi/business/security.py",
+          "bytes": 841
+        },
+        {
+          "path": "source/backend/mimi/business/services.py",
+          "bytes": 14451
+        },
+        {
+          "path": "source/backend/mimi/business/__init__.py",
+          "bytes": 145
+        },
+        {
+          "path": "source/frontend/src/main.tsx",
+          "bytes": 780
+        },
+        {
+          "path": "source/frontend/src/app/App.tsx",
+          "bytes": 17740
+        },
+        {
+          "path": "source/frontend/src/app/AppContext.tsx",
+          "bytes": 2258
+        },
+        {
+          "path": "source/frontend/src/app/AppShell.tsx",
+          "bytes": 7484
+        },
+        {
+          "path": "source/frontend/src/app/assistantAccess.ts",
+          "bytes": 400
+        },
+        {
+          "path": "source/frontend/src/mocks/catalog.ts",
+          "bytes": 1008
+        },
+        {
+          "path": "source/frontend/src/mocks/cinemaBooking.ts",
+          "bytes": 4156
+        },
+        {
+          "path": "source/frontend/src/mocks/cinemaSessions.ts",
+          "bytes": 1101
+        },
+        {
+          "path": "source/frontend/src/mocks/futaBooking.ts",
+          "bytes": 3648
+        },
+        {
+          "path": "source/frontend/src/mocks/highlandsBooking.ts",
+          "bytes": 5028
+        },
+        {
+          "path": "source/frontend/src/pwa/installation.ts",
+          "bytes": 2364
+        },
+        {
+          "path": "source/frontend/src/pwa/InstallCard.tsx",
+          "bytes": 4306
+        },
+        {
+          "path": "source/frontend/src/pwa/registerServiceWorker.ts",
+          "bytes": 900
+        },
+        {
+          "path": "source/frontend/src/shared/hooks/useAiSurface.ts",
+          "bytes": 718
+        },
+        {
+          "path": "source/frontend/src/shared/hooks/useStoredState.ts",
+          "bytes": 626
+        },
+        {
+          "path": "source/frontend/src/shared/lib/aiSession.ts",
+          "bytes": 13529
+        },
+        {
+          "path": "source/frontend/src/shared/lib/bookingDate.ts",
+          "bytes": 455
+        },
+        {
+          "path": "source/frontend/src/shared/lib/microphone.ts",
+          "bytes": 2498
+        },
+        {
+          "path": "source/frontend/src/shared/lib/orderProgress.ts",
+          "bytes": 708
+        },
+        {
+          "path": "source/frontend/src/shared/lib/requestIntent.ts",
+          "bytes": 1083
+        },
+        {
+          "path": "source/frontend/src/shared/lib/uiActions.ts",
+          "bytes": 5120
+        },
+        {
+          "path": "source/frontend/src/shared/types/services.ts",
+          "bytes": 636
+        },
+        {
+          "path": "source/frontend/src/shared/ui/BookingOutcome.tsx",
+          "bytes": 2477
+        },
+        {
+          "path": "source/frontend/src/shared/ui/BookingSteps.tsx",
+          "bytes": 959
+        },
+        {
+          "path": "source/frontend/src/shared/ui/Brand.tsx",
+          "bytes": 5124
+        },
+        {
+          "path": "source/frontend/src/shared/ui/Form.tsx",
+          "bytes": 2893
+        },
+        {
+          "path": "source/frontend/src/shared/ui/formValidation.ts",
+          "bytes": 2028
+        },
+        {
+          "path": "source/frontend/src/shared/ui/Icon.tsx",
+          "bytes": 1861
+        },
+        {
+          "path": "source/frontend/src/shared/ui/PageHeader.tsx",
+          "bytes": 798
+        },
+        {
+          "path": "source/frontend/src/shared/ui/RecipeIllustration.tsx",
+          "bytes": 2245
+        },
+        {
+          "path": "source/frontend/src/shared/ui/ServiceArtwork.tsx",
+          "bytes": 392
+        },
+        {
+          "path": "source/frontend/src/shared/ui/ServiceHeader.tsx",
+          "bytes": 786
+        },
+        {
+          "path": "source/frontend/src/pages/accessibility/AccessibilityPage.tsx",
+          "bytes": 14440
+        },
+        {
+          "path": "source/frontend/src/pages/accessibility/AccessibilityShell.tsx",
+          "bytes": 5883
+        },
+        {
+          "path": "source/frontend/src/pages/accessibility/AccessibilityTickets.tsx",
+          "bytes": 8448
+        },
+        {
+          "path": "source/frontend/src/pages/accessibility/useReadout.ts",
+          "bytes": 1486
+        },
+        {
+          "path": "source/frontend/src/pages/account/AccountPages.tsx",
+          "bytes": 25435
+        },
+        {
+          "path": "source/frontend/src/pages/account/AddressFields.tsx",
+          "bytes": 6064
+        },
+        {
+          "path": "source/frontend/src/pages/account/PrivacyPolicy.tsx",
+          "bytes": 5593
+        },
+        {
+          "path": "source/frontend/src/pages/bus/BusPage.tsx",
+          "bytes": 565
+        },
+        {
+          "path": "source/frontend/src/pages/cinema/CinemaPage.tsx",
+          "bytes": 958
+        },
+        {
+          "path": "source/frontend/src/pages/food/FoodPage.tsx",
+          "bytes": 552
+        },
+        {
+          "path": "source/frontend/src/pages/food/JollibeePage.tsx",
+          "bytes": 1491
+        },
+        {
+          "path": "source/frontend/src/pages/home/HomeHero.tsx",
+          "bytes": 1829
+        },
+        {
+          "path": "source/frontend/src/pages/home/HomePage.tsx",
+          "bytes": 3059
+        },
+        {
+          "path": "source/frontend/src/pages/home/ServiceDirectory.tsx",
+          "bytes": 3275
+        },
+        {
+          "path": "source/frontend/src/pages/home/useHeroOrbit.ts",
+          "bytes": 4017
+        },
+        {
+          "path": "source/frontend/src/pages/landing/LandingFeatureLink.tsx",
+          "bytes": 677
+        },
+        {
+          "path": "source/frontend/src/pages/landing/LandingPage.tsx",
+          "bytes": 19578
+        },
+        {
+          "path": "source/frontend/src/pages/landing/LandingScenes.tsx",
+          "bytes": 8784
+        },
+        {
+          "path": "source/frontend/src/pages/library/LibraryPages.tsx",
+          "bytes": 2768
+        },
+        {
+          "path": "source/frontend/src/pages/library/TicketsPage.tsx",
+          "bytes": 4561
+        },
+        {
+          "path": "source/frontend/src/pages/voice/VoicePage.tsx",
+          "bytes": 20727
+        },
+        {
+          "path": "source/frontend/src/features/account/password.ts",
+          "bytes": 340
+        },
+        {
+          "path": "source/frontend/src/features/account/reverseGeocode.ts",
+          "bytes": 4729
+        },
+        {
+          "path": "source/frontend/src/features/account/types.ts",
+          "bytes": 1038
+        },
+        {
+          "path": "source/frontend/src/features/assistant/PersonalAssistant.tsx",
+          "bytes": 14468
+        },
+        {
+          "path": "source/frontend/src/features/assistant/resolveRequest.ts",
+          "bytes": 7029
+        },
+        {
+          "path": "source/frontend/src/features/assistant/useAiAssistant.ts",
+          "bytes": 15777
+        },
+        {
+          "path": "source/frontend/src/features/bus/BusTaskSurface.tsx",
+          "bytes": 35564
+        },
+        {
+          "path": "source/frontend/src/features/cinema/CinemaBookingSurface.tsx",
+          "bytes": 61760
+        },
+        {
+          "path": "source/frontend/src/features/cinema/cinemaContext.ts",
+          "bytes": 4575
+        },
+        {
+          "path": "source/frontend/src/features/cinema/CinemaHoldPanel.tsx",
+          "bytes": 6365
+        },
+        {
+          "path": "source/frontend/src/features/cinema/CinemaMoviePicker.tsx",
+          "bytes": 6909
+        },
+        {
+          "path": "source/frontend/src/features/cinema/cinemaPartnerApi.ts",
+          "bytes": 8877
+        },
+        {
+          "path": "source/frontend/src/features/cinema/MovieCard.tsx",
+          "bytes": 1309
+        },
+        {
+          "path": "source/frontend/src/features/cinema/seatSelection.ts",
+          "bytes": 910
+        },
+        {
+          "path": "source/frontend/src/features/cinema/types.ts",
+          "bytes": 242
+        },
+        {
+          "path": "source/frontend/src/features/food/HighlandsItemEditor.tsx",
+          "bytes": 4287
+        },
+        {
+          "path": "source/frontend/src/features/food/HighlandsOverlay.tsx",
+          "bytes": 1362
+        },
+        {
+          "path": "source/frontend/src/features/food/HighlandsTaskSurface.tsx",
+          "bytes": 29870
+        },
+        {
+          "path": "source/frontend/src/features/orders/OrderDetail.tsx",
+          "bytes": 2566
+        },
+        {
+          "path": "source/frontend/src/features/voice/useVoiceTask.ts",
+          "bytes": 12069
+        },
+        {
+          "path": "source/frontend/vite.config.ts",
+          "bytes": 2973
+        },
+        {
+          "path": "source/backend/scripts/serve_cinema_benchmark.py",
+          "bytes": 3792
+        },
+        {
+          "path": "source/frontend/scripts/benchmark-cinema.mjs",
+          "bytes": 14500
+        },
+        {
+          "path": "methodology/cinema-model-flexibility-protocol.json",
+          "bytes": 4837
+        },
+        {
+          "path": "methodology/report_cinema_benchmark.py",
+          "bytes": 23281
+        },
+        {
+          "path": "methodology/prepare_models.py",
+          "bytes": 7149
+        },
+        {
+          "path": "separate-qa/cinema-hold-evidence.json",
+          "bytes": 758
+        },
+        {
+          "path": "separate-qa/idle-65s.json",
+          "bytes": 94
+        }
+      ]
+    },
+    {
+      "path": "mimi-ai/output/pdf/MiMi-benchmark-minh-chung-luot-moi-2026-12-02.zip",
+      "sha256": "08407a5484ac9235fe395f83432f03e308653321c9e37e22a274cd077d479ad3",
+      "entries": [
+        {
+          "path": "GOI-TEP-SHA256.json",
+          "bytes": 20138
+        },
+        {
+          "path": "README.txt",
+          "bytes": 2444
+        },
+        {
+          "path": "bao-cao/MiMi-benchmark-Flash-Pro-luot-moi-2026-12-02.pdf",
+          "bytes": 97022
+        },
+        {
+          "path": "bao-cao/MiMi-benchmark-ket-qua-tung-luot-2026-12-02.csv",
+          "bytes": 8366
+        },
+        {
+          "path": "cong-cu-xuat-bao-cao/package_benchmark_v2.py",
+          "bytes": 5978
+        },
+        {
+          "path": "cong-cu-xuat-bao-cao/report_benchmark_v2.py",
+          "bytes": 21106
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/__init__.py",
+          "bytes": 50
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/app.py",
+          "bytes": 5082
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/benchmark_budget.py",
+          "bytes": 5046
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/benchmark_v2.py",
+          "bytes": 6993
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/business/__init__.py",
+          "bytes": 145
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/business/api.py",
+          "bytes": 9393
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/business/database.py",
+          "bytes": 2279
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/business/dto.py",
+          "bytes": 5500
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/business/entities.py",
+          "bytes": 1186
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/business/repositories.py",
+          "bytes": 7391
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/business/sandbox.py",
+          "bytes": 6269
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/business/security.py",
+          "bytes": 841
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/business/services.py",
+          "bytes": 14451
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/catalog_entities.py",
+          "bytes": 1726
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/cinema_holds.py",
+          "bytes": 8897
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/config.py",
+          "bytes": 3928
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/partner_cinema.py",
+          "bytes": 7409
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/phowhisper_worker.py",
+          "bytes": 4549
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/protocol.py",
+          "bytes": 1796
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/providers.py",
+          "bytes": 4664
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/request_policy.py",
+          "bytes": 2527
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/seat_suggestions.py",
+          "bytes": 926
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/session.py",
+          "bytes": 45780
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/speech.py",
+          "bytes": 2405
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/stt.py",
+          "bytes": 6135
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/stt_context.py",
+          "bytes": 5352
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/stt_worker.py",
+          "bytes": 2485
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/tools.py",
+          "bytes": 14357
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/tts.py",
+          "bytes": 7746
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/tts_worker.py",
+          "bytes": 2191
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/ui_actions.py",
+          "bytes": 8970
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/vad.py",
+          "bytes": 2278
+        },
+        {
+          "path": "ma-nguon-da-do/backend/mimi/worker.py",
+          "bytes": 3096
+        },
+        {
+          "path": "ma-nguon-da-do/backend/scripts/prepare_benchmark_v2.py",
+          "bytes": 5554
+        },
+        {
+          "path": "ma-nguon-da-do/backend/scripts/serve_benchmark_v2.py",
+          "bytes": 2779
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/scripts/benchmark-cinema-v2.mjs",
+          "bytes": 11915
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/app/App.tsx",
+          "bytes": 17740
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/app/AppContext.tsx",
+          "bytes": 2258
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/app/AppShell.tsx",
+          "bytes": 7484
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/app/assistantAccess.ts",
+          "bytes": 400
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/account/password.ts",
+          "bytes": 340
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/account/reverseGeocode.ts",
+          "bytes": 4729
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/account/types.ts",
+          "bytes": 1038
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/assistant/PersonalAssistant.tsx",
+          "bytes": 14468
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/assistant/resolveRequest.ts",
+          "bytes": 7029
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/assistant/useAiAssistant.ts",
+          "bytes": 15777
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/bus/BusTaskSurface.tsx",
+          "bytes": 35564
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/cinema/CinemaBookingSurface.tsx",
+          "bytes": 61760
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/cinema/CinemaHoldPanel.tsx",
+          "bytes": 6365
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/cinema/CinemaMoviePicker.tsx",
+          "bytes": 6909
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/cinema/MovieCard.tsx",
+          "bytes": 1309
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/cinema/cinemaContext.ts",
+          "bytes": 4575
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/cinema/cinemaPartnerApi.ts",
+          "bytes": 8877
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/cinema/seatSelection.ts",
+          "bytes": 910
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/cinema/types.ts",
+          "bytes": 242
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/food/HighlandsItemEditor.tsx",
+          "bytes": 4287
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/food/HighlandsOverlay.tsx",
+          "bytes": 1362
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/food/HighlandsTaskSurface.tsx",
+          "bytes": 29870
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/orders/OrderDetail.tsx",
+          "bytes": 2566
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/features/voice/useVoiceTask.ts",
+          "bytes": 12069
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/main.tsx",
+          "bytes": 780
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/mocks/catalog.ts",
+          "bytes": 1008
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/mocks/cinemaBooking.ts",
+          "bytes": 4156
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/mocks/cinemaSessions.ts",
+          "bytes": 1101
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/mocks/futaBooking.ts",
+          "bytes": 3648
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/mocks/highlandsBooking.ts",
+          "bytes": 5028
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/accessibility/AccessibilityPage.tsx",
+          "bytes": 14440
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/accessibility/AccessibilityShell.tsx",
+          "bytes": 5883
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/accessibility/AccessibilityTickets.tsx",
+          "bytes": 8448
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/accessibility/useReadout.ts",
+          "bytes": 1486
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/account/AccountPages.tsx",
+          "bytes": 25435
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/account/AddressFields.tsx",
+          "bytes": 6064
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/account/PrivacyPolicy.tsx",
+          "bytes": 5593
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/bus/BusPage.tsx",
+          "bytes": 565
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/cinema/CinemaPage.tsx",
+          "bytes": 958
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/food/FoodPage.tsx",
+          "bytes": 552
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/food/JollibeePage.tsx",
+          "bytes": 1491
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/home/HomeHero.tsx",
+          "bytes": 1829
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/home/HomePage.tsx",
+          "bytes": 3059
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/home/ServiceDirectory.tsx",
+          "bytes": 3275
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/home/useHeroOrbit.ts",
+          "bytes": 4017
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/landing/LandingFeatureLink.tsx",
+          "bytes": 677
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/landing/LandingPage.tsx",
+          "bytes": 19578
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/landing/LandingScenes.tsx",
+          "bytes": 8784
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/library/LibraryPages.tsx",
+          "bytes": 2768
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/library/TicketsPage.tsx",
+          "bytes": 4561
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pages/voice/VoicePage.tsx",
+          "bytes": 20727
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pwa/InstallCard.tsx",
+          "bytes": 4306
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pwa/installation.ts",
+          "bytes": 2364
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/pwa/registerServiceWorker.ts",
+          "bytes": 900
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/hooks/useAiSurface.ts",
+          "bytes": 718
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/hooks/useStoredState.ts",
+          "bytes": 626
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/lib/aiSession.ts",
+          "bytes": 13529
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/lib/bookingDate.ts",
+          "bytes": 455
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/lib/microphone.ts",
+          "bytes": 2498
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/lib/orderProgress.ts",
+          "bytes": 708
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/lib/requestIntent.ts",
+          "bytes": 1083
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/lib/uiActions.ts",
+          "bytes": 5120
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/types/services.ts",
+          "bytes": 636
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/ui/BookingOutcome.tsx",
+          "bytes": 2477
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/ui/BookingSteps.tsx",
+          "bytes": 959
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/ui/Brand.tsx",
+          "bytes": 5124
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/ui/Form.tsx",
+          "bytes": 2893
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/ui/Icon.tsx",
+          "bytes": 1861
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/ui/PageHeader.tsx",
+          "bytes": 798
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/ui/RecipeIllustration.tsx",
+          "bytes": 2245
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/ui/ServiceArtwork.tsx",
+          "bytes": 392
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/ui/ServiceHeader.tsx",
+          "bytes": 786
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/src/shared/ui/formValidation.ts",
+          "bytes": 2028
+        },
+        {
+          "path": "ma-nguon-da-do/frontend/vite.config.ts",
+          "bytes": 2973
+        },
+        {
+          "path": "minh-chung/declaration.json",
+          "bytes": 3304
+        },
+        {
+          "path": "minh-chung/preflight.json",
+          "bytes": 386300
+        },
+        {
+          "path": "minh-chung/report-summary.json",
+          "bytes": 814
+        },
+        {
+          "path": "minh-chung/requests.json",
+          "bytes": 40260
+        },
+        {
+          "path": "minh-chung/results.json",
+          "bytes": 6760240
+        },
+        {
+          "path": "minh-chung/snapshot.json",
+          "bytes": 419774
+        },
+        {
+          "path": "minh-chung/source-manifest.json",
+          "bytes": 12622
+        },
+        {
+          "path": "minh-chung/voice-input/input-0.wav",
+          "bytes": 189484
+        },
+        {
+          "path": "minh-chung/voice-input/input-1.wav",
+          "bytes": 56364
+        }
+      ]
+    }
+  ]
+}

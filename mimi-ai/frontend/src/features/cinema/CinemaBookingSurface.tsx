@@ -1,3 +1,4 @@
+import { ScheduleNotice } from '@/shared/ui/ScheduleNotice'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useStoredState } from '@/shared/hooks/useStoredState'
 import { useAiSurface } from '@/shared/hooks/useAiSurface'
@@ -474,6 +475,7 @@ export function CinemaBookingSurface({
   ) {
     const activeBranch = data.branches.find((b) => b.id === value.branchId)
     const activeShows = showsFor(value.branchId, value.movieId, value.date, data.showtimes)
+    const selectedSession = activeShows.find((session) => session.id === value.sessionId)
     const inventory = layoutFor(value.sessionId, data.seats)
     const movies = moviesFor(value, data)
     return {
@@ -482,9 +484,18 @@ export function CinemaBookingSurface({
       theater: activeBranch?.name ?? null,
       movieId: value.movieId || null,
       date: value.date,
-      time: activeShows.find((session) => session.id === value.sessionId)?.time ?? null,
+      time: selectedSession?.time ?? null,
+      scheduleWindow: selectedSession
+        ? {
+            at: `${value.date}T${selectedSession.time}:00+07:00`,
+            endAt: selectedSession.endsAt,
+          }
+        : undefined,
       sessionId: value.sessionId,
       seats: value.seats,
+      selectedSeatDetails: inventory
+        .filter((seat) => value.seats.includes(seat.id))
+        .map(({ id, kind, capacity }) => ({ id, kind, capacity })),
       suggestedSeats:
         proposed?.sessionId === value.sessionId && !value.seats.length ? proposed.seats : [],
       seatInventory:
@@ -548,7 +559,12 @@ export function CinemaBookingSurface({
     const compared = compareSessions(candidates, lens, data.seats)
     const options =
       lens.view === 'seats' && lens.partySize
-        ? seatOptions(layoutFor(value.sessionId, data.seats), lens.partySize)
+        ? seatOptions(
+            layoutFor(value.sessionId, data.seats),
+            lens.partySize,
+            lens.seatPreference,
+            lens,
+          )
         : []
     return {
       ...lens,
@@ -626,7 +642,8 @@ export function CinemaBookingSurface({
       const parsedBranch = parsePartnerId(next.branchId)
       if (
         parsedBranch &&
-        (incoming.movieId ||
+        (incoming.theater ||
+          incoming.movieId ||
           incoming.time ||
           incoming.seats ||
           incoming.suggestedSeats ||
@@ -655,6 +672,15 @@ export function CinemaBookingSurface({
             seats: [],
             step: next.branchId ? 'time' : 'branch',
           }
+      }
+      // Mutating a known selection must leave its picker, even when the ID is
+      // unchanged or the model also sends the stale default "theaters" step.
+      if (
+        incoming.theater &&
+        next.movieId &&
+        !moviesFor(next, data).some((m) => m.id === next.movieId)
+      ) {
+        next = { ...next, movieId: '', sessionId: '', seats: [], snacks: {} }
       }
       if (incoming.date && incoming.date !== next.date) {
         if (!Array.from({ length: 7 }, (_, i) => day(i)).includes(incoming.date))
@@ -686,6 +712,9 @@ export function CinemaBookingSurface({
           focusDate: incoming.comparisonScope === 'week' ? undefined : incoming.focusDate,
           focusTime: incoming.comparisonScope === 'week' ? undefined : incoming.focusTime,
           partySize: incoming.partySize,
+          seatPreference: incoming.seatPreference,
+          seatKind: incoming.seatKind,
+          seatSide: incoming.seatSide,
         }
         // Presentation opens the relevant comparison; it never selects a date or session.
         if ((nextLens.view === 'seats' || nextLens.view === 'adjacent') && !nextLens.partySize)
@@ -757,6 +786,11 @@ export function CinemaBookingSurface({
         const step = steps[incoming.step]
         if (!step) return { ok: false, error: 'INVALID_UI_STEP' }
         next.step = step
+      }
+      if (!incoming.contextView && (incoming.theater || incoming.movieId || incoming.time)) {
+        const order: FilmStep[] = ['branch', 'movie', 'time', 'seat', 'snacks', 'review']
+        const minimum: FilmStep = incoming.time ? 'seat' : next.movieId ? 'time' : 'movie'
+        if (order.indexOf(next.step) < order.indexOf(minimum)) next.step = minimum
       }
       if ((next.step === 'seat' || next.step === 'review') && !next.sessionId)
         return { ok: false, error: 'SELECT_SHOWTIME_FIRST' }
@@ -839,6 +873,17 @@ export function CinemaBookingSurface({
   }
   return (
     <section className={ui.flow} aria-label="Đặt vé phim" data-film-step={draft.step}>
+      <ScheduleNotice
+        at={show ? `${draft.date}T${show.time}:00+07:00` : undefined}
+        endAt={
+          show?.endsAt ??
+          (show && movie
+            ? new Date(
+                new Date(`${draft.date}T${show.time}:00+07:00`).getTime() + movie.duration * 60000,
+              ).toISOString()
+            : undefined)
+        }
+      />
       <ServiceHeader
         title={titles[draft.step]}
         level={embedded ? 2 : 1}
@@ -1243,7 +1288,21 @@ export function CinemaBookingSurface({
                   </button>
                 ))
               ) : (
-                <p>Chưa tìm được cụm {activeLens.partySize} ghế liền nhau đang trống.</p>
+                <p>
+                  Chưa tìm được cụm {activeLens.partySize} ghế
+                  {activeLens.seatKind === 'vip'
+                    ? ' VIP'
+                    : activeLens.seatKind === 'standard'
+                      ? ' thường'
+                      : ''}{' '}
+                  liền nhau đang trống
+                  {activeLens.seatSide === 'right'
+                    ? ' phía phải sơ đồ'
+                    : activeLens.seatSide === 'left'
+                      ? ' phía trái sơ đồ'
+                      : ''}
+                  .
+                </p>
               )}
               <small>Gợi ý chưa giữ chỗ. Chạm hoặc nói số phương án để chọn.</small>
             </div>

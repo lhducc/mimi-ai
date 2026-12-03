@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="476" viewBox="0 0 840 476" role="img" aria-labelledby="title desc">
+<title id="title">Hai cách tiếp cận cùng một nhu cầu</title><desc id="desc">Hành trình thông thường đòi hỏi người dùng tự tìm dịch vụ và so sánh. MiMi tiếp nhận nhu cầu, đưa thông tin phù hợp vào giao diện và chờ người dùng quyết định.</desc>
+<rect width="840" height="476" rx="22" fill="#faf7fd"/>
+<g font-family="Arial, sans-serif" fill="#30243c">
+<text x="30" y="35" font-size="14" font-weight="700" letter-spacing="1.5" fill="#7853a7">01 / PRODUCT STRATEGY</text>
+<text x="30" y="68" font-size="25" font-weight="700">Cùng một nhu cầu, hai cách tương tác</text>
+<rect x="30" y="89" width="780" height="48" rx="12" fill="#ede5fa"/><text x="420" y="119" font-size="18" font-weight="700" text-anchor="middle">“Tối nay mình muốn đi xem phim, có suất nào phù hợp?”</text>
+<rect x="30" y="154" width="376" height="247" rx="16" fill="#ffffff" stroke="#ddd4e5"/>
+<rect x="434" y="154" width="376" height="247" rx="16" fill="#ffffff" stroke="#b99bdc" stroke-width="1.6"/>
+<text x="50" y="182" font-size="14" font-weight="700" fill="#675b70">ĐI TÌM TÍNH NĂNG</text><text x="454" y="182" font-size="14" font-weight="700" fill="#7853a7">ĐƯA TÍNH NĂNG ĐẾN NGƯỜI DÙNG</text>
+<g font-size="16">
+<rect x="50" y="198" width="336" height="40" rx="8" fill="#f3eff5"/><text x="65" y="223">1. Tìm dịch vụ, mở danh mục</text>
+<rect x="50" y="247" width="336" height="40" rx="8" fill="#f3eff5"/><text x="65" y="272">2. Đi qua các bước chọn phim, rạp</text>
+<rect x="50" y="296" width="336" height="40" rx="8" fill="#f3eff5"/><text x="65" y="321">3. Tự đọc, lọc và so sánh suất</text>
+<rect x="50" y="345" width="336" height="40" rx="8" fill="#ede5fa"/><text x="65" y="370" font-weight="700">4. Người dùng quyết định</text>
+<rect x="454" y="198" width="336" height="40" rx="8" fill="#f3ebfc"/><text x="469" y="223">1. Nói nhu cầu và điều kiện</text>
+<rect x="454" y="247" width="336" height="40" rx="8" fill="#f3ebfc"/><text x="469" y="272">2. MiMi mở ngữ cảnh tác vụ</text>
+<rect x="454" y="296" width="336" height="40" rx="8" fill="#fcebf3"/><text x="469" y="321">3. Giao diện hỗ trợ so sánh</text>
+<rect x="454" y="345" width="336" height="40" rx="8" fill="#ede5fa"/><text x="469" y="370" font-weight="700">4. Người dùng quyết định</text>
+</g><text x="420" y="432" text-anchor="middle" font-size="16" font-weight="700" fill="#7853a7">Thay đổi cách tiếp cận, không lấy đi quyền lựa chọn.</text><text x="420" y="453" text-anchor="middle" font-size="12" fill="#675b70">Minh họa hành trình khái niệm · Không phải phép đo số bước hay thời gian</text></g></svg>
