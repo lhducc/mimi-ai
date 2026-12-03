@@ -109,16 +109,72 @@ EOF
   fi
 }
 
-deploy_cinema() {
-  for app in CGV CINESTAR LOTTE; do
-    local dir="$APP_DIR/cinema/$app/backend"
-    local svc="cinema-$(echo "$app" | tr '[:upper:]' '[:lower:]')"
-    if [ -d "$dir" ] && systemctl list-unit-files | grep -q "^${svc}\.service"; then
-      log "=== Building $app backend ==="
-      cd "$dir"
-      mvn -q -DskipTests package
-      restart_if_exists "$svc"
+# Write a systemd unit for a Java sandbox; reload systemd only when the unit changed.
+install_java_unit() {
+  local name="$1" desc="$2" dir="$3" jar="$4" port="$5" heap="$6" extra_env="${7:-}" extra_args="${8:-}"
+  local unit="/etc/systemd/system/${name}.service" tmp
+  tmp="$(mktemp)"
+  cat >"$tmp" <<EOF
+[Unit]
+Description=${desc} (:${port})
+After=network.target docker.service
+
+[Service]
+Type=simple
+User=${USER}
+WorkingDirectory=${dir}
+${extra_env}
+ExecStart=/bin/bash -c 'exec java -Xms96m -Xmx${heap} -jar ${jar} --server.port=${port} ${extra_args}'
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+EOF
+  if ! sudo cmp -s "$tmp" "$unit"; then
+    log "Installing systemd unit ${name}.service"
+    sudo install -m 644 "$tmp" "$unit"
+    sudo systemctl daemon-reload
+    sudo systemctl enable "$name" >/dev/null 2>&1
+  fi
+  rm -f "$tmp"
+}
+
+# The cinema sandboxes share one PostgreSQL 16 (Docker, 127.0.0.1:5432, password from their application.yml).
+# A fresh host gets the container and the public seed dumps; existing databases are never overwritten.
+ensure_cinema_db() {
+  if ! sudo docker ps -a --format '{{.Names}}' | grep -qx mimi-pg; then
+    log "Creating PostgreSQL container mimi-pg"
+    sudo docker volume create mimi_pgdata >/dev/null
+    sudo docker run -d --name mimi-pg --restart unless-stopped -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=root \
+      -p 127.0.0.1:5432:5432 -v mimi_pgdata:/var/lib/postgresql/data postgres:16-alpine >/dev/null
+  fi
+  sudo docker start mimi-pg >/dev/null
+  for i in $(seq 1 30); do sudo docker exec mimi-pg pg_isready -U postgres >/dev/null 2>&1 && break; sleep 2; done
+  local pair db file
+  for pair in lumio:cgv_lumio.sql lotte:lotte.sql cinema:cinestar_cinema.sql; do
+    db="${pair%%:*}"; file="${pair#*:}"
+    if [ "$(sudo docker exec mimi-pg psql -U postgres -tAc "SELECT 1 FROM pg_database WHERE datname='$db'")" != "1" ]; then
+      log "Seeding database $db from cinema/seed-data/sql/$file"
+      sudo docker exec mimi-pg psql -U postgres -q -c "CREATE DATABASE \"$db\""
+      sudo docker exec -i mimi-pg psql -U postgres -q -v ON_ERROR_STOP=1 -d "$db" <"$APP_DIR/cinema/seed-data/sql/$file" >/dev/null
     fi
+  done
+}
+
+deploy_cinema() {
+  ensure_cinema_db
+  local entry app svc port
+  for entry in CGV:cgv:8089 CINESTAR:cinestar:8088 LOTTE:lotte:8091; do
+    IFS=: read -r app svc port <<<"$entry"
+    local dir="$APP_DIR/cinema/$app/backend"
+    log "=== Building $app backend ==="
+    cd "$dir"
+    mvn -q -DskipTests package
+    # Behind Caddy: trust X-Forwarded-* so same-origin HTTPS requests are not rejected as CORS.
+    install_java_unit "mimi-$svc" "MiMi $app Sandbox" "$dir" 'target/*.jar' "$port" 320m \
+      "Environment=SERVER_FORWARDHEADERSSTRATEGY=native"
+    restart_if_exists "mimi-$svc"
     # Caddy serves this build at https://<app>.mimi-ai.online (deploy/ec2/Caddyfile).
     local fe="$APP_DIR/cinema/$app/frontend"
     if [ -f "$fe/package.json" ]; then
@@ -132,22 +188,21 @@ deploy_cinema() {
 
 deploy_highlands() {
   local dir="$APP_DIR/highland/backend"
-  if [ -d "$dir" ] && systemctl list-unit-files | grep -q "^mimi-highlands\.service"; then
-    log "=== Building Highlands backend ==="
-    cd "$dir"
-    mvn -q -DskipTests package
-    restart_if_exists "mimi-highlands"
-  fi
+  log "=== Building Highlands backend ==="
+  cd "$dir"
+  mvn -q -DskipTests package
+  install_java_unit mimi-highland "MiMi Highlands Sandbox" "$dir" 'target/highlands-sandbox-*.jar' 8080 384m \
+    "Environment=SANDBOX_ENFORCE_OPENING_HOURS=false" "--sandbox.ordering.enforce-opening-hours=false"
+  restart_if_exists mimi-highland
 }
 
 deploy_futa() {
   local dir="$APP_DIR/futa-bus/backend"
-  if [ -d "$dir" ] && systemctl list-unit-files | grep -q "^mimi-futa\.service"; then
-    log "=== Building FUTA backend ==="
-    cd "$dir"
-    mvn -q -DskipTests package
-    restart_if_exists "mimi-futa"
-  fi
+  log "=== Building FUTA backend ==="
+  cd "$dir"
+  mvn -q -DskipTests package
+  install_java_unit mimi-futa "MiMi FUTA Bus Sandbox" "$dir" 'target/futa-sandbox-*.jar' 8081 384m
+  restart_if_exists mimi-futa
 }
 
 case "$DEPLOY_TARGET" in

@@ -4,9 +4,8 @@
 # whose Origin is listed in MIMI_ALLOWED_ORIGINS. Overwriting Origin here would let any website open a MiMi session
 # in a visitor's browser (cross-site WebSocket hijacking).
 
-# Both names serve the app. Caddy keeps retrying the mimi-ai.online certificate until its DNS points at this host,
-# so the sslip.io address keeps working meanwhile. Every name listed here must also be in MIMI_ALLOWED_ORIGINS.
-mimi-ai.online, www.mimi-ai.online, 18-140-56-118.sslip.io {
+# Every name listed here must also be in MIMI_ALLOWED_ORIGINS.
+mimi-ai.online, www.mimi-ai.online {
 	encode gzip zstd
 
 	handle /api/* {
@@ -84,5 +83,5 @@ lotte.mimi-ai.online {
 
 # Plain-HTTP access by IP goes to the HTTPS site: the app (and the microphone) only work on the secure origin.
 :80 {
-	redir https://18-140-56-118.sslip.io{uri} permanent
+	redir https://mimi-ai.online{uri} permanent
 }
