@@ -289,7 +289,7 @@ def nearby_showtimes(query, raw_text, candidates, movie_search=None):
     }
 
 
-NEARBY_RE = re.compile(r'\b(?:gan|quanh)(?:\s+(?:cho|noi|khu vuc))?\s+(?:day|toi|minh|vi tri|nhat)\b')
+NEARBY_RE = re.compile(r'\b(?:gan|quanh)(?:\s+voi)?(?:\s+(?:cho|noi|khu vuc))?\s+(?:day|toi|minh|vi tri|nhat)\b')
 CINEMA_RE = re.compile(r'\b(rap|xem phim|suat chieu|ve phim)\b')
 FIND_CINEMA_RE = re.compile(r'^tim(?: giup)?(?: toi| minh)? rap(?: chieu phim| phim)?(?: nao)?(?: voi| nhe)?$')
 
@@ -303,6 +303,17 @@ def normalize_area(value):
 def nearby_cinema_request(text):
     query = normalize_area(text)
     return bool(FIND_CINEMA_RE.fullmatch(query) or (CINEMA_RE.search(query) and NEARBY_RE.search(query)))
+
+
+def repair_cinema_transcript(text, cinema_context=False):
+    query = normalize_area(text)
+    if not NEARBY_RE.search(query):
+        return text
+    if re.search(r'\btim(?: giup)?(?: cho)?(?: minh| toi)? gap phim\b', query):
+        return re.sub(r'\bgặp(?=\s+phim\b)', 'rạp', text, count=1, flags=re.I)
+    if cinema_context and re.fullmatch(r'tim(?: giup)?(?: cho)?(?: minh| toi)? gap gan nhat(?: truoc)?', query):
+        return re.sub(r'\bgặp\b', 'rạp', text, count=1, flags=re.I)
+    return text
 
 
 def location_query_context(text, location=None, movie_search=None):

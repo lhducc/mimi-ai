@@ -93,6 +93,9 @@ def test_nearest_branch_does_not_require_remaining_showtimes(monkeypatch):
     assert partner_cinema.location_query_context(
         'Tìm giúp mình rạp chiếu phim nhé', DeviceLocation(latitude=10.86, longitude=106.65, accuracy=20),
     )['kind'] == 'branch'
+    assert partner_cinema.location_query_context(
+        'Mình muốn tìm rạp phim gần với mình nhất.', DeviceLocation(latitude=10.86, longitude=106.65, accuracy=20),
+    )['kind'] == 'branch'
     unavailable = partner_cinema.location_query_context(query)
     assert unavailable['distanceKnown'] is False
     assert 'bật quyền Vị trí' in partner_cinema.nearby_reply(unavailable)
@@ -107,11 +110,12 @@ def test_voice_uses_fix_arriving_after_the_transcript(monkeypatch):
     async def scenario():
         transcript = asyncio.Event()
         events = []
+        utterances = iter(['Mình muốn tìm gặp phim gần với mình nhất.', 'Tìm cho mình gặp gần nhất trước.'])
 
         class Transcriber:
             async def stream(self, queue, emit):
                 await queue.get()
-                return 'tìm giúp tôi rạp gần tôi nhất'
+                return next(utterances)
 
         class Provider:
             async def complete(self, *args):
@@ -126,21 +130,35 @@ def test_voice_uses_fix_arriving_after_the_transcript(monkeypatch):
                 transcript.set()
 
         session = Session(send, Provider(), Tts(), Settings(), transcriber=Transcriber())
-        await session.receive(json.dumps({'version': 1, 'type': 'audio.start', 'turnId': 'voice',
-                                         'sampleRate': 16000, 'format': 'pcm_s16le', 'channels': 1,
-                                         'locationPending': True}))
-        await session.receive(json.dumps({'version': 1, 'type': 'audio.chunk', 'turnId': 'voice',
-                                         'sequence': 0, 'data': base64.b64encode(b'\0\0' * 512).decode()}))
-        await asyncio.wait_for(transcript.wait(), 1)
         position = {'version': 1, 'type': 'turn.location', 'location': {
             'latitude': 10.86, 'longitude': 106.65, 'accuracy': 20,
         }}
-        await session.receive(json.dumps({**position, 'turnId': 'previous'}))
-        assert not session.position_waiter.done()
-        await session.receive(json.dumps({**position, 'turnId': 'voice'}))
-        await asyncio.wait_for(session.task, 2)
+        for turn_id in ('voice', 'voice-followup'):
+            transcript.clear()
+            await session.receive(json.dumps({'version': 1, 'type': 'audio.start', 'turnId': turn_id,
+                                             'sampleRate': 16000, 'format': 'pcm_s16le', 'channels': 1,
+                                             'locationPending': True}))
+            await session.receive(json.dumps({'version': 1, 'type': 'audio.chunk', 'turnId': turn_id,
+                                             'sequence': 0, 'data': base64.b64encode(b'\0\0' * 512).decode()}))
+            await asyncio.wait_for(transcript.wait(), 1)
+            await session.receive(json.dumps({**position, 'turnId': 'previous'}))
+            assert not session.position_waiter.done()
+            await session.receive(json.dumps({**position, 'turnId': turn_id}))
+            await asyncio.wait_for(session.task, 2)
+            assert session.position_waiter is None
         replies = [event['text'] for event in events if event['type'] == 'assistant.final']
-        assert len(replies) == 1 and 'Cinestar Hiệp Phú' in replies[0]
-        assert session.position_waiter is None
+        assert len(replies) == 2 and all('Cinestar Hiệp Phú' in reply for reply in replies)
+        assert [event['text'] for event in events if event['type'] == 'transcript.final'] == [
+            'Mình muốn tìm gặp phim gần với mình nhất.', 'Tìm cho mình gặp gần nhất trước.',
+        ]
 
     asyncio.run(scenario())
+
+
+def test_transcript_repair_preserves_unrelated_requests():
+    assert partner_cinema.repair_cinema_transcript(
+        'Mình muốn gặp bạn ở gần đây.', cinema_context=True,
+    ) == 'Mình muốn gặp bạn ở gần đây.'
+    assert partner_cinema.repair_cinema_transcript(
+        'Tìm cho mình gặp gần nhất trước.',
+    ) == 'Tìm cho mình gặp gần nhất trước.'

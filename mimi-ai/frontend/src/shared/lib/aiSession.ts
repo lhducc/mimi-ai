@@ -223,7 +223,7 @@ export class AiSession {
       type === 'turn.text' &&
       (findCinema || (
         /\b(rap|xem phim|ve phim|suat chieu)\b/.test(query) &&
-        /\b(?:gan|quanh)(?:\s+(?:cho|noi|khu vuc))?\s+(?:day|toi|minh|vi tri|nhat)\b/.test(query)
+        /\b(?:gan|quanh)(?:\s+voi)?(?:\s+(?:cho|noi|khu vuc))?\s+(?:day|toi|minh|vi tri|nhat)\b/.test(query)
       )) &&
       !explicitArea
     )

@@ -19,7 +19,7 @@ from .business.services import AuthService, ReminderService
 from .business.entities import BusinessError
 from .personal_calendar import calendar_conflicts
 from .showtime_readiness import ShowtimeReadiness
-from .partner_cinema import location_query_context, nearby_cinema_request, nearby_reply
+from .partner_cinema import location_query_context, nearby_cinema_request, nearby_reply, repair_cinema_transcript
 from .cinema_search import search_request, find_showtimes, response_errors as cinema_search_response_errors
 from .cinema_navigation import navigation_request, navigation_error, navigation_reply
 from .bus_seats import seat_request, lookup_seat, selection_error as bus_seat_selection_error
@@ -352,6 +352,11 @@ class Session:
         else:
             recording['audio'].extend(pcm)
 
+    def voice_request_text(self, transcript):
+        previous = next((entry['content'] for entry in reversed(self.history) if entry['role'] == 'user'), '')
+        cinema_context = self.ui_context['service'] == 'cinema' or nearby_cinema_request(previous)
+        return repair_cinema_transcript(transcript, cinema_context)
+
     async def stream_transcription(self, turn, recording):
         ended = False
         async def emit(kind, payload):
@@ -378,7 +383,8 @@ class Session:
                 await emit('conversation.end', {'reason': 'voice-command'})
                 await emit('turn.end', {})
                 return
-            await self.run_turn(TextTurn(version=1, type='turn.text', turnId=turn, text=text, location=recording.get('location')))
+            await self.run_turn(TextTurn(version=1, type='turn.text', turnId=turn,
+                                         text=self.voice_request_text(text), location=recording.get('location')))
         except asyncio.CancelledError:
             raise
         except SttUnavailable as exc:
@@ -398,7 +404,8 @@ class Session:
                 await self.emit('state', {'state': 'transcribing'}, turn)
                 text = await self.transcriber.transcribe(audio)
             await self.emit('transcript.final', {'text': text}, turn)
-            await self.run_turn(TextTurn(version=1, type='turn.text', turnId=turn, text=text, location=location))
+            await self.run_turn(TextTurn(version=1, type='turn.text', turnId=turn,
+                                         text=self.voice_request_text(text), location=location))
         except asyncio.CancelledError:
             raise
         except Exception:
