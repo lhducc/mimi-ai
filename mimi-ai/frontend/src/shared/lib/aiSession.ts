@@ -79,9 +79,6 @@ export class AiSession {
   private finishingMicrophone: Microphone | null = null
   private recordingTimer: ReturnType<typeof setTimeout> | undefined
   private speechReady = false
-  private serverTtsReady = false
-  private turnReceivedAudio = false
-  private turnText = ''
   private speechOutput = true
   setSpeechOutputEnabled(enabled: boolean) {
     this.speechOutput = enabled
@@ -92,7 +89,6 @@ export class AiSession {
       })
       this.sources.clear()
       this.audioTail = 0
-      if (typeof window !== 'undefined') window.speechSynthesis?.cancel()
     }
   }
 
@@ -132,7 +128,6 @@ export class AiSession {
           this.sessionId = event.sessionId
           this.ready = true
           this.speechReady = c.stt && c.llm
-          this.serverTtsReady = c.tts
           clearTimeout(this.connectTimer)
           this.callbacks.onReady(c)
         } else if (event.sessionId !== this.sessionId) throw Error('session')
@@ -140,27 +135,10 @@ export class AiSession {
         if (event.turnId !== null && event.turnId !== this.turn) return
         if (event.type === 'input.end' || event.type === 'conversation.end')
           this.releaseMicrophone()
-        if (event.type === 'assistant.delta' && typeof event.text === 'string')
-          this.turnText += event.text
-        if (event.type === 'assistant.done' && typeof event.text === 'string' && event.text.trim())
-          this.turnText = event.text
-        if (event.type === 'audio.chunk') {
-          this.turnReceivedAudio = true
-          this.play(event)
-        }
+        if (event.type === 'audio.chunk') this.play(event)
         if (event.type === 'turn.end' && event.turnId === this.turn) {
           this.releaseMicrophone()
           clearTimeout(this.turnTimer)
-          if (
-            !this.turnReceivedAudio &&
-            !this.serverTtsReady &&
-            this.speechOutput &&
-            this.turnText.trim()
-          ) {
-            this.speakFallback(this.turnText.trim())
-          }
-          this.turnText = ''
-          this.turnReceivedAudio = false
           // Server generation can finish while PCM is still queued in the browser.
           // Keep the turn busy until playback ends so reopening the mic cannot cut it off.
           const finish = () => {
@@ -356,23 +334,6 @@ export class AiSession {
     this.audioTail = when + buffer.duration
   }
 
-  private speakFallback(text: string) {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return
-    try {
-      window.speechSynthesis.cancel()
-      const utterance = new SpeechSynthesisUtterance(text)
-      utterance.lang = 'vi-VN'
-      const voices = window.speechSynthesis.getVoices()
-      const viVoice =
-        voices.find((v) => v.lang.toLowerCase().startsWith('vi')) ??
-        voices.find((v) => v.name.toLowerCase().includes('vietnam'))
-      if (viVoice) utterance.voice = viVoice
-      window.speechSynthesis.speak(utterance)
-    } catch {
-      // Ignore browser speech synthesis failures in headless/restricted environments
-    }
-  }
-
   cancel() {
     this.releaseMicrophone()
     clearTimeout(this.turnTimer)
@@ -380,15 +341,12 @@ export class AiSession {
     if (this.turn && this.socket?.readyState === WebSocket.OPEN)
       this.socket.send(JSON.stringify({ version: 1, type: 'turn.cancel', turnId: this.turn }))
     this.turn = null
-    this.turnText = ''
-    this.turnReceivedAudio = false
     this.sources.forEach((source) => {
       source.stop()
       source.disconnect()
     })
     this.sources.clear()
     this.audioTail = 0
-    if (typeof window !== 'undefined') window.speechSynthesis?.cancel()
   }
 
   private fail(message: string) {
