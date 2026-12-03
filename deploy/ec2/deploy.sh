@@ -33,6 +33,24 @@ deploy_mimi() {
   .venv/bin/pip install --upgrade pip >/dev/null
   .venv/bin/pip install -r requirements.txt >/dev/null
 
+  # Prepare voice models if missing (reuse existing files on EC2 if already downloaded elsewhere)
+  if [ ! -f "models/silero/verified.json" ]; then
+    log "Preparing Silero VAD model..."
+    .venv/bin/python scripts/prepare_models.py --component vad || true
+  fi
+  if [ ! -f "models/vietasr/verified.json" ] && [ ! -d "models/vietasr" ]; then
+    log "Preparing VietASR STT model..."
+    .venv/bin/python scripts/prepare_stt.py || true
+  fi
+  if [ ! -f "models/codec/verified.json" ]; then
+    log "Preparing TTS codec..."
+    .venv/bin/python scripts/prepare_models.py --component codec || true
+  fi
+  if [ ! -f "models/blaze-d3/verified.json" ]; then
+    log "Preparing Blaze-d3 TTS model..."
+    .venv/bin/python scripts/prepare_models.py --component tts || true
+  fi
+
   restart_if_exists "mimi-backend"
 }
 
@@ -102,8 +120,8 @@ fi
 
 log "Running health check on MiMi backend (127.0.0.1:8765)..."
 for i in $(seq 1 15); do
-  if curl -fsS http://127.0.0.1:8765/api/health >/dev/null 2>&1; then
-    log "MiMi backend is HEALTHY!"
+  if body="$(curl -fsS http://127.0.0.1:8765/api/health 2>/dev/null)"; then
+    log "MiMi backend is HEALTHY: $body"
     exit 0
   fi
   sleep 2
