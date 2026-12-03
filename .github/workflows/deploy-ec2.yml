@@ -84,7 +84,7 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           port: ${{ secrets.EC2_PORT || 22 }}
           command_timeout: 20m
-          envs: DEPLOY_TARGET,APP_DIR,GH_TOKEN,DEEPSEEK_API_KEY,HF_TOKEN,MIMI_LLM_MODEL,MIMI_ENABLE_PAID_API
+          envs: DEPLOY_TARGET,APP_DIR,GH_TOKEN,DEEPSEEK_API_KEY,HF_TOKEN,MIMI_LLM_MODEL,MIMI_ENABLE_PAID_API,MIMI_ALLOWED_ORIGINS
           script: |
             set -euo pipefail
             APP_DIR="${APP_DIR:-/opt/mimi-ai}"
@@ -118,6 +118,7 @@ jobs:
             MIMI_LLM_MAX_CALLS=-1
             MIMI_STT_ENABLED=1
             MIMI_TTS_ENABLED=1
+            MIMI_ALLOWED_ORIGINS=${MIMI_ALLOWED_ORIGINS}
             EOF
               chmod 600 "$APP_DIR/mimi-ai/backend/.env.local"
             fi
@@ -132,3 +133,5 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           MIMI_LLM_MODEL: ${{ vars.MIMI_LLM_MODEL || 'deepseek-flash' }}
           MIMI_ENABLE_PAID_API: ${{ vars.MIMI_ENABLE_PAID_API || '1' }}
+          # Browser origin of the deployed app; partner booking/hold POSTs from any other origin are refused (UNTRUSTED_ORIGIN).
+          MIMI_ALLOWED_ORIGINS: ${{ vars.MIMI_ALLOWED_ORIGINS || 'https://18-140-56-118.sslip.io' }}

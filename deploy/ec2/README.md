@@ -30,6 +30,7 @@ Vào **GitHub Repository → Settings → Secrets and variables → Actions → 
 - `EC2_APP_DIR`: thư mục code trên EC2 (mặc định `/opt/mimi-ai`).
 - `MIMI_LLM_MODEL`: `deepseek-flash` (mặc định) hoặc `deepseek-v4-pro`.
 - `MIMI_ENABLE_PAID_API`: `1` hoặc `0`.
+- `MIMI_ALLOWED_ORIGINS`: origin trình duyệt của app (mặc định `https://18-140-56-118.sslip.io`). Thiếu origin này, các thao tác giữ ghế/đặt vé từ production bị từ chối `UNTRUSTED_ORIGIN`.
 
 ## Bước 3 — Deploy
 
