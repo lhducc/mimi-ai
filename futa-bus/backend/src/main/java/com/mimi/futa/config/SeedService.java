@@ -55,6 +55,7 @@ public class SeedService implements SmartInitializingSingleton {
     try {
       seedIfEmpty();
       generator.ensureHorizon();
+      generator.seedContestOccupancy();
       generator.backfillOperators();
     } catch (Exception e) {
       log.error("Seeding failed", e);
@@ -180,6 +181,10 @@ public class SeedService implements SmartInitializingSingleton {
   private static final String EAST = "st-sg-mien-dong,st-sg-thu-duc,st-sg-de-tham";
   private static final String WEST = "st-sg-mien-tay,st-sg-an-suong,st-sg-de-tham";
 
+  private static final List<String> PUBLIC_ROUTES = List.of(
+      "rt-sg-dalat", "rt-sg-cantho", "rt-sg-nhatrang", "rt-sg-danang", "rt-sg-buonmathuot",
+      "rt-sg-quynhon", "rt-sg-rachgia", "rt-sg-camau", "rt-sg-tayninh");
+
   private static final List<Rt> ROUTES = List.of(
       new Rt("rt-sg-dalat", HCM, "Đà Lạt", 308, 420, 290000, true, 1, 4.6, 128, "bt-sleeper-40,bt-limousine-34", "06:00,08:30,13:00,17:30,21:00,22:30", EAST, "st-dl-da-lat,st-dl-trung-tam"),
       new Rt("rt-sg-cantho", HCM, "Cần Thơ", 170, 190, 170000, true, 2, 4.5, 211, "bt-seat-45,bt-limousine-34", "05:30,07:00,09:00,11:30,14:00,16:30,19:00,21:30", WEST, "st-ct-can-tho,st-ct-ninh-kieu"),
@@ -244,8 +249,8 @@ public class SeedService implements SmartInitializingSingleton {
     for (Rt r : ROUTES) {
       double[] g = geo.get(r.id());
       jdbc.update("insert into route(id,origin_city,dest_city,distance_km,duration_minutes,base_price,supports_transfer,is_active,popular_rank,"
-              + "rating_seed,review_count_seed,image_url,bus_types,schedule) values(?,?,?,?,?,?,?,true,?,?,?,?,?,?)",
-          r.id(), r.from(), r.to(), g[0], (int) g[1], r.base(), r.transfer(), r.rank(), r.rating(), r.reviews(),
+              + "rating_seed,review_count_seed,image_url,bus_types,schedule) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+          r.id(), r.from(), r.to(), g[0], (int) g[1], r.base(), r.transfer(), PUBLIC_ROUTES.contains(r.id()), r.rank(), r.rating(), r.reviews(),
           "/images/routes/" + r.id() + ".jpg", r.types(), r.schedule());
       addStops(r.id(), r.fromStops());
       addStops(r.id(), r.toStops());
@@ -417,9 +422,9 @@ public class SeedService implements SmartInitializingSingleton {
     String futureNt = jdbc.queryForObject("select id from trip where route_id = 'rt-sg-nhatrang' and is_reverse = false and depart_at > ? and status = 'SCHEDULED' order by depart_at limit 1 offset 3",
         String.class, U.ts(now.plus(3, ChronoUnit.DAYS)));
     String cancelled = sample("11", "u-cus-1", "Nguyễn Minh Anh", "0900000301", futureNt, 2, "CANCELLED", "REFUNDED", now.minus(1, ChronoUnit.DAYS), null, 0, 90, anh);
-    String futureVt = jdbc.queryForObject("select id from trip where route_id = 'rt-sg-vungtau' and is_reverse = false and depart_at > ? and status = 'SCHEDULED' order by depart_at limit 1 offset 2",
+    String futureCt = jdbc.queryForObject("select id from trip where route_id = 'rt-sg-cantho' and is_reverse = false and depart_at > ? and status = 'SCHEDULED' order by depart_at limit 1 offset 2",
         String.class, U.ts(now.plus(2, ChronoUnit.DAYS)));
-    String pending = sample("12", "u-cus-2", "Trần Quốc Bảo", "0900000302", futureVt, 2, "PENDING_PAYMENT", "PENDING", now.minus(5, ChronoUnit.MINUTES), null, 0, 0, null);
+    String pending = sample("12", "u-cus-2", "Trần Quốc Bảo", "0900000302", futureCt, 2, "PENDING_PAYMENT", "PENDING", now.minus(5, ChronoUnit.MINUTES), null, 0, 0, null);
 
     // Reviews: 6 tied to completed orders, 4 more from other travellers.
     String[][] reviews = {

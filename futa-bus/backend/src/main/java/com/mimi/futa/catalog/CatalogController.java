@@ -19,6 +19,10 @@ import org.springframework.web.bind.annotation.RestController;
 public class CatalogController {
   private final JdbcTemplate jdbc;
   private final Lookup lookup;
+  private static final String ACTIVE_ROUTE_STATIONS = """
+      EXISTS (SELECT 1 FROM route_stop rs JOIN route r ON r.id = rs.route_id
+              WHERE rs.station_id = station.id AND r.is_active = true)
+      """;
 
   public CatalogController(JdbcTemplate jdbc, Lookup lookup) {
     this.jdbc = jdbc;
@@ -29,7 +33,8 @@ public class CatalogController {
   public Map<String, Object> cities() {
     Map<String, Integer> counts = new LinkedHashMap<>();
     for (Map<String, Object> r : jdbc.queryForList(
-        "select city, count(*) c from station where is_active = true group by city order by city")) {
+        "select city, count(*) c from station where is_active = true and "
+            + ACTIVE_ROUTE_STATIONS + " group by city order by city")) {
       counts.put(U.s(r.get("city")), U.i(r.get("c")));
     }
     List<Map<String, Object>> items = new ArrayList<>();
@@ -44,9 +49,11 @@ public class CatalogController {
                                       @RequestParam(required = false) String q) {
     String cityNorm = city == null || city.isBlank() ? null : U.norm(lookup.resolveCity(city) != null ? lookup.resolveCity(city) : city);
     String qf = q == null || q.isBlank() ? null : U.fold(q);
+    var activeStopIds = new java.util.HashSet<>(jdbc.queryForList(
+        "select id from station where " + ACTIVE_ROUTE_STATIONS, String.class));
     List<Map<String, Object>> out = new ArrayList<>();
     for (Map<String, Object> s : lookup.stations().values()) {
-      if (!U.b(s.get("is_active"))) continue;
+      if (!U.b(s.get("is_active")) || !activeStopIds.contains(U.s(s.get("id")))) continue;
       if (cityNorm != null && !U.norm(U.s(s.get("city"))).equals(cityNorm)) continue;
       if (kind != null && !kind.isBlank() && !kind.equalsIgnoreCase(U.s(s.get("kind")))) continue;
       if (qf != null && !U.fold(s.get("name") + " " + s.get("address") + " " + s.get("district") + " " + s.get("city")).contains(qf)) continue;

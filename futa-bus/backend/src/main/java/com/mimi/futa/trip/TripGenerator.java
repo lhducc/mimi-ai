@@ -7,6 +7,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -120,8 +121,8 @@ public class TripGenerator {
   }
 
   /**
-   * Inserts one trip and all its seats. When {@code sales} is true a random share of seats is marked SOLD
-   * (and a few BLOCKED) so seat maps look lived-in. Returns the trip id, or null when it already exists.
+   * Inserts a trip and its seats. Sales fixtures mark a stable random share as SOLD.
+   * Returns null when the trip already exists.
    */
   public synchronized String createTrip(Map<String, Object> route, boolean reverse, Instant depart, Map<String, Object> bus, int price,
                            String driverId, boolean sales, String idOverride) {
@@ -135,24 +136,50 @@ public class TripGenerator {
             + "values(?,?,?,?,?,?,?,'SCHEDULED',?,?,0,?,?)", id, routeId, bus.get("id"), reverse, U.ts(depart), U.ts(arrive), price, driverId,
         cells.size(), U.ts(U.now()), operatorFor(U.s(route.get("operator_id")), id));
     Random rnd = new Random(id.hashCode());
-    double soldShare = sales ? 0.12 + rnd.nextDouble() * 0.55 : 0;
-    int maxSold = Math.max(0, cells.size() - 4);
-    int sold = 0;
-    for (Cell c : cells) {
-      String status = "AVAILABLE";
-      if (sales && sold < maxSold) {
-        double r = rnd.nextDouble();
-        if (r < soldShare) {
-          status = "SOLD";
-          sold++;
-        } else if (r > 0.985) {
-          status = "BLOCKED";
-        }
+    int sold = sales ? simulatedSales(cells.size(), rnd) : 0;
+    if (sales) Collections.shuffle(cells, rnd);
+    int free = cells.size() - sold;
+    for (int index = 0; index < cells.size(); index++) {
+      Cell c = cells.get(index);
+      String status = index < sold ? "SOLD" : "AVAILABLE";
+      if (sales && index >= sold && free > 4 && rnd.nextDouble() > 0.985) {
+        status = "BLOCKED";
+        free--;
       }
       seatBatch.add(new Object[] {id, c.code(), c.deck(), c.row(), c.col(), status, price});
     }
     if (seatBatch.size() >= 6000) flush();
     return id;
+  }
+
+  private static int simulatedSales(int available, Random random) {
+    return Math.max(0, Math.min(available - 4, Math.max(1, (int) (available * (0.12 + random.nextDouble() * 0.43)))));
+  }
+
+  /** Backfill older contest trips that were created with an empty seat map. */
+  public void seedContestOccupancy() {
+    Instant start = LocalDate.of(2026, 12, 3).atStartOfDay(U.VN).toInstant();
+    Instant end = LocalDate.of(2026, 12, 13).atStartOfDay(U.VN).toInstant();
+    List<String> trips = jdbc.queryForList("""
+        select t.id from trip t join route r on r.id = t.route_id
+        where r.is_active = true and t.status = 'SCHEDULED' and t.depart_at >= ?
+          and t.depart_at < ? and t.depart_at > ?
+          and not exists (select 1 from seat where trip_id = t.id and status = 'SOLD')
+        """, String.class, U.ts(start), U.ts(end), U.ts(U.now()));
+    for (String trip : trips) {
+      List<String> available = new ArrayList<>(jdbc.queryForList("""
+          select code from seat where trip_id = ? and status = 'AVAILABLE' and booking_id is null order by code
+          """, String.class, trip));
+      Random random = new Random(trip.hashCode());
+      int sold = simulatedSales(available.size(), random);
+      Collections.shuffle(available, random);
+      List<Object[]> changes = new ArrayList<>();
+      for (String code : available.subList(0, sold)) changes.add(new Object[] {trip, code});
+      if (!changes.isEmpty()) jdbc.batchUpdate("""
+          update seat set status = 'SOLD'
+          where trip_id = ? and code = ? and status = 'AVAILABLE' and booking_id is null
+          """, changes);
+    }
   }
 
   public synchronized void flush() {
@@ -170,7 +197,14 @@ public class TripGenerator {
     int created = 0;
     for (int ri = 0; ri < routes.size(); ri++) {
       Map<String, Object> route = routes.get(ri);
-      List<String> times = U.csv(route.get("schedule"));
+      List<String> times = new ArrayList<>(U.csv(route.get("schedule")));
+      if (date.getDayOfWeek().getValue() >= 6) {
+        switch (U.s(route.get("id"))) {
+          case "rt-sg-dalat", "rt-sg-nhatrang" -> times.addAll(List.of("20:00", "21:45"));
+          case "rt-sg-cantho", "rt-sg-tayninh" -> times.addAll(List.of("08:00", "16:00"));
+          default -> { }
+        }
+      }
       List<String> types = U.csv(route.get("bus_types"));
       if (types.isEmpty()) continue;
       String driver = drivers.isEmpty() ? null : drivers.get(ri % drivers.size());

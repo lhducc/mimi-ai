@@ -16,6 +16,12 @@ Môi trường giả lập đặt vé xe khách **Phương Trang (FUTA Bus Lines
 
 Docker **chỉ** dùng để chạy container PostgreSQL. Không build ảnh Docker, không dùng `docker compose`.
 
+### Phạm vi demo đến 12/12/2026
+
+Danh mục đặt vé gồm TP.HCM và chín điểm đến Đà Lạt, Cần Thơ, Nha Trang, Đà Nẵng, Buôn Ma Thuột, Quy Nhơn, Rạch Giá, Cà Mau và Tây Ninh. Lịch sinh cho cả hai chiều, với chuyến tăng cường cuối tuần trên bốn tuyến. Flyway V5 giới hạn danh mục của DB đang chạy, giữ các chuyến và đơn đã có. Khởi động lại backend để chạy migration và bổ sung lịch trong cửa sổ 14 ngày. Kiểm tra API tới hết 12/12 theo múi giờ Việt Nam sau khi triển khai.
+
+Chuyến tự sinh có ghế đã bán mô phỏng với số lượng và vị trí cố định theo mã chuyến. Khi khởi động, backend cũng bổ sung cho các chuyến demo tương lai chưa có ghế bán, chỉ dùng ghế trống và chừa ít nhất bốn ghế.
+
 ## Chạy thử
 
 Yêu cầu: JDK 21, Maven (có sẵn `~/.m2`, chạy offline), Node.js, Docker Desktop (chỉ để chạy
