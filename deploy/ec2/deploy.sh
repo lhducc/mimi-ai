@@ -175,15 +175,19 @@ deploy_cinema() {
     install_java_unit "mimi-$svc" "MiMi $app Sandbox" "$dir" 'target/*.jar' "$port" 320m \
       "Environment=SERVER_FORWARDHEADERSSTRATEGY=native"
     restart_if_exists "mimi-$svc"
-    # Caddy serves this build at https://<app>.mimi-ai.online (deploy/ec2/Caddyfile).
-    local fe="$APP_DIR/cinema/$app/frontend"
-    if [ -f "$fe/package.json" ]; then
-      log "=== Building $app frontend ==="
-      cd "$fe"
-      npm ci --no-audit --no-fund
-      npm run build
-    fi
+    build_frontend "$APP_DIR/cinema/$app/frontend" "$app"
   done
+}
+
+# Caddy serves each sandbox build at https://<name>.mimi-ai.online (deploy/ec2/Caddyfile).
+build_frontend() {
+  local fe="$1" label="$2"
+  if [ -f "$fe/package.json" ]; then
+    log "=== Building $label frontend ==="
+    cd "$fe"
+    npm ci --no-audit --no-fund
+    npm run build
+  fi
 }
 
 deploy_highlands() {
@@ -192,8 +196,10 @@ deploy_highlands() {
   cd "$dir"
   mvn -q -DskipTests package
   install_java_unit mimi-highland "MiMi Highlands Sandbox" "$dir" 'target/highlands-sandbox-*.jar' 8080 384m \
-    "Environment=SANDBOX_ENFORCE_OPENING_HOURS=false" "--sandbox.ordering.enforce-opening-hours=false"
+    $'Environment=SANDBOX_ENFORCE_OPENING_HOURS=false\nEnvironment=SERVER_FORWARDHEADERSSTRATEGY=native\nEnvironment=SANDBOX_CORS_ORIGINS=https://highlands.mimi-ai.online,http://localhost:5173,http://localhost:5174,http://localhost:5175' \
+    "--sandbox.ordering.enforce-opening-hours=false"
   restart_if_exists mimi-highland
+  build_frontend "$APP_DIR/highland/frontend" Highlands
 }
 
 deploy_futa() {
@@ -201,8 +207,10 @@ deploy_futa() {
   log "=== Building FUTA backend ==="
   cd "$dir"
   mvn -q -DskipTests package
-  install_java_unit mimi-futa "MiMi FUTA Bus Sandbox" "$dir" 'target/futa-sandbox-*.jar' 8081 384m
+  install_java_unit mimi-futa "MiMi FUTA Bus Sandbox" "$dir" 'target/futa-sandbox-*.jar' 8081 384m \
+    "Environment=SANDBOX_CORS_ORIGINS=https://futa.mimi-ai.online,http://localhost:5174"
   restart_if_exists mimi-futa
+  build_frontend "$APP_DIR/futa-bus/frontend" FUTA
 }
 
 case "$DEPLOY_TARGET" in

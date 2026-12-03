@@ -81,6 +81,79 @@ lotte.mimi-ai.online {
 	}
 }
 
+# Highlands and FUTA sandboxes: multi-page Vite builds (deploy.sh builds them), each section with its own index.html.
+highlands.mimi-ai.online {
+	encode gzip zstd
+
+	@backend path /api/* /images/* /uploads/* /actuator/*
+	handle @backend {
+		reverse_proxy 127.0.0.1:8080
+	}
+
+	redir /admin /admin/ permanent
+	handle /admin/* {
+		root * /opt/mimi-ai/highland/frontend/dist
+		try_files {path} /admin/index.html
+		file_server
+	}
+
+	redir /shipper /shipper/ permanent
+	handle /shipper/* {
+		root * /opt/mimi-ai/highland/frontend/dist
+		try_files {path} /shipper/index.html
+		file_server
+	}
+
+	redir /quan /quan/ permanent
+	handle /quan/* {
+		root * /opt/mimi-ai/highland/frontend/dist
+		try_files {path} /quan/index.html
+		file_server
+	}
+
+	handle {
+		root * /opt/mimi-ai/highland/frontend/dist
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+futa.mimi-ai.online {
+	encode gzip zstd
+
+	@backend path /api/* /images/* /uploads/* /actuator/* /swagger-ui/* /v3/*
+	handle @backend {
+		reverse_proxy 127.0.0.1:8081
+	}
+
+	redir /admin /admin/ permanent
+	handle /admin/* {
+		root * /opt/mimi-ai/futa-bus/frontend/dist
+		try_files {path} /admin/index.html
+		file_server
+	}
+
+	redir /quay /quay/ permanent
+	handle /quay/* {
+		root * /opt/mimi-ai/futa-bus/frontend/dist
+		try_files {path} /quay/index.html
+		file_server
+	}
+
+	redir /tai-xe /tai-xe/ permanent
+	handle /tai-xe/* {
+		root * /opt/mimi-ai/futa-bus/frontend/dist
+		try_files {path} /tai-xe/index.html
+		file_server
+	}
+
+	handle {
+		root * /opt/mimi-ai/futa-bus/frontend/dist
+		try_files {path} /index.html
+		file_server
+	}
+}
+
 # Plain-HTTP access by IP goes to the HTTPS site: the app (and the microphone) only work on the secure origin.
 :80 {
 	redir https://mimi-ai.online{uri} permanent
