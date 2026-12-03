@@ -14,6 +14,10 @@ curl -fsSL https://raw.githubusercontent.com/lhducc/mimi-ai/main/deploy/ec2/boot
 
 *(Hoặc `git clone` repo rồi chạy `bash deploy/ec2/bootstrap-ec2.sh`.)*
 
+### Reverse proxy
+
+Nếu EC2 đang chạy Caddy, `deploy.sh` cài [`deploy/ec2/Caddyfile`](Caddyfile) vào `/etc/caddy/Caddyfile` (kiểm tra cú pháp trước, giữ bản sao `Caddyfile.bak.*`, rồi `reload`). Sửa proxy trong repo, không sửa tay trên server. Caddyfile không ghi đè header `Origin`: backend chỉ nhận `/api/session` và POST giữ ghế/đặt vé từ origin trong `MIMI_ALLOWED_ORIGINS`. Truy cập HTTP bằng IP được chuyển sang domain HTTPS.
+
 ## Bước 2 — Thêm Secrets trên GitHub
 
 Vào **GitHub Repository → Settings → Secrets and variables → Actions → Secrets → New repository secret**, thêm các secret sau:

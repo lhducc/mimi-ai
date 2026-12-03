@@ -1,0 +1,41 @@
+# Production reverse proxy for the EC2 host (Caddy v2). deploy.sh installs this file when Caddy is the active proxy.
+#
+# Do NOT rewrite the Origin header: the MiMi backend only accepts /api/session WebSockets and booking/hold POSTs
+# whose Origin is listed in MIMI_ALLOWED_ORIGINS. Overwriting Origin here would let any website open a MiMi session
+# in a visitor's browser (cross-site WebSocket hijacking).
+
+18-140-56-118.sslip.io {
+	encode gzip zstd
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8765 {
+			header_up Host 127.0.0.1:8765
+		}
+	}
+
+	handle_path /partner-cinema/cinestar/* {
+		rewrite * /api{path}
+		reverse_proxy 127.0.0.1:8088
+	}
+
+	handle_path /partner-cinema/cgv/* {
+		rewrite * /api{path}
+		reverse_proxy 127.0.0.1:8089
+	}
+
+	handle_path /partner-cinema/lotte/* {
+		rewrite * /api{path}
+		reverse_proxy 127.0.0.1:8091
+	}
+
+	handle {
+		root * /home/ubuntu/mimi-deploy/frontend/dist
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+# Plain-HTTP access by IP goes to the HTTPS site: the app (and the microphone) only work on the secure origin.
+:80 {
+	redir https://18-140-56-118.sslip.io{uri} permanent
+}

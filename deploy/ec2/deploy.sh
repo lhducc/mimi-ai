@@ -163,6 +163,16 @@ case "$DEPLOY_TARGET" in
     ;;
 esac
 
+if command -v caddy >/dev/null 2>&1 && systemctl is-active --quiet caddy 2>/dev/null && [ -f "$APP_DIR/deploy/ec2/Caddyfile" ]; then
+  if ! sudo cmp -s "$APP_DIR/deploy/ec2/Caddyfile" /etc/caddy/Caddyfile; then
+    log "Validating and installing Caddyfile from the repo..."
+    sudo caddy validate --adapter caddyfile --config "$APP_DIR/deploy/ec2/Caddyfile"
+    sudo cp /etc/caddy/Caddyfile "/etc/caddy/Caddyfile.bak.$(date +%Y%m%d%H%M%S)"
+    sudo install -m 644 "$APP_DIR/deploy/ec2/Caddyfile" /etc/caddy/Caddyfile
+    sudo systemctl reload caddy
+  fi
+fi
+
 if command -v nginx >/dev/null 2>&1 && systemctl is-active --quiet nginx 2>/dev/null; then
   log "Testing and reloading Nginx..."
   sudo nginx -t
