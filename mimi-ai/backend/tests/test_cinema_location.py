@@ -25,6 +25,10 @@ def test_area_search_includes_all_chains_and_uses_actual_addresses(monkeypatch):
     assert {item['id'] for item in context['candidates']} == {'cinestar:1', 'cgv:2', 'lotte:3'}
     assert context['candidates'][0]['id'] == 'cgv:2'
     assert context['distanceKnown'] is False
+    assert partner_cinema.location_query_context(
+        'Mình ở Thủ Đức thì rạp nào gần chỗ mình?',
+        DeviceLocation(latitude=10.86, longitude=106.65, accuracy=20),
+    )['kind'] == 'area'
     assert all(item['matchedArea'] == 'thu duc' for item in context['candidates'])
     assert partner_cinema.location_query_context('Mình ở đường Nguyễn Trãi thì có rạp nào gần?')['candidates'][0]['id'] == 'cinestar:4'
     assert partner_cinema.location_query_context('Rạp nào gần khu vực Không Tồn Tại?')['candidates'] == []
@@ -83,6 +87,9 @@ def test_nearest_branch_does_not_require_remaining_showtimes(monkeypatch):
     assert context['kind'] == 'branch'
     assert context['candidates'][0]['id'] == branch['id']
     assert 'Cinestar Hiệp Phú' in partner_cinema.nearby_reply(context)
+    assert partner_cinema.location_query_context(
+        'Rạp phim nào gần chỗ tôi nhất?', DeviceLocation(latitude=10.86, longitude=106.65, accuracy=20),
+    )['kind'] == 'branch'
     unavailable = partner_cinema.location_query_context(query)
     assert unavailable['distanceKnown'] is False
     assert 'bật quyền Vị trí' in partner_cinema.nearby_reply(unavailable)

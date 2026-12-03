@@ -567,7 +567,7 @@ class Session:
                         messages[0]['content'] += '\nĐã mở dịch vụ theo yêu cầu và nhận UI context. Hỏi thông tin còn thiếu ngay trên màn hình này; không đòi đủ thông tin rồi mới mở, không đặt lại các lựa chọn đang có.'
                     navigation_applied = False
                     resolved_reply = None
-                    if (location_context and (location_context['distanceKnown'] or location_context.get('kind') == 'location-unavailable')
+                    if (location_context and location_context.get('kind') in ('branch', 'showtime', 'area', 'location-unavailable')
                             and not clarify and not fried_chicken and not requested_navigation):
                         resolved_reply = nearby_reply(location_context)
                     elif cinema_search_result is not None and not clarify:

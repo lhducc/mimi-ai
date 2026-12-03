@@ -289,7 +289,7 @@ def nearby_showtimes(query, raw_text, candidates, movie_search=None):
     }
 
 
-NEARBY_RE = re.compile(r'\b(gan|quanh)\s+(day|toi|minh|vi tri|nhat)\b')
+NEARBY_RE = re.compile(r'\b(?:gan|quanh)(?:\s+(?:cho|noi|khu vuc))?\s+(?:day|toi|minh|vi tri|nhat)\b')
 CINEMA_RE = re.compile(r'\b(rap|xem phim|suat chieu|ve phim)\b')
 
 
@@ -320,12 +320,12 @@ def location_query_context(text, location=None, movie_search=None):
         matched = [phrase for phrase in phrases if re.search(r'\b' + re.escape(phrase) + r'\b', address)]
         if matched:
             matches.append({**cinema, 'matchedArea': max(matched, key=len)})
-    explicit_area = matches and re.search(r'\b(khu vuc|minh o|toi o|dia chi)\b', query)
+    explicit_area = bool(matches)
+    wants_showtimes = movie_search or re.search(
+        r'\b(suat|chieu|xem phim|hom nay|toi nay|ngay mai|gio|lich)\b', query,
+    ) or re.search(r'\b(?:\d{1,2}(?::\d{2}|h\d{0,2}|/\d{1,2})|\d{4}-\d{2}-\d{2})\b', text)
     if nearby and location and location.accuracy <= 2000 and not explicit_area:
         ranked = cinemas_by_distance(cinemas, location)
-        wants_showtimes = movie_search or re.search(
-            r'\b(suat|chieu|xem phim|hom nay|toi nay|ngay mai|gio|lich)\b', query,
-        ) or re.search(r'\b(?:\d{1,2}(?::\d{2}|h\d{0,2}|/\d{1,2})|\d{4}-\d{2}-\d{2})\b', text)
         if wants_showtimes:
             result = nearby_showtimes(query, text, ranked, movie_search)
             if result is not None:
@@ -337,6 +337,7 @@ def location_query_context(text, location=None, movie_search=None):
         return {'distanceKnown': False, 'kind': 'location-unavailable'}
     return {'source': 'live partner cinema addresses', 'allChainsChecked': list(PARTNER_PORTS),
             'candidates': sorted(matches, key=lambda item: item['name'].casefold()),
+            'kind': 'area' if explicit_area and not wants_showtimes else 'area-context',
             'distanceKnown': False, 'ordering': 'alphabetical, not nearest first',
             'instruction': 'Use only these verified catalog names and addresses for area suggestions. '
                 'Never favor a chain or treat catalog order as distance. The stated district is not a precise origin. '
@@ -346,6 +347,9 @@ def location_query_context(text, location=None, movie_search=None):
 
 
 def nearby_reply(context):
+    if context['kind'] == 'area':
+        names = [candidate['name'] for candidate in context['candidates'][:3]]
+        return 'Trong khu vực bạn nói có ' + ', '.join(names) + '. Bạn muốn xem suất ở rạp nào?'
     if context['kind'] == 'location-unavailable':
         return ('MiMi chưa lấy được vị trí đủ chính xác. Bạn thử bật quyền Vị trí cho mimi-ai.online '
                 'rồi hỏi lại, hoặc cho mình tên phường hay đường gần bạn nhé.')
