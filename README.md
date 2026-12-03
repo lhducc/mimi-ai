@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://youtu.be/jTVZb4RAEPg">
-    <img src="https://i.ytimg.com/vi/jTVZb4RAEPg/hqdefault.jpg" width="720" alt="Introducing MiMi — Product Launch &amp; Demo" />
+    <img src="https://i.ytimg.com/vi/jTVZb4RAEPg/maxresdefault.jpg?v=2" width="860" alt="Introducing MiMi — Product Launch &amp; Demo" />
   </a>
 </p>
 
