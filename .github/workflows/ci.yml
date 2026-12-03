@@ -53,4 +53,4 @@ jobs:
         working-directory: mimi-ai/backend
         env:
           MIMI_LIVE_PARTNER_CINEMA: "0"
-        run: pytest tests -q
+        run: python -m pytest tests -q
