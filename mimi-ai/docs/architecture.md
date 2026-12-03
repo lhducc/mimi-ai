@@ -1,5 +1,7 @@
 # Quy ước frontend MiMi
 
+Cập nhật 03/12/2026 — frontend tài khoản/hồ sơ/lịch đã nối API backend. Xem [lịch cá nhân](personal-calendar.md) cho phạm vi, phiên xác thực, UI theo ngữ cảnh và giới hạn kiểm chứng. Các mô tả FE tài khoản chỉ dùng localStorage bên dưới là lịch sử trước thay đổi này.
+
 ## Highlands/FUTA live sandbox — 02/12/2026
 
 03/12: xác nhận Highlands buộc đúng `cartId`, không chỉ đúng giá/revision. Hủy AI sau khi PUT đã hoàn tất có thể khôi phục snapshot giỏ trước bằng revision, không sửa đơn đã gửi hoặc ghi đè tab mới. Review không hợp lệ cũng hoàn tác bản nháp chưa áp dụng. FUTA chỉ giữ ghế sau khi kiểm đủ điểm cho bước review; hold từ action bị hủy được nhả theo revision riêng của hold, giữ nguyên qua các lần quote. Cache phiên bị bỏ khi hết hạn và init xếp hàng bị vô hiệu sau logout. Xem [báo cáo độ bền](highlands-futa-hardening-2026-12-03.md).

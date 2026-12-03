@@ -1,5 +1,7 @@
 # Highlands và FUTA sandbox — triển khai 02/12/2026
 
+Cập nhật 03/12/2026 — FUTA bỏ ô chọn số khách trước hành trình. Tìm chuyến còn chỗ và suy số khách từ 1–5 ghế đã chọn khi giữ chỗ/báo giá. Count người dùng nói cho AI vẫn có thể dùng để gợi ý nhóm ghế trước khi chọn.
+
 Cập nhật độ bền 03/12/2026: sửa khôi phục giỏ/phiên, hủy action đang chạy và hold FUTA. Xem [các lỗi đã tái hiện, bản sửa và giới hạn](highlands-futa-hardening-2026-12-03.md).
 
 MiMi mặc định đọc hai sandbox đang chạy, dùng chung dữ liệu cho UI và tool AI. Thủ công, Calling và Accessibility ghép cùng surface live. Không tự rơi về fixture khi API mất kết nối. Đây là nghiệp vụ **sandbox**, không phải hệ thống Highlands/FUTA hoặc thanh toán MoMo production.

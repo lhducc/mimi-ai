@@ -58,7 +58,7 @@ function AccountVisual() {
   )
 }
 export function LoginPage() {
-  const { signIn, hasAccount, go } = useApp()
+  const { signIn, go } = useApp()
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [phone, setPhone] = useState('')
   const [password, setPassword] = useState('')
@@ -77,8 +77,8 @@ export function LoginPage() {
         setError('Mật khẩu chưa đúng. Bạn kiểm tra lại nhé.')
         requestAnimationFrame(() => passwordRef.current?.focus())
       }
-    } catch {
-      setError('Chưa thể đăng nhập. Bạn thử lại nhé.')
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'Chưa thể đăng nhập. Bạn thử lại nhé.')
     } finally {
       setPending(false)
     }
@@ -121,10 +121,6 @@ export function LoginPage() {
               const normalized = normalizePhone(field.value)
               if (!validPhone(normalized))
                 return 'Nhập số điện thoại Việt Nam hợp lệ gồm 10 chữ số.'
-              if (mode === 'register' && hasAccount(normalized))
-                return 'Số này đã có tài khoản. Chọn Đăng nhập nhé.'
-              if (mode === 'login' && !hasAccount(normalized))
-                return 'Chưa có tài khoản với số này. Bạn chọn Đăng ký nhé.'
             }
             if (field.name === 'confirmation') {
               const original = field.form?.elements.namedItem('password') as HTMLInputElement
@@ -221,8 +217,9 @@ export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
   const [consent, setConsent] = useState(false)
   const [policy, setPolicy] = useState(false)
   const [confirm, setConfirm] = useState<'logout' | 'delete' | null>(null)
+  const [deletePassword, setDeletePassword] = useState('')
   const addresses = profile.addresses ?? []
-  function submit(e: FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault()
     setError('')
     if (!draft.name.trim()) {
@@ -234,7 +231,12 @@ export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
       return
     }
     if (onboarding && step === 1) {
-      saveProfile({ ...draft, ready: false })
+      try {
+        await saveProfile({ ...draft, ready: false })
+      } catch {
+        setError('Chưa lưu được hồ sơ. Bạn thử lại nhé.')
+        return
+      }
       setStep(2)
       return
     }
@@ -243,25 +245,30 @@ export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
       return
     }
     const first = cleanAddress(address)
-    saveProfile({
-      ...draft,
-      phone: profile.phone,
-      name: draft.name.trim(),
-      email: draft.email.trim(),
-      ready: true,
-      ...(onboarding
-        ? {
-            addresses: [first],
-            defaultAddressId: first.id,
-            area: first.area,
-            consent: { version: POLICY_VERSION, acceptedAt: new Date().toISOString() },
-          }
-        : {}),
-    })
+    try {
+      await saveProfile({
+        ...draft,
+        phone: profile.phone,
+        name: draft.name.trim(),
+        email: draft.email.trim(),
+        ready: true,
+        ...(onboarding
+          ? {
+              addresses: [first],
+              defaultAddressId: first.id,
+              area: first.area,
+              consent: { version: POLICY_VERSION, acceptedAt: new Date().toISOString() },
+            }
+          : {}),
+      })
+    } catch {
+      setError('Chưa lưu được hồ sơ. Bạn thử lại nhé.')
+      return
+    }
     setEditing(false)
     notify(onboarding ? 'Đã thiết lập tài khoản.' : 'Đã lưu thông tin của bạn.')
   }
-  function saveAddress(e: FormEvent) {
+  async function saveAddress(e: FormEvent) {
     e.preventDefault()
     if (!addressEditor || !validAddress(addressEditor)) {
       setError('Điền đủ tên và địa chỉ, không chỉ khoảng trắng nhé.')
@@ -271,28 +278,37 @@ export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
     const items = addresses.some((a) => a.id === next.id)
       ? addresses.map((a) => (a.id === next.id ? next : a))
       : [...addresses, next]
-    saveProfile({
-      ...profile,
-      addresses: items,
-      area: profile.defaultAddressId === next.id ? next.area : profile.area,
-    })
+    try {
+      await saveProfile({
+        ...profile,
+        addresses: items,
+        area: profile.defaultAddressId === next.id ? next.area : profile.area,
+      })
+    } catch {
+      setError('Chưa lưu được địa chỉ. Bạn thử lại nhé.')
+      return
+    }
     setAddressEditor(null)
     setError('')
     notify('Đã lưu địa chỉ.')
   }
-  function removeAddress(id: string) {
+  async function removeAddress(id: string) {
     const items = addresses.filter((a) => a.id !== id)
     if (!items.length) {
       notify('Giữ ít nhất một địa chỉ cho tài khoản. Bạn có thể chỉnh sửa địa chỉ này.')
       return
     }
     const defaultId = profile.defaultAddressId === id ? items[0]!.id : profile.defaultAddressId
-    saveProfile({
-      ...profile,
-      addresses: items,
-      defaultAddressId: defaultId,
-      area: items.find((a) => a.id === defaultId)?.area ?? profile.area,
-    })
+    try {
+      await saveProfile({
+        ...profile,
+        addresses: items,
+        defaultAddressId: defaultId,
+        area: items.find((a) => a.id === defaultId)?.area ?? profile.area,
+      })
+    } catch {
+      notify('Chưa xóa được địa chỉ. Bạn thử lại nhé.')
+    }
   }
   const basicFields = (
     <>
@@ -598,7 +614,11 @@ export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
                   <button
                     className="text-button"
                     onClick={() =>
-                      saveProfile({ ...profile, defaultAddressId: item.id, area: item.area })
+                      void saveProfile({
+                        ...profile,
+                        defaultAddressId: item.id,
+                        area: item.area,
+                      }).catch(() => notify('Chưa lưu được địa chỉ mặc định.'))
                     }
                   >
                     Đặt mặc định
@@ -663,16 +683,38 @@ export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
         >
           <p className={styles.intro}>
             {confirm === 'logout'
-              ? 'Tài khoản, địa chỉ và lựa chọn đã lưu vẫn còn trên trình duyệt này để bạn đăng nhập lại.'
-              : 'Hồ sơ, địa chỉ, bản ghi đồng ý và lựa chọn đã lưu của số điện thoại này sẽ bị xóa khỏi trình duyệt. Bạn có thể tạo lại tài khoản sau.'}
+              ? 'Bạn có thể đăng nhập lại để xem lịch và hồ sơ đã lưu.'
+              : 'Hồ sơ, địa chỉ và lịch cá nhân của tài khoản sẽ bị xóa. Nhập mật khẩu để xác nhận.'}
           </p>
+          {confirm === 'delete' && (
+            <label>
+              Mật khẩu xác nhận
+              <input
+                name="deletePassword"
+                type="password"
+                autoComplete="current-password"
+                value={deletePassword}
+                onChange={(event) => setDeletePassword(event.target.value)}
+              />
+            </label>
+          )}
+          {error && <p role="alert">{error}</p>}
           <div className={styles.actions}>
             <button className="soft-button" onClick={() => setConfirm(null)}>
               Ở lại
             </button>
             <button
               className={styles.logout}
-              onClick={confirm === 'logout' ? signOut : deleteAccount}
+              onClick={async () => {
+                if (confirm === 'logout') signOut()
+                else {
+                  try {
+                    await deleteAccount(deletePassword)
+                  } catch {
+                    setError('Mật khẩu chưa đúng hoặc chưa kết nối được.')
+                  }
+                }
+              }}
             >
               {confirm === 'logout' ? 'Xác nhận đăng xuất' : 'Xóa & rút đồng ý'}
             </button>

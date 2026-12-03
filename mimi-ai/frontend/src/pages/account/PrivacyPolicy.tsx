@@ -45,31 +45,24 @@ export function PrivacyPolicy({ close }: { close: () => void }) {
   return (
     <AccountDialog title="Chính sách dữ liệu của MiMi" close={close}>
       <div className={styles.policy}>
-        <p className={styles.note}>Phiên bản 23/11/2026</p>
+        <p className={styles.note}>Phiên bản 03/12/2026</p>
         <p>
-          MiMi hiện lưu tài khoản trên thiết bị. Số điện thoại chưa được xác minh quyền sở hữu qua
-          SMS. Lưu lựa chọn không tạo giao dịch thanh toán hoặc gửi đơn đến cửa hàng.
+          Tài khoản, hồ sơ, địa chỉ và lịch cá nhân được lưu trên máy chủ MiMi. Số điện thoại dùng
+          để đăng nhập và chưa được xác minh qua SMS.
         </p>
         <h3>Thông tin và mục đích sử dụng</h3>
         <p>
-          Số điện thoại làm tên đăng nhập, mật khẩu được lưu dạng băm trên thiết bị để kiểm tra
-          khi đăng nhập. Không dùng mật khẩu của
-          dịch vụ khác. Tên, email và địa chỉ giúp quản lý hồ sơ, điền sẵn thông tin khi
-          đặt vé hoặc đồ uống. Các lựa chọn đã lưu giúp bạn tiếp tục tác vụ, xem lại lịch sử. Danh
-          sách việc cần nhớ và thời gian bạn chọn giúp quản lý kế hoạch cá nhân ngay trên thiết bị;
-          chưa gửi thông báo nền. Không sử dụng để quảng cáo.
+          Mật khẩu được băm trên máy chủ. Hồ sơ và địa chỉ hỗ trợ điền thông tin dịch vụ. MiMi đọc
+          lịch đã lưu để trả lời câu hỏi, phát hiện xung đột và gợi ý khung giờ trong hội thoại. Nội
+          dung liên quan có thể được gửi đến nhà cung cấp AI đang phục vụ MiMi. Không sử dụng lịch
+          để quảng cáo.
         </p>
         <h3>Lưu ở đâu, trong bao lâu?</h3>
         <p>
-          Hồ sơ, địa chỉ, thời điểm đồng ý, việc cần nhớ và lựa chọn đã lưu được lưu trong trình
-          duyệt trên thiết bị này cho tới khi bạn xóa tài khoản hoặc xóa dữ liệu trang. Đăng xuất
-          kết thúc phiên nhưng giữ tài khoản để đăng nhập lại. Người có quyền truy cập trình duyệt
-          có thể đọc dữ liệu này; đây chưa phải hệ thống tài khoản được bảo mật bằng máy chủ.
-        </p>
-        <p>
-          MiMi không gửi các trường thông tin này đến máy chủ MiMi, MoMo, rạp hay cửa hàng. Trang
-          web và tài nguyên vẫn được tải qua dịch vụ lưu trữ website; không có dịch vụ phân tích
-          hoặc quảng cáo được gắn thêm vào luồng này.
+          Dữ liệu tài khoản và lịch được giữ trên máy chủ tới khi bạn xóa. Trình duyệt giữ phiên
+          đăng nhập trong tab và có thể giữ bản lưu hồ sơ, lựa chọn dịch vụ từ các phiên trước. Đăng
+          xuất kết thúc phiên hiện tại. Lời nhắc đến giờ hiển thị khi bạn mở MiMi, thông báo khi
+          đóng ứng dụng chưa được hỗ trợ.
         </p>
         <h3>Vị trí là lựa chọn riêng của bạn</h3>
         <p>
@@ -83,17 +76,17 @@ export function PrivacyPolicy({ close }: { close: () => void }) {
         <h3>Chỉnh sửa, rút đồng ý và xóa</h3>
         <p>
           Bạn có thể xem, sửa hồ sơ, thêm hoặc xóa địa chỉ ở Cá nhân. Để rút lại đồng ý và xóa thông
-          tin tài khoản khỏi trình duyệt này, chọn “Xóa tài khoản” trong hồ sơ. Việc này kết thúc
-          phiên và xóa hồ sơ, địa chỉ, lựa chọn đã lưu của tài khoản; không ảnh hưởng tài khoản khác
-          trên cùng trình duyệt. Quyền vị trí có thể thu hồi trong cài đặt trình duyệt.
+          tin tài khoản trên máy chủ, chọn “Xóa tài khoản” trong hồ sơ. Việc này kết thúc phiên và
+          xóa hồ sơ, địa chỉ, lịch của tài khoản. Quyền vị trí có thể thu hồi trong cài đặt trình
+          duyệt.
         </p>
         <p>
           Nếu chưa đồng ý, bạn có thể quay về trang giới thiệu và hoàn tất thiết lập sau. GPS không
           phải điều kiện tạo tài khoản.
         </p>
         <p className={styles.note}>
-          Chính sách mô tả cách MiMi xử lý dữ liệu hiện tại trên thiết bị. Nội dung sẽ được cập nhật
-          khi có thay đổi về cách lưu trữ và kết nối dịch vụ.
+          Chính sách mô tả cách MiMi xử lý dữ liệu tài khoản và lịch cá nhân. Nội dung sẽ được cập
+          nhật khi có thay đổi về cách lưu trữ và kết nối dịch vụ.
         </p>
         <a
           href="https://vanban.chinhphu.vn/?docid=214590&pageid=27160"

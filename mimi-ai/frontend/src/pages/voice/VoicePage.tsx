@@ -264,17 +264,18 @@ export function VoicePage() {
                   />
                 ))}
               </span>
-              <span>
+              <span role="status" aria-live="polite">
                 {ai.enabled
-                  ? ai.startingMic
-                    ? 'Đang mở micro…'
-                    : ai.recording
-                      ? 'MiMi đang nghe'
-                      : ai.phase === 'speaking'
-                        ? 'MiMi đang nói'
-                        : ai.busy
-                          ? 'MiMi đang suy nghĩ'
-                          : 'MiMi sẵn sàng trò chuyện'
+                  ? ai.waitingMessage ||
+                    (ai.startingMic
+                      ? 'Đang mở micro…'
+                      : ai.recording
+                        ? 'MiMi đang nghe'
+                        : ai.phase === 'speaking'
+                          ? 'MiMi đang nói'
+                          : ai.busy
+                            ? 'MiMi đang suy nghĩ'
+                            : 'MiMi sẵn sàng trò chuyện')
                   : task.pending
                     ? 'Bạn · MiMi đang xử lý'
                     : mic
@@ -285,7 +286,7 @@ export function VoicePage() {
             <div role="status" aria-live="polite">
               <h1 ref={heading} tabIndex={-1} className={styles.reply}>
                 {ai.enabled
-                  ? ai.error || aiReply
+                  ? ai.error || (!ai.response && ai.waitingMessage ? ai.waitingMessage : aiReply)
                   : task.pending && service === 'cinema'
                     ? submittedRequest
                     : answer && answerStep === stage && messages.at(-1)?.text === answer

@@ -41,7 +41,7 @@ def fixture_app():
         yield
         await gateway.close()
     app = FastAPI(lifespan=lifespan)
-    gateway = install_cinema_holds(app, ('http://localhost:5173',), True, httpx.MockTransport(handler))
+    gateway = install_cinema_holds(app, ('http://localhost:5173',), True, httpx.MockTransport(handler), authenticate=lambda request: 'hold-test-account')
     return app, calls
 
 

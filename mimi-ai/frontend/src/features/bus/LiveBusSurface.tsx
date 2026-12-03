@@ -1,3 +1,4 @@
+import { ScheduleNotice } from '@/shared/ui/ScheduleNotice'
 import { useEffect, useRef, useState } from 'react'
 import type { BusSurfaceProps } from './BusTaskSurface'
 import {
@@ -138,7 +139,7 @@ export function LiveBusSurface(props: BusSurfaceProps) {
         ) {
           setQuery(value)
           if (saved.searched) {
-            const params = new URLSearchParams({ ...value, count: String(value.count) })
+            const params = new URLSearchParams({ ...value, count: '1' })
             const result = await partnerRequest<{ trips: FutaTrip[] }>(
               `/futa/trips?${params}`,
               'GET',
@@ -179,9 +180,7 @@ export function LiveBusSurface(props: BusSurfaceProps) {
               setFloor(trip.decks[0]?.deck ?? 1)
               setSeats(
                 Array.isArray(saved.seats)
-                  ? [...new Set(saved.seats)]
-                      .filter((s) => available.includes(s))
-                      .slice(0, value.count)
+                  ? [...new Set(saved.seats)].filter((s) => available.includes(s)).slice(0, 5)
                   : [],
               )
               setPickup(
@@ -257,12 +256,12 @@ export function LiveBusSurface(props: BusSurfaceProps) {
     )
   }
   async function search(value: BusQuery) {
-    if (!validQuery(value)) throw new Error('Bạn kiểm tra tuyến, ngày và số khách từ 1 đến 5 nhé.')
+    if (!validQuery(value)) throw new Error('Bạn kiểm tra tuyến và ngày đi nhé.')
     const params = new URLSearchParams({
       origin: value.origin,
       destination: value.destination,
       date: value.date,
-      count: String(value.count),
+      count: '1',
     })
     return (await partnerRequest<{ trips: FutaTrip[] }>(`/futa/trips?${params}`)).trips
   }
@@ -301,15 +300,15 @@ export function LiveBusSurface(props: BusSurfaceProps) {
     setQuote(null)
     setError('')
   }
-  async function hold(current: FutaDetail, selected: string[], value = query, apply = true) {
-    if (selected.length !== value.count) throw new Error(`Bạn chọn đủ ${value.count} chỗ nhé.`)
+  async function hold(current: FutaDetail, selected: string[], apply = true) {
+    if (!selected.length || selected.length > 5) throw new Error('Bạn chọn từ 1 đến 5 chỗ nhé.')
     const result = await partnerRequest<{ expiresAt: string; revision: number }>(
       '/futa/hold',
       'POST',
       {
         tripId: current.id,
         seats: selected,
-        count: value.count,
+        count: selected.length,
       },
     )
     if (apply) {
@@ -318,17 +317,11 @@ export function LiveBusSurface(props: BusSurfaceProps) {
     }
     return result
   }
-  async function price(
-    current: FutaDetail,
-    selected: string[],
-    pick: string,
-    drop: string,
-    value = query,
-  ) {
+  async function price(current: FutaDetail, selected: string[], pick: string, drop: string) {
     return partnerRequest<BusQuote>('/futa/quote', 'POST', {
       tripId: current.id,
       seats: selected,
-      count: value.count,
+      count: selected.length,
       pickup: pick,
       dropoff: drop,
     })
@@ -346,17 +339,20 @@ export function LiveBusSurface(props: BusSurfaceProps) {
   ) {
     return {
       ...value,
+      count: selected.length || value.count,
+      passengerCountMode: 'seats',
       source: 'partner-sandbox',
       catalogReady: cities.length > 0 && !busy,
       step: nextStep,
       tripsLoaded: loaded,
+      scheduleWindow: current ? { at: current.depart_at, endAt: current.arrive_at } : undefined,
       tripId: current?.id ?? '',
       seats: selected,
       availableTrips: tripSummary(items === trips ? visible : items).map((t, i) => ({
         ...t,
         index: i + 1,
       })),
-      availableTripIds: items.filter((t) => t.seats_available >= value.count).map((t) => t.id),
+      availableTripIds: items.filter((t) => t.seats_available > 0).map((t) => t.id),
       pickup: pick,
       dropoff: drop,
       pickupPoints:
@@ -382,6 +378,7 @@ export function LiveBusSurface(props: BusSurfaceProps) {
             price: s.price,
           })),
         ) ?? [],
+      seatDecks: current?.decks.map(({ deck, label }) => ({ deck, label })) ?? [],
       pricing: priced?.pricing,
       holdExpiresAt: expiresAt || undefined,
       partnerContext: busContext(value, items === trips ? visible : items, current, lens),
@@ -478,7 +475,7 @@ export function LiveBusSurface(props: BusSurfaceProps) {
       if (!currentAction()) return { ok: false, error: 'STALE_ACTION' }
       setLens(null)
       if (incoming.tripId) {
-        if (!items.some((t) => t.id === incoming.tripId && t.seats_available >= nextQuery.count))
+        if (!items.some((t) => t.id === incoming.tripId && t.seats_available > 0))
           return { ok: false, error: 'TRIP_UNAVAILABLE' }
         current = await partnerRequest<FutaDetail>(
           `/futa/trips/${encodeURIComponent(incoming.tripId)}`,
@@ -493,7 +490,7 @@ export function LiveBusSurface(props: BusSurfaceProps) {
         const all = current?.decks.flatMap((d) => d.seats) ?? []
         if (
           new Set(incoming.seats).size !== incoming.seats.length ||
-          incoming.seats.length > nextQuery.count ||
+          incoming.seats.length > 5 ||
           incoming.seats.some(
             (s) => !all.some((seat) => seat.code === s && seat.status === 'AVAILABLE'),
           )
@@ -517,12 +514,12 @@ export function LiveBusSurface(props: BusSurfaceProps) {
             !current.dropoff_points.some((p) => p.station_id === drop))
         )
           return { ok: false, error: 'SELECT_STOPS_FIRST' }
-        const held = await hold(current, selected, nextQuery, false)
+        const held = await hold(current, selected, false)
         uncommittedHold = held.revision
         nextExpiration = held.expiresAt
         if (!currentAction()) return { ok: false, error: 'STALE_ACTION' }
         if (nextStep === 'review') {
-          priced = await price(current, selected, pick, drop, nextQuery)
+          priced = await price(current, selected, pick, drop)
           if (!priced.pricing.ready_to_checkout) return { ok: false, error: 'QUOTE_NOT_READY' }
         }
       } else if (changed || incoming.tripId || incoming.seats) await release()
@@ -627,6 +624,7 @@ export function LiveBusSurface(props: BusSurfaceProps) {
   )
   return (
     <section className={ui.flow} aria-label="Đặt vé xe FUTA" data-bus-step={step} aria-busy={busy}>
+      <ScheduleNotice at={detail?.depart_at} endAt={detail?.arrive_at} />
       <ServiceHeader
         title={titles[step]}
         level={embedded ? 2 : 1}
@@ -662,7 +660,10 @@ export function LiveBusSurface(props: BusSurfaceProps) {
       )}
       {busy && <p role="status">Đang xử lý…</p>}
       {lens && !['payment', 'saved'].includes(step) && (
-        <aside className={contextStyles.panel} aria-label="Góc nhìn chuyến xe của MiMi">
+        <aside
+          className={`${contextStyles.panel} ${lens.view === 'seats' ? styles.seatSuggestions : ''}`}
+          aria-label="Góc nhìn chuyến xe của MiMi"
+        >
           <div className={contextStyles.header}>
             <h2>{lens.view === 'seats' ? 'Gợi ý chỗ cùng hàng' : 'So sánh chuyến xe'}</h2>
             <button className="text-button" onClick={() => setLens(null)}>
@@ -672,7 +673,7 @@ export function LiveBusSurface(props: BusSurfaceProps) {
           {lens.view === 'seats' ? (
             <>
               {contextual.options.length ? (
-                <ol className={contextStyles.list}>
+                <ol className={`${contextStyles.list} ${styles.seatSuggestionList}`}>
                   {contextual.options.map((option) => (
                     <li key={option.index}>
                       <strong>
@@ -684,6 +685,7 @@ export function LiveBusSurface(props: BusSurfaceProps) {
                       </p>
                       <button
                         className="soft-button"
+                        aria-label={`Chọn phương án ${option.index}`}
                         disabled={busy || step !== 'seats'}
                         onClick={() =>
                           void act(async () => {
@@ -831,20 +833,6 @@ export function LiveBusSurface(props: BusSurfaceProps) {
               />
               <FieldError name="departureDate" />
             </label>
-            <label className={ui.field}>
-              Số khách
-              <select
-                name="count"
-                value={query.count}
-                onChange={(e) => editQuery({ count: Number(e.target.value) })}
-              >
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <option key={n} value={n}>
-                    {n} người
-                  </option>
-                ))}
-              </select>
-            </label>
             <div className={styles.searchFooter}>
               <button type="submit" className="primary-button" disabled={!validQuery(query)}>
                 Tìm chuyến <Icon name="search" size={18} />
@@ -907,23 +895,36 @@ export function LiveBusSurface(props: BusSurfaceProps) {
               </select>
             </label>
           </div>
-          <p>
-            {visible.length} chuyến · {query.count} khách
-          </p>
+          <p>{visible.length} chuyến</p>
           {visible.map((t, tripIndex) => (
             <article
               className={`${ui.panel} ${styles.trip} ${contextual.trips.some((match) => match.id === t.id && match.recommended) ? contextStyles.highlight : ''}`}
               key={t.id}
+              data-trip-id={t.id}
             >
               <div className={styles.timeline}>
-                <strong>
-                  <span className={contextStyles.index}>Chuyến {tripIndex + 1} · </span>
-                  {t.depart_local}
-                </strong>
-                <span>
-                  {Math.floor(t.duration_minutes / 60)} giờ {t.duration_minutes % 60} phút
-                </span>
-                <strong>{localTime(t.arrive_at)}</strong>
+                <div className={styles.timelineStop}>
+                  <strong>{t.depart_local}</strong>
+                  <i className={styles.originMarker} aria-hidden="true" />
+                  <span>
+                    {t.route.origin_city}
+                    <small className={styles.tripIndex}>Chuyến {tripIndex + 1}</small>
+                  </span>
+                </div>
+                <div className={styles.travelTime}>
+                  {Math.floor(t.duration_minutes / 60)} giờ
+                  {t.duration_minutes % 60 ? ` ${t.duration_minutes % 60} phút` : ''}
+                </div>
+                <div className={`${styles.timelineStop} ${styles.arrival}`}>
+                  <strong>
+                    {t.arrive_local}
+                    {localTime(t.arrive_at).slice(6) !== localTime(t.depart_at).slice(6) && (
+                      <small>{localTime(t.arrive_at).slice(6)}</small>
+                    )}
+                  </strong>
+                  <Icon name="pin" size={22} />
+                  <span>{t.route.dest_city}</span>
+                </div>
               </div>
               <div className={styles.fare}>
                 <strong>{money(t.price)}</strong>
@@ -940,7 +941,7 @@ export function LiveBusSurface(props: BusSurfaceProps) {
               </div>
               <button
                 className={`soft-button ${styles.chooseTrip}`}
-                disabled={busy || t.seats_available < query.count}
+                disabled={busy || t.seats_available < 1}
                 onClick={() =>
                   void act(async () => {
                     await release()
@@ -969,24 +970,40 @@ export function LiveBusSurface(props: BusSurfaceProps) {
         </>
       )}
       {step === 'seats' && detail && (
-        <div className={`${ui.panel} ${styles.seatPanel}`}>
-          <h2>{detail.bus_type.name}</h2>
-          <p className={ui.note}>Chọn {query.count} chỗ · □ Còn trống · ■ Đã đặt</p>
-          <div className={styles.floorTabs}>
-            {detail.decks.map((d) => (
-              <button
-                className="soft-button"
-                key={d.deck}
-                aria-pressed={floor === d.deck}
-                onClick={() => setFloor(d.deck)}
-              >
-                {d.label}
-              </button>
-            ))}
+        <div
+          className={`${ui.panel} ${styles.seatPanel} ${styles.liveSeatPanel}`}
+          data-decks={detail.decks.length}
+        >
+          <div className={ui.spread}>
+            <h2>{detail.bus_type.name}</h2>
+            <div className={styles.legend}>
+              <span>□ Còn trống</span>
+              <span>▣ Đang chọn</span>
+              <span>■ Đã đặt</span>
+            </div>
           </div>
-          <div className={styles.floors}>
+          {detail.decks.length > 1 && (
+            <div className={styles.floorTabs}>
+              {detail.decks.map((d) => (
+                <button
+                  className="soft-button"
+                  key={d.deck}
+                  aria-pressed={floor === d.deck}
+                  onClick={() => setFloor(d.deck)}
+                >
+                  {d.label}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className={styles.floors} data-decks={detail.decks.length}>
             {detail.decks.map((d) => (
-              <div className={styles.bus} key={d.deck} data-hidden={floor !== d.deck}>
+              <div
+                className={styles.bus}
+                key={d.deck}
+                data-hidden={floor !== d.deck}
+                data-capacity={detail.seats_total}
+              >
                 <p className={styles.floorHeading}>
                   <span className={styles.driver}>
                     {d.deck === detail.decks[0]?.deck && <Icon name="steeringWheel" size={22} />}
@@ -1010,11 +1027,8 @@ export function LiveBusSurface(props: BusSurfaceProps) {
                         operation.current += 1
                         setQuote(null)
                         if (seats.includes(s.code)) setSeats(seats.filter((id) => id !== s.code))
-                        else if (seats.length < query.count) setSeats([...seats, s.code])
-                        else
-                          setError(
-                            `Bạn đang đặt ${query.count} khách. Đổi số khách ở bước Hành trình nếu cần thêm chỗ.`,
-                          )
+                        else if (seats.length < 5) setSeats([...seats, s.code])
+                        else setError('Mỗi lần đặt tối đa 5 chỗ nhé.')
                       }}
                     >
                       <strong>{s.code}</strong>
@@ -1025,14 +1039,23 @@ export function LiveBusSurface(props: BusSurfaceProps) {
             ))}
           </div>
           <div className={`${ui.footer} ${styles.seatFooter}`}>
-            <div className={styles.seatSummary}>
-              <p>
-                {seats.length} / {query.count} chỗ · {seats.join(', ')}
-              </p>
+            <div className={styles.seatSummary} aria-live="polite" aria-atomic="true">
+              <p>{seats.length ? `${seats.length} chỗ · ${seats.join(', ')}` : 'Chưa chọn chỗ'}</p>
+              <div className={styles.seatTotal}>
+                <span>Tổng tiền</span>
+                <strong>
+                  {money(
+                    detail.decks
+                      .flatMap((deck) => deck.seats)
+                      .filter((seat) => seats.includes(seat.code))
+                      .reduce((sum, seat) => sum + seat.price, 0),
+                  )}
+                </strong>
+              </div>
             </div>
             <button
               className="primary-button"
-              disabled={busy || seats.length !== query.count}
+              disabled={busy || !seats.length}
               onClick={() =>
                 void act(async () => {
                   await hold(detail, seats)
@@ -1040,7 +1063,7 @@ export function LiveBusSurface(props: BusSurfaceProps) {
                 })
               }
             >
-              Chọn điểm đón trả
+              Chọn điểm đón trả <Icon name="arrowRight" size={17} />
             </button>
           </div>
         </div>
@@ -1102,7 +1125,7 @@ export function LiveBusSurface(props: BusSurfaceProps) {
                 className="soft-button"
                 onClick={() =>
                   onReadReview(
-                    `Vé xe từ ${query.origin} đến ${query.destination}. Khởi hành ${localTime(detail.depart_at)}. ${query.count} khách, chỗ ${seats.join(', ')}. Đón tại ${detail.pickup_points.find((p) => p.station_id === pickup)?.name}. Trả tại ${detail.dropoff_points.find((p) => p.station_id === dropoff)?.name}. Tổng tiền ${money(quote?.pricing.total ?? 0)}. Chưa tạo đơn.`,
+                    `Vé xe từ ${query.origin} đến ${query.destination}. Khởi hành ${localTime(detail.depart_at)}. ${seats.length} khách, chỗ ${seats.join(', ')}. Đón tại ${detail.pickup_points.find((p) => p.station_id === pickup)?.name}. Trả tại ${detail.dropoff_points.find((p) => p.station_id === dropoff)?.name}. Tổng tiền ${money(quote?.pricing.total ?? 0)}. Chưa tạo đơn.`,
                   )
                 }
               >

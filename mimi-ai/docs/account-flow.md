@@ -1,5 +1,9 @@
 # Luồng tài khoản MiMi (frontend demo)
 
+Cập nhật quyền truy cập 03/12/2026 — khách xem landing, trang chủ và danh mục giới thiệu. Đi vào luồng phim, xe, Highlands, Calling, trợ năng hoặc dữ liệu cá nhân yêu cầu đăng nhập, hoàn tất hồ sơ nếu cần. Sau đăng nhập quay lại đích đã chọn, kể cả từ hash trực tiếp. Không khởi tạo kết nối AI hoặc xin quyền mic cho khách. API giữ ghế cinema và các route phiên/giỏ/hold/quote/đơn đối tác kiểm bearer qua AuthService. Catalog công khai vẫn đọc được. DELETE phiên đối tác cho phép thu hồi bằng cookie hiện tại với Origin hợp lệ để dọn phiên sau logout.
+
+Cập nhật 03/12/2026 — frontend tài khoản/hồ sơ/lịch đã nối API backend. Xem [lịch cá nhân](personal-calendar.md) cho phạm vi, phiên xác thực, UI theo ngữ cảnh và giới hạn kiểm chứng. Các mô tả FE tài khoản chỉ dùng localStorage bên dưới là lịch sử trước thay đổi này.
+
 Cập nhật29/11/2026: đã có [API backend nghiệp vụ](backend-business.md) cho account/address/consent/session và dữ liệu riêng từng tài khoản. FE mô tả dưới đây vẫn dùng localStorage, chưa nối API; tài khoản demo cũ không tự chuyển vào database.
 
 ## Phạm vi

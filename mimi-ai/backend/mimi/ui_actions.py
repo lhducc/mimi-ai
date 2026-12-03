@@ -17,6 +17,9 @@ class UpdateUiArgs(Arguments):
     focusDate: Annotated[str, Field(pattern=r'^\d{4}-\d{2}-\d{2}$')] | None = Field(default=None, description='Highlight/restrict comparison to this day without changing the selected date. Use for tomorrow availability questions.')
     focusTime: Annotated[str, Field(pattern=r'^(?:[01]\d|2[0-3]):[0-5]\d$')] | None = Field(default=None, description='Visually refer to this currently visible showtime without selecting it.')
     partySize: Annotated[int, Field(ge=1, le=8)] | None = None
+    seatPreference: Literal['couple', 'adjacent'] | None = Field(default=None, description='For seat suggestions only. Prefer an actual two-capacity couple seat when the user is going with a romantic partner; adjacent requests individual seats.')
+    seatKind: Literal['vip', 'standard', 'any'] | None = Field(default=None, description='Filter seat suggestions by the requested real inventory kind. Do not silently substitute a different kind.')
+    seatSide: Literal['left', 'right', 'center', 'any'] | None = Field(default=None, description='Requested side of the displayed seat map facing the screen. Left/right filters out the opposite half, not merely a ranking hint.')
     optionIndex: Annotated[int, Field(ge=1, le=3)] | None = Field(default=None, description='Select one of the current cinemaContext.options only after the user explicitly chooses that numbered option. Never infer selection from a recommendation question.')
     partnerView: Literal['price', 'duration', 'arrival', 'seats', 'sizes', 'cart', 'clear'] | None = Field(default=None, description='Read-only Highlands/FUTA presentation. Compare/highlight only; never combines with booking selections. For bus seats, compute numbered suggestions from active inventory without selecting/holding.')
     departAfter: Annotated[str, Field(pattern=r'^(?:[01]\d|2[0-3]):[0-5]\d$')] | None = None
@@ -64,10 +67,14 @@ def validate_action(raw, ui_context=None):
     service = patch.pop('service')
     allowed = {
         'bus': {'origin', 'destination', 'date', 'count', 'tripId', 'seats', 'pickup', 'dropoff', 'step', 'partnerView', 'departAfter', 'arriveBefore', 'maxPrice', 'referenceIndex', 'seatOptionIndex'},
-        'cinema': {'theater', 'movieId', 'date', 'time', 'count', 'seats', 'suggestedSeats', 'suggestionReason', 'step', 'contextView', 'comparisonScope', 'afterTime', 'endBefore', 'focusDate', 'focusTime', 'partySize', 'optionIndex'},
+        'cinema': {'theater', 'movieId', 'date', 'time', 'count', 'seats', 'suggestedSeats', 'suggestionReason', 'step', 'contextView', 'comparisonScope', 'afterTime', 'endBefore', 'focusDate', 'focusTime', 'partySize', 'seatPreference', 'seatKind', 'seatSide', 'optionIndex'},
         'highlands': {'productId', 'quantity', 'fulfillment', 'storeId', 'size', 'ice', 'sugar', 'options', 'step', 'partnerView', 'focusProductId', 'lineIndex', 'unitIndex'},
     }
     if not patch or set(patch) - allowed[service]: raise ValueError('INVALID_UI_FIELDS')
+    if any(key in patch for key in ('seatKind', 'seatSide')) and patch.get('contextView') != 'seats':
+        raise ValueError('SEAT_CONSTRAINTS_REQUIRE_SEAT_OPTIONS')
+    if 'seatPreference' in patch and (patch.get('contextView') != 'seats' or patch.get('partySize') != 2):
+        raise ValueError('SEAT_PREFERENCE_REQUIRES_TWO_PERSON_OPTIONS')
     if any(key in patch for key in ('comparisonScope', 'afterTime', 'endBefore', 'focusDate', 'focusTime', 'partySize')) and 'contextView' not in patch:
         raise ValueError('CONTEXT_VIEW_REQUIRED')
     if 'optionIndex' in patch and any(key in patch for key in ('seats', 'suggestedSeats', 'contextView', 'theater', 'movieId', 'date', 'time')):

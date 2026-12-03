@@ -4,6 +4,100 @@ import { compareSessions, seatOptions } from '../src/features/cinema/cinemaConte
 
 type Patch = Record<string, unknown>
 
+test('VIP right-side suggestions exclude center, wrong types, occupied seats and never relax constraints', () => {
+  const layout = ['D', 'E', 'F'].flatMap((row) =>
+    Array.from({ length: 12 }, (_, i) => ({
+      id: `${row}${i + 1}`,
+      row,
+      number: i + 1,
+      kind: i >= 2 && i <= 9 ? ('vip' as const) : ('standard' as const),
+      occupied: row === 'E' && i === 8,
+      capacity: 1,
+      price: 10,
+    })),
+  )
+  const right = seatOptions(layout, 2, 'adjacent', { seatKind: 'vip', seatSide: 'right' })
+  expect(right.length).toBeGreaterThan(0)
+  for (const option of right) {
+    expect(option.reason).toContain('VIP')
+    expect(option.reason).toContain('Phía phải')
+    for (const id of option.seats) {
+      const seat = layout.find((s) => s.id === id)!
+      expect(seat.kind).toBe('vip')
+      expect(seat.number).toBeGreaterThan(6.5)
+      expect(seat.occupied).toBe(false)
+    }
+  }
+  expect(
+    seatOptions(
+      layout.map((s) => (s.number > 6 ? { ...s, occupied: true } : s)),
+      2,
+      'adjacent',
+      { seatKind: 'vip', seatSide: 'right' },
+    ),
+  ).toEqual([])
+  expect(
+    seatOptions(layout, 2, 'adjacent', { seatKind: 'standard', seatSide: 'left' }).every((o) =>
+      o.seats.every((id) => Number(id.slice(1)) < 3),
+    ),
+  ).toBe(true)
+})
+
+test('couple suggestions use one available two-person seat and fall back to individual adjacency', () => {
+  const layout = [
+    {
+      id: 'A1',
+      row: 'A',
+      number: 1,
+      kind: 'standard' as const,
+      occupied: false,
+      capacity: 1,
+      price: 10,
+    },
+    {
+      id: 'A2',
+      row: 'A',
+      number: 2,
+      kind: 'standard' as const,
+      occupied: false,
+      capacity: 1,
+      price: 10,
+    },
+    {
+      id: 'H1',
+      row: 'H',
+      number: 1,
+      kind: 'couple' as const,
+      occupied: true,
+      capacity: 2,
+      price: 20,
+    },
+    {
+      id: 'H2',
+      row: 'H',
+      number: 2,
+      kind: 'couple' as const,
+      occupied: false,
+      capacity: 2,
+      price: 20,
+    },
+  ]
+  expect(seatOptions(layout, 2, 'couple')).toMatchObject([
+    { seats: ['H2'], capacity: 2, kind: 'couple' },
+  ])
+  expect(seatOptions(layout, 2, 'adjacent')).toMatchObject([
+    { seats: ['A1', 'A2'], capacity: 2, kind: 'adjacent' },
+  ])
+  expect(
+    seatOptions(
+      layout.map((s) => (s.kind === 'couple' ? { ...s, occupied: true } : s)),
+      2,
+      'couple',
+    ),
+  ).toMatchObject([{ seats: ['A1', 'A2'], kind: 'adjacent' }])
+  expect(seatOptions(layout, 3, 'couple')).toEqual([])
+})
+
 test('cinema comparisons keep unknown facts unknown and reject sold-out or next-day matches', () => {
   const base = {
     date: '2026-12-03',

@@ -42,7 +42,7 @@ def onboard(client, phone='0901234567'):
     assert client.put('/api/v1/me/profile', headers=headers,
                       json={'name': 'An', 'email': 'an@example.com'}).status_code == 200
     address = client.post('/api/v1/me/addresses', headers=headers, json=address_body()).json()
-    response = client.post('/api/v1/me/consent', headers=headers, json={'version': '2026-11-23', 'accepted': True})
+    response = client.post('/api/v1/me/consent', headers=headers, json={'version': '2026-12-03', 'accepted': True})
     assert response.status_code == 200 and response.json()['ready']
     return headers, address
 
@@ -101,7 +101,7 @@ def test_profile_consent_address_rules_and_ownership(client):
     first = register(client)
     headers = auth(first)
     assert client.post('/api/v1/me/consent', headers=headers,
-                       json={'version': '2026-11-23', 'accepted': True}).status_code == 422
+                       json={'version': '2026-12-03', 'accepted': True}).status_code == 422
     assert book(client, headers).status_code == 403
     assert client.put('/api/v1/me/profile', headers=headers,
                       json={'name': 'An', 'email': 'broken'}).status_code == 422
@@ -120,12 +120,12 @@ def test_profile_consent_address_rules_and_ownership(client):
         assert response.status_code == 404
     assert client.delete('/api/v1/me/addresses/' + work['id'], headers=headers).status_code == 204
     assert client.get('/api/v1/me', headers=headers).json()['defaultAddressId'] == home['id']
-    assert client.post('/api/v1/me/consent', headers=headers, json={'version': '2026-11-23', 'accepted': False}).status_code == 422
-    assert client.post('/api/v1/me/consent', headers=headers, json={'version': '2026-11-23', 'accepted': 1}).status_code == 422
-    consent = client.post('/api/v1/me/consent', headers=headers, json={'version': '2026-11-23', 'accepted': True}).json()
+    assert client.post('/api/v1/me/consent', headers=headers, json={'version': '2026-12-03', 'accepted': False}).status_code == 422
+    assert client.post('/api/v1/me/consent', headers=headers, json={'version': '2026-12-03', 'accepted': 1}).status_code == 422
+    consent = client.post('/api/v1/me/consent', headers=headers, json={'version': '2026-12-03', 'accepted': True}).json()
     assert consent['ready'] and consent['consent']['acceptedAt']
     assert client.post('/api/v1/me/consent', headers=headers,
-                       json={'version': '2026-11-23', 'accepted': True}).json()['consent'] == consent['consent']
+                       json={'version': '2026-12-03', 'accepted': True}).json()['consent'] == consent['consent']
 
 
 def test_address_limit_and_strict_validation(client):
@@ -250,7 +250,7 @@ def test_past_order_cannot_cancel_and_account_deletion_cascades(client):
     with client.app.state.business_database.transaction() as db:
         assert db.execute('SELECT COUNT(*) FROM orders').fetchone()[0] == 0
         assert db.execute('SELECT COUNT(*) FROM sandbox_seat_claims').fetchone()[0] == 0
-        assert {row['version'] for row in db.execute('SELECT * FROM schema_migrations')} == {'001_initial.sql', '002_partner_sessions.sql'}
+        assert {row['version'] for row in db.execute('SELECT * FROM schema_migrations')} == {'001_initial.sql', '002_partner_sessions.sql', '003_reminder_intervals.sql'}
 
 
 def test_cors_and_private_response_headers(client):
@@ -261,3 +261,133 @@ def test_cors_and_private_response_headers(client):
         'Access-Control-Request-Headers': 'authorization,idempotency-key,content-type'})
     assert response.status_code == 200
     assert client.get('/api/openapi.json').status_code == 200
+
+
+def test_calendar_interval_ownership_and_persistence(client):
+    headers, _ = onboard(client)
+    other, _ = onboard(client, '0912345678')
+    start = now() + timedelta(days=1)
+    end = start + timedelta(hours=1)
+    body = {'text': 'Họp nhóm', 'at': start.isoformat(), 'endAt': end.isoformat()}
+    result = client.post('/api/v1/me/reminders', headers=headers, json=body)
+    assert result.status_code == 201, result.text
+    item = result.json()
+    assert item['endAt'] == end.isoformat()
+    path = '/api/v1/me/reminders/' + item['id']
+    assert client.get(path, headers=other).status_code == 404
+    assert client.put(path, headers=other, json=body | {'done': True}).status_code == 404
+    assert client.delete(path, headers=other).status_code == 404
+    assert client.get(path).status_code == 401
+    invalid = body | {'endAt': (start - timedelta(minutes=1)).isoformat()}
+    assert client.post('/api/v1/me/reminders', headers=headers, json=invalid).status_code == 422
+    assert client.post('/api/v1/me/reminders', headers=headers, json=body | {'endAt': '2030-01-01T12:00:00'}).status_code == 422
+    assert client.put(path, headers=headers, json=body | {'done': True}).json()['done']
+    assert client.get(path, headers=headers).json()['done']
+    assert client.delete(path, headers=headers).status_code == 204
+    assert client.get(path, headers=headers).status_code == 404
+
+
+def test_voice_reads_only_authenticated_calendar(client):
+    import asyncio
+    from mimi.session import Session
+    from mimi.providers import Completion
+    headers, _ = onboard(client)
+    token = headers['Authorization'].split(' ', 1)[1]
+    start = now() + timedelta(days=1)
+    assert client.post('/api/v1/me/reminders', headers=headers, json={
+        'text': 'Cuộc họp riêng tư', 'at': start.isoformat(),
+        'endAt': (start + timedelta(hours=1)).isoformat()}).status_code == 201
+    contexts = []
+    class Provider:
+        async def complete(self, messages, tools, emit):
+            contexts.append(messages[0]['content'])
+            return Completion('Mình đã xem lịch.', [], 'test', {})
+    class Tts:
+        ready = False
+    async def scenario():
+        events = []
+        async def send(event):
+            events.append(event)
+        session = Session(send, Provider(), Tts(), Settings(), business_database=client.app.state.business_database)
+        await session.receive(json.dumps({'version': 1, 'type': 'session.auth', 'token': token}))
+        await session.receive(json.dumps({'version': 1, 'type': 'turn.text', 'turnId': 'calendar1', 'text': 'Lịch ngày mai của mình'}))
+        await session.task
+        assert 'Cuộc họp riêng tư' in contexts[-1]
+        assert 'atLocal' in contexts[-1] and 'Asia/Ho_Chi_Minh' in contexts[-1]
+        assert client.post('/api/v1/auth/logout', headers=headers).status_code == 204
+        await session.receive(json.dumps({'version': 1, 'type': 'turn.text', 'turnId': 'calendar2', 'text': 'Xem lại lịch'}))
+        assert session.task is None
+        assert len(contexts) == 1
+        assert session.history == []
+        assert any(event.get('code') == 'UNAUTHORIZED' for event in events)
+        await session.close()
+        stranger = Session(send, Provider(), Tts(), Settings(), business_database=client.app.state.business_database)
+        await stranger.receive(json.dumps({'version': 1, 'type': 'turn.text', 'turnId': 'calendar3', 'text': 'Lịch ngày mai của mình'}))
+        assert stranger.task is None
+        assert len(contexts) == 1
+        await stranger.close()
+    asyncio.run(scenario())
+
+
+def test_reminder_creation_retry_does_not_duplicate(client):
+    headers, _ = onboard(client)
+    body = {'text': 'Hẹn bác sĩ', 'at': (now() + timedelta(days=1)).isoformat(), 'clientId': 'retry-id'}
+    first = client.post('/api/v1/me/reminders', headers=headers, json=body)
+    second = client.post('/api/v1/me/reminders', headers=headers, json=body)
+    assert first.status_code == second.status_code == 201
+    assert first.json()['id'] == second.json()['id']
+    assert len(client.get('/api/v1/me/reminders', headers=headers).json()) == 1
+    assert client.post('/api/v1/me/reminders', headers=headers, json=body | {'text': 'Khác'}).status_code == 409
+
+
+def test_account_setup_rolls_back_invalid_default_and_retries(client):
+    result = register(client)
+    headers = auth(result)
+    body = {'name': 'An', 'email': 'an@example.com', 'addresses': [address_body() | {'id': 'my-address'}],
+            'defaultAddressId': 'my-address', 'acceptedPolicy': True}
+    assert client.put('/api/v1/me/setup', headers=headers, json=body).json()['ready']
+    assert client.put('/api/v1/me/setup', headers=headers, json=body).status_code == 200
+    invalid = body | {'name': 'Changed', 'defaultAddressId': 'missing'}
+    assert client.put('/api/v1/me/setup', headers=headers, json=invalid).status_code == 422
+    assert client.get('/api/v1/me', headers=headers).json()['name'] == 'An'
+    assert len(client.get('/api/v1/me/addresses', headers=headers).json()) == 1
+
+
+def test_guest_can_read_catalog_but_cannot_start_partner_or_cinema_actions(client):
+    assert client.get('/api/v1/catalog/cinema').status_code == 200
+    origin = {'Origin': 'http://127.0.0.1:5173'}
+    assert client.post('/api/v1/partners/session', headers=origin).status_code == 401
+    assert client.get('/api/v1/partners/highlands/cart').status_code == 401
+    assert client.get('/api/v1/partners/futa/state').status_code == 401
+    assert client.get('/api/v1/partners/orders/unknown').status_code == 401
+    assert client.get('/api/cinema/holds/current').status_code == 401
+    assert client.post('/api/cinema/holds', headers=origin, json={
+        'branchId': 'cinestar:1', 'movieId': 'cinestar:1', 'sessionId': 'cinestar:1',
+        'seats': ['E5'], 'requestId': 'guest-hold'}).status_code == 401
+    with client.app.state.business_database.transaction() as db:
+        assert db.execute('SELECT COUNT(*) FROM partner_sessions').fetchone()[0] == 0
+
+
+def test_guest_text_speech_and_microphone_do_not_start_ai(client):
+    import asyncio
+    from mimi.session import Session
+    class Provider:
+        async def complete(self, *args):
+            raise AssertionError('A guest must never call the model')
+    class Tts:
+        ready = False
+    async def scenario():
+        events = []
+        async def send(event):
+            events.append(event)
+        session = Session(send, Provider(), Tts(), Settings(), business_database=client.app.state.business_database)
+        for turn in [
+            {'type': 'turn.text', 'turnId': 'guest-text', 'text': 'Đặt vé giúp mình'},
+            {'type': 'turn.speak', 'turnId': 'guest-speech', 'text': 'Xin chào'},
+            {'type': 'audio.start', 'turnId': 'guest-mic', 'sampleRate': 16000, 'channels': 1, 'format': 'pcm_s16le'},
+        ]:
+            await session.receive(json.dumps({'version': 1, **turn}))
+            assert session.task is None and session.recording is None
+        assert sum(event.get('code') == 'UNAUTHORIZED' for event in events) == 3
+        await session.close()
+    asyncio.run(scenario())

@@ -16,7 +16,7 @@ export type Profile = {
   defaultAddressId?: string
   consent?: { version: string; acceptedAt: string }
 }
-export const POLICY_VERSION = '2026-11-23'
+export const POLICY_VERSION = '2026-12-03'
 export const emptyProfile: Profile = {
   name: '',
   email: '',

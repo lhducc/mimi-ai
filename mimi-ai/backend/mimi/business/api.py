@@ -108,6 +108,10 @@ def install_business(app, database_path):
     def update_profile(data: dto.ProfileUpdate, account: Owner):
         return accounts.update(account, data)
 
+    @router.put('/me/setup', response_model=dto.ProfileView, tags=['Account'])
+    def setup_account(data: dto.AccountSetup, account: Owner):
+        return accounts.setup(account, data)
+
     @router.post('/me/consent', response_model=dto.ProfileView, tags=['Account'])
     def consent(data: dto.ConsentInput, account: Owner):
         return accounts.consent(account, data)

@@ -37,6 +37,9 @@ export type UiPatch = {
   afterTime?: string
   endBefore?: string
   partySize?: number
+  seatPreference?: 'couple' | 'adjacent'
+  seatKind?: 'vip' | 'standard' | 'any'
+  seatSide?: 'left' | 'right' | 'center' | 'any'
   focusDate?: string
   focusTime?: string
   optionIndex?: number
@@ -106,6 +109,9 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
       'afterTime',
       'endBefore',
       'partySize',
+      'seatPreference',
+      'seatKind',
+      'seatSide',
       'focusDate',
       'focusTime',
       'optionIndex',
@@ -127,6 +133,16 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
     ],
   }
   const patch = raw.patch as Record<string, unknown>
+  if (
+    (patch.seatKind !== undefined || patch.seatSide !== undefined) &&
+    patch.contextView !== 'seats'
+  )
+    return null
+  if (
+    patch.seatPreference !== undefined &&
+    (patch.contextView !== 'seats' || patch.partySize !== 2)
+  )
+    return null
   if (
     ['comparisonScope', 'afterTime', 'endBefore', 'focusDate', 'focusTime', 'partySize'].some(
       (key) => patch[key] !== undefined,
@@ -236,6 +252,9 @@ export function parseUiAction(raw: Record<string, unknown>): UiAction | null {
       if (key === 'departAfter' || key === 'arriveBefore')
         return typeof value !== 'string' || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)
       if (key === 'comparisonScope') return value !== 'day' && value !== 'week'
+      if (key === 'seatPreference') return value !== 'couple' && value !== 'adjacent'
+      if (key === 'seatKind') return !['vip', 'standard', 'any'].includes(String(value))
+      if (key === 'seatSide') return !['left', 'right', 'center', 'any'].includes(String(value))
       if (key === 'contextView')
         return ![
           'schedule',

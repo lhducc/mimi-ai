@@ -115,6 +115,7 @@ class SpeechSynthesizer:
                 # Partner catalogs use an uppercase logo name, which d3 spells
                 # letter by letter. Normalize only speech input, never UI/STT text.
                 speech_text = re.sub(r'\bCINESTAR\b', 'Cinestar', text, flags=re.IGNORECASE)
+                speech_text = re.sub(r'\bLOTTE\b', 'lót te', speech_text, flags=re.IGNORECASE)
                 await self.worker.write({'text': speech_text})
                 count = 0
                 while True:

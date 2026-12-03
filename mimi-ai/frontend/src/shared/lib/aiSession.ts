@@ -1,3 +1,4 @@
+import { businessSessionToken } from './businessApi'
 import { Microphone } from './microphone'
 import type { UiState } from './uiActions'
 
@@ -20,6 +21,7 @@ type Callbacks = {
 }
 
 const errorCopy: Record<string, string> = {
+  UNAUTHORIZED: 'Bạn đăng nhập để sử dụng MiMi nhé.',
   LLM_DISABLED: 'AI chưa được bật hoặc đã hết giới hạn lượt thử. Bạn thử lại sau nhé.',
   STT_CHECKPOINT_NOT_CONFIGURED: 'Nhận giọng nói đang được chuẩn bị. Bạn nhập chữ giúp MiMi nhé.',
   TURN_TIMEOUT: 'MiMi chờ hơi lâu. Bạn thử gửi lại nhé.',
@@ -129,6 +131,8 @@ export class AiSession {
           this.ready = true
           this.speechReady = c.stt && c.llm
           clearTimeout(this.connectTimer)
+          const token = businessSessionToken()
+          if (token) socket.send(JSON.stringify({ version: 1, type: 'session.auth', token }))
           this.callbacks.onReady(c)
         } else if (event.sessionId !== this.sessionId) throw Error('session')
         this.sequence = event.sequence
@@ -186,7 +190,7 @@ export class AiSession {
     this.socket.send(JSON.stringify({ version: 1, type, turnId: this.turn, text }))
     this.turnTimer = setTimeout(() => {
       this.cancel()
-      this.callbacks.onError(aiErrorCopy('TURN_TIMEOUT'))
+      this.notice(aiErrorCopy('TURN_TIMEOUT'))
     }, 65000)
     return true
   }
@@ -197,10 +201,10 @@ export class AiSession {
     try {
       this.audioContext ??= new AudioContext({ sampleRate: 48000 })
       void this.audioContext.resume().catch(() => {
-        this.callbacks.onError('Trình duyệt chưa cho phát tiếng. Bạn vẫn có thể đọc câu trả lời.')
+        this.notice('Trình duyệt chưa cho phát tiếng. Bạn vẫn có thể đọc câu trả lời.')
       })
     } catch {
-      this.callbacks.onError('Thiết bị chưa phát được tiếng. Bạn vẫn có thể đọc câu trả lời.')
+      this.notice('Thiết bị chưa phát được tiếng. Bạn vẫn có thể đọc câu trả lời.')
     }
   }
 
@@ -284,7 +288,7 @@ export class AiSession {
       this.socket.send(JSON.stringify({ version: 1, type: 'audio.end', turnId: turn }))
       this.turnTimer = setTimeout(() => {
         this.cancel()
-        this.callbacks.onError(aiErrorCopy('TURN_TIMEOUT'))
+        this.notice(aiErrorCopy('TURN_TIMEOUT'))
       }, 65000)
     }
   }

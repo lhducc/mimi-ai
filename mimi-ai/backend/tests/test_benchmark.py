@@ -2,6 +2,7 @@ import asyncio
 import copy
 from pathlib import Path
 import sys
+from datetime import datetime
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mimi.config import Settings, DEEPSEEK_MODELS
@@ -27,7 +28,12 @@ def fixture_factory(seen):
     return Provider
 
 
-def test_comparison_uses_identical_prompts_tools_and_fresh_sessions():
+def test_comparison_uses_identical_prompts_tools_and_fresh_sessions(monkeypatch):
+    class FixedDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime.fromisoformat('2026-12-03T10:03:00+07:00').astimezone(tz)
+    monkeypatch.setattr('mimi.session.datetime', FixedDateTime)
     seen = []
     tasks = [{'id': 'catalog', 'text': 'Xem phim demo.', 'expectedTool': 'catalog'}]
     settings = Settings(api_key='test-only', live_enabled=True, max_calls=4)

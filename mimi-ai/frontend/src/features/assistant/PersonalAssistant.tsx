@@ -1,3 +1,4 @@
+import { ReminderNotice } from '@/shared/ui/ReminderNotice'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import type { DemoOrder, Reminder, Service } from '@/shared/types/services'
 import { Form, FieldError } from '@/shared/ui/Form'
@@ -17,7 +18,7 @@ type Props = {
   signedIn: boolean
   orders: DemoOrder[]
   reminders: Reminder[]
-  saveReminders: (items: Reminder[]) => void
+  saveReminders: (items: Reminder[]) => Promise<void>
   onService: (service: Service, text: string) => void
   onExchange: (user: string, reply: string) => void
   onClose: () => void
@@ -33,6 +34,9 @@ export function PersonalAssistant(props: Props) {
   const [tasksVisible, setTasksVisible] = useState(false)
   const [reminderText, setReminderText] = useState('')
   const [at, setAt] = useState('')
+  const [endAt, setEndAt] = useState('')
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const closeFromKeyboard = useEffectEvent(() => close())
   useEffect(() => {
@@ -56,8 +60,12 @@ export function PersonalAssistant(props: Props) {
     if (adding && tasksRef.current) tasksRef.current.open = true
   }, [adding])
   function send(raw: string) {
+    if (!props.signedIn) {
+      props.onLogin()
+      return
+    }
     if (!raw.trim()) return
-    if (/công việc|việc cần nhớ|nhắc/i.test(raw)) setTasksVisible(true)
+    if (/công việc|việc cần nhớ|nhắc|lịch/i.test(raw)) setTasksVisible(true)
     const result = resolveRequest(raw, props)
     if (ai.enabled && (result.kind === 'service' || result.unrecognized)) {
       if (ai.send(raw)) setText('')
@@ -75,29 +83,45 @@ export function PersonalAssistant(props: Props) {
       setAdding(true)
     }
   }
-  function addReminder() {
-    if (new Date(at).getTime() <= Date.now()) {
+  async function addReminder() {
+    if (saving) return
+    if (
+      !Number.isFinite(new Date(at).getTime()) ||
+      (new Date(at).getTime() <= Date.now() &&
+        props.reminders.find((item) => item.id === editingId)?.at !== new Date(at).toISOString())
+    ) {
       setError('Chọn thời gian trong tương lai nhé.')
       panelRef.current?.querySelector<HTMLElement>('[name=reminderAt]')?.focus()
       return
     }
-    props.saveReminders([
-      ...props.reminders,
-      {
-        id: crypto.randomUUID(),
-        text: reminderText.trim(),
-        at: new Date(at).toISOString(),
-        done: false,
-      },
-    ])
+    if (endAt && (!Number.isFinite(new Date(endAt).getTime()) || new Date(endAt) <= new Date(at))) {
+      setError('Giờ kết thúc phải sau giờ bắt đầu.')
+      return
+    }
+    setSaving(true)
+    try {
+      await props.saveReminders([
+        ...props.reminders.filter((item) => item.id !== editingId),
+        {
+          id: editingId ?? crypto.randomUUID(),
+          text: reminderText.trim(),
+          at: new Date(at).toISOString(),
+          endAt: endAt ? new Date(endAt).toISOString() : undefined,
+          done: props.reminders.find((item) => item.id === editingId)?.done ?? false,
+        },
+      ])
+    } catch {
+      return
+    } finally {
+      setSaving(false)
+    }
+    setEditingId(null)
     setAdding(false)
     setReminderText('')
     setAt('')
+    setEndAt('')
     setError('')
-    ai.replyLocally(
-      reminderText.trim(),
-      'Đã lưu việc cần nhớ. Thông báo nền chưa được bật.',
-    )
+    ai.replyLocally(reminderText.trim(), 'Đã lưu lịch của bạn.')
   }
   function close() {
     ai.cancel()
@@ -105,6 +129,10 @@ export function PersonalAssistant(props: Props) {
     props.onClose()
   }
   function activate() {
+    if (!props.signedIn) {
+      props.onLogin()
+      return
+    }
     props.onActivate()
     if (ai.connected && ai.capabilities.stt && ai.capabilities.llm) ai.startConversation()
   }
@@ -119,17 +147,19 @@ export function PersonalAssistant(props: Props) {
           : inSession
             ? 'callWaiting'
             : 'callIdle'
-  const conversationLabel = ai.startingMic
-    ? 'Đang mở micro…'
-    : ai.recording
-      ? 'MiMi đang nghe bạn.'
-      : ai.phase === 'speaking'
-        ? 'MiMi đang nói với bạn.'
-        : ai.phase === 'opening'
-          ? 'MiMi đang mở dịch vụ cho bạn.'
-          : ai.busy
-            ? 'MiMi đang suy nghĩ…'
-            : 'Bạn cứ nói tiếp nhé.'
+  const conversationLabel =
+    ai.waitingMessage ||
+    (ai.startingMic
+      ? 'Đang mở micro…'
+      : ai.recording
+        ? 'MiMi đang nghe bạn.'
+        : ai.phase === 'speaking'
+          ? 'MiMi đang nói với bạn.'
+          : ai.phase === 'opening'
+            ? 'MiMi đang mở dịch vụ cho bạn.'
+            : ai.busy
+              ? 'MiMi đang suy nghĩ…'
+              : 'Bạn cứ nói tiếp nhé.')
   return (
     <aside
       ref={panelRef}
@@ -147,6 +177,7 @@ export function PersonalAssistant(props: Props) {
         }
       }}
     >
+      <ReminderNotice items={props.reminders} />
       <div className="companion-status">
         <span />
         MiMi luôn ở đây
@@ -167,17 +198,19 @@ export function PersonalAssistant(props: Props) {
               <span className={styles.sessionDescription}>
                 {ai.error
                   ? ai.error
-                  : ai.startingMic
-                    ? 'Đang mở micro…'
-                    : ai.recording
-                      ? 'MiMi đang nghe bạn.'
-                      : ai.phase === 'speaking'
-                        ? 'MiMi đang nói với bạn.'
-                        : ai.phase === 'opening'
-                          ? 'MiMi đang mở dịch vụ cho bạn.'
-                          : ai.busy
-                            ? 'MiMi đang suy nghĩ…'
-                            : reply}
+                  : ai.waitingMessage
+                    ? ai.waitingMessage
+                    : ai.startingMic
+                      ? 'Đang mở micro…'
+                      : ai.recording
+                        ? 'MiMi đang nghe bạn.'
+                        : ai.phase === 'speaking'
+                          ? 'MiMi đang nói với bạn.'
+                          : ai.phase === 'opening'
+                            ? 'MiMi đang mở dịch vụ cho bạn.'
+                            : ai.busy
+                              ? 'MiMi đang suy nghĩ…'
+                              : reply}
               </span>
             ) : (
               <>
@@ -214,7 +247,10 @@ export function PersonalAssistant(props: Props) {
                 {ai.response ? 'MiMi' : ai.heard ? 'Bạn đang nói' : 'MiMi bên bạn'}
               </p>
               <p className={styles.utterance}>
-                {ai.response || ai.heard || 'Bạn cứ nói,\nmình đang lắng nghe.'}
+                {ai.response ||
+                  ai.waitingMessage ||
+                  ai.heard ||
+                  'Bạn cứ nói,\nmình đang lắng nghe.'}
               </p>
             </div>
           </div>
@@ -302,19 +338,35 @@ export function PersonalAssistant(props: Props) {
           </span>
         )}
       </div>
-      {(adding || tasksVisible) && (
-        <details ref={tasksRef} className={styles.tasks}>
-          <summary>Việc cần nhớ ({props.reminders.filter((item) => !item.done).length})</summary>
+      {
+        <details
+          ref={tasksRef}
+          className={styles.tasks}
+          open={adding || tasksVisible}
+          onToggle={(event) => setTasksVisible(event.currentTarget.open)}
+        >
+          <summary>
+            Lịch & việc cần nhớ ({props.reminders.filter((item) => !item.done).length})
+          </summary>
           <div className={styles.taskHeading}>
             <h3 id="reminders-title">Việc cần nhớ</h3>
             <button
               className="text-button"
-              onClick={() => (props.signedIn ? setAdding(!adding) : props.onLogin())}
+              onClick={() => {
+                if (!props.signedIn) {
+                  props.onLogin()
+                  return
+                }
+                setEditingId(null)
+                setReminderText('')
+                setAt('')
+                setEndAt('')
+                setAdding(!adding)
+              }}
             >
               <Icon name="plus" size={16} /> Thêm việc
             </button>
           </div>
-          <p className="data-note">Lưu trên thiết bị · Chưa có thông báo nền.</p>
           {adding && (
             <Form
               className={styles.reminderForm}
@@ -350,12 +402,25 @@ export function PersonalAssistant(props: Props) {
                 />
                 <FieldError name="reminderAt" />
               </label>
+              <label>
+                Kết thúc (tùy chọn)
+                <input
+                  name="reminderEndAt"
+                  type="datetime-local"
+                  value={endAt}
+                  onChange={(event) => {
+                    setEndAt(event.target.value)
+                    setError('')
+                  }}
+                />
+                <FieldError name="reminderEndAt" />
+              </label>
               {error && (
                 <p id="reminder-time-error" role="alert">
                   {error}
                 </p>
               )}
-              <button className="soft-button" type="submit">
+              <button className="soft-button" type="submit" disabled={saving}>
                 Lưu việc
               </button>
             </Form>
@@ -365,33 +430,82 @@ export function PersonalAssistant(props: Props) {
               {[...props.reminders]
                 .sort((a, b) => a.at.localeCompare(b.at))
                 .map((item) => (
-                  <li key={item.id}>
-                    <label>
+                  <li key={item.id} data-done={item.done}>
+                    <label className={styles.taskContent}>
                       <input
                         type="checkbox"
                         checked={item.done}
                         onChange={() =>
-                          props.saveReminders(
-                            props.reminders.map((r) =>
-                              r.id === item.id ? { ...r, done: !r.done } : r,
-                            ),
-                          )
+                          void props
+                            .saveReminders(
+                              props.reminders.map((r) =>
+                                r.id === item.id ? { ...r, done: !r.done } : r,
+                              ),
+                            )
+                            .catch(() => undefined)
                         }
                       />
                       <span>
                         <span className={item.done ? styles.done : ''}>{item.text}</span>
-                        <small>{new Date(item.at).toLocaleString('vi-VN')}</small>
+                        <small className={styles.taskDate}>
+                          <Icon name="calendar" size={13} />
+                          {new Date(item.at).toLocaleDateString('vi-VN', {
+                            day: '2-digit',
+                            month: '2-digit',
+                            year: 'numeric',
+                          })}
+                        </small>
+                        <small className={styles.taskTime}>
+                          <Icon name="clock" size={13} />
+                          {new Date(item.at).toLocaleTimeString('vi-VN', {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: false,
+                          })}
+                          {item.endAt &&
+                            ` – ${new Date(item.endAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', hour12: false })}`}
+                        </small>
+                        {item.endAt &&
+                          new Date(item.at).toDateString() !==
+                            new Date(item.endAt).toDateString() && (
+                            <small className={styles.taskDate}>
+                              Đến {new Date(item.endAt).toLocaleDateString('vi-VN')}
+                            </small>
+                          )}
                       </span>
                     </label>
-                    <button
-                      className="icon-button"
-                      aria-label={`Xóa việc ${item.text}`}
-                      onClick={() =>
-                        props.saveReminders(props.reminders.filter((r) => r.id !== item.id))
-                      }
-                    >
-                      <Icon name="close" size={16} />
-                    </button>
+                    <div className={styles.taskActions}>
+                      <button
+                        className="text-button"
+                        aria-label={`Sửa việc ${item.text}`}
+                        onClick={() => {
+                          const localInput = (value: string) => {
+                            const date = new Date(value)
+                            return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+                              .toISOString()
+                              .slice(0, 16)
+                          }
+                          setEditingId(item.id)
+                          setReminderText(item.text)
+                          setAt(localInput(item.at))
+                          setEndAt(item.endAt ? localInput(item.endAt) : '')
+                          setAdding(true)
+                        }}
+                      >
+                        Sửa
+                      </button>
+                      <button
+                        className="icon-button"
+                        aria-label={`Xóa việc ${item.text}`}
+                        onClick={() =>
+                          void props
+                            .saveReminders(props.reminders.filter((r) => r.id !== item.id))
+                            .catch(() => undefined)
+                        }
+                      >
+                        <Icon name="close" size={16} />
+                      </button>
+                    </div>
                   </li>
                 ))}
             </ul>
@@ -399,7 +513,7 @@ export function PersonalAssistant(props: Props) {
             <p className="data-note">Chưa có việc nào. Mình bắt đầu từ một việc nhỏ nhé.</p>
           )}
         </details>
-      )}
+      }
     </aside>
   )
 }

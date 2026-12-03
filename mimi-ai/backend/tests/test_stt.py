@@ -198,6 +198,8 @@ def test_prepared_vietasr_ends_real_wav_over_websocket_without_send(tmp_path):
     with TestClient(app) as client:
         with client.websocket_connect('/api/session', headers={'origin': 'http://localhost:5173'}) as ws:
             assert ws.receive_json()['capabilities']['automaticEndpointing'] is True
+            token = client.post('/api/v1/auth/register', json={'phone': '0901234567', 'password': 'test password'}).json()['accessToken']
+            ws.send_json({'version': 1, 'type': 'session.auth', 'token': token})
             ws.send_text(packet('audio.start', sampleRate=16000, channels=1, format='pcm_s16le'))
             for sequence, start in enumerate(range(0, len(pcm), 3200)):
                 ws.send_text(packet('audio.chunk', sequence=sequence,

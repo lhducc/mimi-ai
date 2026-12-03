@@ -1,3 +1,4 @@
+import { ReminderNotice } from '@/shared/ui/ReminderNotice'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { useApp } from './AppContext'
@@ -23,7 +24,8 @@ export function AppShell({
   assistantActive: boolean
   assistantAvailable: boolean
 }) {
-  const { page, go, signedIn, profile, requireLogin, ai, setAccessibilityMode } = useApp()
+  const { page, go, signedIn, profile, requireLogin, ai, setAccessibilityMode, reminders } =
+    useApp()
   const [notifications, setNotifications] = useState(false)
   const active = ['cinema', 'bus', 'seats', 'checkout', 'food', 'highlands', 'jollibee'].includes(
     page,
@@ -65,9 +67,20 @@ export function AppShell({
               {item.page === 'voice' && <span className="nav-dot" />}
             </button>
           ))}
+          <button
+            className="nav-item"
+            onClick={() => go('calendar')}
+            aria-current={page === 'calendar' ? 'page' : undefined}
+          >
+            <Icon name="calendar" />
+            <span>Lịch cá nhân</span>
+          </button>
         </nav>
         <div className="sidebar-bottom">
-          <button className="nav-item sidebar-accessibility" onClick={() => setAccessibilityMode(true)}>
+          <button
+            className="nav-item sidebar-accessibility"
+            onClick={() => setAccessibilityMode(true)}
+          >
             <Icon name="headphones" />
             <span>Chế độ trợ năng</span>
           </button>
@@ -138,7 +151,16 @@ export function AppShell({
               {notifications && (
                 <div className="notification-popover glass">
                   <strong>Thông báo</strong>
-                  <p>Chưa có thông báo.</p>
+                  <button
+                    className="text-button"
+                    onClick={() => {
+                      setNotifications(false)
+                      go('calendar')
+                    }}
+                  >
+                    Mở lịch cá nhân
+                  </button>
+                  <ReminderNotice items={reminders} />
                   <button className="text-button" onClick={() => setNotifications(false)}>
                     Đã hiểu <Icon name="check" size={16} />
                   </button>

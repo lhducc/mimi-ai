@@ -1129,3 +1129,92 @@ Kiểm tra guest/signed-in tại1440/390 với6 đích đến và CTA footer; re
 ## QA thoại cinema — 02/12/2026
 
 Không redesign. Handler đợi catalog/suất/ghế đúng chain, áp dụng nguyên tử và công bố cùng snapshot cho ack; thay lựa chọn trong lúc tải không bị ghi đè. Backend chờ surface mount trước action đầu tiên. Giữ gợi ý ghế tách khỏi chọn ghế, không tạo giao dịch. `npm run check` đạt; 139 backend và 53 FE tests đạt (4 live opt-in cũ skip); đã chạy Cinestar audio/micro ảo thật, CGV đổi ngày bằng text và LOTTE chọn suất bằng text. Người dùng đã thử mic thật và xác nhận UI chạy đúng; sửa text TTS của CINESTAR viết hoa thành Cinestar để tránh đánh vần, chờ nghe duyệt. Không tuyên bố full visual/accessibility gate. Chi tiết: [voice-cinema-qa-2026-12-02.md](../voice-cinema-qa-2026-12-02.md).
+
+
+## Lịch cá nhân qua API — 03/12/2026
+
+Thêm trang Lịch cá nhân qua sidebar và popover thông báo để mobile vẫn giữ năm mục bottom navigation. Companion vẫn có lịch/việc cần nhớ, bổ sung giờ kết thúc và sửa lịch. Cinema/FUTA có cảnh báo khoảng lịch và đệm 30 phút trên cùng surface thủ công/Calling. Đăng nhập, hồ sơ và lịch nối API backend; xem phạm vi trong [lịch cá nhân](../personal-calendar.md).
+
+Đã sửa lỗi disclosure tự đóng sau khi sửa lịch phát hiện từ kiểm thử trình duyệt thật. Ảnh desktop/mobile được chụp lại với reduced motion. Kiểm tra cuối đạt npm run check, 257 test backend với 1 skip, và 2 test calendar với API thật. Đã kiểm form lịch mobile, thao tác companion desktop, khôi phục phiên và không tràn ngang ở 390px. Chưa kiểm DeepSeek/micro thật hoặc push nền cho tính năng lịch.
+
+
+## Kiểm lịch cá nhân với DeepSeek thật — 03/12/2026
+
+Đã kiểm hai câu hỏi qua Calling cho mỗi dịch vụ phim/FUTA/Highlands, dùng API và model thật với account/lịch QA riêng. Phát hiện model đọc UTC thành giờ Việt Nam và tính sai khoảng đệm; bổ sung giờ Việt Nam rõ ràng và kết quả tính khoảng lịch tại backend. Bộ ba ca đạt 3/3 sau sửa; Highlands chạy thêm một ca đạt sau khi chỉnh hướng dẫn bám dịch vụ. Đã xem ảnh cinema, cảnh báo cùng surface Calling có thể đọc được. Không phát sinh UI action đổi lựa chọn trong các lượt hỏi tư vấn. Chi tiết và phạm vi ở [báo cáo AI thật](../personal-calendar-live-qa.md).
+
+
+## Khách chỉ xem, dịch vụ yêu cầu đăng nhập — 03/12/2026
+
+Guest được xem landing và trang chủ/danh mục giới thiệu. Các route dịch vụ, Calling, trợ năng và dữ liệu cá nhân dùng cùng guard tài khoản, giữ đích để quay lại sau login/onboarding. Card hỏi MiMi và thao tác mở trợ lý yêu cầu đăng nhập; hook AI không kết nối cho guest. Backend chặn text/speech/audio.start chưa xác thực và bảo vệ API thao tác cinema/Highlands/FUTA. Không thay bố cục.
+
+Kiểm thử trình duyệt với API thật đạt 3 ca, gồm 11 hash riêng tư, không mở socket AI/mic ở guest, đăng ký/onboarding quay lại tuyến xe, API chỉ cho tạo phiên đối tác sau xác thực. Backend đạt 261 test và 1 skip. npm run check đạt. Backend voice local đã được nạp lại để áp dụng guard khi người dùng thử app.
+
+
+## FUTA lấy số khách theo ghế — 03/12/2026
+
+Bỏ ô Số khách khỏi bước Hành trình của LiveBusSurface theo UI đã chốt. FUTA search có passengers tùy chọn, mặc định 1; MiMi tìm chuyến còn ít nhất một chỗ, cho chọn từ 1 đến 5 ghế, hold/quote gửi count bằng số ghế thực tế. Context AI công bố count theo ghế đã chọn, giữ count yêu cầu bằng lời làm gợi ý nhóm ghế khi chưa chọn. Bản nháp cũ giữ tối đa 5 ghế hợp lệ. Không buộc quay về Hành trình để tăng số chỗ.
+
+Đã kiểm trình duyệt với API thật: form không có ô Số khách, chọn hai ghế dù giá trị tìm ban đầu là 1, POST hold gửi count=2 và chuyển đúng bước Đón trả. Đã xem ảnh kết quả. npm run check đạt.
+
+
+## Thiết kế lại Lịch cá nhân — 03/12/2026
+
+Theo phản hồi người dùng về giao diện generic, padding và thiếu trải nghiệm thị giác, trang Lịch cá nhân được dựng lại theo nhận diện MiMi. Nút Thêm lịch gọn trong header, danh sách nhóm theo ngày có dấu ngày/tháng và trục thời gian, giờ bắt đầu nổi bật, giờ kết thúc gọn và hành động theo từng cuộc hẹn. Thêm bộ lọc chưa hoàn thành/đã xong, xác nhận xóa inline. Empty state dùng artwork mascot có sẵn và CTA tạo cuộc hẹn.
+
+Form có header riêng, spacing 24px desktop/18px mobile và bố trí ngày bắt đầu/kết thúc hai cột trên desktop. Thay datetime-local bằng nhập ngày dd/mm/yyyy và giờ HH:mm, bộ chọn tháng/ngày tiếng Việt theo tuần bắt đầu thứ Hai, ngày đang chọn/hôm nay, Escape trả focus về nút mở. Mobile picker nằm trong luồng cuộn để tránh bottom navigation che. Thời gian vẫn gửi ISO có timezone tới API. Kiểm ngày không tồn tại, giờ 24h, giờ kết thúc sau bắt đầu và lỗi từ backend.
+
+Đã xem ảnh 1440px, 390px và 320px với reduced motion. Sửa thêm padding mobile và picker bị che ở vòng tự review. Hai ca trình duyệt với API thật đạt, gồm tạo/sửa/xóa lịch, mở/đóng picker, focus Escape, lỗi khoảng giờ, hiển thị lọc hoàn thành và không tràn ngang. npm run check đạt. Chưa kiểm screen reader thực tế.
+
+
+## Lịch trong companion — 03/12/2026
+
+Sửa thẻ việc trong card tím theo ảnh người dùng: dùng nền sáng để tên/ngày/giờ có tương phản rõ, ngày dd/mm/yyyy và giờ HH:mm chia hai dòng ngắn có icon, bỏ giây và không lặp ngày kết thúc cùng ngày. Checkbox căn với tên, sửa/xóa ở hàng thao tác riêng phía dưới, padding 14px và divider nhẹ. Bỏ câu mô tả lưu tài khoản thừa. Giữ tên truy cập cho sửa/xóa và hành vi hoàn thành.
+
+Đã xem render desktop sau khi cuộn tới danh sách. Test API thật tạo/sửa/hoàn thành/xóa trong companion đạt, npm run check đạt.
+
+
+## Trạng thái chờ phản hồi MiMi — 03/12/2026
+
+Đã kiểm code backend: STT/TTS warmup chạy nền, request đầu có thể chờ worker nạp xong. UI Calling và companion dùng waitingMessage chung để báo kết nối/mở micro và khi xử lý trên 2,5 giây. Copy chậm là “Bạn đợi MiMi xíu nha, mình đang xử lý yêu cầu…”; giai đoạn chờ audio là “MiMi đang chuẩn bị giọng nói, bạn đợi xíu nha…”. Không hứa thời gian hoàn tất hoặc suy mọi chậm trễ là nạp model. Hết chờ khi có text (trừ lúc chuẩn bị audio), audio bắt đầu, hủy, lỗi hoặc ngắt phiên. Nội dung trả lời đang có vẫn đọc được.
+
+Kiểm trình duyệt với account API thật và WebSocket có độ trễ điều khiển đạt: hiện kết nối, chờ trên ngưỡng, tự hết khi có phản hồi và sau bấm Dừng. Đã xem ảnh companion trạng thái chờ. npm run check đạt. Chưa đo lại độ trễ với mic người thật trong thay đổi này.
+
+
+## Giữ phiên mic qua lỗi tạm thời — 03/12/2026
+
+Sửa useAiAssistant: onNotice và lỗi STT/TTS không xóa ý định gọi của người dùng; sau lượt lỗi hoặc timeout tiếp tục nghe với khoảng nghỉ 2 giây. Lỗi phát tiếng của browser chỉ báo, chờ xử lý lượt hiện tại hoàn tất. WebSocket kết nối lại với backoff tối đa 15 giây mỗi lần, giữ cuộc gọi khi reconnect, không replay yêu cầu dịch vụ cũ. Đổi tài khoản, hết xác thực, thao tác dừng/kết thúc hoặc lệnh kết thúc cuộc gọi của người dùng vẫn dừng mic. Bị chặn quyền mic giữ phiên và báo lỗi, không tự yêu cầu quyền liên tục.
+
+Các lượt thu vẫn có giới hạn 29 giây và tạm nhả mic lúc xử lý/phát tiếng, sau đó tự nghe lượt tiếp theo. Không thay thành thu liên tục khi đang TTS. Test Chrome mic ảo và WebSocket điều khiển đã qua STT_BUSY, TTS_FAILED, một lượt phản hồi, ngắt WebSocket và tự kết nối/nghe lại, sau user kết thúc không mở lại. Cả ca chờ phản hồi trước đó vẫn đạt. npm run check đạt. Chưa chạy lại bằng mic người thật trong lượt sửa này.
+
+
+## Sửa layout Highlands live — 03/12/2026
+
+Ảnh sản phẩm từ sandbox chưa có ràng buộc kích thước trong productArt, khiến ảnh tràn xuống tên/giá và qua thẻ kế tiếp. Thêm khung có chiều cao rõ, overflow hidden, img block 100%/object-fit cover và bo góc, bỏ inline contain để CSS kiểm soát khung. Desktop dùng khung ảnh 160–220px, mobile giữ thẻ ngang với ảnh cao 104px. Ảnh nhận diện trong editor được cố định 80px và crop gọn.
+
+HighlandsLiveEditor có modifier liveEditor riêng: các nhóm tùy chọn xếp theo hàng, mỗi nhóm ba cột desktop/hai cột mobile, không chia lượng đá/đường vào hai cột lệch chiều cao của editor fixture. Giữ giá, lựa chọn và callback nghiệp vụ hiện có. Dialog vẫn cuộn tự nhiên tới số lượng/ghi chú/nút lưu; mobile dùng box sizing đúng chiều ngang.
+
+Đã kiểm bằng Chrome và API sandbox thật tại 1440x900, 390x844, 320x844: ảnh nằm trong thẻ và không giao vùng tiêu đề, không cuộn ngang, mở tùy chỉnh, cuộn tới nút lưu, đóng bằng Hủy. Đã xem ảnh menu desktop, editor desktop và cuối editor mobile. npm run check đạt.
+
+
+## Địa chỉ giao Highlands — 03/12/2026
+
+Theo yêu cầu bỏ nút lấy vị trí hiện tại tại bước nhận món, delivery tự chọn địa chỉ mặc định đã lưu (hoặc địa chỉ đầu tiên). Địa chỉ gốc chỉ đọc, có select để chuyển địa chỉ đã lưu, thêm ô Thông tin bổ sung cho tầng/phòng/hướng dẫn. Payload kết hợp địa chỉ gốc với bổ sung và giữ tọa độ gốc; sửa bổ sung không xóa tọa độ như trước. API sandbox vẫn cần tọa độ để kiểm vùng giao, địa chỉ thiếu vị trí có hướng dẫn cập nhật trong Cá nhân hoặc nhận tại quán.
+
+Test trình duyệt/API thật đạt: tự điền địa chỉ, không còn nút GPS, thêm phòng 201 gửi lên cart, latitude/longitude giữ nguyên và chuyển được sang menu. Đã xem ảnh phần nhận món. npm run check đạt.
+# Chốt rạp/phim chuyển bước — 03/12/2026
+
+Giữ bố cục đã duyệt, sửa hành vi: chọn rạp mở picker phim; chốt cả rạp/phim mở picker suất, kể cả chọn lại ID hiện tại hoặc tool gửi step Rạp cũ. Chỉ xác nhận sau UI ACK và snapshot đúng bước. Đã xem artifacts/ui/cinema-live-navigation-times.png từ browser thật: Quốc Thanh + Mẹ Mìn, bước3 Suất, hôm nay03/12 được chọn, suất18:15 hiển thị, chưa tự chọn suất/ghế. Replay test lặp ID và quay lại bước trước đạt. Backend306 pass1skip, npm run check đạt; chưa kiểm mic người thật.
+
+# Khôi phục bố cục FUTA cũ trên API sandbox — 03/12/2026
+
+LiveBusSurface khôi phục cấu trúc timelineStop/travelTime/arrival mà CSS cũ yêu cầu; giờ đi/đến, tuyến, thời lượng không còn bị đặt nhầm vào cột marker22px. Giữ giá/chỗ trống và nhà xe/nút chọn ở các vùng cũ. Sơ đồ một tầng dùng một cột căn giữa và panel640px thay vì để trống nửa phải. Khôi phục legend, tổng tiền từ seat.price thật, nút tiếp tục; bỏ tab tầng dư khi xe chỉ có một tầng. Mobile320 có ô ghế rộng tối thiểu44px, cuộn dọc theo tác vụ. Không thay dữ liệu sơ đồ/sức chứa/hold/quote của đối tác.
+
+Gợi ý AI desktop dùng ba card ngang; mobile card gọn với nút mũi tên44px, giữ tên truy cập Chọn phương án. Chọn gợi ý vẫn dùng inventory và luồng API hiện có. Đã xem render desktop1440/mobile390/320 cho danh sách và xe45 chỗ, xem thêm panel gợi ý qua Calling. Hai test API/UI FUTA restores/FUTA derives đạt, kiểm layout/độ rộng ghế/căn giữa, chọn hai chỗ tạo hold count2 thật. Test DeepSeek thật FUTA đạt: mở từ Home, gợi ý một chỗ, chọn phương án bằng nút trên mobile. npm run check đạt. Ảnh artifacts/ui/futa-*-restored-*.png. Chưa kiểm mic người thật.
+
+# Gợi ý VIP phía phải — 03/12/2026
+
+Giữ bố cục sơ đồ và ghế đang chọn. Card phương án nêu loại VIP và “Phía phải sơ đồ”, đọc từ constraint/lựa chọn inventory thật; hết cụm phù hợp hiện thông tin đúng bộ lọc. Đã xem screenshot mobile390 artifacts/ui/cinema-vip-right-mobile.png: E9–E10/F9–F10/E7–E8, card không bị cắt chữ, H3 vẫn được chọn và hiển thị hai chỗ. Kiểm thuật toán phía phải loại ghế giữa/trái, khác loại và occupied; không fallback giữa phòng khi hết chỗ. DeepSeek thật qua Calling nhận nguyên câu người dùng; không kiểm mic người thật. Backend297 pass1skip, npm run check đạt.
+
+# Gợi ý ghế đôi theo ngữ cảnh — 03/12/2026
+
+Giữ bố cục sơ đồ đã duyệt. Phương án ghế bổ sung nhãn “Ghế đôi · 2 người · Hàng H” từ ô couple capacity=2 đang trống; badge/phương án đánh số theo một ô đôi. Kiểm render panel desktop và mobile390 tại artifacts/ui/cinema-couple-desktop.png, cinema-couple-mobile.png: ba phương án đọc được, ô đôi được viền theo số, chưa chọn ghế khi mới gợi ý. DeepSeek + sandbox API kiểm nguyên câu đi với người yêu, tiếp tục chọn phương án số một và hiển thị hai chỗ. npm run check đạt, backend277 pass1skip. Bài UI fixture cũ cần đăng nhập chưa qua ở1440/390; không tuyên bố toàn bộ bộ UI đã đạt. Không kiểm mic người thật.

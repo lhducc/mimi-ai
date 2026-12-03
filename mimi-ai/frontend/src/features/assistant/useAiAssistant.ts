@@ -12,10 +12,11 @@ type Callbacks = {
 }
 const noCapabilities: AiCapabilities = { llm: false, tts: false, stt: false, demoTools: false }
 
-export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
+export function useAiAssistant(accountKey: string, callbacks: Callbacks, authenticated: boolean) {
   const enabled =
-    import.meta.env.VITE_MIMI_AI_ENABLED === '1' ||
-    (import.meta.env.DEV && new URLSearchParams(location.search).get('ai') === 'local')
+    authenticated &&
+    (import.meta.env.VITE_MIMI_AI_ENABLED === '1' ||
+      (import.meta.env.DEV && new URLSearchParams(location.search).get('ai') === 'local'))
   const latest = useRef(callbacks)
   const session = useRef<AiSession | null>(null)
   const speechOutput = useRef(true)
@@ -28,6 +29,8 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
   const localSpeech = useRef<string[]>([])
   const microphoneAttempt = useRef(0)
   const voiceActive = useRef(false)
+  const voiceAccount = useRef(accountKey)
+  const [microphoneBlocked, setMicrophoneBlocked] = useState(false)
   const intentHandled = useRef(false)
   const reconnectAttempts = useRef(0)
   const uiHandlers = useRef(new Map<Service, UiHandler>())
@@ -66,14 +69,51 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
   const [startingMic, setStartingMic] = useState(false)
   const [heard, setHeard] = useState('')
   const [response, setResponse] = useState('')
+  const [audioStarted, setAudioStarted] = useState(false)
+  const [slowResponse, setSlowResponse] = useState(false)
   const [phase, setPhase] = useState<
     'idle' | 'listening' | 'transcribing' | 'thinking' | 'speaking' | 'opening'
   >('idle')
+
+  const waiting =
+    enabled &&
+    connected &&
+    busy &&
+    !recording &&
+    !startingMic &&
+    !audioStarted &&
+    !error &&
+    (!response || phase === 'speaking') &&
+    phase !== 'opening'
+  useEffect(() => {
+    if (!waiting) return
+    const timer = setTimeout(() => setSlowResponse(true), 2500)
+    return () => {
+      clearTimeout(timer)
+      setSlowResponse(false)
+    }
+  }, [waiting])
+  const waitingMessage =
+    !enabled || error
+      ? ''
+      : !connected
+        ? 'MiMi đang kết nối, bạn đợi xíu nha…'
+        : startingMic
+          ? 'MiMi đang mở micro, bạn đợi xíu nha…'
+          : waiting && slowResponse
+            ? phase === 'speaking'
+              ? 'MiMi đang chuẩn bị giọng nói, bạn đợi xíu nha…'
+              : 'Bạn đợi MiMi xíu nha, mình đang xử lý yêu cầu…'
+            : ''
 
   useEffect(() => {
     latest.current = callbacks
   }, [callbacks])
   useEffect(() => {
+    if (!enabled || voiceAccount.current !== accountKey) {
+      voiceActive.current = false
+      voiceAccount.current = accountKey
+    }
     if (!enabled) return
     let active = true
     let reconnectTimer: ReturnType<typeof setTimeout> | undefined
@@ -85,12 +125,16 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
       },
       onNotice: (message) => {
         if (!active) return
+        if (/Trình duyệt chưa cho phát tiếng|Thiết bị chưa phát được tiếng/.test(message)) {
+          setError(message)
+          return
+        }
         localSpeech.current = []
         setError(message)
         setBusy(false)
         setPhase('idle')
-        voiceActive.current = false
-        setConversationActive(false)
+        setStartingMic(false)
+        setMicrophoneBlocked(/quyền micro|Chưa mở được micro/.test(message))
       },
       onReady: (value) => {
         if (!active) return
@@ -99,11 +143,13 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
         setCapabilities(value)
         setConnected(true)
         if (uiContext.current.service) client.setUiContext(uiContext.current)
-        setConversationActive(false)
+        setConversationActive(voiceActive.current)
+        setBusy(false)
+        setStartingMic(false)
       },
       onDisconnected: () => {
-        if (!active || reconnectAttempts.current >= 4) return
-        const delay = 1000 * 2 ** reconnectAttempts.current++
+        if (!active) return
+        const delay = Math.min(15000, 1000 * 2 ** Math.min(reconnectAttempts.current++, 4))
         reconnectTimer = setTimeout(() => {
           if (active) setSessionGeneration((generation) => generation + 1)
         }, delay)
@@ -115,8 +161,7 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
         setBusy(false)
         setConnected(false)
         setPhase('idle')
-        voiceActive.current = false
-        setConversationActive(false)
+        setStartingMic(false)
       },
       onEvent: (event) => {
         if (!active) return
@@ -176,6 +221,7 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
           })()
           return
         }
+        if (event.type === 'audio.chunk') setAudioStarted(true)
         if (event.type === 'input.end') setPhase('transcribing')
         if (event.type === 'conversation.end') {
           voiceActive.current = false
@@ -234,8 +280,10 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
         if (event.type === 'error') {
           if (event.code === 'STT_NO_SPEECH' && voiceActive.current) return
           localSpeech.current = []
-          voiceActive.current = false
-          setConversationActive(false)
+          if (event.code === 'UNAUTHORIZED') {
+            voiceActive.current = false
+            setConversationActive(false)
+          }
           setBusy(false)
           setError(aiErrorCopy(event.code))
         }
@@ -258,7 +306,6 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
     return () => {
       active = false
       clearTimeout(reconnectTimer)
-      voiceActive.current = false
       localSpeech.current = []
       client.close()
       session.current = null
@@ -302,12 +349,15 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
     if (!client) return
     request.current = ''
     setHeard('')
+    setResponse('')
+    setAudioStarted(false)
     intentHandled.current = false
     answer.current = ''
     setError('')
     setBusy(true)
     setPhase('thinking')
     setStartingMic(true)
+    setMicrophoneBlocked(false)
     const attempt = ++microphoneAttempt.current
     const started = await client.startRecording()
     if (session.current !== client || microphoneAttempt.current !== attempt) return
@@ -315,8 +365,6 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
     if (started) latest.current.onReply('MiMi đang nghe bạn.')
     else {
       setBusy(false)
-      voiceActive.current = false
-      setConversationActive(false)
     }
   }
 
@@ -354,6 +402,7 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
   }
 
   function replyLocally(text: string, reply: string) {
+    setAudioStarted(false)
     // Replace only the current turn; an ongoing hands-free session keeps listening.
     interrupt()
     request.current = text
@@ -392,10 +441,34 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
     if (voiceActive.current) void startRecording()
   })
   useEffect(() => {
-    if (!conversationActive || busy || recording || startingMic || !connected) return
-    const timer = setTimeout(() => continueListening(), phase === 'opening' ? 900 : 400)
+    if (
+      !conversationActive ||
+      busy ||
+      recording ||
+      startingMic ||
+      !connected ||
+      microphoneBlocked ||
+      !capabilities.stt ||
+      !capabilities.llm
+    )
+      return
+    const timer = setTimeout(
+      () => continueListening(),
+      error ? 2000 : phase === 'opening' ? 900 : 400,
+    )
     return () => clearTimeout(timer)
-  }, [conversationActive, busy, recording, startingMic, connected, phase])
+  }, [
+    conversationActive,
+    busy,
+    recording,
+    startingMic,
+    connected,
+    phase,
+    microphoneBlocked,
+    capabilities.stt,
+    capabilities.llm,
+    error,
+  ])
 
   function send(text: string) {
     if (!connected || !capabilities.llm) {
@@ -407,6 +480,8 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
       return false
     }
     request.current = text
+    setAudioStarted(false)
+    setPhase('thinking')
     localSpeech.current = []
     setHeard(text)
     setResponse('')
@@ -426,6 +501,7 @@ export function useAiAssistant(accountKey: string, callbacks: Callbacks) {
     setSpeechOutputEnabled,
     enabled,
     connected,
+    waitingMessage,
     capabilities,
     busy,
     error,

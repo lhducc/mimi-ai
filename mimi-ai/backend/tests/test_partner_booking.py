@@ -62,6 +62,8 @@ def setup(tmp_path):
     partners = FakePartner()
     app = app_for(tmp_path / 'qa.sqlite3', partners)
     client = TestClient(app, headers={'Origin': ORIGIN})
+    credentials = client.post('/api/v1/auth/register', json={'phone': '0901234567', 'password': 'test password'}).json()
+    client.headers['Authorization'] = 'Bearer ' + credentials['accessToken']
     assert client.post('/api/v1/partners/session').status_code == 200
     return client, partners
 
@@ -91,7 +93,8 @@ def test_csrf_and_unrelated_browser_cannot_read_orders(setup):
     assert cart(client).status_code == 200
     body = confirmation(1, 78000)
     assert client.post('/api/v1/partners/highlands/orders', json=body).status_code == 200
-    stranger = TestClient(client.app, headers={'Origin': ORIGIN})
+    other = client.post('/api/v1/auth/register', json={'phone': '0912345678', 'password': 'test password'}).json()
+    stranger = TestClient(client.app, headers={'Origin': ORIGIN, 'Authorization': 'Bearer ' + other['accessToken']})
     stranger.post('/api/v1/partners/session')
     assert stranger.get('/api/v1/partners/orders/attempt-123').status_code == 404
     assert 'phone' not in json.dumps(client.post('/api/v1/partners/session').json())
@@ -319,6 +322,8 @@ def test_malformed_partner_catalog_returns_controlled_error(kind, payload):
 def test_live_sandbox_catalog_cart_and_guest_bus_order(tmp_path):
     partners = PartnerServices()
     client = TestClient(app_for(tmp_path / 'live.sqlite3', partners), headers={'Origin': ORIGIN})
+    credentials = client.post('/api/v1/auth/register', json={'phone': '0901234567', 'password': 'test password'}).json()
+    client.headers['Authorization'] = 'Bearer ' + credentials['accessToken']
     client.post('/api/v1/partners/session')
     catalog = client.get('/api/v1/partners/highlands/catalog')
     assert catalog.status_code == 200, catalog.text
@@ -355,7 +360,7 @@ def test_live_sandbox_catalog_cart_and_guest_bus_order(tmp_path):
     hold = {'tripId': trip['id'], 'seats': seats, 'count': 2}
     held = client.post('/api/v1/partners/futa/hold', json=hold)
     assert held.status_code == 200, held.text
-    competitor = TestClient(client.app, headers={'Origin': ORIGIN})
+    competitor = TestClient(client.app, headers={'Origin': ORIGIN, 'Authorization': client.headers['Authorization']})
     competitor.post('/api/v1/partners/session')
     assert competitor.post('/api/v1/partners/futa/hold', json=hold).status_code == 409
     quoted = client.post('/api/v1/partners/futa/quote', json={**hold, 'pickup': trip['pickup_points'][0]['station_id'], 'dropoff': trip['dropoff_points'][0]['station_id']})

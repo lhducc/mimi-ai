@@ -1,3 +1,4 @@
+import { businessSessionToken } from '@/shared/lib/businessApi'
 import { useEffect, useRef, useState } from 'react'
 import ui from '@/shared/ui/BookingFlow.module.css'
 
@@ -26,7 +27,10 @@ async function api<T>(path: string, body?: unknown): Promise<T> {
   const response = await fetch(`/api/cinema/holds${path}`, {
     method: body === undefined ? 'GET' : 'POST',
     credentials: 'same-origin',
-    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+    headers: {
+      Authorization: `Bearer ${businessSessionToken()}`,
+      ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+    },
     body: body === undefined ? undefined : JSON.stringify(body),
     signal: AbortSignal.timeout(18000),
   })

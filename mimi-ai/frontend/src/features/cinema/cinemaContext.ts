@@ -5,11 +5,20 @@ export type CinemaLens = {
   afterTime?: string
   endBefore?: string
   partySize?: number
+  seatPreference?: 'couple' | 'adjacent'
+  seatKind?: 'vip' | 'standard' | 'any'
+  seatSide?: 'left' | 'right' | 'center' | 'any'
   focusDate?: string
   focusTime?: string
   comparisonScope?: 'day' | 'week'
 }
-export type SeatOption = { index: number; seats: string[]; reason: string }
+export type SeatOption = {
+  index: number
+  seats: string[]
+  reason: string
+  capacity?: number
+  kind?: 'couple' | 'adjacent'
+}
 export const lensViews = [
   'schedule',
   'price',
@@ -20,8 +29,54 @@ export const lensViews = [
 ] as const
 export const clockPattern = /^(?:[01]\d|2[0-3]):[0-5]\d$/
 
-/** Single-capacity, adjacent seats only; no claim of a universally "best" view. */
-export function seatOptions(layout: LiveSeat[], count: number): SeatOption[] {
+/** Suggestions use current inventory and explicit constraints; they do not select seats. */
+export function seatOptions(
+  layout: LiveSeat[],
+  count: number,
+  preference?: 'couple' | 'adjacent',
+  constraints: Pick<CinemaLens, 'seatKind' | 'seatSide'> = {},
+): SeatOption[] {
+  const fitsSide = (seat: LiveSeat) => {
+    const row = layout.filter((s) => s.row === seat.row)
+    const center =
+      (Math.min(...row.map((s) => s.number)) + Math.max(...row.map((s) => s.number))) / 2
+    return constraints.seatSide === 'right'
+      ? seat.number > center
+      : constraints.seatSide === 'left'
+        ? seat.number < center
+        : true
+  }
+  const sideLabel =
+    constraints.seatSide === 'right'
+      ? ' · Phía phải sơ đồ'
+      : constraints.seatSide === 'left'
+        ? ' · Phía trái sơ đồ'
+        : ''
+  if (
+    count === 2 &&
+    preference === 'couple' &&
+    (!constraints.seatKind || constraints.seatKind === 'any')
+  ) {
+    const couples = layout.filter(
+      (s) => s.kind === 'couple' && s.capacity === 2 && !s.occupied && fitsSide(s),
+    )
+    if (couples.length) {
+      const center = couples.reduce((sum, s) => sum + s.number, 0) / couples.length
+      return couples
+        .sort(
+          (a, b) =>
+            Math.abs(a.number - center) - Math.abs(b.number - center) || a.id.localeCompare(b.id),
+        )
+        .slice(0, 3)
+        .map((s, i) => ({
+          index: i + 1,
+          seats: [s.id],
+          capacity: 2,
+          kind: 'couple',
+          reason: `Ghế đôi · 2 người · Hàng ${s.row}${sideLabel}`,
+        }))
+    }
+  }
   const rows = [...new Set(layout.map((s) => s.row))]
   const candidates: { seats: string[]; row: string; score: number }[] = []
   for (const [index, row] of rows.entries()) {
@@ -32,7 +87,13 @@ export function seatOptions(layout: LiveSeat[], count: number): SeatOption[] {
       if (
         group.some(
           (s, i) =>
-            s.occupied || s.capacity !== 1 || (i > 0 && s.number !== group[i - 1]!.number + 1),
+            s.occupied ||
+            s.capacity !== 1 ||
+            !fitsSide(s) ||
+            (constraints.seatKind &&
+              constraints.seatKind !== 'any' &&
+              s.kind !== constraints.seatKind) ||
+            (i > 0 && s.number !== group[i - 1]!.number + 1),
         )
       )
         continue
@@ -41,7 +102,15 @@ export function seatOptions(layout: LiveSeat[], count: number): SeatOption[] {
         seats: group.map((s) => s.id),
         score:
           Math.abs(index - (rows.length - 1) * 0.6) * 2 +
-          Math.abs(group[0]!.number + (count - 1) / 2 - center),
+          Math.abs(
+            group[0]!.number +
+              (count - 1) / 2 -
+              (constraints.seatSide === 'right'
+                ? center + (cells.at(-1)!.number - center) / 2
+                : constraints.seatSide === 'left'
+                  ? center - (center - cells[0]!.number) / 2
+                  : center),
+          ),
       })
     }
   }
@@ -55,7 +124,9 @@ export function seatOptions(layout: LiveSeat[], count: number): SeatOption[] {
   return chosen.map((option, i) => ({
     index: i + 1,
     seats: option.seats,
-    reason: `${count} ghế liền nhau · Hàng ${option.row}${i === 0 ? ' · Ưu tiên gần giữa phòng/hàng' : ''}`,
+    capacity: count,
+    kind: 'adjacent',
+    reason: `${count} ghế liền nhau${constraints.seatKind === 'vip' ? ' · VIP' : constraints.seatKind === 'standard' ? ' · Thường' : ''} · Hàng ${option.row}${sideLabel}${!sideLabel && i === 0 ? ' · Ưu tiên gần giữa phòng/hàng' : ''}`,
   }))
 }
 

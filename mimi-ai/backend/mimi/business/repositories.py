@@ -48,6 +48,10 @@ class Addresses:
                               (owner, item_id)).fetchone()
         return Address(**dict(row)) if row else None
 
+    def belongs_to_other(self, owner, item_id):
+        return self.db.execute('SELECT 1 FROM addresses WHERE id=? AND account_id<>?',
+                               (item_id, owner)).fetchone() is not None
+
     def save(self, address):
         values = (address.label, address.detail, address.area, address.latitude,
                   address.longitude, address.accuracy, address.id, address.account_id)
@@ -106,10 +110,15 @@ class Reminders:
         return [Reminder(**(dict(row) | {'done': bool(row['done'])})) for row in self.db.execute(
             'SELECT * FROM reminders WHERE account_id=? ORDER BY at, id LIMIT ? OFFSET ?', (owner, limit, offset))]
 
+    def upcoming(self, owner, since, limit=100):
+        return [Reminder(**(dict(row) | {'done': bool(row['done'])})) for row in self.db.execute(
+            'SELECT * FROM reminders WHERE account_id=? AND done=0 AND COALESCE(end_at, at)>=? '
+            'ORDER BY at, id LIMIT ?', (owner, since, limit))]
+
     def save(self, item):
-        self.db.execute('INSERT INTO reminders VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE '
-                        'SET text=excluded.text, at=excluded.at, done=excluded.done WHERE account_id=excluded.account_id',
-                        (item.id, item.account_id, item.text, item.at, item.done))
+        self.db.execute('INSERT INTO reminders (id, account_id, text, at, done, end_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE '
+                        'SET text=excluded.text, at=excluded.at, done=excluded.done, end_at=excluded.end_at WHERE account_id=excluded.account_id',
+                        (item.id, item.account_id, item.text, item.at, item.done, item.end_at))
 
     def delete(self, owner, item_id):
         self.db.execute('DELETE FROM reminders WHERE account_id=? AND id=?', (owner, item_id))
