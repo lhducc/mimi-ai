@@ -106,7 +106,7 @@ Không dùng những kết quả này để khẳng định model tương đươ
 | [07 · Product Validation](docs/07-product-validation/README.md) | Đã kiểm chứng được điều gì, còn cần đánh giá gì? |
 | [08 · Product Presentation](docs/08-product-presentation/README.md) | Launch, demo và evidence bổ trợ nhau ra sao? |
 
-[Tới mục lục đầy đủ](docs/README.md). Mỗi chuyên đề dẫn tới source, test hoặc báo cáo tương ứng; các tài liệu kỹ thuật cũ vẫn được bảo toàn để tra cứu theo mốc phiên bản.
+[Tới mục lục đầy đủ](docs/README.md). Mỗi chuyên đề dẫn tới source, test hoặc báo cáo tương ứng; tài liệu kỹ thuật gốc và evidence được giữ tại các thư mục tương ứng; lịch sử bản tổng hợp cũ có trong Git.
 
 ## Phạm vi hiện tại và trải nghiệm
 
@@ -143,7 +143,7 @@ repo/
 └── vercel.json                # Cấu hình build frontend
 ```
 
-Mỗi service sở hữu dependencies, lockfile, cấu hình và tài liệu riêng. Xem [quy ước tổ chức](docs/REPOSITORY_GUIDE.md).
+Mỗi service sở hữu dependencies, lockfile, cấu hình và tài liệu riêng. Tài liệu vận hành, API contract và QA gốc nằm trong service sở hữu.
 
 ## Công nghệ sử dụng
 
@@ -217,7 +217,7 @@ Frontend tests dùng Chrome qua Playwright. Scripts QA/benchmark có `--live` c�
 
 ## Hồ sơ dự thi
 
-Theo [checklist nhóm lưu](docs/SUBMISSION_CHECKLIST.md), thành phần bài nộp gồm hướng dẫn PDF tối đa một trang A4, mã nguồn ZIP có README, mô tả PDF tối đa mười slide và video MP4 tối đa ba phút. Nghiên cứu và evidence trong repository là phần bổ sung, không thay thế các thành phần bắt buộc.
+Theo yêu cầu thể lệ nhóm ghi nhận, thành phần bài nộp gồm hướng dẫn PDF tối đa một trang A4, mã nguồn ZIP có README, mô tả PDF tối đa mười slide và video MP4 tối đa ba phút. Nghiên cứu và evidence trong repository là phần bổ sung, không thay thế các thành phần bắt buộc.
 
 URL/tài khoản trải nghiệm, bản video cuối, quyền tài sản và danh sách AI cần được nhóm xác nhận trước khi đóng gói. Danh sách thành viên và phần đóng góp của **404 Sleep Not Found** cần nhóm bổ sung.
 

@@ -29,7 +29,7 @@ Voice-first không có nghĩa voice-only. Người dùng vẫn có thể nhập 
 
 Hội thoại giọng nói hiện có sử dụng pipeline nhận dạng tiếng Việt, DeepSeek và tổng hợp giọng nói. Pipeline vẫn half-duplex: người dùng và MiMi chủ yếu trao đổi theo lượt; khả năng tự nhận biết khi người dùng nói chen vào lúc MiMi đang phát âm thanh chưa hoàn chỉnh. Nút Ngắt lời là thao tác chủ động, không đồng nghĩa với automatic barge-in.
 
-Nguồn: [AI Voice Pipeline](../03-AI-VOICE-PIPELINE.md), [Voice architecture](../../mimi-ai/docs/voice-architecture.md).
+Nguồn: [Engineering Excellence](../03-engineering-excellence/README.md), [Voice architecture](../../mimi-ai/docs/voice-architecture.md).
 
 ### Context-aware Dynamic UI — giao diện tham gia vào câu trả lời
 

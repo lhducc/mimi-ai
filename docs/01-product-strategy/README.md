@@ -139,8 +139,8 @@ MiMi đã xây dựng một chế độ trợ năng sử dụng chung luồng ng
 ### Đọc tiếp
 
 - [Context-aware Dynamic UI — từ tham khảo đến quyết định](../02-product-innovation/dynamic-ui/README.md)
-- [Kiến trúc hệ thống](../02-SYSTEM-ARCHITECTURE.md) — tài liệu kỹ thuật hiện có.
-- [Accessibility](../05-ACCESSIBILITY.md) — phạm vi triển khai và kiểm chứng hiện có.
-- [Nghiên cứu và Benchmark](../07-RESEARCH-BENCHMARK.md) — tài liệu tổng hợp hiện có.
+- [Kiến trúc hệ thống](../03-engineering-excellence/README.md) — tài liệu kỹ thuật hiện có.
+- [Accessibility](../02-product-innovation/accessibility/README.md) — phạm vi triển khai và kiểm chứng hiện có.
+- [Nghiên cứu và Benchmark](../04-research-benchmark/README.md) — tài liệu tổng hợp hiện có.
 
 *Phạm vi kỹ thuật đối chiếu tại [commit 4302399](https://github.com/lhducc/mimi-ai/commit/43023997d5564946410685360b7c5133044dc778). Các hình là minh họa biên tập; không phải ảnh sản phẩm hoặc dữ liệu đo. Các tài liệu nguồn cũ có thể ghi phạm vi trước PR #12; xem mốc thời gian trước khi diễn giải.*

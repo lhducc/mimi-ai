@@ -31,12 +31,6 @@ Các chuyên đề lấy nền kỹ thuật [4302399](https://github.com/lhducc/
 - [Research evidence](research/README.md) — kho nghiên cứu ban đầu, xem trụ cột 04 để tìm V3/V4.
 - [Trạng thái và readiness cập nhật theo handover](06-quality-production/README.md).
 - [Tài sản, dữ liệu, thư viện và AI](../THIRD_PARTY_NOTICES.md).
-- [Hướng dẫn repository](REPOSITORY_GUIDE.md) và [checklist bài nộp](SUBMISSION_CHECKLIST.md).
-
-## Tài liệu tổng hợp trước PR #12
-
-Giữ các đường dẫn cũ để tra cứu lịch sử và đối chiếu evidence. Một số ghi nhận trạng thái trước tích hợp Highlands/FUTA và V3/V4; không dùng chúng làm snapshot cuối.
-
-[Product Strategy](01-PRODUCT-STRATEGY.md) · [Architecture](02-SYSTEM-ARCHITECTURE.md) · [Voice Pipeline](03-AI-VOICE-PIPELINE.md) · [Dynamic UI](04-DYNAMIC-UI.md) · [Accessibility](05-ACCESSIBILITY.md) · [Partner Ecosystem](06-PARTNER-ECOSYSTEM.md) · [Research](07-RESEARCH-BENCHMARK.md) · [Quality](08-QUALITY-SECURITY.md) · [Engineering Highlights](ENGINEERING_HIGHLIGHTS.md) · [Implementation Status (02/12)](IMPLEMENTATION_STATUS.md).
+- Hướng dẫn chạy và thành phần bài nộp: [README sản phẩm](../README.md).
 
 [Về README sản phẩm](../README.md)
