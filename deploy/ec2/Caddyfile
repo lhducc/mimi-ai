@@ -28,8 +28,9 @@
 		reverse_proxy 127.0.0.1:8091
 	}
 
+	# Must be the directory deploy.sh builds into ($APP_DIR/mimi-ai/frontend/dist); serving any other copy ships a stale app.
 	handle {
-		root * /home/ubuntu/mimi-deploy/frontend/dist
+		root * /opt/mimi-ai/mimi-ai/frontend/dist
 		try_files {path} /index.html
 		file_server
 	}
