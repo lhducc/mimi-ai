@@ -34,7 +34,7 @@ Vào **GitHub Repository → Settings → Secrets and variables → Actions → 
 - `EC2_APP_DIR`: thư mục code trên EC2 (mặc định `/opt/mimi-ai`).
 - `MIMI_LLM_MODEL`: `deepseek-flash` (mặc định) hoặc `deepseek-v4-pro`.
 - `MIMI_ENABLE_PAID_API`: `1` hoặc `0`.
-- `MIMI_ALLOWED_ORIGINS`: danh sách origin backend chấp nhận, mặc định `https://18-140-56-118.sslip.io,http://127.0.0.1:5173`. Caddyfile trên EC2 ghi đè header `Origin` của `/api/*` thành `http://127.0.0.1:5173`, nên phải giữ giá trị này trong danh sách; thiếu nó, mọi kết nối `/api/session` bị từ chối 403 và MiMi báo “Chưa kết nối được MiMi”.
+- `MIMI_ALLOWED_ORIGINS`: danh sách origin (phân cách bằng dấu phẩy) backend chấp nhận cho `/api/session` và POST giữ ghế/đặt vé, mặc định `https://18-140-56-118.sslip.io`. Khi đổi domain, cập nhật cả biến này và `deploy/ec2/Caddyfile`; origin không có trong danh sách bị từ chối 403 và MiMi báo “Chưa kết nối được MiMi”.
 
 ## Bước 3 — Deploy
 
