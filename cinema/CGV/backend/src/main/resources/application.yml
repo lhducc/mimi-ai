@@ -1,5 +1,7 @@
 server:
   port: 8089
+  # Behind Caddy on EC2: trust X-Forwarded-Proto/Host so same-origin HTTPS requests are not treated as CORS.
+  forward-headers-strategy: native
   servlet:
     session:
       timeout: 8h
@@ -30,4 +32,4 @@ app:
   demo-payments:
     enabled: false
   seed-demo: true
-  cors-origins: http://localhost:5181
+  cors-origins: http://localhost:5181,https://cgv.mimi-ai.online

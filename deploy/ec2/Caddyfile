@@ -38,6 +38,50 @@ mimi-ai.online, www.mimi-ai.online, 18-140-56-118.sslip.io {
 	}
 }
 
+# Partner cinema sandboxes: each UI is a static Vite build (deploy.sh builds $APP_DIR/cinema/<APP>/frontend/dist)
+# that calls /api on its own origin. Their DNS A records (cgv, cinestar, lotte) must point at this host.
+cgv.mimi-ai.online {
+	encode gzip zstd
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8089
+	}
+
+	handle {
+		root * /opt/mimi-ai/cinema/CGV/frontend/dist
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+cinestar.mimi-ai.online {
+	encode gzip zstd
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8088
+	}
+
+	handle {
+		root * /opt/mimi-ai/cinema/CINESTAR/frontend/dist
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+lotte.mimi-ai.online {
+	encode gzip zstd
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8091
+	}
+
+	handle {
+		root * /opt/mimi-ai/cinema/LOTTE/frontend/dist
+		try_files {path} /index.html
+		file_server
+	}
+}
+
 # Plain-HTTP access by IP goes to the HTTPS site: the app (and the microphone) only work on the secure origin.
 :80 {
 	redir https://18-140-56-118.sslip.io{uri} permanent

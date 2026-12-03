@@ -119,6 +119,14 @@ deploy_cinema() {
       mvn -q -DskipTests package
       restart_if_exists "$svc"
     fi
+    # Caddy serves this build at https://<app>.mimi-ai.online (deploy/ec2/Caddyfile).
+    local fe="$APP_DIR/cinema/$app/frontend"
+    if [ -f "$fe/package.json" ]; then
+      log "=== Building $app frontend ==="
+      cd "$fe"
+      npm ci --no-audit --no-fund
+      npm run build
+    fi
   done
 }
 
