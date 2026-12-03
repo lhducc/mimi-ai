@@ -172,6 +172,39 @@ ensure_cinema_db() {
   done
 }
 
+apply_contest_cinema_data() {
+  local today
+  today="$(TZ=Asia/Ho_Chi_Minh date +%F)"
+  if [[ "$today" < "2026-12-03" || "$today" > "2026-12-12" ]]; then
+    return
+  fi
+
+  local state="/var/backups/mimi-contest-cinema-20261212"
+  local pair brand db backup
+  local -a pending=()
+  sudo install -d -m 0700 "$state"
+  for pair in cgv:lumio cinestar:cinema lotte:lotte; do
+    db="${pair#*:}"
+    if ! sudo test -f "$state/$db.applied"; then pending+=("$pair"); fi
+  done
+  if [ "${#pending[@]}" -eq 0 ]; then return; fi
+
+  backup="$(sudo mktemp -d "$state/backup.XXXXXX")"
+  for pair in "${pending[@]}"; do
+    db="${pair#*:}"
+    log "Backing up cinema sandbox database $db"
+    sudo docker exec mimi-pg pg_dump -U postgres -Fc "$db" | sudo tee "$backup/$db.dump" >/dev/null
+    sudo test -s "$backup/$db.dump"
+  done
+  for pair in "${pending[@]}"; do
+    brand="${pair%%:*}"; db="${pair#*:}"
+    log "Applying contest catalog to the $brand sandbox ($db)"
+    python3 -B "$APP_DIR/cinema/seed-data/scripts/contest_catalog.py" --brand "$brand" --output /dev/stdout \
+      | sudo docker exec -i mimi-pg psql -X -q -U postgres -v ON_ERROR_STOP=1 -d "$db"
+    sudo touch "$state/$db.applied"
+  done
+}
+
 deploy_cinema() {
   ensure_cinema_db
   local entry app svc port
@@ -187,6 +220,7 @@ deploy_cinema() {
     restart_if_exists "mimi-$svc"
     build_frontend "$APP_DIR/cinema/$app/frontend" "$app"
   done
+  apply_contest_cinema_data
 }
 
 # Caddy serves each sandbox build at https://<name>.mimi-ai.online (deploy/ec2/Caddyfile).
