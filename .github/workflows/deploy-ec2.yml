@@ -133,5 +133,6 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           MIMI_LLM_MODEL: ${{ vars.MIMI_LLM_MODEL || 'deepseek-flash' }}
           MIMI_ENABLE_PAID_API: ${{ vars.MIMI_ENABLE_PAID_API || '1' }}
-          # Browser origin of the deployed app; partner booking/hold POSTs from any other origin are refused (UNTRUSTED_ORIGIN).
-          MIMI_ALLOWED_ORIGINS: ${{ vars.MIMI_ALLOWED_ORIGINS || 'https://18-140-56-118.sslip.io' }}
+          # Origins the backend accepts. The EC2 Caddyfile (not in this repo) rewrites Origin to http://127.0.0.1:5173
+          # for /api/*, so that value must stay in the list or every /api/session WebSocket is rejected (403).
+          MIMI_ALLOWED_ORIGINS: ${{ vars.MIMI_ALLOWED_ORIGINS || 'https://18-140-56-118.sslip.io,http://127.0.0.1:5173' }}
