@@ -64,7 +64,9 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,woff,woff2}'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         cleanupOutdatedCaches: true,
-        skipWaiting: false,
+        // A new deploy must reach open tabs on their next reload: an old bundle can be incompatible with the
+        // backend (e.g. missing session.auth). Pages are never reloaded for the user, so unfinished forms stay.
+        skipWaiting: true,
         clientsClaim: true,
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/^\/api(?:\/|$)/, /^\/\.well-known\//],
