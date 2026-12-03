@@ -2,7 +2,7 @@ import { businessSessionToken } from './businessApi'
 import { Microphone } from './microphone'
 import type { UiState } from './uiActions'
 
-export type AiCapabilities = { llm: boolean; tts: boolean; stt: boolean; demoTools: boolean }
+export type AiCapabilities = { llm: boolean; tts: boolean; stt: boolean; demoTools: boolean; turnLocation?: boolean }
 export type AiEvent = {
   version: 1
   sessionId: string
@@ -20,7 +20,7 @@ type Callbacks = {
   onRecording?: (recording: boolean) => void
 }
 
-async function currentPosition(allowPermissionPrompt = true) {
+async function currentPosition(allowPermissionPrompt = true, waitMs = 10000) {
   if (!allowPermissionPrompt) {
     const permission = await navigator.permissions?.query({ name: 'geolocation' }).catch(() => undefined)
     if (permission?.state !== 'granted') return undefined
@@ -29,7 +29,7 @@ async function currentPosition(allowPermissionPrompt = true) {
     (resolve) => {
       if (!navigator.geolocation) return resolve(undefined)
       // Bound the wait even if the system permission dialog remains open.
-      const timeout = setTimeout(() => resolve(undefined), 3800)
+      const timeout = setTimeout(() => resolve(undefined), waitMs)
       navigator.geolocation.getCurrentPosition(
         ({ coords: { latitude, longitude, accuracy } }) => {
           clearTimeout(timeout)
@@ -39,7 +39,7 @@ async function currentPosition(allowPermissionPrompt = true) {
           clearTimeout(timeout)
           resolve(undefined)
         },
-        { maximumAge: 10000, timeout: 3500, enableHighAccuracy: true },
+        { maximumAge: 10000, timeout: waitMs - 300, enableHighAccuracy: true },
       )
     },
   ).catch(() => undefined)
@@ -113,6 +113,7 @@ export class AiSession {
   private finishingMicrophone: Microphone | null = null
   private recordingTimer: ReturnType<typeof setTimeout> | undefined
   private speechReady = false
+  private asyncLocation = false
   private speechOutput = true
   setSpeechOutputEnabled(enabled: boolean) {
     this.speechOutput = enabled
@@ -162,6 +163,7 @@ export class AiSession {
           this.sessionId = event.sessionId
           this.ready = true
           this.speechReady = c.stt && c.llm
+          this.asyncLocation = c.turnLocation === true
           clearTimeout(this.connectTimer)
           const token = businessSessionToken()
           if (token) socket.send(JSON.stringify({ version: 1, type: 'session.auth', token }))
@@ -260,7 +262,10 @@ export class AiSession {
     const microphone = new Microphone()
     this.microphone = microphone
     try {
-      const [opened, location] = await Promise.all([microphone.open(), currentPosition(allowLocationPrompt)])
+      const opening = microphone.open()
+      const position = currentPosition(allowLocationPrompt, this.asyncLocation ? 10000 : 3800)
+      const opened = await opening
+      const location = this.asyncLocation ? undefined : await position
       if (!opened || this.microphone !== microphone || this.closed) return false
       this.turn = crypto.randomUUID()
       const turn = this.turn
@@ -274,9 +279,17 @@ export class AiSession {
           sampleRate: 16000,
           format: 'pcm_s16le',
           channels: 1,
-          location,
+          ...(this.asyncLocation ? { locationPending: true } : { location }),
         }),
       )
+      if (this.asyncLocation) {
+        void position.then((location) => {
+          if (this.turn !== turn || this.socket?.readyState !== WebSocket.OPEN) return
+          this.socket.send(JSON.stringify({
+            version: 1, type: 'turn.location', turnId: turn, location: location ?? null,
+          }))
+        })
+      }
       microphone.start(
         (data) => {
           if (this.turn !== turn || this.socket?.readyState !== WebSocket.OPEN) return

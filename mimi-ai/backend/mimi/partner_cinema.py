@@ -289,24 +289,34 @@ def nearby_showtimes(query, raw_text, candidates, movie_search=None):
     }
 
 
+NEARBY_RE = re.compile(r'\b(gan|quanh)\s+(day|toi|minh|vi tri|nhat)\b')
+CINEMA_RE = re.compile(r'\b(rap|xem phim|suat chieu|ve phim)\b')
+
+
+def normalize_area(value):
+    value = ''.join(c for c in unicodedata.normalize('NFD', value.lower())
+                    if unicodedata.category(c) != 'Mn').replace('đ', 'd')
+    return re.sub(r'[^a-z0-9]+', ' ', value).strip()
+
+
+def nearby_cinema_request(text):
+    query = normalize_area(text)
+    return bool(CINEMA_RE.search(query) and NEARBY_RE.search(query))
+
+
 def location_query_context(text, location=None, movie_search=None):
     """Use a fresh device fix for nearby searches and catalog addresses for explicit areas."""
-    def normalize(value):
-        value = ''.join(c for c in unicodedata.normalize('NFD', value.lower())
-                        if unicodedata.category(c) != 'Mn').replace('đ', 'd')
-        return re.sub(r'[^a-z0-9]+', ' ', value).strip()
-
-    query = normalize(text)
-    if not re.search(r'\b(rap|xem phim|suat chieu)\b', query) or not re.search(r'\b(gan|quanh|khu vuc|minh o|toi o|dia chi)\b', query):
+    query = normalize_area(text)
+    if not CINEMA_RE.search(query) or not re.search(r'\b(gan|quanh|khu vuc|minh o|toi o|dia chi)\b', query):
         return None
     cinemas = live_cinemas()
-    nearby = re.search(r'\b(gan|quanh)\s+(day|toi|minh|vi tri|nhat)\b', query)
+    nearby = NEARBY_RE.search(query)
     ignored = set('minh toi ban dang o thi rap nao gan nhat quanh khu vuc cho giup xem phim co la cac voi va cua den muon tim mot nay ho chi minh thanh pho tp hcm sai gon'.split())
     words = [word for word in query.split() if word not in ignored]
     phrases = [' '.join(words[i:i + size]) for size in (3, 2) for i in range(len(words) - size + 1)]
     matches = []
     for cinema in cinemas:
-        address = normalize(cinema['name'] + ' ' + cinema['address'] + ' ' + cinema['city'])
+        address = normalize_area(cinema['name'] + ' ' + cinema['address'] + ' ' + cinema['city'])
         matched = [phrase for phrase in phrases if re.search(r'\b' + re.escape(phrase) + r'\b', address)]
         if matched:
             matches.append({**cinema, 'matchedArea': max(matched, key=len)})
@@ -323,6 +333,8 @@ def location_query_context(text, location=None, movie_search=None):
         else:
             return {'source': 'device location and live cinema directory', 'distanceKnown': True,
                     'kind': 'branch', 'candidates': ranked[:3]}
+    if nearby and not matches and (location is None or location.accuracy > 2000):
+        return {'distanceKnown': False, 'kind': 'location-unavailable'}
     return {'source': 'live partner cinema addresses', 'allChainsChecked': list(PARTNER_PORTS),
             'candidates': sorted(matches, key=lambda item: item['name'].casefold()),
             'distanceKnown': False, 'ordering': 'alphabetical, not nearest first',
@@ -334,6 +346,9 @@ def location_query_context(text, location=None, movie_search=None):
 
 
 def nearby_reply(context):
+    if context['kind'] == 'location-unavailable':
+        return ('MiMi chưa lấy được vị trí đủ chính xác. Bạn thử bật quyền Vị trí cho mimi-ai.online '
+                'rồi hỏi lại, hoặc cho mình tên phường hay đường gần bạn nhé.')
     if context['kind'] == 'branch':
         if not context['candidates']:
             return 'Mình chưa tìm thấy rạp gần vị trí hiện tại trong danh mục. Bạn muốn tìm ở khu vực nào khác?'

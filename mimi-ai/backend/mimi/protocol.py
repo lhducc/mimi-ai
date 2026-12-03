@@ -46,6 +46,13 @@ class AudioStart(Message):
     format: Literal['pcm_s16le']
     channels: Literal[1]
     location: DeviceLocation | None = None
+    locationPending: bool = False
+
+
+class TurnLocation(Message):
+    type: Literal['turn.location']
+    turnId: TurnId
+    location: DeviceLocation | None
 
 
 class AudioChunk(Message):
@@ -75,6 +82,6 @@ class UiResult(Message):
     error: Annotated[str, Field(max_length=100)] | None = None
 
 
-ClientMessage = Annotated[SessionAuth | TextTurn | CancelTurn | SpeechTurn | AudioStart | AudioChunk | AudioEnd | UiContext | UiResult,
+ClientMessage = Annotated[SessionAuth | TextTurn | CancelTurn | SpeechTurn | AudioStart | TurnLocation | AudioChunk | AudioEnd | UiContext | UiResult,
                           Field(discriminator='type')]
 parse_message = TypeAdapter(ClientMessage)

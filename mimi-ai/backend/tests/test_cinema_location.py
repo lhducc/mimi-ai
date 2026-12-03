@@ -1,5 +1,11 @@
+import asyncio
+import base64
+import json
+
 from mimi import partner_cinema
+from mimi.config import Settings
 from mimi.protocol import DeviceLocation
+from mimi.session import Session
 
 
 def test_area_search_includes_all_chains_and_uses_actual_addresses(monkeypatch):
@@ -77,4 +83,54 @@ def test_nearest_branch_does_not_require_remaining_showtimes(monkeypatch):
     assert context['kind'] == 'branch'
     assert context['candidates'][0]['id'] == branch['id']
     assert 'Cinestar Hiệp Phú' in partner_cinema.nearby_reply(context)
-    assert partner_cinema.location_query_context(query)['distanceKnown'] is False
+    unavailable = partner_cinema.location_query_context(query)
+    assert unavailable['distanceKnown'] is False
+    assert 'bật quyền Vị trí' in partner_cinema.nearby_reply(unavailable)
+
+
+def test_voice_uses_fix_arriving_after_the_transcript(monkeypatch):
+    branch = {'id': 'cinestar:1', 'rawId': 1, 'partner': 'cinestar', 'name': 'Cinestar Hiệp Phú',
+              'address': '2 Trương Thị Hoa', 'city': 'Hồ Chí Minh', 'latitude': 10.8633,
+              'longitude': 106.6477, 'locationVerified': True}
+    monkeypatch.setattr(partner_cinema, 'live_cinemas', lambda: [branch])
+
+    async def scenario():
+        transcript = asyncio.Event()
+        events = []
+
+        class Transcriber:
+            async def stream(self, queue, emit):
+                await queue.get()
+                return 'tìm giúp tôi rạp gần tôi nhất'
+
+        class Provider:
+            async def complete(self, *args):
+                raise AssertionError('The nearest branch should be read from the directory')
+
+        class Tts:
+            ready = False
+
+        async def send(event):
+            events.append(event)
+            if event['type'] == 'transcript.final':
+                transcript.set()
+
+        session = Session(send, Provider(), Tts(), Settings(), transcriber=Transcriber())
+        await session.receive(json.dumps({'version': 1, 'type': 'audio.start', 'turnId': 'voice',
+                                         'sampleRate': 16000, 'format': 'pcm_s16le', 'channels': 1,
+                                         'locationPending': True}))
+        await session.receive(json.dumps({'version': 1, 'type': 'audio.chunk', 'turnId': 'voice',
+                                         'sequence': 0, 'data': base64.b64encode(b'\0\0' * 512).decode()}))
+        await asyncio.wait_for(transcript.wait(), 1)
+        position = {'version': 1, 'type': 'turn.location', 'location': {
+            'latitude': 10.86, 'longitude': 106.65, 'accuracy': 20,
+        }}
+        await session.receive(json.dumps({**position, 'turnId': 'previous'}))
+        assert not session.position_waiter.done()
+        await session.receive(json.dumps({**position, 'turnId': 'voice'}))
+        await asyncio.wait_for(session.task, 2)
+        replies = [event['text'] for event in events if event['type'] == 'assistant.final']
+        assert len(replies) == 1 and 'Cinestar Hiệp Phú' in replies[0]
+        assert session.position_waiter is None
+
+    asyncio.run(scenario())
